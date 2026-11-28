@@ -30057,6 +30057,44 @@ function BeeSwarmSimulator(DATA){
 
     let fieldInfo={}
 
+    function playEffectSound(fileName){
+
+        const sound=new Audio('audio/effects/'+fileName+'.wav')
+        sound.volume=0.8
+
+        const playPromise=sound.play()
+
+        if(playPromise){
+
+            playPromise.catch(function(error){
+
+                console.warn('Unable to play effect sound '+fileName+':',error)
+            })
+        }
+    }
+
+    function getAbilityTokenSound(type){
+
+        const normalizedType=type.replace(/_$/,'')
+
+        if(normalizedType==='redBomb'||normalizedType==='blueBomb'||normalizedType==='whiteBomb'||normalizedType==='link')
+            return 'Bomb'
+
+        if(normalizedType.indexOf('Mark')>-1||normalizedType.indexOf('mark')>-1)
+            return 'Mark'
+
+        const namedSounds={
+            focus:'Focus',
+            babyLove:'BabyLove',
+            haste:'Haste',
+            melody:'Melody',
+            rage:'Rage',
+            inspire:'Inspire'
+        }
+
+        return namedSounds[normalizedType]||'Collect'
+    }
+
     class Token {
         
         constructor(life,pos,type,funcParams,backupFunc,amplify=1){
@@ -30070,6 +30108,8 @@ function BeeSwarmSimulator(DATA){
             this.rotation=Math.random()*MATH.TWO_PI
             this.func=effects[type].svg?false:effects[type].func
             this.canBeLinked=effects[type].canBeLinked===undefined||effects[type].canBeLinked
+
+            playEffectSound('TokenSpawn')
             
             if(Math.random()<(player.hasDigitalBee&&player.extraInfo.drives.maxed?player.abilityDuplicationChance+0.01:player.abilityDuplicationChance)&&!backupFunc&&player.fieldIn&&funcParams){
                 
@@ -30099,6 +30139,7 @@ function BeeSwarmSimulator(DATA){
                 this.collected=true
                 this.life=0.75
                 player.stats.abilityTokens++
+                playEffectSound(getAbilityTokenSound(this.type))
                 
                 if(effects[this.type].statsToAddTo){
                     
@@ -30195,6 +30236,8 @@ function BeeSwarmSimulator(DATA){
                 this.u=items[this.type].u
                 this.v=items[this.type].v
             }
+
+            playEffectSound('TokenSpawn')
         }
         
         die(index){
@@ -30208,6 +30251,7 @@ function BeeSwarmSimulator(DATA){
                 
                 this.collected=true
                 this.life=0.75
+                playEffectSound(this.type==='honey'?'Honey':'Collect')
                 
                 player.stats[this.type+'Tokens']++
 
@@ -30277,6 +30321,8 @@ function BeeSwarmSimulator(DATA){
             
             this.activationTimer=0
             this.pos[1]+=3.5
+
+            playEffectSound('TokenSpawn')
         }
         
         die(index){
@@ -30291,6 +30337,7 @@ function BeeSwarmSimulator(DATA){
                 this.collected=true
                 this.life=0.75
                 player.stats.abilityTokens++
+                playEffectSound(getAbilityTokenSound(this.type))
                 
                 if(effects[this.type].statsToAddTo){
                     
