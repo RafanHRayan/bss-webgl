@@ -30075,7 +30075,7 @@ function BeeSwarmSimulator(DATA){
 
     function getAbilityTokenSound(type){
 
-        const normalizedType=type.replace(/_$/,'')
+        const normalizedType=type.replace(/[*_]$/,'')
 
         if(normalizedType==='redBomb'||normalizedType==='blueBomb'||normalizedType==='whiteBomb'||normalizedType==='link')
             return 'Bomb'
@@ -30083,13 +30083,25 @@ function BeeSwarmSimulator(DATA){
         if(normalizedType.indexOf('Mark')>-1||normalizedType.indexOf('mark')>-1)
             return 'Mark'
 
+        if(normalizedType==='redBombSync'||normalizedType==='blueBombSync')
+            return 'BombSync'
+
+        if(normalizedType==='redPulse'||normalizedType==='bluePulse')
+            return 'Pulse'
+
+        if(normalizedType==='redBoost'||normalizedType==='whiteBoost'||normalizedType==='blueBoost')
+            return 'PollenBoost'
+
         const namedSounds={
             focus:'Focus',
             babyLove:'BabyLove',
             haste:'Haste',
             melody:'Melody',
             rage:'Rage',
-            inspire:'Inspire'
+            inspire:'Inspire',
+            beamStorm:'BeamStorm',
+            flameFuel:'FlameFuel',
+            inferno:'Inferno'
         }
 
         return namedSounds[normalizedType]||'Collect'
