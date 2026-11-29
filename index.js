@@ -30295,11 +30295,6 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    function playMobDefeatSound(pos){
-
-        playEffectSound('Defeat'+(MATH.random(1,5)|0),pos,'other/mob')
-    }
-
     function getAbilityTokenSound(type){
 
         const normalizedType=type.replace(/[*_]$/,'')
@@ -35186,21 +35181,10 @@ function BeeSwarmSimulator(DATA){
         gl.uniformMatrix4fv(glCache.mob_viewMatrix,gl.FALSE,player.viewMatrix)
 
         for(let i=objects.mobs.length;i--;){
-            
-            let mob=objects.mobs[i],healthBefore=mob.health
 
-            if(mob.update()){
+            if(objects.mobs[i].update()){
 
-                if(healthBefore>0&&(mob.health<=0||mob.state==='dead')&&!(mob instanceof RogueViciousBee)){
-
-                    playMobDefeatSound(mob.pos||(mob.central?[mob.central[0],player.body.position.y,mob.central[1]]:undefined))
-                }
-
-                mob.die(i)
-
-            }else if(healthBefore>0&&(mob.health<=0||mob.state==='dead')&&!(mob instanceof RogueViciousBee)){
-
-                playMobDefeatSound(mob.pos||(mob.central?[mob.central[0],player.body.position.y,mob.central[1]]:undefined))
+                objects.mobs[i].die(i)
             }
         }
 
