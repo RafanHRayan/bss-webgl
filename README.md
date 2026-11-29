@@ -6,36 +6,44 @@
 
 An HTML remake of Bee Swarm Simulator, made with WebGL2 and JS.
 
-This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, intended to fix a few bugs and make minor edits. You can see the changes made on the GitHub releases page for this fork.
-
 </div>
 
-Note: AI was used to assist with coding. All ideas that were added were either to remove differences between dddatt's game and Onett's original or by entirely.
+This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, intended to fix a few bugs and make minor edits. You can see the changes made on the GitHub releases page for this fork.
+
+> [!WARNING]
+> AI was used to assist with coding. All ideas used from the original Bee Swarm Simulator are all owned by Onett. Most edits are things that improve user experience rather than bring new content.
 
 <details>
 <summary>Roadmap</summary>
 
-### Mic.
+### Misc.
 
-- [ ] New favicon for the site
-- [ ] New opening splash screen for the site
+- [x] Add a roadmap to the readme.
+- [ ] New favicon for the site.
+- [ ] New opening splash screen for the site.
+- [ ] Improve item dragging from the inventory menu and hotbar slots.
+- [ ] Prevent hotbar keys and other ketbinds from triggering when typing in a text field.
+- [ ] Make collectable tokens thicker.
+- [ ] Audio setting that toggles between "Off", "SFX Only", and "On".
+    - [ ] It should save with the save file like all the other settings.
+    - [ ] It shouldn’t break old save codes, but transition to them instead.
 
 ### Audios
 
 Cuz i might forget :P
 
-- [ ] Cannons and Slingshot
-- [ ] Cha-ching when purchasing from shops
+- [ ] Cannons and Slingshot.
+- [ ] Cha-ching when purchasing from shops.
 - [ ] 'Vendor' should play in all the shops, ticket tent, etc.
-- [ ] The Star Hall song
-- [ ] Snowflake tokens should have the little jingle sound instead of token collect sound
-- [ ] All the beesmas stuff
+- [ ] The Star Hall song.
+- [ ] Snowflake tokens should have the little jingle sound instead of token collect sound.
+- [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House
     - [ ] Lights
     - [ ] Stockings
     - [ ] Does Snow Bear have sounds?
     - [ ] Samovar
-    - [ ] I forgot the others but do them too...
+    - [ ] I forgot the others but need to do them too...
 
 </details>
