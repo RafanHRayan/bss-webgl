@@ -28916,10 +28916,6 @@ function BeeSwarmSimulator(DATA){
         
         uiCanvas.onmouseup=function(e){
             
-            if(out.dragActive&&!out.dragDropHandled){
-                uiCanvas.onmousedown({preventLock:1})
-                out.dragDropHandled=true
-            }
             out.mousePressed=false
             out.mouseClicked=true
         }
@@ -28956,7 +28952,17 @@ function BeeSwarmSimulator(DATA){
         document.addEventListener('mouseup',function(e){
 
             if(out.dragActive&&!out.dragDropHandled){
-                let hotbarSlot=e.target.closest&&e.target.closest('.hotbarSlot')
+                let hotbarSlot
+
+                for(let i=0;i<hotbarSlots.length;i++){
+
+                    let bounds=hotbarSlots[i].getBoundingClientRect()
+
+                    if(e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom){
+                        hotbarSlot=hotbarSlots[i]
+                        break
+                    }
+                }
 
                 if(hotbarSlot&&hotbarSlot.onmousedown)
                     hotbarSlot.onmousedown(e)
