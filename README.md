@@ -31,7 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 Cuz i might forget :P
 
-- [x] Robo Challenge music.
+- [x] Ant and Robo Challenge music.
 - [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House

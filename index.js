@@ -1064,6 +1064,7 @@ function BeeSwarmSimulator(DATA){
                 player.body.position.z=-50
                 player.yaw=0
                 player.antChallenge={timer:5*60,score:0,pollenReq:1000,pollenBeforeReq:player.stats.pollenFromAntField,spawnDelay:0,round:0,lawnMowerTimer:25}
+                setAntChallengeMusic(true)
                 items.antPass.amount--
 
                 textRenderer.add((player.pollen*player.honeyPerPollen)|0,[player.body.position.x,player.body.position.y+1.5,player.body.position.z],COLORS.honey,1,'⇆')
@@ -1847,6 +1848,7 @@ function BeeSwarmSimulator(DATA){
 
             },minX:-37.85-1.5,maxX:-37.85+1.5,minY:10,maxY:16,minZ:-13.25-1.5,maxZ:-13.25+1.5,message:'Claim 1 Royal Jelly per Gifted Bee You Own',func:function(player){
 
+                playEffectSound('Dispenser',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.extraInfo.giftedRoyalJellyDispenser=Math.ceil(Date.now())
 
                 let am=0
@@ -23033,6 +23035,8 @@ function BeeSwarmSimulator(DATA){
         out.endAntChallenge=function(){
 
             if(!out.antChallenge) return
+
+            setAntChallengeMusic(false)
             
             out.addMessage('The Ant Challenge is over! Your score is '+out.antChallenge.score+'!',[35,75,255])
 
@@ -34417,8 +34421,10 @@ function BeeSwarmSimulator(DATA){
     const BACKGROUND_MUSIC_TRANSITION_DELAY=3
     let backgroundMusicIsNight=false
     let roboChallengeMusicActive=false
+    let antChallengeMusicActive=false
     let backgroundMusicTransitionInProgress=false
     let backgroundMusicTransitionTimeout
+    let backgroundMusicTransitionOnStarted
     let nightTrackDuration=0
     const nightTrackMetadata=new Audio()
     nightTrackMetadata.preload='metadata'
@@ -34454,8 +34460,15 @@ function BeeSwarmSimulator(DATA){
 
     function setBackgroundMusicNight(isNight,onStarted){
 
-        if(roboChallengeMusicActive)
+        if(roboChallengeMusicActive||antChallengeMusicActive){
+
+            backgroundMusicIsNight=isNight
+
+            if(onStarted)
+                onStarted()
+
             return
+        }
 
         if(backgroundMusicIsNight===isNight)
             return
@@ -34465,6 +34478,7 @@ function BeeSwarmSimulator(DATA){
 
         backgroundMusicIsNight=isNight
         backgroundMusicTransitionInProgress=true
+        backgroundMusicTransitionOnStarted=onStarted
 
         const switchTrack=function(){
 
@@ -34483,6 +34497,7 @@ function BeeSwarmSimulator(DATA){
 
                     if(onStarted)
                         onStarted()
+                    backgroundMusicTransitionOnStarted=undefined
                 },BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
 
             }else{
@@ -34492,6 +34507,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(onStarted)
                     onStarted()
+                backgroundMusicTransitionOnStarted=undefined
             }
         }
 
@@ -34517,14 +34533,38 @@ function BeeSwarmSimulator(DATA){
             return
 
         roboChallengeMusicActive=isPlaying
+        updateChallengeMusic()
+    }
 
-        if(backgroundMusicTransitionTimeout)
+    function setAntChallengeMusic(isPlaying){
+
+        if(antChallengeMusicActive===isPlaying)
+            return
+
+        antChallengeMusicActive=isPlaying
+        updateChallengeMusic()
+    }
+
+    function updateChallengeMusic(){
+
+        let challengeMusic=roboChallengeMusicActive?'audio/music/Digitize.ogg':antChallengeMusicActive?'audio/music/Antmarch1.ogg':false
+
+        if(backgroundMusicTransitionTimeout){
             window.clearTimeout(backgroundMusicTransitionTimeout)
+            backgroundMusicTransitionTimeout=undefined
+        }
+
+        if(backgroundMusicTransitionOnStarted){
+
+            let onStarted=backgroundMusicTransitionOnStarted
+            backgroundMusicTransitionOnStarted=undefined
+            onStarted()
+        }
 
         backgroundMusicTransitionInProgress=false
         backgroundMusic.pause()
-        backgroundMusic.loop=isPlaying
-        backgroundMusic.src=isPlaying?'audio/music/Digitize.ogg':backgroundMusicIsNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+        backgroundMusic.loop=challengeMusic?true:!backgroundMusicIsNight
+        backgroundMusic.src=challengeMusic||backgroundMusicIsNight?'audio/music/'+(challengeMusic||'MountainCall.ogg'):daytimeMusicSource
         backgroundMusic.currentTime=0
 
         let now=backgroundMusicContext.currentTime
