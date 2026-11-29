@@ -7368,12 +7368,12 @@ function BeeSwarmSimulator(DATA){
             }
         },
         
-        beesmasBlessing:{
+        festiveBlessing:{
             
             u:128*7/2048,v:128*13/2048,
-            svg:document.getElementById('beesmasBlessing'),
-            cooldown:document.getElementById('beesmasBlessing_cooldown'),
-            amount:document.getElementById('beesmasBlessing_amount'),
+            svg:document.getElementById('festiveBlessing'),
+            cooldown:document.getElementById('festiveBlessing_cooldown'),
+            amount:document.getElementById('festiveBlessing_amount'),
             maxCooldown:5*60,
             maxAmount:1,
             tokenLife:4,
@@ -7393,7 +7393,7 @@ function BeeSwarmSimulator(DATA){
             
             getMessage:(amount)=>{
                 
-                return 'Beesmas Blessing\n+100% instant conversion\nx1.25 convert rate\nx1.25 pollen\nx1.1 bee speed'
+                return 'Festive Blessing\n+100% instant conversion\nx1.25 convert rate\nx1.25 pollen\nx1.1 bee speed'
             }
         },
         festiveNymphBlessing:{
@@ -19383,7 +19383,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(DIS.type==='festive'&&Math.random()<0.25)
                         
-                        objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'beesmasBlessing'))
+                        objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'festiveBlessing'))
                     else
                         objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,'Sprout',['tokensFromSprouts']))
 
@@ -30089,7 +30089,7 @@ function BeeSwarmSimulator(DATA){
         if(normalizedType==='redPulse'||normalizedType==='bluePulse')
             return 'Pulse'
 
-        if(normalizedType==='redBoost'||normalizedType==='whiteBoost'||normalizedType==='blueBoost')
+        if(normalizedType==='redBoost'||normalizedType==='whiteBoost'||normalizedType==='blueBoost'||normalizedType==='bearMorphToken')
             return 'PollenBoost'
 
         const namedSounds={
@@ -30107,7 +30107,22 @@ function BeeSwarmSimulator(DATA){
             gummyBarrage:'GummyBarage',
             gummyBlob:'GummyBlob',
             pollenHaze:'PollenHaze',
-            triangulate:'Triangulate'
+            triangulate:'Triangulate',
+            rainCloud:'RainCloud',
+            tornado:'RainCloud',
+            festiveNymphBlessing:'FestiveBlessing',
+            festiveGifts:'FestiveGift',
+            fetch:'Fetch',
+            glitch:'Glitch',
+            impale:'Impale',
+            inflateBalloons:'InflateBalloons',
+            mapCorruption:'MapCorruption',
+            mindHack:'MindHack',
+            precision:'Precision',
+            scratch:'Scratch',
+            surpriseParty:'SurpriseParty',
+            tabbyLove:'TabbyLove',
+            targetPractice:'TargetPractice'
         }
 
         return namedSounds[normalizedType]||'Collect'
@@ -30182,10 +30197,10 @@ function BeeSwarmSimulator(DATA){
                         this.func(this.funcParams)
                     }
                     
-                } else if(this.type==='beesmasBlessing'){
+                } else if(this.type==='festiveBlessing'){
 
-                    player.addEffect('beesmasBlessing',10/(5*60))
-                    player.addMessage('Activated "Beesmas Blessing"')
+                    player.addEffect('festiveBlessing',10/(5*60))
+                    player.addMessage('Activated "Festive Blessing"')
                 }else{
                     
                     if(this.type.indexOf('Winds')>-1){
