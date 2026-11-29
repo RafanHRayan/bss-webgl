@@ -24,9 +24,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [ ] Improve item dragging from the inventory menu and hotbar slots.
 - [ ] Prevent hotbar keys and other ketbinds from triggering when typing in a text field.
 - [ ] Make collectable tokens thicker.
-- [ ] Audio setting that toggles between "Off", "SFX Only", and "On".
-    - [ ] It should save with the save file like all the other settings.
-    - [ ] It shouldn’t break old save codes, but transition to them instead.
+- [x] Audio setting that toggles between "Off", "SFX Only", and "On".
+    - [x] It should save with the save file like all the other settings.
+    - [x] It shouldn’t break old save codes, but transition to them instead.
 
 ### Audios
 

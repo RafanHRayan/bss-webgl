@@ -861,6 +861,8 @@ function BeeSwarmSimulator(DATA){
                 togglePollenAbv.style.color=player.extraInfo.enablePollenAbv?'rgb(0,150,0)':'rgb(180,0,0)'
                 toggleLowGraph.innerHTML='Ugly Graphics: '+(player.extraInfo.enableLowGraph?'On':'Off')
                 toggleLowGraph.style.color=player.extraInfo.enableLowGraph?'rgb(0,150,0)':'rgb(180,0,0)'
+                toggleAudio.innerHTML='Audio: '+player.extraInfo.audioSetting
+                toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='SFX Only'?'rgb(180,100,0)':'rgb(180,0,0)'
             }
             
             re()
@@ -881,6 +883,12 @@ function BeeSwarmSimulator(DATA){
                     windowResize()
                     setTimeout(UPDATE_MAP_MESH,50)
                 },50)
+            }
+
+            document.getElementById('toggleAudio').onclick=function(){
+                player.extraInfo.audioSetting={On:'SFX Only','SFX Only':'Off',Off:'On'}[player.extraInfo.audioSetting]
+                applyAudioSetting()
+                re()
             }
 
             document.getElementById('sensitivitySetting').onchange=function(){
@@ -22053,7 +22061,7 @@ function BeeSwarmSimulator(DATA){
 
         out.restrictionInfo={}
         
-        out.extraInfo={beequipIds:0,enablePollenText:true,drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
+        out.extraInfo={beequipIds:0,enablePollenText:true,audioSetting:'On',drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
         
         out.startStickbugChallenge=()=>new Stickbug()
 
@@ -30059,6 +30067,9 @@ function BeeSwarmSimulator(DATA){
 
     function playEffectSound(fileName){
 
+        if(player.extraInfo.audioSetting==='Off')
+            return
+
         const sound=new Audio('audio/effects/'+fileName+'.wav')
         sound.volume=0.8
 
@@ -33859,7 +33870,9 @@ function BeeSwarmSimulator(DATA){
             return
         }
         
-        player.extraInfo=save.extraInfo
+        player.extraInfo=save.extraInfo||player.extraInfo
+        if(['On','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
+            player.extraInfo.audioSetting='On'
         player.honey=save.honey
         player.pollen=save.pollen
         player.currentGear=save.currentGear
@@ -34198,7 +34211,7 @@ function BeeSwarmSimulator(DATA){
 
     function playBackgroundMusic(){
 
-        if(backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused){
+        if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused){
 
             let resumePromise=backgroundMusicContext.resume()
 
@@ -34226,6 +34239,18 @@ function BeeSwarmSimulator(DATA){
                     backgroundMusicUnlocked=false
                 })
             }
+        }
+    }
+
+    function applyAudioSetting(){
+
+        if(player.extraInfo.audioSetting==='On'){
+
+            playBackgroundMusic()
+
+        }else{
+
+            backgroundMusic.pause()
         }
     }
 
