@@ -28820,6 +28820,15 @@ function BeeSwarmSimulator(DATA){
         
         out.keys={}
         out.clickedKeys={}
+
+        function cancelDrag(){
+
+            player.itemDragging=false
+            player.beequipDragging=false
+            out.dragOrigin=false
+            out.dragActive=false
+            out.dragDropHandled=true
+        }
         
         uiCanvas.onmousedown=function(e){
             
@@ -28956,26 +28965,35 @@ function BeeSwarmSimulator(DATA){
 
             if(isDrag&&!out.dragDropHandled&&(player.itemDragging||player.beequipDragging)){
                 let hotbarSlot=false
+                let inventoryBounds=pages[0].getBoundingClientRect()
+                let releasedOnInventory=currentPage===0&&e.clientX>=inventoryBounds.left&&e.clientX<=inventoryBounds.right&&e.clientY>=inventoryBounds.top&&e.clientY<=inventoryBounds.bottom
 
-                for(let i=0;i<hotbarSlots.length;i++){
+                if(releasedOnInventory){
 
-                    let bounds=hotbarSlots[i].getBoundingClientRect()
+                    cancelDrag()
 
-                    if(bounds.width&&bounds.height&&e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom){
-                        hotbarSlot=i
-                        break
+                }else{
+
+                    for(let i=0;i<hotbarSlots.length;i++){
+
+                        let bounds=hotbarSlots[i].getBoundingClientRect()
+
+                        if(bounds.width&&bounds.height&&e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom){
+                            hotbarSlot=i
+                            break
+                        }
                     }
-                }
 
-                if(hotbarSlot!==false&&player.itemDragging){
+                    if(hotbarSlot!==false&&player.itemDragging){
 
-                    hotbarSlots[hotbarSlot].onmousedown(e)
-                    out.dragDropHandled=true
+                        hotbarSlots[hotbarSlot].onmousedown(e)
+                        out.dragDropHandled=true
 
-                }else if(hotbarSlot===false){
+                    }else if(hotbarSlot===false){
 
-                    uiCanvas.onmousedown({preventLock:true})
-                    out.dragDropHandled=true
+                        uiCanvas.onmousedown({preventLock:true})
+                        out.dragDropHandled=true
+                    }
                 }
             }
 
@@ -29030,6 +29048,12 @@ function BeeSwarmSimulator(DATA){
         document.onkeydown=function(e){
 
             let key=e.key.toLowerCase()
+
+            if(key==='escape'&&(player.itemDragging||player.beequipDragging)){
+                cancelDrag()
+                e.preventDefault()
+                return
+            }
 
             if(isTextFieldFocused(e)){
                 out.keys[key]=false
