@@ -30403,7 +30403,7 @@ function BeeSwarmSimulator(DATA){
                 
                 this.collected=true
                 this.life=0.75
-                playEffectSound(this.type==='honey'?'Honey':'Collect',this.pos)
+                playEffectSound(this.type==='snowflake'?'Snowflake':this.type==='honey'?'Honey':'Collect',this.pos)
                 
                 player.stats[this.type+'Tokens']++
 
