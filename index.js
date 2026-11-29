@@ -628,6 +628,13 @@ function BeeSwarmSimulator(DATA){
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
     let roboQuestMenu=document.getElementById('roboQuestMenu')
 
+    function isTextFieldFocused(){
+
+        let activeElement=document.activeElement
+
+        return activeElement&&(activeElement.tagName==='INPUT'||activeElement.tagName==='TEXTAREA'||activeElement.tagName==='SELECT'||activeElement.isContentEditable)
+    }
+
     let _code=pages[0].innerHTML
 
     let _svgs=_code.split('<svg id="'),itemSVGCode={},beequipSVGCode={}
@@ -28963,6 +28970,9 @@ function BeeSwarmSimulator(DATA){
         })
         
         document.onkeydown=function(e){
+
+            if(isTextFieldFocused())
+                return
             
             let key=e.key.toLowerCase()
 
@@ -29001,6 +29011,9 @@ function BeeSwarmSimulator(DATA){
         document.onkeyup=function(e){
             
             out.keys[e.key.toLowerCase()]=false
+
+            if(isTextFieldFocused())
+                return
             
             if('123456'.indexOf(e.key)>-1){
                 
