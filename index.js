@@ -669,7 +669,7 @@ function BeeSwarmSimulator(DATA){
 
     for(let i in hotbarSlots){
         
-        hotbarSlots[i].onmousedown=function(){
+        hotbarSlots[i].onmousedown=function(e){
 
             if(player.itemDragging&&items[player.itemDragging].canUseOnSlot){
 
@@ -759,6 +759,9 @@ function BeeSwarmSimulator(DATA){
                 if(items[hotbarSlots[i].itemType].canUseOnSlot){
                     
                     player.itemDragging=hotbarSlots[i].itemType
+                    user.dragOrigin=e&&typeof e.clientX==='number'?[e.clientX,e.clientY]:false
+                    user.dragActive=false
+                    user.dragDropHandled=false
                     
                 } else {
                     
@@ -10006,14 +10009,10 @@ function BeeSwarmSimulator(DATA){
             items[i].amountText=document.getElementById(i+'_amount')
             items[i].svg.onmousedown=function(e){
                 
-                if(player.itemDragging===i){
-                    
-                    player.itemDragging=false
-                    
-                } else {
-                    
-                    player.itemDragging=i
-                }
+                player.itemDragging=i
+                user.dragOrigin=typeof e.clientX==='number'?[e.clientX,e.clientY]:false
+                user.dragActive=false
+                user.dragDropHandled=false
                 
                 e.preventDefault()
             }
@@ -28815,6 +28814,9 @@ function BeeSwarmSimulator(DATA){
         out.mouseY=0
         out.mousePressed=false
         out.mouseClicked=false
+        out.dragOrigin=false
+        out.dragActive=false
+        out.dragDropHandled=false
         
         out.keys={}
         out.clickedKeys={}
@@ -28914,7 +28916,10 @@ function BeeSwarmSimulator(DATA){
         
         uiCanvas.onmouseup=function(e){
             
-            uiCanvas.onmousedown({preventLock:1})
+            if(out.dragActive&&!out.dragDropHandled){
+                uiCanvas.onmousedown({preventLock:1})
+                out.dragDropHandled=true
+            }
             out.mousePressed=false
             out.mouseClicked=true
         }
@@ -28932,6 +28937,35 @@ function BeeSwarmSimulator(DATA){
                 player.raycastCameraClipping()
             }
         }
+
+        document.addEventListener('mousemove',function(e){
+
+            out.mouseX=e.clientX
+            out.mouseY=e.clientY
+
+            if(out.dragOrigin&&(player.itemDragging||player.beequipDragging)){
+
+                let dx=e.clientX-out.dragOrigin[0]
+                let dy=e.clientY-out.dragOrigin[1]
+
+                if(dx*dx+dy*dy>=64)
+                    out.dragActive=true
+            }
+        })
+
+        document.addEventListener('mouseup',function(e){
+
+            if(out.dragActive&&!out.dragDropHandled){
+                uiCanvas.onmousedown({preventLock:true})
+                out.dragDropHandled=true
+            }
+
+            out.mousePressed=false
+            out.mouseClicked=true
+            out.dragOrigin=false
+            out.dragActive=false
+        })
+
         let touchStart=[0,0]
         uiCanvas.addEventListener('touchstart',function(e){
             

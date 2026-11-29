@@ -21,7 +21,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Add a roadmap to the readme.
 - [ ] New favicon for the site.
 - [ ] New opening splash screen for the site.
-- [ ] Improve item dragging from the inventory menu and hotbar slots.
+- [x] Improve item dragging from the inventory menu and hotbar slots.
 - [x] Prevent hotbar keys and other keybinds from triggering when typing in a text field.
 - [x] Make collectable tokens thicker.
 - [x] Audio setting that toggles between "Off", "SFX Only", and "On".
