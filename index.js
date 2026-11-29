@@ -30101,7 +30101,13 @@ function BeeSwarmSimulator(DATA){
             inspire:'Inspire',
             beamStorm:'BeamStorm',
             flameFuel:'FlameFuel',
-            inferno:'Inferno'
+            inferno:'Inferno',
+            fuzzBomb:'FuzzBomb',
+            summonFrog:'FrogSummon',
+            gummyBarrage:'GummyBarage',
+            gummyBlob:'GummyBlob',
+            pollenHaze:'PollenHaze',
+            triangulate:'Triangulate'
         }
 
         return namedSounds[normalizedType]||'Collect'
