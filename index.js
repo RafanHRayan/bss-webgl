@@ -628,11 +628,16 @@ function BeeSwarmSimulator(DATA){
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
     let roboQuestMenu=document.getElementById('roboQuestMenu')
 
-    function isTextFieldFocused(){
+    function isTextFieldFocused(event){
+
+        let target=event&&event.target
+
+        if(target&&typeof target.closest==='function'&&target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"]'))
+            return true
 
         let activeElement=document.activeElement
 
-        return activeElement&&(activeElement.tagName==='INPUT'||activeElement.tagName==='TEXTAREA'||activeElement.tagName==='SELECT'||activeElement.isContentEditable)
+        return activeElement&&(typeof activeElement.closest==='function'&&activeElement.closest('input, textarea, select, [contenteditable="true"], [role="textbox"]'))
     }
 
     let _code=pages[0].innerHTML
@@ -28971,10 +28976,12 @@ function BeeSwarmSimulator(DATA){
         
         document.onkeydown=function(e){
 
-            if(isTextFieldFocused())
-                return
-            
             let key=e.key.toLowerCase()
+
+            if(isTextFieldFocused(e)){
+                out.keys[key]=false
+                return
+            }
 
             if(key==='alt'&&e.ctrlKey){
                 let v=Math.random()<0.5?'none':'block'
@@ -29010,9 +29017,10 @@ function BeeSwarmSimulator(DATA){
         
         document.onkeyup=function(e){
             
-            out.keys[e.key.toLowerCase()]=false
+            let key=e.key.toLowerCase()
+            out.keys[key]=false
 
-            if(isTextFieldFocused())
+            if(isTextFieldFocused(e))
                 return
             
             if('123456'.indexOf(e.key)>-1){
