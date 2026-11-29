@@ -28951,25 +28951,32 @@ function BeeSwarmSimulator(DATA){
 
         document.addEventListener('mouseup',function(e){
 
-            if(out.dragActive&&!out.dragDropHandled){
-                let hotbarSlot
+            let dragDistance=out.dragOrigin?Math.pow(e.clientX-out.dragOrigin[0],2)+Math.pow(e.clientY-out.dragOrigin[1],2):0
+            let isDrag=out.dragActive||dragDistance>=64
+
+            if(isDrag&&!out.dragDropHandled&&(player.itemDragging||player.beequipDragging)){
+                let hotbarSlot=false
 
                 for(let i=0;i<hotbarSlots.length;i++){
 
                     let bounds=hotbarSlots[i].getBoundingClientRect()
 
-                    if(e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom){
-                        hotbarSlot=hotbarSlots[i]
+                    if(bounds.width&&bounds.height&&e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom){
+                        hotbarSlot=i
                         break
                     }
                 }
 
-                if(hotbarSlot&&hotbarSlot.onmousedown)
-                    hotbarSlot.onmousedown(e)
-                else
-                    uiCanvas.onmousedown({preventLock:true})
+                if(hotbarSlot!==false&&player.itemDragging){
 
-                out.dragDropHandled=true
+                    hotbarSlots[hotbarSlot].onmousedown(e)
+                    out.dragDropHandled=true
+
+                }else if(hotbarSlot===false){
+
+                    uiCanvas.onmousedown({preventLock:true})
+                    out.dragDropHandled=true
+                }
             }
 
             out.mousePressed=false
