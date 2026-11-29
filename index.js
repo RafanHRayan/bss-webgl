@@ -1647,7 +1647,8 @@ function BeeSwarmSimulator(DATA){
                 }
 
             },minX:42,maxX:46,minY:7.5,maxY:10.5,minZ:9,maxZ:14,message:'Use Strawberry Dispenser',func:function(player){
-                
+
+                playEffectSound('Dispenser',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.extraInfo.strawberryDispenser=Math.ceil(Date.now())
 
                 let numBees=0
@@ -1681,7 +1682,8 @@ function BeeSwarmSimulator(DATA){
                 }
 
             },minX:-69,maxX:-65,minY:-2,maxY:1,minZ:29.25,maxZ:34.25,message:'Use Blueberry Dispenser',func:function(player){
-                
+
+                playEffectSound('Dispenser',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.extraInfo.blueberryDispenser=Math.ceil(Date.now())
 
                 let numBees=0
@@ -23596,13 +23598,6 @@ function BeeSwarmSimulator(DATA){
             let diag='dialogue'+out.beesmasDiag,
                 diagIndex='dialogueIndex'+out.beesmasDiag
 
-            out.questCompletionDialogue=out.quests.some(function(quest){
-
-                return quest.NPC===i&&quest.isBeesmasQuest===(out.beesmasDiag==='_beesmas')&&quest.req.every(function(req){
-                    return (out.stats[req[0]]-req[2])/req[1]>=1
-                })
-            })
-            
             if(NPCs[out.currentNPC].needsTranslator&&!NPCs[out.currentNPC].translatored||(player.justUsedATranslator--)>0){
                 diag='dialogue'
                 diagIndex='dialogueIndex'
@@ -23646,6 +23641,7 @@ function BeeSwarmSimulator(DATA){
                 theStuff()
                 if(out.questCompletionDialogue){
                     playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
@@ -23671,6 +23667,7 @@ function BeeSwarmSimulator(DATA){
                 
                 if(out.questCompletionDialogue){
                     playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
@@ -23681,6 +23678,8 @@ function BeeSwarmSimulator(DATA){
         }
         
         out.onStartChat=function(i){
+
+            out.questCompletionDialogue=false
             
             if(items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear')&&(!NPCs[i].needsTranslator||NPCs[i].translatored)){
                 
@@ -23759,6 +23758,15 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
             }
+
+            let completionQuest=out.quests.find(function(quest){
+                return quest.NPC===i&&quest.isBeesmasQuest===(out.beesmasDiag==='_beesmas')
+            })
+
+            if(completionQuest&&!completionQuest.completionDialoguePlayed&&completionQuest.req.every(function(req){
+                return (out.stats[req[0]]-req[2])/req[1]>=1
+            }))
+                out.questCompletionDialogue=completionQuest
             
             player.itemDragging=false
             player.beequipDragging=false

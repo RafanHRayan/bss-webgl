@@ -31,11 +31,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 Cuz i might forget :P
 
-- [ ] Cannons and Slingshot.
-- [ ] Cha-ching when purchasing from shops.
+- [x] Cannons and Slingshot.
+- [x] Cha-ching when purchasing from shops.
 - [ ] 'Vendor' should play in all the shops, ticket tent, etc.
 - [ ] The Star Hall song.
-- [ ] Snowflake tokens should have the little jingle sound instead of token collect sound.
+- [x] Snowflake tokens should have the little jingle sound instead of token collect sound.
 - [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House
