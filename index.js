@@ -1322,6 +1322,7 @@ function BeeSwarmSimulator(DATA){
             
             isMachine:true,minX:30-3,maxX:30+3,minY:0,maxY:5,minZ:-9-3,maxZ:-9+3,message:'Use Red Cannon',func:function(player){
                 
+                playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheRedCannon++
                 player.body.position.x=29
                 player.body.position.y=3
@@ -1343,6 +1344,7 @@ function BeeSwarmSimulator(DATA){
             
             isMachine:true,minX:-67-3,maxX:-67+3,minY:22,maxY:26,minZ:49-3,maxZ:49+3,message:'Use Yellow Cannon',func:function(player){
                 
+                playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheYellowCannon++
                 player.body.position.x=-67
                 player.body.position.y=24
@@ -1364,6 +1366,7 @@ function BeeSwarmSimulator(DATA){
             
             isMachine:true,minX:36.5-4,maxX:36.5+4,minY:10,maxY:16,minZ:57.25-4,maxZ:57.25+4,message:'Use Blue Cannon',func:function(player){
                 
+                playEffectSound('Cannon',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheBlueCannon++
                 player.body.position.x=36.5
                 player.body.position.y=13
@@ -1385,6 +1388,7 @@ function BeeSwarmSimulator(DATA){
             
             isMachine:true,minX:-25-2.5,maxX:-25+2.5,minY:1,maxY:8,minZ:24.5-2.5,maxZ:24.5+2.5,message:'Use Slingshot',func:function(player){
                 
+                playEffectSound('Slingshot',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.stats.timesUsingTheSlingshot++
                 player.body.position.x=-25
                 player.body.position.y=3.5
@@ -1713,6 +1717,7 @@ function BeeSwarmSimulator(DATA){
 
             },minX:-54.5,maxX:-50.5,minY:12,maxY:15,minZ:72.75,maxZ:76.75,message:'Use Treat Dispenser',func:function(player){
 
+                playEffectSound('Dispenser',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.extraInfo.treatDispenser=Math.ceil(Date.now())
 
                 let numBees=0
@@ -1747,6 +1752,7 @@ function BeeSwarmSimulator(DATA){
 
             },minX:-21.5,maxX:-17.5,minY:-2,maxY:1,minZ:-8.5,maxZ:-4.5,message:'Use Honey Dispenser',func:function(player){
 
+                playEffectSound('Dispenser',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 player.extraInfo.honeyDispenser=Math.ceil(Date.now())
 
                 player.honey+=objects.bees.length*objects.bees.length*objects.bees.length+100
@@ -13851,6 +13857,8 @@ function BeeSwarmSimulator(DATA){
 
                         player.addMessage("⚠️You've found a Rogue Vicious Bee!⚠️",[0,0,0])
                         this.state='attack'
+                        playEffectSound('Spike',this.pos,'other')
+                        playEffectSound('ViciousBeeSummoned',this.pos,'other')
                         player.damage(20)
                     }
 
@@ -13872,6 +13880,7 @@ function BeeSwarmSimulator(DATA){
                         
                         player.stats.rogueViciousBee++
                         this.state='dead'
+                        playEffectSound('ViciousBeeDefeated',this.pos,'other')
 
                         let am=Math.floor(this.level*this.level*this.level*1000+2500),sm=((this.level*0.5)|0)+3
 
@@ -13945,7 +13954,8 @@ function BeeSwarmSimulator(DATA){
 
                             if(this.addSpikeAttackTimer<=0){
 
-                                this.spikes.push({pos:[fieldInfo[this.field].x+((Math.random()*fieldInfo[this.field].width)|0),fieldInfo[this.field].y+0.51-10,fieldInfo[this.field].z+((Math.random()*fieldInfo[this.field].length)|0),0],life:2.5,glow:0,y:fieldInfo[this.field].y+0.51})
+                                let pos=[fieldInfo[this.field].x+((Math.random()*fieldInfo[this.field].width)|0),fieldInfo[this.field].y+0.51-10,fieldInfo[this.field].z+((Math.random()*fieldInfo[this.field].length)|0),0]
+                                this.spikes.push({pos:pos,life:2.5,glow:0,y:fieldInfo[this.field].y+0.51})
 
                                 this.addSpikeAttackTimer=0.15
                             }
@@ -13959,7 +13969,8 @@ function BeeSwarmSimulator(DATA){
 
                             if(this.addSpikeAttackTimer<=0){
 
-                                this.spikes.push({pos:[fieldInfo[this.field].x+player.flowerIn.x,fieldInfo[this.field].y+0.51-10,fieldInfo[this.field].z+player.flowerIn.z,0],life:2.5,glow:0,y:fieldInfo[this.field].y+0.51})
+                                let pos=[fieldInfo[this.field].x+player.flowerIn.x,fieldInfo[this.field].y+0.51-10,fieldInfo[this.field].z+player.flowerIn.z,0]
+                                this.spikes.push({pos:pos,life:2.5,glow:0,y:fieldInfo[this.field].y+0.51})
 
                                 this.addSpikeAttackTimer=0.5
                             }
@@ -13980,6 +13991,10 @@ function BeeSwarmSimulator(DATA){
 
                             if(s.life<1&&s.life>0.5){
                                 
+                                if(!s.soundPlayed){
+                                    playEffectSound('Spike',s.pos,'other')
+                                    s.soundPlayed=true
+                                }
                                 s.pos[1]+=(s.y+2-s.pos[1])*dt*22
 
                                 meshes.cylinder_explosions.instanceData.push(s.pos[0],s.y,s.pos[2],1,0,0,s.glow,1.5,0.001)
@@ -19013,6 +19028,10 @@ function BeeSwarmSimulator(DATA){
             
             if(this.life>0.5){
                 
+                if(!this.soundPlayed){
+                    playEffectSound('Spike',this.pos,'other')
+                    this.soundPlayed=true
+                }
                 this.pos[1]+=(this.y-this.pos[1])*dt*22.5
 
                 if(!this.hitTarget&&this.life<0.75){
@@ -23495,7 +23514,8 @@ function BeeSwarmSimulator(DATA){
                 req[i].push(req[i][0]==='beeTypes'||req[i][0].indexOf('beesToLevel')>-1?0:out.stats[req[i][0]])
             }
             
-            out.quests=[{name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest},...out.quests]
+            out.quests=[{name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest,completed:false,completionStateInitialized:true},...out.quests]
+            playEffectSound('QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
             
@@ -23575,6 +23595,13 @@ function BeeSwarmSimulator(DATA){
             
             let diag='dialogue'+out.beesmasDiag,
                 diagIndex='dialogueIndex'+out.beesmasDiag
+
+            out.questCompletionDialogue=out.quests.some(function(quest){
+
+                return quest.NPC===i&&quest.isBeesmasQuest===(out.beesmasDiag==='_beesmas')&&quest.req.every(function(req){
+                    return (out.stats[req[0]]-req[2])/req[1]>=1
+                })
+            })
             
             if(NPCs[out.currentNPC].needsTranslator&&!NPCs[out.currentNPC].translatored||(player.justUsedATranslator--)>0){
                 diag='dialogue'
@@ -23617,6 +23644,10 @@ function BeeSwarmSimulator(DATA){
             } else if(typeof theStuff==='function'){
                 
                 theStuff()
+                if(out.questCompletionDialogue){
+                    playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    out.questCompletionDialogue=false
+                }
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
                 out.currentNPC=null
                 dialogueBox.style.display='none'
@@ -23638,6 +23669,10 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
+                if(out.questCompletionDialogue){
+                    playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    out.questCompletionDialogue=false
+                }
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
                 out.currentNPC=null
                 dialogueBox.style.display='none'
@@ -23971,6 +24006,8 @@ function BeeSwarmSimulator(DATA){
                     itemCostSVG.innerHTML+="<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:15px'>"+text+"</text><text x='3' y='20' fill='"+col+"' style='font-size:15px'>"+text+"</text></svg></div></div>"
                 }
 
+                let purchaseSucceeded=true
+
                 if(shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot==='item'){
 
                     shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased+=incre
@@ -23996,6 +24033,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(out.currentGear.beequips.length>=6){
 
+                        purchaseSucceeded=false
                         player.addMessage('You can\'t hold more than 6 beequips!',COLORS.redArr)
 
                         for(let i in cost){
@@ -24025,6 +24063,9 @@ function BeeSwarmSimulator(DATA){
 
                     player.addMessage('Received '+MATH.doGrammar(shops[out.currentShop].items[shops[out.currentShop].currentIndex].name))
                 }
+
+                if(purchaseSucceeded)
+                    playEffectSound('Honey',[player.body.position.x,player.body.position.y,player.body.position.z])
 
                 out.updateInventory()
                 out.updateGear()
@@ -25604,6 +25645,33 @@ function BeeSwarmSimulator(DATA){
             out.pollen=Math.round(Math.max(out.pollen,0))
             out.capacity=Math.round(out.capacity)
             out.honey=Math.round(out.honey)
+
+            for(let i in out.quests){
+
+                let quest=out.quests[i],isComplete=true
+
+                for(let j in quest.req){
+                    if((out.stats[quest.req[j][0]]-quest.req[j][2])/quest.req[j][1]<1){
+                        isComplete=false
+                        break
+                    }
+                }
+
+                if(!quest.completionStateInitialized){
+
+                    quest.completed=isComplete
+                    quest.completionStateInitialized=true
+
+                }else if(isComplete&&!quest.completed){
+
+                    quest.completed=true
+                    playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+
+                }else if(!isComplete){
+
+                    quest.completed=false
+                }
+            }
             
             let b4=pollenAmount.textContent.length
             pollenAmount2.textContent=pollenAmount.textContent=MATH.addCommas((out.pollen).toString())+'/'+MATH.addCommas(player.capacity.toString())
@@ -25653,6 +25721,8 @@ function BeeSwarmSimulator(DATA){
             if(user.clickedKeys.r&&out.sprinklers.length){
 
                 out.sprinklers[out.currentSprinkler].set(player.fieldIn,player.flowerIn.x,player.flowerIn.z)
+                if(player.fieldIn)
+                    playEffectSound('Sprinkler',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                 out.currentSprinkler=(out.currentSprinkler+1)%(out.sprinklers.length)
                 
                 out.sprinklerMesh.setMeshFromFunction(function(box,a,cylinder){
@@ -27025,6 +27095,7 @@ function BeeSwarmSimulator(DATA){
         
         out.startHoneyStorm=()=>{
 
+            playEffectSound('Honeystorm',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             CURRENTLY_HONEY_STORM=1
             windowResize()
 
@@ -27085,6 +27156,7 @@ function BeeSwarmSimulator(DATA){
 
         out.startMythicStorm=()=>{
 
+            playEffectSound('MythicMeteorShower',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             CURRENTLY_MYTHIC_STORM=1
             windowResize()
 
@@ -30163,7 +30235,7 @@ function BeeSwarmSimulator(DATA){
 
     let fieldInfo={}
 
-    function playEffectSound(fileName,pos){
+    function playEffectSound(fileName,pos,folder='token'){
 
         if(player.extraInfo.audioSetting==='Off')
             return
@@ -30178,7 +30250,7 @@ function BeeSwarmSimulator(DATA){
                 return
         }
 
-        const sound=new Audio('audio/effects/token/'+fileName+'.wav')
+        const sound=new Audio('audio/effects/'+folder+'/'+fileName+'.wav')
         sound.volume=0.8
 
         const playPromise=sound.play()
