@@ -28956,7 +28956,13 @@ function BeeSwarmSimulator(DATA){
         document.addEventListener('mouseup',function(e){
 
             if(out.dragActive&&!out.dragDropHandled){
-                uiCanvas.onmousedown({preventLock:true})
+                let hotbarSlot=e.target.closest&&e.target.closest('.hotbarSlot')
+
+                if(hotbarSlot&&hotbarSlot.onmousedown)
+                    hotbarSlot.onmousedown(e)
+                else
+                    uiCanvas.onmousedown({preventLock:true})
+
                 out.dragDropHandled=true
             }
 
@@ -30135,7 +30141,7 @@ function BeeSwarmSimulator(DATA){
                 return
         }
 
-        const sound=new Audio('audio/effects/'+fileName+'.wav')
+        const sound=new Audio('audio/effects/token/'+fileName+'.wav')
         sound.volume=0.8
 
         const playPromise=sound.play()
