@@ -2325,6 +2325,7 @@ function BeeSwarmSimulator(DATA){
             },unfin:'This art is missing something... It\'s not very impactful.'},
             {name:'samovar',npc:'dapperBear',cooldown:3*60*60,bounds:{minX:-86-2,maxX:-86+2,minY:20,maxY:27,minZ:118.5-2,maxZ:118.5+2},func:function(){
 
+                playEffectSound('Samovar',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 let hs=Math.min(player.stats.withTheSamovar+8,30),each=(hs/8)|0,add=(hs/8)-each,p=player.body.position,secs=Math.min(5+player.stats.withTheSamovar*5,240)*60
                 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){

@@ -38,7 +38,7 @@ Cuz i might forget :P
     - [x] Beesmas Lights
     - [ ] Stockings
     - [ ] Does Snow Bear have sounds?
-    - [ ] Samovar
+    - [x] Samovar
     - [ ] Snow Machine and Candles
     - [ ] I forgot the others but need to do them too...
 
