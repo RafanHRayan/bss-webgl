@@ -2167,6 +2167,7 @@ function BeeSwarmSimulator(DATA){
                     
                 },minX:g.pos[0]-3,maxX:g.pos[0]+3,minY:g.pos[1]-1.5,maxY:g.pos[1]+1.5,minZ:g.pos[2]-3,maxZ:g.pos[2]+3,message:'Open the '+g.name+' Gift Box',func:function(player){
                     
+                    playEffectSound('GiftBox',[g.pos[0],g.pos[1],g.pos[2]],'other/beesmas')
                     let rot=(g.rot*90-(g.stuff.length-1)*0.5*25)*MATH.TO_RAD
 
                     for(let i=0;i<g.stuff.length;i++){
@@ -17277,6 +17278,7 @@ function BeeSwarmSimulator(DATA){
         
         constructor(parent){
 
+            this.parent=parent
             this.life=2.25
 
             if(!parent){
@@ -17319,6 +17321,11 @@ function BeeSwarmSimulator(DATA){
         
         die(index){
             
+            if(!this.parent){
+
+                playEffectSound('Lights'+(MATH.random(1,3)|0),this.pos||[this.land[0],this.land[1],this.land[2]],'other/beesmas/lights')
+            }
+
             if(this.color)
                 player.stats.fallingBeesmasLights++
 
@@ -22147,6 +22154,7 @@ function BeeSwarmSimulator(DATA){
         
         out.endRoboChallenge=function(){
 
+            setRoboChallengeMusic(false)
             out.addMessage('The Robo Challenge is over! Your score is '+out.roboChallenge.round+'!',[0,150,0])
 
             let arr=[['honey',out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*out.roboChallenge.round*25+10000],[['redDrive','blueDrive','whiteDrive','glitchedDrive'][(Math.random()*(out.roboChallenge.round>=10?4:3))|0],1]]
@@ -22493,6 +22501,7 @@ function BeeSwarmSimulator(DATA){
             out.roboChallenge.beesPerRound=2
 
             out.roboChallenge.isPlaying=true
+            setRoboChallengeMusic(true)
             out.roboChallenge.timer=1.5*60
             document.getElementById('roboMenu').style.display='none'
 
@@ -22656,6 +22665,7 @@ function BeeSwarmSimulator(DATA){
                 window.clearInterval(out.roboChallenge.mobSpawnIntervalID)
 
             out.roboChallenge.isPlaying=false
+            setRoboChallengeMusic(false)
             document.getElementById('roboMenu').style.display='block'
             document.getElementById('roboCogsAmount').innerHTML='<u>Cogs: '+MATH.addCommas(items.cog.amount+'')+'</u>'
             document.getElementById('roboStartRound').style.display='none'
@@ -23297,6 +23307,8 @@ function BeeSwarmSimulator(DATA){
         }
 
         out.sunSwitchTimer=5*60
+        out.nightTrackDurationReady=false
+        out.nightTransitionPending=false
         out.skyColor=GLOBAL_SKY_COLOR.slice()
         out.isNight=0.99999
         
@@ -26054,42 +26066,53 @@ function BeeSwarmSimulator(DATA){
                 ctx.setTransform(1,0,0,1,0,0)
             }
             
-            out.sunSwitchTimer-=dt
-            
-            if(out.sunSwitchTimer<=0){
+            if(out.sunSwitchTimer>0)
+                out.sunSwitchTimer-=dt
+
+            if(out.sunSwitchTimer<=0&&(out.targetLight>=0.9||out.nightTrackDurationReady)&&!out.nightTransitionPending){
                 
                 if(out.isNight<0.9){
 
                     out.targetLight=1
-                    out.sunSwitchTimer=5*60
+                    out.sunSwitchTimer=5*60+BACKGROUND_MUSIC_TRANSITION_DELAY
+                    out.nightTrackDurationReady=false
+                    setBackgroundMusicNight(false)
+                    out.computeMapDetails()
+                    UPDATE_MAP_MESH()
                     
                 } else {
                     
-                    out.targetLight=NIGHT_DARKNESS
-                    out.sunSwitchTimer=1.75*60
+                    out.nightTransitionPending=true
+                    setBackgroundMusicNight(true,function(){
 
-                    objects.mobs.push(new FireflyPatch())
+                        out.nightTransitionPending=false
+                        out.targetLight=NIGHT_DARKNESS
+                        out.sunSwitchTimer=nightTrackDuration||0
+                        out.nightTrackDurationReady=nightTrackDuration>0
 
-                    let vicAm=0
+                        objects.mobs.push(new FireflyPatch())
 
-                    for(let i in objects.mobs){
+                        let vicAm=0
 
-                        if(objects.mobs[i] instanceof RogueViciousBee){
+                        for(let i in objects.mobs){
 
-                            vicAm++
+                            if(objects.mobs[i] instanceof RogueViciousBee){
+
+                                vicAm++
+                            }
                         }
-                    }
 
-                    if(vicAm<3){
+                        if(vicAm<3){
 
-                        let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
-                        
-                        objects.mobs.push(new RogueViciousBee(f,MATH.random(...({Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[f.substring(0,2)]))|0))
-                    }
+                            let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
+
+                            objects.mobs.push(new RogueViciousBee(f,MATH.random(...({Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[f.substring(0,2)]))|0))
+                        }
+
+                        out.computeMapDetails()
+                        UPDATE_MAP_MESH()
+                    })
                 }
-                
-                out.computeMapDetails()
-                UPDATE_MAP_MESH()
             }
             
             if(out.isNight!==out.targetLight){
@@ -30272,6 +30295,11 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function playMobDefeatSound(pos){
+
+        playEffectSound('Defeat'+(MATH.random(1,5)|0),pos,'other/mob')
+    }
+
     function getAbilityTokenSound(type){
 
         const normalizedType=type.replace(/[*_]$/,'')
@@ -34388,8 +34416,39 @@ function BeeSwarmSimulator(DATA){
 
     let backgroundMusicUnlocked=false
     const backgroundMusic=new Audio()
+    const daytimeMusicSource='audio/music/'+(isBeesmas?'Drone':'Wax')+'.ogg'
+    const BACKGROUND_MUSIC_FADE_DURATION=3
+    const BACKGROUND_MUSIC_TRANSITION_DELAY=3
+    let backgroundMusicIsNight=false
+    let roboChallengeMusicActive=false
+    let backgroundMusicTransitionInProgress=false
+    let backgroundMusicTransitionTimeout
+    let nightTrackDuration=0
+    const nightTrackMetadata=new Audio()
+    nightTrackMetadata.preload='metadata'
+    nightTrackMetadata.src='audio/music/MountainCall.ogg'
+    nightTrackMetadata.addEventListener('loadedmetadata',function(){
+
+        if(Number.isFinite(nightTrackMetadata.duration)&&nightTrackMetadata.duration>0){
+
+            nightTrackDuration=nightTrackMetadata.duration
+
+            if(player.targetLight<NIGHT_DARKNESS&&player.sunSwitchTimer<=0&&!player.nightTrackDurationReady){
+
+                player.sunSwitchTimer=nightTrackDuration
+                player.nightTrackDurationReady=true
+            }
+        }else{
+
+            console.error('Unable to determine MountainCall audio duration.')
+        }
+    })
+    nightTrackMetadata.addEventListener('error',function(){
+
+        console.error('Unable to load MountainCall audio metadata.')
+    })
     backgroundMusic.loop=true
-    backgroundMusic.src='audio/music/'+(isBeesmas?'Drone':'Wax')+'.ogg'
+    backgroundMusic.src=daytimeMusicSource
     backgroundMusic.volume=1
     const backgroundMusicContext=new (window.AudioContext||window.webkitAudioContext)()
     const backgroundMusicGain=backgroundMusicContext.createGain()
@@ -34397,9 +34456,91 @@ function BeeSwarmSimulator(DATA){
     backgroundMusicContext.createMediaElementSource(backgroundMusic).connect(backgroundMusicGain)
     backgroundMusicGain.connect(backgroundMusicContext.destination)
 
+    function setBackgroundMusicNight(isNight,onStarted){
+
+        if(roboChallengeMusicActive)
+            return
+
+        if(backgroundMusicIsNight===isNight)
+            return
+
+        if(backgroundMusicTransitionTimeout)
+            window.clearTimeout(backgroundMusicTransitionTimeout)
+
+        backgroundMusicIsNight=isNight
+        backgroundMusicTransitionInProgress=true
+
+        const switchTrack=function(){
+
+            backgroundMusic.pause()
+            backgroundMusic.loop=!isNight
+            backgroundMusic.src=isNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+            backgroundMusic.currentTime=0
+            backgroundMusicGain.gain.setValueAtTime(4,backgroundMusicContext.currentTime)
+
+            if(isNight){
+
+                backgroundMusicTransitionTimeout=window.setTimeout(function(){
+
+                    backgroundMusicTransitionInProgress=false
+                    playBackgroundMusic()
+
+                    if(onStarted)
+                        onStarted()
+                },BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
+
+            }else{
+
+                backgroundMusicTransitionInProgress=false
+                playBackgroundMusic()
+
+                if(onStarted)
+                    onStarted()
+            }
+        }
+
+        if(isNight){
+
+            let now=backgroundMusicContext.currentTime
+            backgroundMusicGain.gain.cancelScheduledValues(now)
+            backgroundMusicGain.gain.setValueAtTime(4,now)
+            backgroundMusicGain.gain.linearRampToValueAtTime(0,now+BACKGROUND_MUSIC_FADE_DURATION)
+
+            backgroundMusicTransitionTimeout=window.setTimeout(switchTrack,BACKGROUND_MUSIC_FADE_DURATION*1000)
+
+        }else{
+
+            backgroundMusic.pause()
+            backgroundMusicTransitionTimeout=window.setTimeout(switchTrack,BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
+        }
+    }
+
+    function setRoboChallengeMusic(isPlaying){
+
+        if(roboChallengeMusicActive===isPlaying)
+            return
+
+        roboChallengeMusicActive=isPlaying
+
+        if(backgroundMusicTransitionTimeout)
+            window.clearTimeout(backgroundMusicTransitionTimeout)
+
+        backgroundMusicTransitionInProgress=false
+        backgroundMusic.pause()
+        backgroundMusic.loop=isPlaying
+        backgroundMusic.src=isPlaying?'audio/music/Digitize.ogg':backgroundMusicIsNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+        backgroundMusic.currentTime=0
+
+        let now=backgroundMusicContext.currentTime
+        backgroundMusicGain.gain.cancelScheduledValues(now)
+        backgroundMusicGain.gain.setValueAtTime(4,now)
+
+        playBackgroundMusic()
+    }
+
     function playBackgroundMusic(){
 
-        if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused){
+        if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused&&!backgroundMusicTransitionInProgress){
 
             let resumePromise=backgroundMusicContext.resume()
 
@@ -34429,6 +34570,12 @@ function BeeSwarmSimulator(DATA){
             }
         }
     }
+
+    backgroundMusic.addEventListener('ended',function(){
+
+        if(backgroundMusicIsNight&&player.targetLight<NIGHT_DARKNESS)
+            player.sunSwitchTimer=0
+    })
 
     function applyAudioSetting(){
 
@@ -35040,9 +35187,20 @@ function BeeSwarmSimulator(DATA){
 
         for(let i=objects.mobs.length;i--;){
             
-            if(objects.mobs[i].update()){
-                
-                objects.mobs[i].die(i)
+            let mob=objects.mobs[i],healthBefore=mob.health
+
+            if(mob.update()){
+
+                if(healthBefore>0&&(mob.health<=0||mob.state==='dead')&&!(mob instanceof RogueViciousBee)){
+
+                    playMobDefeatSound(mob.pos||(mob.central?[mob.central[0],player.body.position.y,mob.central[1]]:undefined))
+                }
+
+                mob.die(i)
+
+            }else if(healthBefore>0&&(mob.health<=0||mob.state==='dead')&&!(mob instanceof RogueViciousBee)){
+
+                playMobDefeatSound(mob.pos||(mob.central?[mob.central[0],player.body.position.y,mob.central[1]]:undefined))
             }
         }
 

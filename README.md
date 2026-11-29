@@ -31,18 +31,15 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 Cuz i might forget :P
 
-- [x] Cannons and Slingshot.
-- [x] Cha-ching when purchasing from shops.
-- [ ] 'Vendor' should play in all the shops, ticket tent, etc.
-- [ ] The Star Hall song.
-- [x] Snowflake tokens should have the little jingle sound instead of token collect sound.
+- [x] Robo Challenge music.
 - [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House
-    - [ ] Lights
+    - [x] Beesmas Lights
     - [ ] Stockings
     - [ ] Does Snow Bear have sounds?
     - [ ] Samovar
+    - [ ] Snow Machine and Candles
     - [ ] I forgot the others but need to do them too...
 
 </details>
