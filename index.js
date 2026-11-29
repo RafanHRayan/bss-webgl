@@ -26078,12 +26078,14 @@ function BeeSwarmSimulator(DATA){
                 
                 if(out.isNight<0.9){
 
-                    out.targetLight=1
-                    out.sunSwitchTimer=5*60+BACKGROUND_MUSIC_TRANSITION_DELAY
                     out.nightTrackDurationReady=false
-                    setBackgroundMusicNight(false)
-                    out.computeMapDetails()
-                    UPDATE_MAP_MESH()
+                    setBackgroundMusicNight(false,function(){
+
+                        out.targetLight=1
+                        out.sunSwitchTimer=5*60
+                        out.computeMapDetails()
+                        UPDATE_MAP_MESH()
+                    })
                     
                 } else {
                     
@@ -34425,6 +34427,7 @@ function BeeSwarmSimulator(DATA){
     let backgroundMusicTransitionInProgress=false
     let backgroundMusicTransitionTimeout
     let backgroundMusicTransitionOnStarted
+    let pendingBackgroundMusicTransition
     let nightTrackDuration=0
     const nightTrackMetadata=new Audio()
     nightTrackMetadata.preload='metadata'
@@ -34454,23 +34457,29 @@ function BeeSwarmSimulator(DATA){
     backgroundMusic.volume=1
     const backgroundMusicContext=new (window.AudioContext||window.webkitAudioContext)()
     const backgroundMusicGain=backgroundMusicContext.createGain()
-    backgroundMusicGain.gain.value=4
+    backgroundMusicGain.gain.value=1
+    const backgroundMusicCompressor=backgroundMusicContext.createDynamicsCompressor()
+    backgroundMusicCompressor.threshold.value=-8
+    backgroundMusicCompressor.knee.value=3
+    backgroundMusicCompressor.ratio.value=8
+    backgroundMusicCompressor.attack.value=0.003
+    backgroundMusicCompressor.release.value=0.15
     backgroundMusicContext.createMediaElementSource(backgroundMusic).connect(backgroundMusicGain)
-    backgroundMusicGain.connect(backgroundMusicContext.destination)
+    backgroundMusicGain.connect(backgroundMusicCompressor)
+    backgroundMusicCompressor.connect(backgroundMusicContext.destination)
 
     function setBackgroundMusicNight(isNight,onStarted){
 
         if(roboChallengeMusicActive||antChallengeMusicActive){
 
-            backgroundMusicIsNight=isNight
-
-            if(onStarted)
-                onStarted()
+            pendingBackgroundMusicTransition={isNight:isNight,onStarted:onStarted}
 
             return
         }
 
-        if(backgroundMusicIsNight===isNight)
+        const ambientSource=isNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+
+        if(backgroundMusicIsNight===isNight&&backgroundMusic.src.endsWith(ambientSource)&&!onStarted)
             return
 
         if(backgroundMusicTransitionTimeout)
@@ -34484,30 +34493,34 @@ function BeeSwarmSimulator(DATA){
 
             backgroundMusic.pause()
             backgroundMusic.loop=!isNight
-            backgroundMusic.src=isNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+            backgroundMusic.src=ambientSource
             backgroundMusic.currentTime=0
-            backgroundMusicGain.gain.setValueAtTime(4,backgroundMusicContext.currentTime)
+            backgroundMusicGain.gain.setValueAtTime(1,backgroundMusicContext.currentTime)
 
             if(isNight){
 
                 backgroundMusicTransitionTimeout=window.setTimeout(function(){
 
                     backgroundMusicTransitionInProgress=false
-                    playBackgroundMusic()
+                    playBackgroundMusic(function(){
 
-                    if(onStarted)
-                        onStarted()
-                    backgroundMusicTransitionOnStarted=undefined
+                        if(onStarted)
+                            onStarted()
+
+                        backgroundMusicTransitionOnStarted=undefined
+                    })
                 },BACKGROUND_MUSIC_TRANSITION_DELAY*1000)
 
             }else{
 
                 backgroundMusicTransitionInProgress=false
-                playBackgroundMusic()
+                playBackgroundMusic(function(){
 
-                if(onStarted)
-                    onStarted()
-                backgroundMusicTransitionOnStarted=undefined
+                    if(onStarted)
+                        onStarted()
+
+                    backgroundMusicTransitionOnStarted=undefined
+                })
             }
         }
 
@@ -34515,7 +34528,7 @@ function BeeSwarmSimulator(DATA){
 
             let now=backgroundMusicContext.currentTime
             backgroundMusicGain.gain.cancelScheduledValues(now)
-            backgroundMusicGain.gain.setValueAtTime(4,now)
+            backgroundMusicGain.gain.setValueAtTime(1,now)
             backgroundMusicGain.gain.linearRampToValueAtTime(0,now+BACKGROUND_MUSIC_FADE_DURATION)
 
             backgroundMusicTransitionTimeout=window.setTimeout(switchTrack,BACKGROUND_MUSIC_FADE_DURATION*1000)
@@ -34549,32 +34562,48 @@ function BeeSwarmSimulator(DATA){
 
         let challengeMusic=roboChallengeMusicActive?'audio/music/Digitize.ogg':antChallengeMusicActive?'audio/music/Antmarch1.ogg':false
 
+        if(challengeMusic&&backgroundMusicTransitionInProgress){
+
+            pendingBackgroundMusicTransition={
+                isNight:backgroundMusicIsNight,
+                onStarted:backgroundMusicTransitionOnStarted
+            }
+            backgroundMusicTransitionOnStarted=undefined
+        }
+
         if(backgroundMusicTransitionTimeout){
             window.clearTimeout(backgroundMusicTransitionTimeout)
             backgroundMusicTransitionTimeout=undefined
         }
 
-        if(backgroundMusicTransitionOnStarted){
-
-            let onStarted=backgroundMusicTransitionOnStarted
-            backgroundMusicTransitionOnStarted=undefined
-            onStarted()
-        }
-
         backgroundMusicTransitionInProgress=false
-        backgroundMusic.pause()
-        backgroundMusic.loop=challengeMusic?true:!backgroundMusicIsNight
-        backgroundMusic.src=challengeMusic||backgroundMusicIsNight?'audio/music/'+(challengeMusic||'MountainCall.ogg'):daytimeMusicSource
-        backgroundMusic.currentTime=0
+
+        if(roboChallengeMusicActive||antChallengeMusicActive){
+            backgroundMusic.pause()
+            backgroundMusic.loop=true
+            backgroundMusic.src=challengeMusic
+            backgroundMusic.currentTime=0
+        }else if(pendingBackgroundMusicTransition){
+
+            let transition=pendingBackgroundMusicTransition
+            pendingBackgroundMusicTransition=undefined
+            setBackgroundMusicNight(transition.isNight,transition.onStarted)
+            return
+        }else{
+            backgroundMusic.pause()
+            backgroundMusic.loop=!backgroundMusicIsNight
+            backgroundMusic.src=backgroundMusicIsNight?'audio/music/MountainCall.ogg':daytimeMusicSource
+            backgroundMusic.currentTime=0
+        }
 
         let now=backgroundMusicContext.currentTime
         backgroundMusicGain.gain.cancelScheduledValues(now)
-        backgroundMusicGain.gain.setValueAtTime(4,now)
+        backgroundMusicGain.gain.setValueAtTime(1,now)
 
         playBackgroundMusic()
     }
 
-    function playBackgroundMusic(){
+    function playBackgroundMusic(onStarted){
 
         if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused&&!backgroundMusicTransitionInProgress){
 
@@ -34592,18 +34621,35 @@ function BeeSwarmSimulator(DATA){
 
             if(playPromise){
 
-                playPromise.catch(function(error){
+                playPromise.then(function(){
+
+                    if(onStarted)
+                        onStarted()
+                }).catch(function(error){
 
                     if(error.name==='NotAllowedError'){
 
                         backgroundMusicUnlocked=false
+                        if(onStarted)
+                            onStarted()
                         return
                     }
 
                     console.error('Unable to play background music:',error)
                     backgroundMusicUnlocked=false
+
+                    if(onStarted)
+                        onStarted()
                 })
+
+            }else if(onStarted){
+
+                onStarted()
             }
+
+        }else if(onStarted){
+
+            onStarted()
         }
     }
 
