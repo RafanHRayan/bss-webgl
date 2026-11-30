@@ -26,6 +26,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Audio setting that toggles between "Off", "SFX Only", and "On".
     - [x] It should save with the save file like all the other settings.
     - [x] It shouldn’t break old save codes, but transition to them instead.
+- [ ] Fix audio being too loud when they play at same time.
 
 ### Audios
 
