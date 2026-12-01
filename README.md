@@ -29,6 +29,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
     - [x] It should save with the save file like all the other settings.
     - [x] It shouldn’t break old save codes, but transition to them instead.
 - [x] Fix audio being too loud when they play at same time.
+- [ ] Fix Honey Wreath tokens spawning around the player and not in a set place.
 
 ### Audios
 
