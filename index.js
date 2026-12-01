@@ -424,7 +424,12 @@ function BeeSwarmSimulator(DATA){
 
         return diffInSeconds
     }
-    window.isBeesmas=secondsUntil(3,1)<75*24*60*60
+    let beesmasNow=new Date(),
+        beesmasStartYear=beesmasNow.getMonth()>=10?beesmasNow.getFullYear():beesmasNow.getFullYear()-1,
+        beesmasStart=new Date(beesmasStartYear,10,17),
+        beesmasEnd=new Date(beesmasStartYear+1,1,1)
+
+    window.isBeesmas=beesmasNow>=beesmasStart&&beesmasNow<beesmasEnd
     
 
     document.onpaste=undefined
