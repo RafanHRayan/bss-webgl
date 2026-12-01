@@ -2196,7 +2196,7 @@ function BeeSwarmSimulator(DATA){
         let bm=[
             {name:'honeyWreath',npc:'blackBear',cooldown:15*60,bounds:{minX:33.69,maxX:36.69,minY:1,maxY:6,minZ:-7.28,maxZ:-4.28},func:function(){
                 
-                let each=(player.extraInfo.beesmasMachines.honeyBee?2:1)*2*Math.ceil(25+(player.pollen*player.honeyPerPollen/8)),p=[35.19,1.5,-2.5]
+                let each=(player.extraInfo.beesmasMachines.honeyBee?2:1)*2*Math.ceil(25+(player.pollen*player.honeyPerPollen/8)),p=[34.5,player.body.position.y+0.5,-6]
 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
                     
