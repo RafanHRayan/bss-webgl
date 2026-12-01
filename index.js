@@ -30277,6 +30277,23 @@ function BeeSwarmSimulator(DATA){
     })({})
 
     let fieldInfo={}
+    const activeEffectSounds=new Set()
+    const effectSoundBaseVolume=0.8
+    const maxConcurrentEffectSounds=8
+
+    function updateEffectSoundVolumes(){
+
+        const volume=effectSoundBaseVolume/Math.sqrt(activeEffectSounds.size)
+
+        for(const sound of activeEffectSounds)
+            sound.volume=volume
+    }
+
+    function releaseEffectSound(sound){
+
+        if(activeEffectSounds.delete(sound))
+            updateEffectSoundVolumes()
+    }
 
     function playEffectSound(fileName,pos,folder='token'){
 
@@ -30293,8 +30310,18 @@ function BeeSwarmSimulator(DATA){
                 return
         }
 
+        if(activeEffectSounds.size>=maxConcurrentEffectSounds)
+            return
+
         const sound=new Audio('audio/effects/'+folder+'/'+fileName+'.wav')
-        sound.volume=0.8
+        activeEffectSounds.add(sound)
+        updateEffectSoundVolumes()
+        sound.addEventListener('ended',function(){
+            releaseEffectSound(sound)
+        },{once:true})
+        sound.addEventListener('error',function(){
+            releaseEffectSound(sound)
+        },{once:true})
 
         const playPromise=sound.play()
 
@@ -30302,6 +30329,7 @@ function BeeSwarmSimulator(DATA){
 
             playPromise.catch(function(error){
 
+                releaseEffectSound(sound)
                 console.warn('Unable to play effect sound '+fileName+':',error)
             })
         }
