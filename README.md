@@ -31,10 +31,12 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Fix audio being too loud when they play at same time.
 - [ ] Fix Honey Wreath tokens spawning around the player and not in a set place.
 - [ ] Improve death.
-- [ ] Sprinkler0
+- [ ] Sprinkler water effect from a filled circle to an outlined circle for less clutter.
 - [ ] Change mob tokens.
     - [ ] Alter percentages if that's how it's even done.
     - [ ] Make snowflakes possible to drop during beesmas.
+- [ ] Dragging anything to the hive sometimes doesn’t correctly correspond to the hive slot you are dragging to.
+- [ ] Honey and Pollen meter text is slightly misaligned.
 
 ### Audios
 
