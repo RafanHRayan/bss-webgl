@@ -6,6 +6,8 @@
 
 An HTML remake of Bee Swarm Simulator, made with WebGL2 and JS.
 
+<img src="icon-image.png" alt="Description" width="15%" />
+
 </div>
 
 This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, intended to fix a few bugs and make minor edits. You can see the changes made on the GitHub releases page for this fork.
