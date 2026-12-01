@@ -4428,24 +4428,10 @@ function BeeSwarmSimulator(DATA){
             tokenLife:4,
             
             func:function(){
-                
-                for(let i in objects.tokens){
-                    
-                    if(objects.tokens[i].canBeLinked&&!(objects.tokens[i] instanceof DupedToken)){
-                        
-                        objects.tokens[i].collect()
-                    }
-                }
+                collectLinkedTokens()
             },
             backupFunc:function(){
-                
-                for(let i in objects.tokens){
-                    
-                    if(objects.tokens[i].canBeLinked&&!(objects.tokens[i] instanceof DupedToken)){
-                        
-                        objects.tokens[i].collect()
-                    }
-                }
+                collectLinkedTokens()
             }
         },
         
@@ -30277,23 +30263,7 @@ function BeeSwarmSimulator(DATA){
     })({})
 
     let fieldInfo={}
-    const activeEffectSounds=new Set()
-    const effectSoundBaseVolume=0.8
-    const maxConcurrentEffectSounds=8
-
-    function updateEffectSoundVolumes(){
-
-        const volume=effectSoundBaseVolume/Math.sqrt(activeEffectSounds.size)
-
-        for(const sound of activeEffectSounds)
-            sound.volume=volume
-    }
-
-    function releaseEffectSound(sound){
-
-        if(activeEffectSounds.delete(sound))
-            updateEffectSoundVolumes()
-    }
+    let linkCollectionSoundBatch=null
 
     function playEffectSound(fileName,pos,folder='token'){
 
@@ -30310,18 +30280,17 @@ function BeeSwarmSimulator(DATA){
                 return
         }
 
-        if(activeEffectSounds.size>=maxConcurrentEffectSounds)
-            return
+        if(linkCollectionSoundBatch){
+            const soundKey=folder+'/'+fileName
+
+            if(linkCollectionSoundBatch.has(soundKey))
+                return
+
+            linkCollectionSoundBatch.add(soundKey)
+        }
 
         const sound=new Audio('audio/effects/'+folder+'/'+fileName+'.wav')
-        activeEffectSounds.add(sound)
-        updateEffectSoundVolumes()
-        sound.addEventListener('ended',function(){
-            releaseEffectSound(sound)
-        },{once:true})
-        sound.addEventListener('error',function(){
-            releaseEffectSound(sound)
-        },{once:true})
+        sound.volume=0.8
 
         const playPromise=sound.play()
 
@@ -30329,9 +30298,32 @@ function BeeSwarmSimulator(DATA){
 
             playPromise.catch(function(error){
 
-                releaseEffectSound(sound)
                 console.warn('Unable to play effect sound '+fileName+':',error)
             })
+        }
+    }
+
+    function collectLinkedTokens(){
+
+        const previousBatch=linkCollectionSoundBatch
+
+        if(!previousBatch)
+            linkCollectionSoundBatch=new Set()
+
+        try{
+
+            for(let i in objects.tokens){
+
+                let token=objects.tokens[i]
+
+                if(token.canBeLinked&&!(token instanceof DupedToken))
+                    token.collect()
+            }
+
+        }finally{
+
+            if(!previousBatch)
+                linkCollectionSoundBatch=null
         }
     }
 
@@ -30428,7 +30420,25 @@ function BeeSwarmSimulator(DATA){
         }
         
         collect(){
-            
+
+            const startsLinkSoundBatch=this.type.replace(/[*_]$/,'')==='link'&&!linkCollectionSoundBatch
+
+            if(startsLinkSoundBatch)
+                linkCollectionSoundBatch=new Set()
+
+            try{
+
+                this.collectToken()
+
+            }finally{
+
+                if(startsLinkSoundBatch)
+                    linkCollectionSoundBatch=null
+            }
+        }
+
+        collectToken(){
+
             if(!this.collected){
                 
                 this.collected=true
