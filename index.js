@@ -30264,6 +30264,7 @@ function BeeSwarmSimulator(DATA){
 
     let fieldInfo={}
     let linkCollectionSoundBatch=null
+    let activeTokenSpawnSound=null
 
     function playEffectSound(fileName,pos,folder='token'){
 
@@ -30289,14 +30290,35 @@ function BeeSwarmSimulator(DATA){
             linkCollectionSoundBatch.add(soundKey)
         }
 
+        const isTokenSpawnSound=folder==='token'&&fileName==='TokenSpawn'
+
+        if(isTokenSpawnSound&&activeTokenSpawnSound&&!activeTokenSpawnSound.ended)
+            return
+
         const sound=new Audio('audio/effects/'+folder+'/'+fileName+'.wav')
         sound.volume=0.8
+
+        if(isTokenSpawnSound){
+            activeTokenSpawnSound=sound
+
+            const releaseTokenSpawnSound=function(){
+
+                if(activeTokenSpawnSound===sound)
+                    activeTokenSpawnSound=null
+            }
+
+            sound.addEventListener('ended',releaseTokenSpawnSound,{once:true})
+            sound.addEventListener('error',releaseTokenSpawnSound,{once:true})
+        }
 
         const playPromise=sound.play()
 
         if(playPromise){
 
             playPromise.catch(function(error){
+
+                if(isTokenSpawnSound&&activeTokenSpawnSound===sound)
+                    activeTokenSpawnSound=null
 
                 console.warn('Unable to play effect sound '+fileName+':',error)
             })
