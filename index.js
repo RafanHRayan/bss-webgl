@@ -521,7 +521,7 @@ function BeeSwarmSimulator(DATA){
     }
     window.onresize=windowResize
 
-    let PLAYER_PHYSICS_GROUP=2,STATIC_PHYSICS_GROUP=4,DYNAMIC_PHYSICS_GROUP=8,BEE_COLLECT=0,BEE_FLY=0,then=0,dt,frameCount=0,TIME=0,player,NIGHT_DARKNESS=0.55,NPCs,STATS_TICK=false,leavesTimer=45,snowflakeTimer=2,testRealm=DATA.name===window.atob('VGVzdFJlYWxt'),minNPC
+    let PLAYER_PHYSICS_GROUP=2,STATIC_PHYSICS_GROUP=4,DYNAMIC_PHYSICS_GROUP=8,BEE_COLLECT=0,BEE_FLY=0,then=0,dt,frameCount=0,TIME=0,player,NIGHT_DARKNESS=0.55,NPCs,STATS_TICK=false,leavesTimer=45,snowflakeTimer=2,honeyStormRandomTimer=0,testRealm=DATA.name===window.atob('VGVzdFJlYWxt'),minNPC
     
     let CURRENTLY_SNOW_STORM=0,CURRENTLY_HONEY_STORM=0,CURRENTLY_MYTHIC_STORM=0,STORM_SKY_COLOR,GLOBAL_SKY_COLOR=isBeesmas?[0.96,0.96,0.96]:[0.4,0.6,1]
 
@@ -34820,6 +34820,16 @@ function BeeSwarmSimulator(DATA){
         dt=Math.min((now-then)*0.001,0.07)
 
         TIME+=dt
+        honeyStormRandomTimer+=dt
+
+        if(honeyStormRandomTimer>=1){
+
+            honeyStormRandomTimer-=1
+
+            if(!CURRENTLY_HONEY_STORM&&Math.random()<1/15000)
+                player.startHoneyStorm()
+        }
+
         frameCount++
         BEE_COLLECT=Math.sin(TIME*15)*0.25
         BEE_FLY=Math.sin(TIME*35)*0.1

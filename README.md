@@ -38,7 +38,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [ ] Dragging anything to the hive sometimes doesn’t correctly correspond to the hive slot you are dragging to.
 - [x] Honey and Pollen meter text is slightly misaligned.
 - [ ] Tweak random events
-  - [ ] Make it possible for honey storms to happen randomly.
+  - [x] Make it possible for honey storms to happen randomly.
   - [ ] Create a snowstorm (honey storm but spawns only snowflakes and has white fog instead.)
     - [ ] Make it possible for honey storms to happen randomly.
   - [ ] Make it possible for mythic meteor showers to happen randomly (super rare).
