@@ -14,6 +14,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 > [!WARNING]
 > AI was used to assist with coding. All ideas used from the original Bee Swarm Simulator are all owned by Onett.
+> 
 > Most edits are things that improve user experience rather than bring new content.
 
 <details>
