@@ -13137,6 +13137,13 @@ function BeeSwarmSimulator(DATA){
                         }
                         
                         let radius=amountOfTokens*0.2+1.5,line=-amountOfTokens*2
+                        let dropSource=MATH.doGrammar(this.type)
+                        let spawnHoneyOrSnowflake=function(pos,honeyAmount){
+
+                            let isSnowflake=isBeesmas&&Math.random()<0.5
+
+                            objects.tokens.push(new LootToken(45,pos,isSnowflake?'snowflake':'honey',isSnowflake?1:honeyAmount,true,dropSource))
+                        }
 
                         for(let i=0,inc=MATH.TWO_PI/amountOfTokens;i<MATH.TWO_PI;i+=inc){
                             
@@ -13154,7 +13161,7 @@ function BeeSwarmSimulator(DATA){
                                     
                                 } else {
                                     
-                                    objects.tokens.push(new LootToken(45,[this.pos[0]+line,this.pos[1]-1,this.pos[2]],'honey',12500,true,MATH.doGrammar(this.type)))
+                                    spawnHoneyOrSnowflake([this.pos[0]+line,this.pos[1]-1,this.pos[2]],12500)
                                     
                                 }
 
@@ -13168,7 +13175,7 @@ function BeeSwarmSimulator(DATA){
                                     
                                 } else {
                                     
-                                    objects.tokens.push(new LootToken(45,[this.pos[0]+Math.cos(i)*radius,this.pos[1],this.pos[2]+Math.sin(i)*radius],'honey',{rhinoBeetle:15,ladybug:15,spider:75,werewolf:900,scorpion:500,mantis:500,kingBeetle:2500}[this.type],true,MATH.doGrammar(this.type)))
+                                    spawnHoneyOrSnowflake([this.pos[0]+Math.cos(i)*radius,this.pos[1],this.pos[2]+Math.sin(i)*radius],{rhinoBeetle:15,ladybug:15,spider:75,werewolf:900,scorpion:500,mantis:500,kingBeetle:2500}[this.type])
                                     
                                 }
                             }
