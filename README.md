@@ -18,7 +18,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 <details>
 <summary>Roadmap</summary>
 
-### Misc.
+### General
 
 - [x] Add a roadmap to the readme.
 - [x] New favicon for the site.
