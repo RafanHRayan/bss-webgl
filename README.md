@@ -13,7 +13,8 @@ An HTML remake of Bee Swarm Simulator, made with WebGL2 and JS.
 This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, intended to fix a few bugs and make minor edits. You can see the changes made on the GitHub releases page for this fork.
 
 > [!WARNING]
-> AI was used to assist with coding. All ideas used from the original Bee Swarm Simulator are all owned by Onett. Most edits are things that improve user experience rather than bring new content.
+> AI was used to assist with coding. All ideas used from the original Bee Swarm Simulator are all owned by Onett.
+> Most edits are things that improve user experience rather than bring new content.
 
 <details>
 <summary>Roadmap</summary>
