@@ -34826,7 +34826,7 @@ function BeeSwarmSimulator(DATA){
 
             honeyStormRandomTimer-=1
 
-            if(!CURRENTLY_HONEY_STORM&&Math.random()<1/15000)
+            if(!CURRENTLY_HONEY_STORM&&Math.random()<1/10)
                 player.startHoneyStorm()
         }
 
