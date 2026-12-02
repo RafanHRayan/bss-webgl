@@ -404,7 +404,7 @@ function BeeSwarmSimulator(DATA){
         actionEButtonTapped=1
         
         if(player.currentMachineTrigger){
-            player.currentMachineTrigger.func(player)
+            activateMachineTrigger(player.currentMachineTrigger)
             player.currentMachineTrigger=0
         }
         e.preventDefault()
@@ -2163,6 +2163,8 @@ function BeeSwarmSimulator(DATA){
             
             triggers['giftBox_'+i]={
                 
+                sound:'GiftBox',
+                soundFolder:'other/beesmas',
                 isMachine:true,requirements:function(player){
                     
                     let helpedBeesmasNPCs=Object.keys(player.extraInfo.beesmasMachines).length
@@ -2174,7 +2176,6 @@ function BeeSwarmSimulator(DATA){
                     
                 },minX:g.pos[0]-3,maxX:g.pos[0]+3,minY:g.pos[1]-1.5,maxY:g.pos[1]+1.5,minZ:g.pos[2]-3,maxZ:g.pos[2]+3,message:'Open the '+g.name+' Gift Box',func:function(player){
                     
-                    playEffectSound('GiftBox',[g.pos[0],g.pos[1],g.pos[2]],'other/beesmas')
                     let rot=(g.rot*90-(g.stuff.length-1)*0.5*25)*MATH.TO_RAD
 
                     for(let i=0;i<g.stuff.length;i++){
@@ -10362,6 +10363,12 @@ function BeeSwarmSimulator(DATA){
             instanceBuffer:gl.createBuffer(),
             instanceData:[],
         },
+
+        sprinkler_water:{
+
+            instanceBuffer:gl.createBuffer(),
+            instanceData:[],
+        },
     }
 
     class Bee {
@@ -12082,7 +12089,7 @@ function BeeSwarmSimulator(DATA){
                     updateFlower(this.field,this.flowers[i][0],this.flowers[i][1],this.func,true,false,false)
                 }
                 
-                objects.explosions.push(new Explosion({col:[0.1,0.4,1],pos:[this.x+fieldInfo[this.field].x,fieldInfo[this.field].y+0.5,this.z+fieldInfo[this.field].z],life:1,size:this.diameter,speed:0.15,aftershock:0.01,height:0.075}))
+                objects.explosions.push(new Explosion({col:[0.1,0.4,1],pos:[this.x+fieldInfo[this.field].x,fieldInfo[this.field].y+0.55,this.z+fieldInfo[this.field].z],life:1,size:this.diameter,speed:0.15,aftershock:0.01,height:0.075,primitive:'sprinkler_water'}))
                 
             }
             
@@ -29182,7 +29189,7 @@ function BeeSwarmSimulator(DATA){
             if(key==='b') beesButton.onclick()
 
             if(player.currentMachineTrigger&&key==='e'){
-                player.currentMachineTrigger.func(player)
+                activateMachineTrigger(player.currentMachineTrigger)
                 player.currentMachineTrigger=0
             }
             
@@ -30325,6 +30332,14 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function activateMachineTrigger(trigger){
+
+        if(trigger.sound)
+            playEffectSound(trigger.sound,[player.body.position.x,player.body.position.y,player.body.position.z],trigger.soundFolder||'other')
+
+        trigger.func(player)
+    }
+
     function collectLinkedTokens(){
 
         const previousBatch=linkCollectionSoundBatch
@@ -31052,6 +31067,33 @@ function BeeSwarmSimulator(DATA){
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
 
     meshes.cylinder_explosion.indexAmount=index.length
+
+    meshes.sprinkler_water_mesh={}
+    meshes.sprinkler_water_mesh.vertBuffer=gl.createBuffer()
+    meshes.sprinkler_water_mesh.indexBuffer=gl.createBuffer()
+    verts=[]
+    index=[]
+    let ringSegments=64
+
+    for(let i=0;i<ringSegments;i++){
+
+        let angle=i/ringSegments*MATH.TWO_PI,s=Math.sin(angle),c=Math.cos(angle)
+
+        verts.push(s*0.38,0.005,c*0.38,s*0.5,0.005,c*0.5)
+    }
+
+    for(let i=0;i<ringSegments;i++){
+
+        let current=i*2,next=((i+1)%ringSegments)*2
+
+        index.push(current,current+1,next+1,current,next+1,next)
+    }
+
+    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.sprinkler_water_mesh.vertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.sprinkler_water_mesh.indexBuffer)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
+    meshes.sprinkler_water_mesh.indexAmount=index.length
 
 
     meshes.bee={}
@@ -35401,6 +35443,19 @@ function BeeSwarmSimulator(DATA){
         player.updateRoboChallenge()
 
         gl.depthMask(false)
+
+        gl.bindBuffer(gl.ARRAY_BUFFER,meshes.sprinkler_water_mesh.vertBuffer)
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.sprinkler_water_mesh.indexBuffer)
+        gl.vertexAttribPointer(glCache.explosion_vertPos,3,gl.FLOAT,gl.FLASE,12,0)
+        gl.bindBuffer(gl.ARRAY_BUFFER,meshes.sprinkler_water.instanceBuffer)
+        gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(meshes.sprinkler_water.instanceData),gl.DYNAMIC_DRAW)
+        gl.vertexAttribPointer(glCache.explosion_instancePos,3,gl.FLOAT,gl.FLASE,36,0)
+        gl.vertexAttribDivisor(glCache.explosion_instancePos,1)
+        gl.vertexAttribPointer(glCache.explosion_instanceColor,4,gl.FLOAT,gl.FLASE,36,12)
+        gl.vertexAttribDivisor(glCache.explosion_instanceColor,1)
+        gl.vertexAttribPointer(glCache.explosion_instanceScale,2,gl.FLOAT,gl.FLASE,36,28)
+        gl.vertexAttribDivisor(glCache.explosion_instanceScale,1)
+        gl.drawElementsInstanced(gl.TRIANGLES,meshes.sprinkler_water_mesh.indexAmount,gl.UNSIGNED_SHORT,0,meshes.sprinkler_water.instanceData.length*MATH.INV_9)
         
         gl.bindBuffer(gl.ARRAY_BUFFER,meshes.cylinder_explosion.vertBuffer)
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.cylinder_explosion.indexBuffer)
@@ -35434,6 +35489,7 @@ function BeeSwarmSimulator(DATA){
         
         meshes.explosions.instanceData=player.defense>=1?[player.body.position.x+player.body.velocity.x*dt,player.body.position.y+player.body.velocity.y*dt,player.body.position.z+player.body.velocity.z*dt,0.1,0.05,0,Math.sin(TIME*10)*0.15+0.5,2,1]:[]
         meshes.cylinder_explosions.instanceData=[]
+        meshes.sprinkler_water.instanceData=[]
         
         textRenderer.render(dt,Math.sin(TIME*20))
         

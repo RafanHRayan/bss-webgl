@@ -36,7 +36,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
     - [ ] Alter percentages if that's how it's even done.
     - [ ] Make snowflakes possible to drop during beesmas.
 - [ ] Dragging anything to the hive sometimes doesn’t correctly correspond to the hive slot you are dragging to.
-- [ ] Honey and Pollen meter text is slightly misaligned.
+- [x] Honey and Pollen meter text is slightly misaligned.
 
 ### Audios
 
