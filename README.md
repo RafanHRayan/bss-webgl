@@ -40,6 +40,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Tweak random events
   - [x] Make it possible for honeystorms to happen randomly.
   - [x] Make it possible for snowstorms to happen randomly.
+- [ ] Planters
+  - [x] Make the interact message also say how much is complete.
+  - [ ] Check if nectar is actually given?
 
 ### Audios
 

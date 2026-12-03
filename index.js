@@ -18396,7 +18396,7 @@ function BeeSwarmSimulator(DATA){
 
             triggers['harvest_'+this.type+'_planter']={
 
-                minX:this.pos[0]-2,maxX:this.pos[0]+2,minY:this.pos[1]-1,maxY:this.pos[1]+4,minZ:this.pos[2]-2,maxZ:this.pos[2]+2,isMachine:true,message:'Harvest '+MATH.doGrammar(this.type+'Planter')+'<br>(not fully grown)',func:function(player){
+                minX:this.pos[0]-2,maxX:this.pos[0]+2,minY:this.pos[1]-1,maxY:this.pos[1]+4,minZ:this.pos[2]-2,maxZ:this.pos[2]+2,isMachine:true,message:'Harvest '+MATH.doGrammar(this.type+'Planter')+'<br>(0% grown)',func:function(player){
 
                     DIS.harvested=true
                 }
@@ -18851,23 +18851,12 @@ function BeeSwarmSimulator(DATA){
 
             if(this.growth>this.maxGrowth){
 
-                if(!this.hasGrown){
-
-                    this.hasGrown=true
-                    
-                    let DIS=this
-
-                    triggers['harvest_'+this.type+'_planter']={
-
-                        minX:this.pos[0]-2,maxX:this.pos[0]+2,minY:this.pos[1]-1,maxY:this.pos[1]+4,minZ:this.pos[2]-2,maxZ:this.pos[2]+2,isMachine:true,message:'Harvest '+MATH.doGrammar(this.type+'Planter'),func:function(player){
-
-                            DIS.harvested=true
-                        }
-                    }
-                }
+                this.hasGrown=true
 
                 this.growth=this.maxGrowth
             }
+
+            triggers['harvest_'+this.type+'_planter'].message='Harvest '+MATH.doGrammar(this.type+'Planter')+'<br>('+Math.floor(this.growth*this.invGrowth*100)+'% grown)'
 
             textRenderer.addSingle(MATH.doGrammar(this.type+'Planter')+' ('+(this.growth*this.invGrowth*100).toFixed(1)+' %)',[this.pos[0],this.pos[1]+this.height+this.displaySize+0.5,this.pos[2]],COLORS.whiteArr,-0.6,false)
             
