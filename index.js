@@ -521,7 +521,7 @@ function BeeSwarmSimulator(DATA){
     }
     window.onresize=windowResize
 
-    let PLAYER_PHYSICS_GROUP=2,STATIC_PHYSICS_GROUP=4,DYNAMIC_PHYSICS_GROUP=8,BEE_COLLECT=0,BEE_FLY=0,then=0,dt,frameCount=0,TIME=0,player,NIGHT_DARKNESS=0.55,NPCs,STATS_TICK=false,leavesTimer=45,snowflakeTimer=2,honeyStormRandomTimer=0,testRealm=DATA.name===window.atob('VGVzdFJlYWxt'),minNPC
+    let PLAYER_PHYSICS_GROUP=2,STATIC_PHYSICS_GROUP=4,DYNAMIC_PHYSICS_GROUP=8,BEE_COLLECT=0,BEE_FLY=0,then=0,dt,frameCount=0,TIME=0,player,NIGHT_DARKNESS=0.55,NPCs,STATS_TICK=false,leavesTimer=45,snowflakeTimer=2,stormRandomTimer=0,testRealm=DATA.name===window.atob('VGVzdFJlYWxt'),minNPC
     
     let CURRENTLY_SNOW_STORM=0,CURRENTLY_HONEY_STORM=0,CURRENTLY_MYTHIC_STORM=0,STORM_SKY_COLOR,GLOBAL_SKY_COLOR=isBeesmas?[0.96,0.96,0.96]:[0.4,0.6,1]
 
@@ -2103,6 +2103,7 @@ function BeeSwarmSimulator(DATA){
 
                 player.extraInfo.honeyStormSummoner=Math.ceil(Date.now())
                 player.startHoneyStorm()
+                player.addMessage('🍯You summoned a honeystorm!🍯')
             }
         },
         mythicMeteorShowerSummoner:{
@@ -2262,7 +2263,7 @@ function BeeSwarmSimulator(DATA){
             },unfin:'An unattractive pile of snow....'},
             {name:'snowMachine',npc:'giftedBuckoBee',cooldown:4*60*60,bounds:{minX:-66,maxX:-63,minY:13.5,maxY:18.15,minZ:31.63,maxZ:34.63},func:function(){
                 player.startSnowStorm()
-                player.addMessage('❄️You summoned a Snow Storm!❄️',[200,200,255])
+                player.addMessage('❄️You summoned a snow storm!❄️',[200,200,255])
             },unfin:'The Snow Machine is missing some integral parts...'},
             {name:'honeydayCandles',npc:'giftedRileyBee',cooldown:4*60*60,bounds:{minX:57-0.5,maxX:60+0.5,minY:6.5,maxY:11.5,minZ:7.5,maxZ:10.5},func:function(){
 
@@ -27378,7 +27379,7 @@ function BeeSwarmSimulator(DATA){
                         player.addEffect('pepperPatchBoost',false,false,undefined,3)
                         player.addMessage('Activated x3 "Pepper Patch Boost"')
                         addReward([['glitter',3],['snowflake',25]],'Spirit Bear')
-                        player.addMessage('❄️Spirit Bear has summoned a Snow Storm!❄️',[200,200,255])
+                        player.addMessage('❄️You summoned a snow storm!❄️',[200,200,255])
                         player.startSnowStorm()
                     }
                 ]
@@ -34820,14 +34821,21 @@ function BeeSwarmSimulator(DATA){
         dt=Math.min((now-then)*0.001,0.07)
 
         TIME+=dt
-        honeyStormRandomTimer+=dt
+        stormRandomTimer+=dt
 
-        if(honeyStormRandomTimer>=1){
+        if(stormRandomTimer>=1){
 
-            honeyStormRandomTimer-=1
+            stormRandomTimer-=1
 
-            if(!CURRENTLY_HONEY_STORM&&Math.random()<1/10)
+            if(!CURRENTLY_HONEY_STORM&&Math.random()<1/150000){
                 player.startHoneyStorm()
+                player.addMessage('🍯 A honeystorm has begun! 🍯')
+            }
+
+            if(isBeesmas&&!CURRENTLY_SNOW_STORM&&Math.random()<1/10000){
+                player.startSnowStorm()
+                player.addMessage('❄️ A snowstorm has begun! ❄️',[200,200,255])
+            }
         }
 
         frameCount++
