@@ -24274,7 +24274,15 @@ function BeeSwarmSimulator(DATA){
         }
         
         out.effects=[]
-        
+
+        out.reorderEffectIcon=function(type){
+
+            let svg=effects[type].svg
+
+            if(svg.parentElement.id==='effectInfoList')
+                svg.parentElement.appendChild(svg)
+        }
+
         out.addEffect=function(type,amplify,refresh,setAmount,addAmount){
             
             if(amplify){
@@ -24293,7 +24301,8 @@ function BeeSwarmSimulator(DATA){
                 if(found!==undefined){
                     
                     out.effects[found].cooldown=Math.min(effects[type].maxCooldown,effects[type].maxCooldown*amplify+out.effects[found].cooldown+dt)
-                    
+                    out.reorderEffectIcon(type)
+
                     return
                 }
                 
@@ -24334,6 +24343,7 @@ function BeeSwarmSimulator(DATA){
                     if(!effects[type].isPassive&&!effects[type].hideAmount)
                         effects[type].amount.textContent=player.effects[found].amount>1?'x'+player.effects[found].amount:''
 
+                    out.reorderEffectIcon(type)
                     return
                 }
                 
@@ -24349,6 +24359,7 @@ function BeeSwarmSimulator(DATA){
             }
             
             effects[type].svg.style.display='inline'
+            out.reorderEffectIcon(type)
         }
         
         out.computeStats=function(){
