@@ -24327,6 +24327,8 @@ function BeeSwarmSimulator(DATA){
                 }
                 
                 if(found!==undefined){
+
+                    let previousAmount=out.effects[found].amount
                     
                     if(refresh){
                         
@@ -24343,7 +24345,8 @@ function BeeSwarmSimulator(DATA){
                     if(!effects[type].isPassive&&!effects[type].hideAmount)
                         effects[type].amount.textContent=player.effects[found].amount>1?'x'+player.effects[found].amount:''
 
-                    out.reorderEffectIcon(type)
+                    if(!(effects[type].maxAmount>1&&out.effects[found].amount>previousAmount))
+                        out.reorderEffectIcon(type)
                     return
                 }
                 
