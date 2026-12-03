@@ -10649,11 +10649,11 @@ function BeeSwarmSimulator(DATA){
 
                             if(p.type==='redClay'){
 
-                                if(beeInfo[this.type]==='red'){
+                                if(beeInfo[this.type].color==='red'){
 
                                     chance*=1.25
 
-                                } else if(beeInfo[this.type]==='blue'){
+                                } else if(beeInfo[this.type].color==='blue'){
 
                                     chance=0
                                 }
@@ -10661,11 +10661,11 @@ function BeeSwarmSimulator(DATA){
 
                             if(p.type==='blueClay'){
 
-                                if(beeInfo[this.type]==='blue'){
+                                if(beeInfo[this.type].color==='blue'){
 
                                     chance*=1.25
 
-                                } else if(beeInfo[this.type]==='red'){
+                                } else if(beeInfo[this.type].color==='red'){
 
                                     chance=0
                                 }
