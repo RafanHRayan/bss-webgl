@@ -43,6 +43,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [ ] Planters
   - [x] Make the interact message also say how much is complete.
 - [ ] Make effects be ordered by the recency and not by as set order.
+- [ ] Improve some graphics of items.
+    - [ ] Moon Charm
 
 ### Audios
 
