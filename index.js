@@ -10641,11 +10641,11 @@ function BeeSwarmSimulator(DATA){
                 
                 case 'moveToPlayer':
                     
-                    if(player.fieldIn&&player.pollen<player.capacity){
+                    if(player.fieldIn){
                         
                         if(fieldInfo[player.fieldIn].planter){
 
-                            let chance=MATH.lerp(0.35,0.02,objects.bees.length/50)*(this.type==='shy'?this.gifted?2.5:2:1),p=fieldInfo[player.fieldIn].planter
+                            let chance=MATH.lerp(0.35,0.02,Math.min(objects.bees.length/50,1))*(this.type==='shy'?this.gifted?2.5:2:1),p=fieldInfo[player.fieldIn].planter
 
                             if(p.type==='redClay'){
 
@@ -10676,7 +10676,7 @@ function BeeSwarmSimulator(DATA){
                                 chance*=1.3
                             }
 
-                            if(p.type==='petal'&&beeInfo[this.type]==='white'){
+                            if(p.type==='petal'&&beeInfo[this.type].color==='white'){
 
                                 chance*=1.5
                             }
@@ -10696,8 +10696,11 @@ function BeeSwarmSimulator(DATA){
                             }
                         }
 
-                        this.state='moveToFlower'
-                        return
+                        if(player.pollen<player.capacity){
+
+                            this.state='moveToFlower'
+                            return
+                        }
                     }
                     
                     this.moveTo=[player.body.position.x+this.moveOffset[0],player.body.position.y,player.body.position.z+this.moveOffset[2]]
@@ -10725,7 +10728,7 @@ function BeeSwarmSimulator(DATA){
 
                 case 'moveToPlanter':
                     
-                    if(!player.fieldIn||player.pollen>=player.capacity||!fieldInfo[player.fieldIn].planter){
+                    if(!player.fieldIn||!fieldInfo[player.fieldIn].planter){
                         
                         this.state='moveToPlayer'
                         break
@@ -10752,7 +10755,7 @@ function BeeSwarmSimulator(DATA){
 
                 case 'collectPlanter':
                     
-                    if(!player.fieldIn||player.pollen>=player.capacity||!fieldInfo[player.fieldIn].planter){
+                    if(!player.fieldIn||!fieldInfo[player.fieldIn].planter){
                         
                         this.state='moveToPlayer'
                         return
