@@ -40,11 +40,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Tweak random events
   - [x] Make it possible for honeystorms to happen randomly.
   - [x] Make it possible for snowstorms to happen randomly.
-- [ ] Planters
+- [x] Planters
   - [x] Make the interact message also say how much is complete.
 - [x] Make effects be ordered by the recency and not by as set order.
-- [ ] Improve some graphics of items.
-    - [ ] Moon Charm
 
 ### Audios
 
