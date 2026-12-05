@@ -25902,7 +25902,7 @@ function BeeSwarmSimulator(DATA){
                 
                 m.life-=dt
                 
-                ctx.font=m.size+'px arial'
+                ctx.font=m.size+'px Arial'
                 ctx.fillStyle=m.color+m.life+')'
                 ctx.fillRect(width-250,height-24-(i*22),244,20)
                 ctx.fillStyle='rgb(255,255,255,'+m.life+')'
@@ -26642,7 +26642,7 @@ function BeeSwarmSimulator(DATA){
             
             ctx.textAlign='center'
             ctx.textBaseline='middle'
-            ctx.font='16px arial'
+            ctx.font='16px Arial'
             let met=ctx.measureText(m)
             
             met=Math.abs(met.actualBoundingBoxLeft)+Math.abs(met.actualBoundingBoxRight)
