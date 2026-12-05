@@ -2670,7 +2670,7 @@
         tex_ctx.fillRect(128*7,256+256*3.5,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 200)'
         tex_ctx.translate(128*7+128*0.5,256+128*7.5)
-        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='204px arial'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2678,7 +2678,7 @@
         tex_ctx.fillRect(128*0,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 0)'
         tex_ctx.translate(128*0+128*0.5,256+128*8.5)
-        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='204px arial'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2686,7 +2686,7 @@
         tex_ctx.fillRect(128*1,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 251)'
         tex_ctx.translate(128*1+128*0.5,256+128*8.5)
-        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='204px arial'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2694,7 +2694,7 @@
         tex_ctx.fillRect(128*2,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.translate(128*2+128*0.5,256+128*8.5)
-        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='204px arial'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -7720,10 +7720,10 @@
         tex_ctx.fillStyle='rgb(214, 204, 165)'
         tex_ctx.fillRect(0,0,100*2.5,100*3)
         tex_ctx.fillStyle='rgb(0,0,0)'
-        tex_ctx.font='22px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='22px times new roman'
         tex_ctx.fillText('TO DO beesmas',32,53)
         tex_ctx.fillText('list my chores:',56,73)
-        tex_ctx.font='19px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='19px times new roman'
         tex_ctx.fillText('1. make naughty list',50,123)
         tex_ctx.fillText('2. do my launrdury',56,154)
         tex_ctx.fillText('3. bully mean kids really alot',16,187)
@@ -7733,7 +7733,7 @@
         tex_ctx.fillStyle='rgb(214, 204, 165)'
         tex_ctx.fillRect(0,0,100*2.5,100*3)
         tex_ctx.fillStyle='rgb(0,0,0)'
-        tex_ctx.font='16px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='16px times new roman'
         //https://stackoverflow.com/questions/2936112/text-wrap-in-a-canvas-element
         function wrapText(context, text, x, y, line_width, line_height)
     {
@@ -8622,7 +8622,7 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*2+128*0.5,128*0+128*0.5)
-        tex_ctx.font='44px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='44px arial'
         tex_ctx.fillText('🌺',-33,15)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -8716,7 +8716,7 @@
         let aa=tex_ctx.textAlign
         tex_ctx.textAlign='center'
         tex_ctx.lineWidth=3
-        tex_ctx.font='95px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='95px arial'
         tex_ctx.fillText('!',0,0)
         tex_ctx.strokeText('!',0,0)
         tex_ctx.textAlign=aa
@@ -8762,7 +8762,7 @@
         
         tex_ctx.translate(128*3+128*0.5,128*1+128*0.5)
         tex_ctx.fillStyle='rgb(255,255,255)'
-        tex_ctx.font='175px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='175px arial'
         tex_ctx.textBaseline='middle'
         tex_ctx.textAlign='center'
         tex_ctx.fillText('☺',2,-5)
@@ -9135,7 +9135,7 @@
             _=strokeCap(ROUND),
             text=(n,x,y)=>tex_ctx.fillText(n,x,y),
             createFont=(x)=>x,
-            textFont=(x,n,bold)=>tex_ctx.font=(bold?'bold ':'')+n+'px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif',
+            textFont=(x,n,bold)=>tex_ctx.font=(bold?'bold ':'')+n+'px '+x,
             line=(a,b,c,d)=>{
                 tex_ctx.beginPath()
                 tex_ctx.moveTo(a,b)

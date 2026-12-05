@@ -21350,7 +21350,7 @@ function BeeSwarmSimulator(DATA){
         
         
         tex_ctx.clearRect(0,0,512,600)
-        tex_ctx.font='bold 60px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+        tex_ctx.font='bold 60px arial'
         tex_ctx.fillStyle='rgb(255,255,255)'
         tex_ctx.strokeStyle='rgb(0,0,0)'
         tex_ctx.lineWidth=9
@@ -26090,16 +26090,16 @@ function BeeSwarmSimulator(DATA){
                 ctx.lineWidth=1.5
                 
                 ctx.fillStyle={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255, 0, 255)',event:'rgb(100,230,0)'}[beeInfo[bee].rarity]
-                ctx.font='bold 27px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+                ctx.font='bold 27px arial'
                 ctx.fillText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
                 ctx.strokeText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
                 
-                ctx.font='bold 13px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+                ctx.font='bold 13px arial'
                 ctx.fillStyle='black'
                 ctx.textAlign='default'
                 ctx.fillText(player.beePopup.message,-40,-160)
                 ctx.textAlign='center'
-                ctx.font='bold 16px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+                ctx.font='bold 16px arial'
                 
                 let d=beeInfo[bee].description.split(' '),m=0,t='',c=0
                 
@@ -26122,7 +26122,7 @@ function BeeSwarmSimulator(DATA){
                 
                 ctx.fillText(t,0,c*20+60)
                 
-                ctx.font='bold 17px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+                ctx.font='bold 17px arial'
                 ctx.fillText(MATH.doGrammar(beeInfo[bee].color)+' '+MATH.doGrammar(beeInfo[bee].rarity),0,23)
                 
                 ctx.rotate(Math.cos(TIME*5)*0.1)
@@ -29752,7 +29752,7 @@ function BeeSwarmSimulator(DATA){
                 if(p[2]>0){
                     
                     ctx.lineWidth=Math.min(t.scale*0.2/p[2],30)
-                    ctx.font=Math.min(t.scale/p[2],150)+'px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
+                    ctx.font=Math.min(t.scale/p[2],150)+'px arial'
                     ctx.strokeText(t.message,p[0]*half_width+half_width,height-(p[1]*half_height+half_height))
                     ctx.fillText(t.message,p[0]*half_width+half_width,height-(p[1]*half_height+half_height))
                 }
