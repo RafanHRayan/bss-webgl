@@ -623,6 +623,7 @@ function BeeSwarmSimulator(DATA){
     let capacityBar=document.getElementById('capacityBar')
     let inventoryButton=document.getElementById('inventoryButton')
     let questButton=document.getElementById('questButton')
+    let questCompletionBadge=document.getElementById('questCompletionBadge')
     let beesButton=document.getElementById('beesButton')
     let beequipButton=document.getElementById('beequipButton')
     let catalogButton=document.getElementById('catalogButton')
@@ -825,6 +826,8 @@ function BeeSwarmSimulator(DATA){
         
         if(currentPage!==1){
             
+            questCompletionBadge.style.display='none'
+
             if(currentPage!==null)
             pages[currentPage].style.display='none'
             currentPage=1
@@ -25703,6 +25706,9 @@ function BeeSwarmSimulator(DATA){
 
                     quest.completed=true
                     playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+
+                    if(currentPage!==1)
+                        questCompletionBadge.style.display='inline'
 
                 }else if(!isComplete){
 
