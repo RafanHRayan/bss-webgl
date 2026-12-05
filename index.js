@@ -2419,6 +2419,8 @@ function BeeSwarmSimulator(DATA){
 
             },unfin:'The satellite dish isn\'t working, but it still emits bad vibes...'},
             {name:'beesmasFeast',npc:'polarBear',cooldown:2*60*60,bounds:{minX:-1.5-3,maxX:-1.5+3,minY:18,maxY:25,minZ:73-3,maxZ:73+3},func:function(){
+
+                playEffectSound('Feast',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 
                 let pp=1
                 for(let i in player.effects){
@@ -12056,6 +12058,7 @@ function BeeSwarmSimulator(DATA){
         
         pop(){
 
+            playEffectSound('Bubble',this.pos,'other')
             player.stats.bubbles++
 
             if(player.popStarActive){
@@ -18083,7 +18086,11 @@ function BeeSwarmSimulator(DATA){
                 meshes.explosions.instanceData.push(this.pos[0],this.y,this.pos[2],1,1,1,0.15,-this.displaySize-1,1)
                 meshes.explosions.instanceData.push(this.pos[0],this.y,this.pos[2],0.3*player.isNight,0.1*player.isNight,0,1,this.displaySize,1)
                 
-                return this.y+this.displaySize<this.pos[1]
+                if(this.y+this.displaySize<this.pos[1]){
+
+                    playEffectSound('Coconut',this.pos,'other')
+                    return true
+                }
             }
         }
     }
@@ -19263,6 +19270,7 @@ function BeeSwarmSimulator(DATA){
             this.growth=1
 
             this.pollenBefore=player.stats['pollenFrom'+field]+this.amount
+            this.nextGrowthSpurt=1
             this.type=type
             this.field=field
             this.pos=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,fieldInfo[this.field].y+0.5,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5,0]
@@ -19519,6 +19527,16 @@ function BeeSwarmSimulator(DATA){
         update(){
 
             let pollen=Math.max(this.pollenBefore-player.stats['pollenFrom'+this.field],0)
+            let growthProgress=1-pollen*this.invAmount
+
+            if(this.nextGrowthSpurt<=4&&growthProgress>=this.nextGrowthSpurt*0.2){
+
+                playEffectSound('SproutGrow'+this.nextGrowthSpurt,this.pos,'other/sprout')
+                this.nextGrowthSpurt++
+            }
+
+            if(pollen<=0)
+                playEffectSound('SproutPop',this.pos,'other/sprout')
 
             this.growth+=((pollen*this.invAmount)-this.growth)*dt*15
 

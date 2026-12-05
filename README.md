@@ -28,6 +28,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Exclamation alert for when quest is completed.
 - [x] Quest tab doesn't need to be opened just to claim them after joining.
 - [x] Bee conversion lines.
+- [ ] Wealth Clock maybe?
+  - [ ] Matching audio.
 
 ### Audios
 
@@ -36,13 +38,16 @@ Cuz i might forget :P
 - [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House
+    - [x] Beesmas Feast
     - [x] Beesmas Lights
     - [ ] Stockings
     - [ ] Does Snow Bear have sounds?
     - [x] Samovar
     - [ ] Snow Machine and Candles
     - [ ] I forgot the others but need to do them too...
-- [ ] Sprout sounds!
-- [ ] Bubble pop sound.
+- [x] Sprout sounds.
+- [x] Bubble pop sound.
+- [x] Coconut impact sound.
+- [ ] Mondo Chick noises.
 
 </details>
