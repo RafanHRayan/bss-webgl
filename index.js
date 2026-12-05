@@ -10417,6 +10417,9 @@ function BeeSwarmSimulator(DATA){
             this.pollen=0
             this.attackTimer=1
             this.trail={addPos:function(){}}
+            this.honeyTrail=null
+            this.honeyTrailPhase=Math.random()*MATH.TWO_PI
+            this.honeyTrailSpeed=MATH.random(5,9)
             
             this.trails=[]
             this.beeOffsets=[]
@@ -10534,6 +10537,53 @@ function BeeSwarmSimulator(DATA){
             
             this.energy=MATH.random(0.35,1)*this.maxEnergy
         }
+
+        updateHoneyTrail(){
+
+            if(!this.honeyTrail){
+
+                this.honeyTrail=new TrailRenderer.Trail({
+                    length:13,
+                    size:0.035,
+                    color:this.type==='diamond'?[0.1,0.7,0.9,0.9]:[1,0.82,0.05,0.9],
+                })
+            }
+
+            this.honeyTrail.color[3]=0.9
+
+            let start=this.pos,end=[player.body.position.x,player.body.position.y+1.25,player.body.position.z]
+            let dx=end[0]-start[0],dz=end[2]-start[2]
+            let horizontalLength=Math.hypot(dx,dz)||1
+            let sideX=(dx||dz)?-dz/horizontalLength:1
+            let sideZ=(dx||dz)?dx/horizontalLength:0
+            let points=[]
+
+            for(let i=0;i<this.honeyTrail.length;i++){
+
+                let t=i/(this.honeyTrail.length-1)
+                let envelope=Math.sin(Math.PI*t)
+                let angle=TIME*this.honeyTrailSpeed+this.honeyTrailPhase+t*MATH.TWO_PI*1.5
+                let side=Math.sin(angle)*0.12*envelope
+
+                points.push([
+                    start[0]+dx*t+sideX*side,
+                    start[1]+(end[1]-start[1])*t+Math.cos(angle)*0.1*envelope,
+                    start[2]+dz*t+sideZ*side,
+                ])
+            }
+
+            this.honeyTrail.pos=points
+            this.honeyTrail.recomputeMeshThisFrame=true
+        }
+
+        hideHoneyTrail(){
+
+            if(this.honeyTrail&&this.honeyTrail.color[3]!==0){
+
+                this.honeyTrail.color[3]=0
+                this.honeyTrail.recomputeMeshThisFrame=true
+            }
+        }
         
         update(){
 
@@ -10556,6 +10606,9 @@ function BeeSwarmSimulator(DATA){
                 let _a=Math.random()*MATH.TWO_PI
                 this.attackOffset=[Math.cos(_a)*2,Math.sin(_a)*2]
             }
+
+            if(this.state!=='convertHoney')
+                this.hideHoneyTrail()
             
             switch(this.state){
                 
@@ -10940,8 +10993,11 @@ function BeeSwarmSimulator(DATA){
                         player.pollen+=this.pollen
                         this.pollen=0
                         this.state='moveToPlayer'
+                        this.hideHoneyTrail()
                         return
                     }
+
+                    this.updateHoneyTrail()
                     
                     this.convertTimer-=dt
                     
@@ -13426,7 +13482,7 @@ function BeeSwarmSimulator(DATA){
             this.runningAmount=0
             this.mindHacked=0
 
-            player.addMessage('🐣 Mondo Chicken has spawned! 🐣',[200,200,100])
+            player.addMessage('🐣 Mondo Chick has spawned! 🐣',[200,200,100])
         }
         
         die(index){
@@ -34599,11 +34655,19 @@ function BeeSwarmSimulator(DATA){
 
     }setGlobalPuffshroomSpawn()
 
+    let lastMondoChickSpawnHour=-1
     function setGlobalMondoChickSpawn(){
 
         window.setTimeout(()=>{
 
-            objects.mobs.push(new MondoChick())
+            let currentHour=Math.floor(Date.now()/3600000)
+            if(lastMondoChickSpawnHour!==currentHour){
+
+                lastMondoChickSpawnHour=currentHour
+
+                if(!objects.mobs.some(mob=>mob instanceof MondoChick))
+                    objects.mobs.push(new MondoChick())
+            }
 
             setGlobalMondoChickSpawn()
 
