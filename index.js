@@ -30926,6 +30926,15 @@ function BeeSwarmSimulator(DATA){
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
 
     meshes.token.indexAmount=index.length
+    let beequipTokenVerts=Float32Array.from(verts)
+    for(let i=3;i<beequipTokenVerts.length;i+=5){
+
+        beequipTokenVerts[i]*=16
+        beequipTokenVerts[i+1]*=16
+    }
+    meshes.beequipTokenVertBuffer=gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.beequipTokenVertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,beequipTokenVerts,gl.STATIC_DRAW)
 
     function b(x,y,z,w,h,l,r,g,b,rx,ry,rz,sx,sy,sz){
         
@@ -35546,7 +35555,11 @@ function BeeSwarmSimulator(DATA){
             if(!token.isBeequipToken||!token.instanceData.length)
                 continue
 
+            gl.bindBuffer(gl.ARRAY_BUFFER,meshes.beequipTokenVertBuffer)
+            gl.vertexAttribPointer(glCache.token_vertPos,3,gl.FLOAT,gl.FALSE,20,0)
+            gl.vertexAttribPointer(glCache.token_vertUV,2,gl.FLOAT,gl.FALSE,20,12)
             gl.bindTexture(gl.TEXTURE_2D,token.texture)
+            gl.bindBuffer(gl.ARRAY_BUFFER,meshes.tokens.instanceBuffer)
             gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(token.instanceData),gl.DYNAMIC_DRAW)
             gl.drawElementsInstanced(gl.TRIANGLES,meshes.token.indexAmount,gl.UNSIGNED_SHORT,0,1)
         }
