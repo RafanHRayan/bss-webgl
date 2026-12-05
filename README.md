@@ -27,6 +27,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Night and day transitions are unsynced with the music.
 - [x] Exclamation alert for when quest is completed.
 - [x] Quest tab doesn't need to be opened just to claim them after joining.
+- [x] Bee conversion lines.
 
 ### Audios
 
