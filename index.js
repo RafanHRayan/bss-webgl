@@ -30754,12 +30754,10 @@ function BeeSwarmSimulator(DATA){
             let canvasContext=canvas.getContext('2d')
             canvasContext.fillStyle='rgb(245,145,60)'
             canvasContext.fillRect(0,0,128,128)
-            canvasContext.fillStyle='rgb(255,175,95)'
-            canvasContext.beginPath()
-            canvasContext.arc(64,64,58,0,MATH.TWO_PI)
-            canvasContext.fill()
             canvasContext.strokeStyle='rgb(190,95,35)'
-            canvasContext.lineWidth=5
+            canvasContext.lineWidth=6
+            canvasContext.beginPath()
+            canvasContext.arc(64,64,61,0,MATH.TWO_PI)
             canvasContext.stroke()
 
             this.texture=gl.createTexture()
@@ -30771,14 +30769,14 @@ function BeeSwarmSimulator(DATA){
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
 
             let iconMarkup=beequips[beequipType].svgCode
-                .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="10 10 60 60">')
+                .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]200['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]70['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
             let iconImage=new Image(),iconURL=URL.createObjectURL(new Blob([iconMarkup],{type:'image/svg+xml'}))
 
             iconImage.onload=()=>{
 
-                canvasContext.drawImage(iconImage,16,16,96,96)
+                canvasContext.drawImage(iconImage,0,0,128,128)
                 gl.bindTexture(gl.TEXTURE_2D,this.texture)
                 gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
                 URL.revokeObjectURL(iconURL)
