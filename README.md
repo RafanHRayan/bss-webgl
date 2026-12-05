@@ -20,6 +20,13 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 <details>
 <summary>Roadmap</summary>
 
+<!--
+> [!NOTE]
+> I don't have any more AI credits. :(
+>
+> Big updates have paused until Dec 31, which is when my usage resets. Samll updates may still be made like bug fixes or roadmap updates.
+-->
+
 ### General
 
 - [x] A random snowstorm still says the player summoned it.

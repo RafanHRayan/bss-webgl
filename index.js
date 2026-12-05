@@ -19270,10 +19270,12 @@ function BeeSwarmSimulator(DATA){
             this.growth=1
 
             this.pollenBefore=player.stats['pollenFrom'+field]+this.amount
-            this.nextGrowthSpurt=1
+            this.nextGrowthSpurt=2
             this.type=type
             this.field=field
             this.pos=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,fieldInfo[this.field].y+0.5,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5,0]
+
+            playEffectSound('SproutGrow1',this.pos,'other/sprout')
         }
         
         die(index){
