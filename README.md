@@ -41,5 +41,6 @@ Cuz i might forget :P
     - [ ] Snow Machine and Candles
     - [ ] I forgot the others but need to do them too...
 - [ ] Sprout sounds!
+- [ ] Bubble pop sound.
 
 </details>
