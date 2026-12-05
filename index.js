@@ -23593,7 +23593,7 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i in theStuff){
                         
-                        htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
+                        htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;font-family:Comic Sans MS,Comic Sans,Trebuchet MS,sans-serif;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
                         window['NPCDialogueChoice'+i]=theStuff[i][1]
                     }
 
@@ -23683,7 +23683,7 @@ function BeeSwarmSimulator(DATA){
                 
                 for(let i in theStuff){
                     
-                    htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
+                    htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;font-family:Comic Sans MS,Comic Sans,Trebuchet MS,sans-serif;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
                     window['NPCDialogueChoice'+i]=theStuff[i][1]
                 }
 
