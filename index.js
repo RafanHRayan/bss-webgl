@@ -21350,7 +21350,7 @@ function BeeSwarmSimulator(DATA){
         
         
         tex_ctx.clearRect(0,0,512,600)
-        tex_ctx.font='bold 60px arial'
+        tex_ctx.font='bold 60px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillStyle='rgb(255,255,255)'
         tex_ctx.strokeStyle='rgb(0,0,0)'
         tex_ctx.lineWidth=9
@@ -23593,7 +23593,7 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i in theStuff){
                         
-                        htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;font-family:cursive;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
+                        htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
                         window['NPCDialogueChoice'+i]=theStuff[i][1]
                     }
 
@@ -23683,7 +23683,7 @@ function BeeSwarmSimulator(DATA){
                 
                 for(let i in theStuff){
                     
-                    htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;font-family:cursive;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
+                    htmlCode+='<button style="border-radius:5px;background-color:rgb(30,70,255);width:420px;height:30px;font-size:17px;text-align:start;border:none;color:rgb(255,255,255);margin-top:10px;padding-bottom:10px;" onclick="window.NPCDialogueChoice'+i+'(window.atADecisionForNPC=0)">• '+theStuff[i][0]+'</button>'
                     window['NPCDialogueChoice'+i]=theStuff[i][1]
                 }
 
@@ -24696,7 +24696,7 @@ function BeeSwarmSimulator(DATA){
                     waxesCode.push(w?itemSVGCode[w.substring(1)].replace('SCALE','translate(-24px,-22px) scale(0.5,0.5)')+"<div style='font-size:14px;margin-top:-55px;margin-left:10px'>"+(Number(w[0])?'✔️':'❌')+"</div>":'')
                 }
                 
-                out.beequipPageHTML+="<div onmousedown='window.selectBeequip()' style='position:absolute;left:5px;margin-top:108px;background-color:rgb(240, 196, 0);border:2px solid black;border-radius:4px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='45' y='16' style='color:black;font-family:cursive;font-size:17px' text-anchor='middle'>Equip"+(out.currentGear.beequips[out.beequipLookingAt].bee&&out.hive[out.currentGear.beequips[out.beequipLookingAt].bee[1]][out.currentGear.beequips[out.beequipLookingAt].bee[0]].type?'ped':'')+"</text></svg></div><div onmousedown='window.deleteBeequip()' style='position:absolute;margin-top:108px;background-color:rgb(240, 0, 0);border:2px solid black;border-radius:4px;left:105px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='20' y='16' style='color:black;font-family:cursive;font-size:17px'>Delete</text></svg></div><svg style='position:absolute;border-radius:10px;background-color:rgb(240,240,240);width:75px;height:75px;margin-top:28px'>"+c+"<div onmousedown='window.exitBeequipLooking()' style='position:absolute;background-color:rgb(240,0,0);border:2px solid black;border-radius:4px;text-align:center;font-size:19px;font-family:trebuchet ms;width:20px;height:20px;cursor:pointer;'><svg style='margin:0px;width:20px;height:20px'><path stroke='black' stroke-width='2' d='M5 4L15 16M15 4L5 16'></path></svg></div><div style='position:absolute;background-color:rgb(240,240,240);border-radius:10px;text-align:center;font-size:19px;font-family:trebuchet ms;margin-left:28px;width:172px;padding-bottom:2px;'>"+MATH.doGrammar(out.currentGear.beequips[out.beequipLookingAt].type.replaceAll('candycane','candyCane'))+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:29px;border-radius:10px;font-size:13px;padding-top:0px;font-family:trebuchet ms;width:113px;padding-left:7px;padding-top:3px;padding-bottom:3px;'>Level: "+beequips[out.currentGear.beequips[out.beequipLookingAt].type].level+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:55px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:trebuchet ms;width:113px;'>Color: "+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].color)+"</div><div style='position:fixed;background-color:rgb(240,240,240);margin-left:80px;margin-top:81px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:trebuchet ms;width:113px;'>Potential: "+out.currentGear.beequips[out.beequipLookingAt].potential+"</div><div style='postition:fixed;left:0px;top:107px;height:25px'></div><div style='background-color:rgb(240,240,240);margin-left:2px;margin-top:112px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[0]+"</div><div style='background-color:rgb(240,240,240);margin-left:42px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[1]+"</div><div style='background-color:rgb(240,240,240);margin-left:82px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[2]+"</div><div style='background-color:rgb(240,240,240);margin-left:122px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[3]+"</div><div style='background-color:rgb(240,240,240);margin-left:162px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[4]+"</div><div style='background-color:rgb(240,240,240);margin-left:0px;margin-top:5px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:12px;font-family:trebuchet ms;width:193px;'>"+_d+beequips[out.currentGear.beequips[out.beequipLookingAt].type].reqStr+stats.replaceAll('(+0)','')+(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility?'<br><p style="font-size:15px">+Ability: '+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility.split('_')[1])+'</p>':'')+"</div>"
+                out.beequipPageHTML+="<div onmousedown='window.selectBeequip()' style='position:absolute;left:5px;margin-top:108px;background-color:rgb(240, 196, 0);border:2px solid black;border-radius:4px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='45' y='16' style='color:black;font-family:Comic Sans MS,Comic Sans,Trebuchet MS,sans-serif;font-size:17px' text-anchor='middle'>Equip"+(out.currentGear.beequips[out.beequipLookingAt].bee&&out.hive[out.currentGear.beequips[out.beequipLookingAt].bee[1]][out.currentGear.beequips[out.beequipLookingAt].bee[0]].type?'ped':'')+"</text></svg></div><div onmousedown='window.deleteBeequip()' style='position:absolute;margin-top:108px;background-color:rgb(240, 0, 0);border:2px solid black;border-radius:4px;left:105px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='20' y='16' style='color:black;font-family:Comic Sans MS,Comic Sans,Trebuchet MS,sans-serif;font-size:17px'>Delete</text></svg></div><svg style='position:absolute;border-radius:10px;background-color:rgb(240,240,240);width:75px;height:75px;margin-top:28px'>"+c+"<div onmousedown='window.exitBeequipLooking()' style='position:absolute;background-color:rgb(240,0,0);border:2px solid black;border-radius:4px;text-align:center;font-size:19px;font-family:trebuchet ms;width:20px;height:20px;cursor:pointer;'><svg style='margin:0px;width:20px;height:20px'><path stroke='black' stroke-width='2' d='M5 4L15 16M15 4L5 16'></path></svg></div><div style='position:absolute;background-color:rgb(240,240,240);border-radius:10px;text-align:center;font-size:19px;font-family:trebuchet ms;margin-left:28px;width:172px;padding-bottom:2px;'>"+MATH.doGrammar(out.currentGear.beequips[out.beequipLookingAt].type.replaceAll('candycane','candyCane'))+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:29px;border-radius:10px;font-size:13px;padding-top:0px;font-family:trebuchet ms;width:113px;padding-left:7px;padding-top:3px;padding-bottom:3px;'>Level: "+beequips[out.currentGear.beequips[out.beequipLookingAt].type].level+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:55px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:trebuchet ms;width:113px;'>Color: "+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].color)+"</div><div style='position:fixed;background-color:rgb(240,240,240);margin-left:80px;margin-top:81px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:trebuchet ms;width:113px;'>Potential: "+out.currentGear.beequips[out.beequipLookingAt].potential+"</div><div style='postition:fixed;left:0px;top:107px;height:25px'></div><div style='background-color:rgb(240,240,240);margin-left:2px;margin-top:112px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[0]+"</div><div style='background-color:rgb(240,240,240);margin-left:42px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[1]+"</div><div style='background-color:rgb(240,240,240);margin-left:82px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[2]+"</div><div style='background-color:rgb(240,240,240);margin-left:122px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[3]+"</div><div style='background-color:rgb(240,240,240);margin-left:162px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[4]+"</div><div style='background-color:rgb(240,240,240);margin-left:0px;margin-top:5px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:12px;font-family:trebuchet ms;width:193px;'>"+_d+beequips[out.currentGear.beequips[out.beequipLookingAt].type].reqStr+stats.replaceAll('(+0)','')+(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility?'<br><p style="font-size:15px">+Ability: '+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility.split('_')[1])+'</p>':'')+"</div>"
             }
         }
 
@@ -25902,7 +25902,7 @@ function BeeSwarmSimulator(DATA){
                 
                 m.life-=dt
                 
-                ctx.font=m.size+'px arial'
+                ctx.font=m.size+'px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                 ctx.fillStyle=m.color+m.life+')'
                 ctx.fillRect(width-250,height-24-(i*22),244,20)
                 ctx.fillStyle='rgb(255,255,255,'+m.life+')'
@@ -26090,16 +26090,16 @@ function BeeSwarmSimulator(DATA){
                 ctx.lineWidth=1.5
                 
                 ctx.fillStyle={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255, 0, 255)',event:'rgb(100,230,0)'}[beeInfo[bee].rarity]
-                ctx.font='bold 27px arial'
+                ctx.font='bold 27px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                 ctx.fillText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
                 ctx.strokeText((player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity]),0,-120)
                 
-                ctx.font='bold 13px arial'
+                ctx.font='bold 13px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                 ctx.fillStyle='black'
                 ctx.textAlign='default'
                 ctx.fillText(player.beePopup.message,-40,-160)
                 ctx.textAlign='center'
-                ctx.font='bold 16px arial'
+                ctx.font='bold 16px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                 
                 let d=beeInfo[bee].description.split(' '),m=0,t='',c=0
                 
@@ -26122,7 +26122,7 @@ function BeeSwarmSimulator(DATA){
                 
                 ctx.fillText(t,0,c*20+60)
                 
-                ctx.font='bold 17px arial'
+                ctx.font='bold 17px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                 ctx.fillText(MATH.doGrammar(beeInfo[bee].color)+' '+MATH.doGrammar(beeInfo[bee].rarity),0,23)
                 
                 ctx.rotate(Math.cos(TIME*5)*0.1)
@@ -26642,7 +26642,7 @@ function BeeSwarmSimulator(DATA){
             
             ctx.textAlign='center'
             ctx.textBaseline='middle'
-            ctx.font='16px arial'
+            ctx.font='16px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
             let met=ctx.measureText(m)
             
             met=Math.abs(met.actualBoundingBoxLeft)+Math.abs(met.actualBoundingBoxRight)
@@ -29752,7 +29752,7 @@ function BeeSwarmSimulator(DATA){
                 if(p[2]>0){
                     
                     ctx.lineWidth=Math.min(t.scale*0.2/p[2],30)
-                    ctx.font=Math.min(t.scale/p[2],150)+'px arial'
+                    ctx.font=Math.min(t.scale/p[2],150)+'px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
                     ctx.strokeText(t.message,p[0]*half_width+half_width,height-(p[1]*half_height+half_height))
                     ctx.fillText(t.message,p[0]*half_width+half_width,height-(p[1]*half_height+half_height))
                 }

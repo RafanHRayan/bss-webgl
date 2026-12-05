@@ -1575,12 +1575,12 @@
         tex_ctx.stroke()
         tex_ctx.scale(1,0.8)
         tex_ctx.textAlign='center'
-        tex_ctx.font='25px cursive'
+        tex_ctx.font='25px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.lineWidth='6'
         tex_ctx.strokeStyle='black'
         tex_ctx.strokeText('M',4,44)
         tex_ctx.strokeStyle='white'
-        tex_ctx.font='25px cursive'
+        tex_ctx.font='25px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillStyle='white'
         tex_ctx.fillText('M',4,44)
         tex_ctx.setTransform(1,0,0,1,0,0)
@@ -2096,7 +2096,7 @@
         
         tex_ctx.fill()
         tex_ctx.stroke()
-        tex_ctx.font='29px Brush Script MT'
+        tex_ctx.font='29px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillStyle='rgb(168, 50, 201)'
         tex_ctx.fillText('R',0,17)
         tex_ctx.fillStyle='rgb(245, 202, 12)'
@@ -2143,7 +2143,7 @@
         
         tex_ctx.fill()
         tex_ctx.stroke()
-        tex_ctx.font='29px Brush Script MT'
+        tex_ctx.font='29px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillStyle='rgb(255, 255, 89)'
         tex_ctx.beginPath()
         for(let i=0,j=0;i<6.2831853;i+=6.2831853/10,j++){
@@ -2670,7 +2670,7 @@
         tex_ctx.fillRect(128*7,256+256*3.5,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 200)'
         tex_ctx.translate(128*7+128*0.5,256+128*7.5)
-        tex_ctx.font='204px arial'
+        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2678,7 +2678,7 @@
         tex_ctx.fillRect(128*0,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 0)'
         tex_ctx.translate(128*0+128*0.5,256+128*8.5)
-        tex_ctx.font='204px arial'
+        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2686,7 +2686,7 @@
         tex_ctx.fillRect(128*1,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(255, 0, 251)'
         tex_ctx.translate(128*1+128*0.5,256+128*8.5)
-        tex_ctx.font='204px arial'
+        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -2694,7 +2694,7 @@
         tex_ctx.fillRect(128*2,256+256*4,128,128)
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.translate(128*2+128*0.5,256+128*8.5)
-        tex_ctx.font='204px arial'
+        tex_ctx.font='204px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('☺',0.5,-5)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -7720,10 +7720,10 @@
         tex_ctx.fillStyle='rgb(214, 204, 165)'
         tex_ctx.fillRect(0,0,100*2.5,100*3)
         tex_ctx.fillStyle='rgb(0,0,0)'
-        tex_ctx.font='22px times new roman'
+        tex_ctx.font='22px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('TO DO beesmas',32,53)
         tex_ctx.fillText('list my chores:',56,73)
-        tex_ctx.font='19px times new roman'
+        tex_ctx.font='19px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('1. make naughty list',50,123)
         tex_ctx.fillText('2. do my launrdury',56,154)
         tex_ctx.fillText('3. bully mean kids really alot',16,187)
@@ -7733,7 +7733,7 @@
         tex_ctx.fillStyle='rgb(214, 204, 165)'
         tex_ctx.fillRect(0,0,100*2.5,100*3)
         tex_ctx.fillStyle='rgb(0,0,0)'
-        tex_ctx.font='16px times new roman'
+        tex_ctx.font='16px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         //https://stackoverflow.com/questions/2936112/text-wrap-in-a-canvas-element
         function wrapText(context, text, x, y, line_width, line_height)
     {
@@ -8622,7 +8622,7 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*2+128*0.5,128*0+128*0.5)
-        tex_ctx.font='44px arial'
+        tex_ctx.font='44px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('🌺',-33,15)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -8716,7 +8716,7 @@
         let aa=tex_ctx.textAlign
         tex_ctx.textAlign='center'
         tex_ctx.lineWidth=3
-        tex_ctx.font='95px arial'
+        tex_ctx.font='95px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.fillText('!',0,0)
         tex_ctx.strokeText('!',0,0)
         tex_ctx.textAlign=aa
@@ -8762,7 +8762,7 @@
         
         tex_ctx.translate(128*3+128*0.5,128*1+128*0.5)
         tex_ctx.fillStyle='rgb(255,255,255)'
-        tex_ctx.font='175px arial'
+        tex_ctx.font='175px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif'
         tex_ctx.textBaseline='middle'
         tex_ctx.textAlign='center'
         tex_ctx.fillText('☺',2,-5)
@@ -9007,7 +9007,7 @@
         
         tex_ctx.translate(8+128*0,128*3+9)
         tex_ctx.scale(1.75,1.75)
-        canvg(tex_ctx.canvas,"<svg><path stroke='black' stroke-width='1.5' fill='rgb(255, 210, 0)' d='M 25 51 C 20 54 40 54 40 50C 37 46 35 42 37 33C 44 34 51 27 51 20C 42 9 14 14 13 20C 13 27 19 35 25 33C 31 36 28 51 24 52'></path><path stroke='black' stroke-width='1.5' fill='rgb(0,0,0,0)' d='M 14 23C 5 18 6 36 17 31M 50 23C 60 18 55 37 46 31'></path><path stroke='rgb(255,0,0)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 15 27C 22 25 20 29 31 26'></path><path stroke='rgb(0,0,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 49 26C 49 25 42 29 32 26'></path><text x='33' y='30' fill='rgb(255,255,255)' stroke='rgb(0,255,0)' stroke-width='0.9' style='font-family:cursive;font-size:17px;'>P</text><circle cx='32' cy='36' r='13' stroke-width='7' stroke='rgb(102, 179, 242)' fill='rgb(135, 110, 0)' transform='scale(1,0.4)'></circle></svg>")
+        canvg(tex_ctx.canvas,"<svg><path stroke='black' stroke-width='1.5' fill='rgb(255, 210, 0)' d='M 25 51 C 20 54 40 54 40 50C 37 46 35 42 37 33C 44 34 51 27 51 20C 42 9 14 14 13 20C 13 27 19 35 25 33C 31 36 28 51 24 52'></path><path stroke='black' stroke-width='1.5' fill='rgb(0,0,0,0)' d='M 14 23C 5 18 6 36 17 31M 50 23C 60 18 55 37 46 31'></path><path stroke='rgb(255,0,0)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 15 27C 22 25 20 29 31 26'></path><path stroke='rgb(0,0,255)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 49 26C 49 25 42 29 32 26'></path><text x='33' y='30' fill='rgb(255,255,255)' stroke='rgb(0,255,0)' stroke-width='0.9' style='font-family:Comic Sans MS,Comic Sans,Trebuchet MS,sans-serif;font-size:17px;'>P</text><circle cx='32' cy='36' r='13' stroke-width='7' stroke='rgb(102, 179, 242)' fill='rgb(135, 110, 0)' transform='scale(1,0.4)'></circle></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*1-5,128*3)
@@ -9135,7 +9135,7 @@
             _=strokeCap(ROUND),
             text=(n,x,y)=>tex_ctx.fillText(n,x,y),
             createFont=(x)=>x,
-            textFont=(x,n,bold)=>tex_ctx.font=(bold?'bold ':'')+n+'px '+x,
+            textFont=(x,n,bold)=>tex_ctx.font=(bold?'bold ':'')+n+'px "Comic Sans MS", Comic Sans, "Trebuchet MS", sans-serif',
             line=(a,b,c,d)=>{
                 tex_ctx.beginPath()
                 tex_ctx.moveTo(a,b)
