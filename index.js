@@ -1934,7 +1934,7 @@ function BeeSwarmSimulator(DATA){
 
                 player.addMessage('🌱 You planted a '+MATH.doGrammar(type)+' Sprout! 🌱',{rare:[130,130,130],epic:[210,170,0],legendary:[0,190,220],supreme:[30,220,90],gummy:[230,70,230],moon:[140,200,230]}[type])
 
-                objects.mobs.push(new Sprout(f,type))
+                objects.mobs.push(new Sprout(f,type,[player.body.position.x,player.body.position.y,player.body.position.z]))
             }
         },
 
@@ -19262,7 +19262,7 @@ function BeeSwarmSimulator(DATA){
 
     class Sprout {
         
-        constructor(field,type){
+        constructor(field,type,soundPos){
             
             this.amount={basic:50000,rare:150000,epic:500000,legendary:1500000,supreme:3000000,gummy:750000,moon:100000,festive:5000000}[type]
 
@@ -19275,7 +19275,7 @@ function BeeSwarmSimulator(DATA){
             this.field=field
             this.pos=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,fieldInfo[this.field].y+0.5,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5,0]
 
-            playEffectSound('SproutGrow1',this.pos,'other/sprout')
+            playEffectSound('SproutGrow1',soundPos||this.pos,'other/sprout')
         }
         
         die(index){
