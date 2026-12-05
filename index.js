@@ -25686,10 +25686,11 @@ function BeeSwarmSimulator(DATA){
             out.pollen=Math.round(Math.max(out.pollen,0))
             out.capacity=Math.round(out.capacity)
             out.honey=Math.round(out.honey)
+            let shouldPlayReadyQuestDing=false
 
             for(let i in out.quests){
 
-                let quest=out.quests[i],isComplete=true
+                let quest=out.quests[i],isComplete=true,newlyCompleted=false
 
                 for(let j in quest.req){
                     if((out.stats[quest.req[j][0]]-quest.req[j][2])/quest.req[j][1]<1){
@@ -25706,6 +25707,7 @@ function BeeSwarmSimulator(DATA){
                 }else if(isComplete&&!quest.completed){
 
                     quest.completed=true
+                    newlyCompleted=true
                     playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
 
                     if(currentPage!==1)
@@ -25722,11 +25724,17 @@ function BeeSwarmSimulator(DATA){
                     let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
                     out.addMessage('Your quest is ready for '+npcName+'!')
 
+                    if(!newlyCompleted)
+                        shouldPlayReadyQuestDing=true
+
                 }else if(!isComplete){
 
                     notifiedReadyQuests.delete(quest)
                 }
             }
+
+            if(shouldPlayReadyQuestDing)
+                playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             
             let b4=pollenAmount.textContent.length
             pollenAmount2.textContent=pollenAmount.textContent=MATH.addCommas((out.pollen).toString())+'/'+MATH.addCommas(player.capacity.toString())
