@@ -26620,7 +26620,7 @@ function BeeSwarmSimulator(DATA){
                         
                         let _v=t.message.indexOf('+')+1,_vx=t.message.indexOf(' '),dat=t.message.substr(_v,_vx).replaceAll(',','')-1
                         t.message=t.message.substr(0,_v)+MATH.addCommas((dis+dat)+'')+' (from '+f+')'
-                        t.life=3
+                        t.life=5
                         
                         break
                     }
@@ -26628,12 +26628,12 @@ function BeeSwarmSimulator(DATA){
                 
                 if(!found){
                     
-                    out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:3},...out.messages]
+                    out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5},...out.messages]
                 }
                 
             } else {
                 
-                out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:color[0]===30&&color[1]===70&&color[2]===255?3:5},...out.messages]
+                out.messages=[{message:m,color:'rgb('+color[0]+','+color[1]+','+color[2]+',',size:s*16,life:5},...out.messages]
                 
             }
         }
@@ -34731,6 +34731,14 @@ function BeeSwarmSimulator(DATA){
 
     function playBackgroundMusic(onStarted){
 
+        if(backgroundMusicIsNight&&backgroundMusic.ended){
+
+            if(onStarted)
+                onStarted()
+
+            return
+        }
+
         if(player.extraInfo.audioSetting==='On'&&backgroundMusicUnlocked&&!document.hidden&&backgroundMusic.paused&&!backgroundMusicTransitionInProgress){
 
             let resumePromise=backgroundMusicContext.resume()
@@ -34840,12 +34848,12 @@ function BeeSwarmSimulator(DATA){
 
             if(!CURRENTLY_HONEY_STORM&&Math.random()<1/150000){
                 player.startHoneyStorm()
-                player.addMessage('🍯 A honeystorm has begun! 🍯')
+                player.addMessage('🍯 A random honeystorm has begun! 🍯')
             }
 
             if(isBeesmas&&!CURRENTLY_SNOW_STORM&&Math.random()<1/10000){
                 player.startSnowStorm()
-                player.addMessage('❄️ A snowstorm has begun! ❄️',[200,200,255])
+                player.addMessage('❄️ A random snowstorm has begun! ❄️',[200,200,255])
             }
         }
 

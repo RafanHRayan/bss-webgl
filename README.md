@@ -22,9 +22,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 ### General
 
-- [ ] A random snowstorm still says the player summoned it.
-  - [ ] Check for random honeystorms as well.
-- [x] Night and day transitions are synced with the music.
+- [x] A random snowstorm still says the player summoned it.
+  - [x] Check for random honeystorms as well.
+- [x] Night and day transitions are unsynced with the music.
 
 ### Audios
 
@@ -39,5 +39,6 @@ Cuz i might forget :P
     - [x] Samovar
     - [ ] Snow Machine and Candles
     - [ ] I forgot the others but need to do them too...
+- [ ] Sprout sounds!
 
 </details>
