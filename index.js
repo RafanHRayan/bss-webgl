@@ -23522,6 +23522,7 @@ function BeeSwarmSimulator(DATA){
         out.defaultStats={}
         
         out.quests=[]
+        let notifiedReadyQuests=new WeakSet()
         out.beesmasDiag=''
         
         out.addQuest=function(name,req,NPCName){
@@ -25713,6 +25714,17 @@ function BeeSwarmSimulator(DATA){
                 }else if(!isComplete){
 
                     quest.completed=false
+                }
+
+                if(isComplete&&!notifiedReadyQuests.has(quest)){
+
+                    notifiedReadyQuests.add(quest)
+                    let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
+                    out.addMessage('Your quest is ready for '+npcName+'!')
+
+                }else if(!isComplete){
+
+                    notifiedReadyQuests.delete(quest)
                 }
             }
             
