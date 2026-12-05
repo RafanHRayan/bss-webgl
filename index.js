@@ -1776,25 +1776,6 @@ function BeeSwarmSimulator(DATA){
                 player.addMessage('Activated x5 "Haste"')
             }
         },
-        scam_dispenser:{
-
-            isMachine:true,requirements:function(player){
-
-                if(items.ticket.amount<6) return "You need 6 tickets to buy a Royal Jelly!"
-
-            },minX:-29.5,maxX:-21.5,minY:0.5,maxY:3.5,minZ:7.75,maxZ:11.75,message:'Use Royal Jelly Dispenser (6 Tickets)',func:function(player){
-
-                items.royalJelly.amount++
-                items.ticket.amount-=6
-                player.addEffect('haste',false,false,undefined,10)
-                player.updateInventory()
-                player.addMessage('Congrats you got scammed! 6 tickets is a big waste')
-                player.addMessage('-6 Tickets')
-                player.addMessage('+1 Royal Jelly')
-                player.addMessage('Activated x10 "Haste"')
-            }
-        },
-
         glue_dispenser:{
 
             isMachine:true,requirements:function(player){
@@ -2150,7 +2131,7 @@ function BeeSwarmSimulator(DATA){
         //based on the part 2 2022 gift boxes but 16 becomes the missing 15, 7 is moved to the blue hq roof(cuz y r there like 3 surrounding the stump field its not that special chill), beequips are replaced with random things, tokens arent astheically ordered or placed. murder me. https://bee-swarm-simulator.fandom.com/wiki/Gift_Boxes#2022
 
         let gifts=[0,0,0,
-            {pos:[-25,2,15],rot:1,name:'Pastel',stuff:[['blueberry',10],['redExtract',1],['magicBean',1],['smoothDice',4],['snowflake',20],['blueExtract',1],['strawberry',10]]},
+            {pos:[-25.5,1.5,7.75],rot:1,name:'Pastel',stuff:[['blueberry',10],['redExtract',1],['magicBean',1],['smoothDice',4],['snowflake',20],['blueExtract',1],['strawberry',10]]},
             {pos:[48,3.175,-4],rot:-1,name:'Vibrant',stuff:[['royalJelly',5],['redExtract',3],['blueExtract',3],['sunflowerSeed',20],['gingerbreadBear',6],['microConverter',6]]},
             {pos:[-108,22,99.5],rot:1,name:'Shimmering',stuff:[['starJelly',1],['glitter',2],['snowflake',40],['oil',6]]},
             {pos:[-3,22.225,83],rot:1,name:'Lapis',stuff:[['blueExtract',5],['gumdrops',25],['whiteBalloon',2],['snowflake',50],['swirledWax',6],['blueberry',50]]},
