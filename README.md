@@ -24,7 +24,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 - [ ] A random snowstorm still says the player summoned it.
   - [ ] Check for random honeystorms as well.
-- [ ] Night and day transitions are still unsynced with the music.
+- [x] Night and day transitions are synced with the music.
 
 ### Audios
 

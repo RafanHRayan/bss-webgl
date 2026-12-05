@@ -26091,46 +26091,50 @@ function BeeSwarmSimulator(DATA){
                 if(out.isNight<0.9){
 
                     out.nightTrackDurationReady=false
-                    setBackgroundMusicNight(false,function(){
+                    out.targetLight=1
+                    out.sunSwitchTimer=5*60
+                    out.computeMapDetails()
+                    UPDATE_MAP_MESH()
+                    window.setTimeout(function(){
 
-                        out.targetLight=1
-                        out.sunSwitchTimer=5*60
-                        out.computeMapDetails()
-                        UPDATE_MAP_MESH()
-                    })
+                        setBackgroundMusicNight(false)
+                    },BACKGROUND_MUSIC_START_DELAY*1000)
                     
                 } else {
                     
                     out.nightTransitionPending=true
-                    setBackgroundMusicNight(true,function(){
+                    out.targetLight=NIGHT_DARKNESS
+                    window.setTimeout(function(){
 
-                        out.nightTransitionPending=false
-                        out.targetLight=NIGHT_DARKNESS
-                        out.sunSwitchTimer=nightTrackDuration||0
-                        out.nightTrackDurationReady=nightTrackDuration>0
+                        setBackgroundMusicNight(true,function(){
 
-                        objects.mobs.push(new FireflyPatch())
+                            out.nightTransitionPending=false
+                            out.sunSwitchTimer=nightTrackDuration||0
+                            out.nightTrackDurationReady=nightTrackDuration>0
 
-                        let vicAm=0
+                            objects.mobs.push(new FireflyPatch())
 
-                        for(let i in objects.mobs){
+                            let vicAm=0
 
-                            if(objects.mobs[i] instanceof RogueViciousBee){
+                            for(let i in objects.mobs){
 
-                                vicAm++
+                                if(objects.mobs[i] instanceof RogueViciousBee){
+
+                                    vicAm++
+                                }
                             }
-                        }
 
-                        if(vicAm<3){
+                            if(vicAm<3){
 
-                            let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
+                                let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
 
-                            objects.mobs.push(new RogueViciousBee(f,MATH.random(...({Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[f.substring(0,2)]))|0))
-                        }
+                                objects.mobs.push(new RogueViciousBee(f,MATH.random(...({Cl:[1,4],Sp:[2,5],Ca:[4,8],Ro:[5,8],Mo:[6,9],Pe:[9,12]}[f.substring(0,2)]))|0))
+                            }
 
-                        out.computeMapDetails()
-                        UPDATE_MAP_MESH()
-                    })
+                            out.computeMapDetails()
+                            UPDATE_MAP_MESH()
+                        })
+                    },BACKGROUND_MUSIC_START_DELAY*1000)
                 }
             }
             
@@ -34542,6 +34546,7 @@ function BeeSwarmSimulator(DATA){
     const daytimeMusicSource='audio/music/'+(isBeesmas?'Drone':'Wax')+'.ogg'
     const BACKGROUND_MUSIC_FADE_DURATION=3
     const BACKGROUND_MUSIC_TRANSITION_DELAY=3
+    const BACKGROUND_MUSIC_START_DELAY=3
     let backgroundMusicIsNight=false
     let roboChallengeMusicActive=false
     let antChallengeMusicActive=false
