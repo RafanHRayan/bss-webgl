@@ -25710,19 +25710,24 @@ function BeeSwarmSimulator(DATA){
                     newlyCompleted=true
                     playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
 
-                    if(currentPage!==1)
-                        questCompletionBadge.style.display='inline'
-
                 }else if(!isComplete){
 
                     quest.completed=false
                 }
+
+                let questNPC=NPCs[quest.NPC]
+
+                if(questNPC)
+                    questNPC['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isComplete
 
                 if(isComplete&&!notifiedReadyQuests.has(quest)){
 
                     notifiedReadyQuests.add(quest)
                     let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
                     out.addMessage('Your quest is ready for '+npcName+'!')
+
+                    if(currentPage!==1)
+                        questCompletionBadge.style.display='inline'
 
                     if(!newlyCompleted)
                         shouldPlayReadyQuestDing=true
