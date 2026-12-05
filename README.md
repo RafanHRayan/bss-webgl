@@ -22,15 +22,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 ### General
 
-- [x] Add a roadmap to the readme.
-- [x] New favicon for the site.
-- [x] Improve item dragging from the inventory menu and hotbar slots.
-- [x] Prevent hotbar keys and other keybinds from triggering when typing in a text field.
-- [x] Make collectable tokens thicker.
-- [x] Audio setting that toggles between "Off", "SFX Only", and "On".
-    - [x] It should save with the save file like all the other settings.
-    - [x] It shouldn’t break old save codes, but transition to them instead.
-- [x] Fix audio being too loud when they play at same time.
 - [x] Fix Honey Wreath tokens spawning around the player and not in a set place.
 - [x] Sprinkler water effect from a filled circle to an outlined circle for less clutter.
 - [x] Change mob tokens.
@@ -48,7 +39,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 Cuz i might forget :P
 
-- [x] Ant and Robo Challenge music.
 - [ ] All the beesmas stuff.
     - [ ] Honey Wreath
     - [ ] Gingerbread House
