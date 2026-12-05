@@ -630,6 +630,7 @@ function BeeSwarmSimulator(DATA){
     let settingsButton=document.getElementById('settingsButton')
     let pages=document.getElementsByClassName('uiPage')
     let currentPage=null
+    let questNotifications=new Set()
     let hotbarSlots=document.getElementsByClassName('hotbarSlot')
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
     let roboQuestMenu=document.getElementById('roboQuestMenu')
@@ -826,6 +827,7 @@ function BeeSwarmSimulator(DATA){
         
         if(currentPage!==1){
             
+            questNotifications.clear()
             questCompletionBadge.style.display='none'
 
             if(currentPage!==null)
@@ -23535,18 +23537,14 @@ function BeeSwarmSimulator(DATA){
                 req[i].push(req[i][0]==='beeTypes'||req[i][0].indexOf('beesToLevel')>-1?0:out.stats[req[i][0]])
             }
             
-            out.quests=[{name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest,completed:false,completionStateInitialized:true},...out.quests]
+            let quest={name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest,completed:false,completionStateInitialized:true}
+            out.quests=[quest,...out.quests]
+            questNotifications.add(quest)
+            if(currentPage!==1)
+                questCompletionBadge.style.display='inline'
             playEffectSound('QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
-            
-            if(currentPage||currentPage===0)
-                pages[currentPage].style.display='none'
-            
-            currentPage=1
-            pages[currentPage].style.display='block'
-            out.itemDragging=false
-            out.beequipDragging=false
         }
         
         dialogueBox.onclick=function(){
@@ -25723,11 +25721,9 @@ function BeeSwarmSimulator(DATA){
                 if(isComplete&&!notifiedReadyQuests.has(quest)){
 
                     notifiedReadyQuests.add(quest)
+                    questNotifications.add(quest)
                     let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
                     out.addMessage('Your quest is ready for '+npcName+'!')
-
-                    if(currentPage!==1)
-                        questCompletionBadge.style.display='inline'
 
                     if(!newlyCompleted)
                         shouldPlayReadyQuestDing=true
@@ -25737,6 +25733,13 @@ function BeeSwarmSimulator(DATA){
                     notifiedReadyQuests.delete(quest)
                 }
             }
+
+            for(let quest of questNotifications){
+                if(!out.quests.includes(quest))
+                    questNotifications.delete(quest)
+            }
+
+            questCompletionBadge.style.display=questNotifications.size&&currentPage!==1?'inline':'none'
 
             if(shouldPlayReadyQuestDing)
                 playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
