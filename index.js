@@ -30771,14 +30771,14 @@ function BeeSwarmSimulator(DATA){
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
 
             let iconMarkup=beequips[beequipType].svgCode
-                .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">')
+                .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="10 10 60 60">')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]200['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]70['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
             let iconImage=new Image(),iconURL=URL.createObjectURL(new Blob([iconMarkup],{type:'image/svg+xml'}))
 
             iconImage.onload=()=>{
 
-                canvasContext.drawImage(iconImage,29,29,70,70)
+                canvasContext.drawImage(iconImage,16,16,96,96)
                 gl.bindTexture(gl.TEXTURE_2D,this.texture)
                 gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
                 URL.revokeObjectURL(iconURL)
@@ -30929,7 +30929,7 @@ function BeeSwarmSimulator(DATA){
     let beequipTokenVerts=Float32Array.from(verts)
     for(let i=3;i<beequipTokenVerts.length;i+=5){
 
-        beequipTokenVerts[i]*=16
+        beequipTokenVerts[i]*=8
         beequipTokenVerts[i+1]*=16
     }
     meshes.beequipTokenVertBuffer=gl.createBuffer()
