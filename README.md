@@ -22,18 +22,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 ### General
 
-- [x] Fix Honey Wreath tokens spawning around the player and not in a set place.
-- [x] Sprinkler water effect from a filled circle to an outlined circle for less clutter.
-- [x] Change mob tokens.
-    - [x] Alter percentages if that's how it's even done.
-    - [x] Make snowflakes possible to drop during beesmas.
-- [x] Honey and Pollen meter text is slightly misaligned.
-- [x] Tweak random events
-  - [x] Make it possible for honeystorms to happen randomly.
-  - [x] Make it possible for snowstorms to happen randomly.
-- [x] Planters
-  - [x] Make the interact message also say how much is complete.
-- [x] Make effects be ordered by the recency and not by as set order.
+- [ ] A random snowstorm still says the player summoned it.
+  - [ ] Check for random honeystorms as well.
+- [ ] Night and day transitions are still unsynced with the music.
 
 ### Audios
 
