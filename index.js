@@ -1932,7 +1932,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(Math.random()<0.6&&player.isNight<0.9) type='moon'
 
-                player.addMessage('You planted a '+MATH.doGrammar(type)+' Sprout!',{rare:[130,130,130],epic:[210,170,0],legendary:[0,190,220],supreme:[30,220,90],gummy:[230,70,230],moon:[140,200,230]}[type])
+                player.addMessage('🌱 You planted a '+MATH.doGrammar(type)+' Sprout! 🌱',{rare:[130,130,130],epic:[210,170,0],legendary:[0,190,220],supreme:[30,220,90],gummy:[230,70,230],moon:[140,200,230]}[type])
 
                 objects.mobs.push(new Sprout(f,type))
             }
@@ -7919,7 +7919,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(Math.random()<0.65&&player.isNight<0.9) type='moon'
 
-                player.addMessage('You planted a '+MATH.doGrammar(type)+' Sprout!',{rare:[130,130,130],epic:[210,170,0],legendary:[0,190,220],supreme:[30,220,90],gummy:[230,70,230],moon:[140,200,230]}[type])
+                player.addMessage('🌱 You planted a '+MATH.doGrammar(type)+' Sprout! 🌱',{rare:[130,130,130],epic:[210,170,0],legendary:[0,190,220],supreme:[30,220,90],gummy:[230,70,230],moon:[140,200,230]}[type])
 
                 objects.mobs.push(new Sprout(player.fieldIn,type))
             }
@@ -7952,7 +7952,7 @@ function BeeSwarmSimulator(DATA){
                 }
 
                 items.festiveBean.amount--
-                player.addMessage('You planted a Festive Sprout!',[255,0,0])
+                player.addMessage('🌱 You planted a Festive Sprout! 🌱',[255,0,0])
                 objects.mobs.push(new Sprout(player.fieldIn,'festive'))
             }
         },
@@ -34674,6 +34674,64 @@ function BeeSwarmSimulator(DATA){
         },((60*20)-((Date.now()*0.001)%(60*20)))*1000)
 
     }setGlobalPuffshroomSpawn()
+
+    function chooseSproutType(weights){
+
+        let roll=Math.random()*100
+
+        for(let i=0;i<weights.length;i++){
+
+            roll-=weights[i][1]
+
+            if(roll<0)
+                return weights[i][0]
+        }
+
+        return weights[weights.length-1][0]
+    }
+
+    function setGlobalSproutSpawn(){
+
+        window.setTimeout(()=>{
+
+            if(Math.random()<1/900){
+
+                let availableFields=[]
+
+                for(let field in fieldInfo){
+
+                    if(field==='AntField'||objects.mobs.some(mob=>mob instanceof Sprout&&mob.field===field))
+                        continue
+
+                    availableFields.push(field)
+                }
+
+                if(availableFields.length){
+
+                    let field=availableFields[(Math.random()*availableFields.length)|0]
+                    let isNight=player.isNight>=0.9
+                    let type
+
+                    if(isNight){
+
+                        type=isBeesmas?chooseSproutType([['moon',95],['festive',5]]):'moon'
+                    } else if(isBeesmas){
+
+                        type=chooseSproutType([['basic',60],['rare',24],['epic',9],['legendary',3.5],['supreme',0.5],['gummy',2],['festive',1]])
+                    } else {
+
+                        type=chooseSproutType([['basic',60],['rare',24],['epic',10],['legendary',4.5],['supreme',0.5],['gummy',1]])
+                    }
+
+                    objects.mobs.push(new Sprout(field,type))
+                    player.addMessage('🌱 '+MATH.doGrammar(type)+' Sprout has spawned! 🌱')
+                }
+            }
+
+            setGlobalSproutSpawn()
+
+        },1000)
+    }setGlobalSproutSpawn()
 
     let lastMondoChickSpawnHour=-1
     function setGlobalMondoChickSpawn(){
