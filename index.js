@@ -2254,9 +2254,38 @@ function BeeSwarmSimulator(DATA){
                             
                     window.setTimeout(function(){
 
-                        let it=(Math.random()*loots.length)|0,p=[pp[0]+i*2.5,pp[1],pp[2]+2.5]
+                        let p=[pp[0]+i*2.5,pp[1],pp[2]+2.5]
 
-                        objects.tokens.push(new LootToken(30,p,loots[it],1,false,'Stockings'))
+                        if(i===0){
+
+                            let beequipDrops=[
+                                ['pencil',32],
+                                ['bobertPlushie',25],
+                                ['boombox',18],
+                                ['candycane',12],
+                                ['books',8],
+                                ['coffeeMug',5]
+                            ],beequipRoll=Math.random()*100,beequipType
+
+                            for(let drop of beequipDrops){
+
+                                beequipRoll-=drop[1]
+
+                                if(beequipRoll<0){
+
+                                    beequipType=drop[0]
+                                    break
+                                }
+                            }
+
+                            player.generateBeequip(beequipType)
+                            player.addMessage('Received '+MATH.doGrammar(beequipType)+' Beequip (from Stockings)')
+
+                        }else{
+
+                            let it=(Math.random()*loots.length)|0
+                            objects.tokens.push(new LootToken(30,p,loots[it],1,false,'Stockings'))
+                        }
 
                         objects.explosions.push(new Explosion({col:[1,1,0],pos:p,life:0.3,size:4,speed:0.35,aftershock:0.05}))
                     },(i+1)*200)
