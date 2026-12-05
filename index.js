@@ -626,6 +626,7 @@ function BeeSwarmSimulator(DATA){
     let questCompletionBadge=document.getElementById('questCompletionBadge')
     let beesButton=document.getElementById('beesButton')
     let beequipButton=document.getElementById('beequipButton')
+    let beequipNotificationBadge=document.getElementById('beequipNotificationBadge')
     let catalogButton=document.getElementById('catalogButton')
     let settingsButton=document.getElementById('settingsButton')
     let pages=document.getElementsByClassName('uiPage')
@@ -961,6 +962,7 @@ function BeeSwarmSimulator(DATA){
             if(currentPage!==null)
             pages[currentPage].style.display='none'
             currentPage=4
+            beequipNotificationBadge.style.display='none'
             pages[currentPage].style.display='block'
             player.itemDragging=false
             player.beequipDragging=false
@@ -2278,8 +2280,7 @@ function BeeSwarmSimulator(DATA){
                                 }
                             }
 
-                            player.generateBeequip(beequipType)
-                            player.addMessage('Received '+MATH.doGrammar(beequipType)+' Beequip (from Stockings)')
+                            objects.tokens.push(new BeequipLootToken(30,p,beequipType))
 
                         }else{
 
@@ -24625,6 +24626,9 @@ function BeeSwarmSimulator(DATA){
 
             out.currentGear.beequips.push({type:type,bee:null,stats:st,id:out.extraInfo.beequipIds++,potential:p,waxes:[]})
             
+            if(currentPage!==4)
+                beequipNotificationBadge.style.display='inline'
+
             out.updateBeequipPage()
         }
         
@@ -30675,6 +30679,13 @@ function BeeSwarmSimulator(DATA){
                 this.collected=true
                 this.life=0.75
                 playEffectSound(this.type==='snowflake'?'Snowflake':this.type==='honey'?'Honey':'Collect',this.pos)
+
+                if(this.isBeequipToken){
+
+                    player.generateBeequip(this.beequipType)
+                    player.addMessage('Received '+MATH.doGrammar(this.beequipType)+' Beequip (from '+this.from+')')
+                    return
+                }
                 
                 player.stats[this.type+'Tokens']++
 
@@ -30701,19 +30712,20 @@ function BeeSwarmSimulator(DATA){
         update(){
             
             this.life-=dt
+            let instanceData=this.isBeequipToken?(this.instanceData=[]):meshes.tokens.instanceData
             
             if(this.collected){
                 
                 this.pos[1]+=(this.pos[1]+5-this.pos[1])*dt
                 this.rotation+=dt*20
                 
-                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*5,1)
+                instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*5,1)
                 
             } else {
                 
                 this.rotation+=dt*2.6
                 
-                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*0.3,1)
+                instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*0.3,1)
                 
                 if(Math.abs(this.pos[0]-player.body.position.x)+Math.abs(this.pos[1]-player.body.position.y)+Math.abs(this.pos[2]-player.body.position.z)<1.75){
                     
@@ -30722,6 +30734,67 @@ function BeeSwarmSimulator(DATA){
             }
             
             return this.life<=0
+        }
+    }
+
+    class BeequipLootToken extends LootToken {
+
+        constructor(life,pos,beequipType){
+
+            super(life,pos,'starTreat',1,false,'Stockings')
+            this.isBeequipToken=true
+            this.beequipType=beequipType
+            this.u=0
+            this.v=0
+            this.instanceData=[]
+
+            let canvas=document.createElement('canvas')
+            canvas.width=128
+            canvas.height=128
+            let canvasContext=canvas.getContext('2d')
+            canvasContext.fillStyle='rgb(245,145,60)'
+            canvasContext.fillRect(0,0,128,128)
+            canvasContext.fillStyle='rgb(255,175,95)'
+            canvasContext.beginPath()
+            canvasContext.arc(64,64,58,0,MATH.TWO_PI)
+            canvasContext.fill()
+            canvasContext.strokeStyle='rgb(190,95,35)'
+            canvasContext.lineWidth=5
+            canvasContext.stroke()
+
+            this.texture=gl.createTexture()
+            gl.bindTexture(gl.TEXTURE_2D,this.texture)
+            gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+            gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+            gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+            gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
+
+            let iconMarkup=beequips[beequipType].svgCode
+                .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">')
+                .replace(/<rect\b(?=[^>]*\bwidth=['"]200['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
+                .replace(/<rect\b(?=[^>]*\bwidth=['"]70['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
+            let iconImage=new Image(),iconURL=URL.createObjectURL(new Blob([iconMarkup],{type:'image/svg+xml'}))
+
+            iconImage.onload=()=>{
+
+                canvasContext.drawImage(iconImage,29,29,70,70)
+                gl.bindTexture(gl.TEXTURE_2D,this.texture)
+                gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
+                URL.revokeObjectURL(iconURL)
+            }
+            iconImage.onerror=()=>{
+
+                console.error('Failed to load beequip token icon:',beequipType)
+                URL.revokeObjectURL(iconURL)
+            }
+            iconImage.src=iconURL
+        }
+
+        die(index){
+
+            super.die(index)
+            gl.deleteTexture(this.texture)
         }
     }
 
@@ -35467,6 +35540,16 @@ function BeeSwarmSimulator(DATA){
         gl.vertexAttribDivisor(glCache.token_instanceUV,1)
         
         gl.drawElementsInstanced(gl.TRIANGLES,meshes.token.indexAmount,gl.UNSIGNED_SHORT,0,meshes.tokens.instanceData.length*0.125)
+
+        for(let token of objects.tokens){
+
+            if(!token.isBeequipToken||!token.instanceData.length)
+                continue
+
+            gl.bindTexture(gl.TEXTURE_2D,token.texture)
+            gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(token.instanceData),gl.DYNAMIC_DRAW)
+            gl.drawElementsInstanced(gl.TRIANGLES,meshes.token.indexAmount,gl.UNSIGNED_SHORT,0,1)
+        }
         
         gl.vertexAttribDivisor(glCache.token_instancePos,0)
         gl.vertexAttribDivisor(glCache.token_instanceUV,0)
