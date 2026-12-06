@@ -19270,7 +19270,8 @@ function BeeSwarmSimulator(DATA){
             this.growth=1
 
             this.pollenBefore=player.stats['pollenFrom'+field]+this.amount
-            this.nextGrowthSpurt=2
+            this.nextGrowthSpurt=0
+            this.hasPopped=false
             this.type=type
             this.field=field
             this.pos=[fieldInfo[this.field].x+fieldInfo[this.field].width*0.5,fieldInfo[this.field].y+0.5,fieldInfo[this.field].z+fieldInfo[this.field].length*0.5,0]
@@ -19530,15 +19531,19 @@ function BeeSwarmSimulator(DATA){
 
             let pollen=Math.max(this.pollenBefore-player.stats['pollenFrom'+this.field],0)
             let growthProgress=1-pollen*this.invAmount
+            let growthSpurts=[0.2,0.5,0.8]
 
-            if(this.nextGrowthSpurt<=4&&growthProgress>=this.nextGrowthSpurt*0.2){
+            while(this.nextGrowthSpurt<growthSpurts.length&&growthProgress>=growthSpurts[this.nextGrowthSpurt]){
 
-                playEffectSound('SproutGrow'+this.nextGrowthSpurt,this.pos,'other/sprout')
+                playEffectSound('SproutGrow'+(this.nextGrowthSpurt+2),this.pos,'other/sprout')
                 this.nextGrowthSpurt++
             }
 
-            if(pollen<=0)
+            if(pollen<=0&&!this.hasPopped){
+
                 playEffectSound('SproutPop',this.pos,'other/sprout')
+                this.hasPopped=true
+            }
 
             this.growth+=((pollen*this.invAmount)-this.growth)*dt*15
 
