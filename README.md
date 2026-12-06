@@ -47,6 +47,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
   - [ ] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
     - [ ] Check if they can spawn from fireflies.
+- [x] Improve mob AI.
 
 ### Audios
 

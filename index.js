@@ -13336,25 +13336,33 @@ function BeeSwarmSimulator(DATA){
                                 this.aimPos=[player.body.position.x,player.body.position.y,player.body.position.z]
                                 this.landPos=this.pos.slice()
                                 this.lungeState=0
-                                this.aimTimer=this.type==='tunnelBear'?0:1.5
+                                this.aimTimer=this.type==='tunnelBear'?0:1.25
                             }
                             
                         } else {
                             
                             this.aimTimer-=dt
+                            if(this.aimTimer>0){
+                                this.aimPos=[player.body.position.x,player.body.position.y,player.body.position.z]
+                            }
                             
                             if(this.aimTimer<=0){
                                 
                                 if(!this.lungeState){
                                     
                                     d=[this.aimPos[0]-this.pos[0],this.aimPos[2]-this.pos[2]]
-                            
-                                    vec2.normalize(d,d)
+                                    let distance=Math.hypot(d[0],d[1]),step=dt*15
+                                    if(distance<=step){
+                                        this.pos[0]=this.aimPos[0]
+                                        this.pos[2]=this.aimPos[2]
+                                    } else {
+                                        d[0]/=distance
+                                        d[1]/=distance
+                                        this.pos[0]+=d[0]*step
+                                        this.pos[2]+=d[1]*step
+                                    }
                                     
-                                    this.pos[0]+=d[0]*dt*15
-                                    this.pos[2]+=d[1]*dt*15
-                                    
-                                    if(Math.abs(this.aimPos[0]-this.pos[0])+Math.abs(this.aimPos[2]-this.pos[2])<1){
+                                    if(distance<=step){
                                         
                                         this.lungeState=1
                                         
@@ -13367,13 +13375,18 @@ function BeeSwarmSimulator(DATA){
                                 } else {
                                     
                                     d=[this.landPos[0]-this.pos[0],this.landPos[2]-this.pos[2]]
-                            
-                                    vec2.normalize(d,d)
+                                    let distance=Math.hypot(d[0],d[1]),step=dt*15
+                                    if(distance<=step){
+                                        this.pos[0]=this.landPos[0]
+                                        this.pos[2]=this.landPos[2]
+                                    } else {
+                                        d[0]/=distance
+                                        d[1]/=distance
+                                        this.pos[0]+=d[0]*step
+                                        this.pos[2]+=d[1]*step
+                                    }
                                     
-                                    this.pos[0]+=d[0]*dt*15
-                                    this.pos[2]+=d[1]*dt*15
-                                    
-                                    if(Math.abs(this.landPos[0]-this.pos[0])+Math.abs(this.landPos[2]-this.pos[2])<0.75){
+                                    if(distance<=step){
                                         
                                         this.aimPos=undefined
                                         this.aimTimer=1.5
