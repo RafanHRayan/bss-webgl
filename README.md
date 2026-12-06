@@ -49,6 +49,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
     - [x] Check if they can spawn from fireflies.
 - [x] Improve mob AI.
+- [ ] Make the blue walls not turn black at night.
 
 ### Audios
 
