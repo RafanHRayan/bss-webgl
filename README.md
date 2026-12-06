@@ -31,25 +31,20 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ### General
 
-- [x] Bee conversion lines.
-  - [x] Diamond bee line is blue.
 - [x] Conform the Nectar Condenser UI and align it properly.
-- [x] Create documentation for the game.
+- [x] Create a wiki for the game.
   - [x] Replace the "Instructions" button.
-- [x] Overhaul beequips.
-  - [x] Make beequip title and descriptions match that of inventory.
-  - [x] Make Stockings have a chance to give a beequip (max of one).
-- [ ] Overhaul dialogue.
-  - [ ] Go through literally every dialogue in the game.
-  - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
-    - [ ] Abbreviate his name with "B.B.M." instead too.
-- [x] Glowing tokens?
+- [x] Glowing tokens
   - [x] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
   - [x] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
   - [x] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
     - [x] Check if they can spawn from fireflies.
 - [x] Improve mob AI.
 - [x] Make the blue walls not turn black at night.
+- [ ] Overhaul dialogue.
+  - [ ] Go through literally every dialogue in the game.
+  - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
+    - [ ] Abbreviate his name with "B.B.M." instead too.
 
 ### Audios
 
@@ -64,6 +59,7 @@ Cuz i might forget :P
     - [ ] Does Snow Bear have sounds?
     - [x] Samovar
     - [ ] Snow Machine and Candles
+    - [ ] B.B.M.'s Naughty List
     - [ ] I forgot the others but need to do them too...
 - [x] Sprout sounds.
 - [x] Bubble pop sound.
