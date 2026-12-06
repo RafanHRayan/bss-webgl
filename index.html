@@ -48,6 +48,48 @@
         background-color:rgb(150,255,205);
         filter: brightness(85%);
     }
+
+    .saveActionButton {
+        width:52px;
+        height:27px;
+        box-sizing:border-box;
+        transform:translate(-50%,-50%);
+        border:2px solid black;
+        border-radius:5px;
+        text-align:center;
+        font-size:16px;
+        line-height:23px;
+        cursor:pointer;
+        transition:filter 0.2s ease;
+    }
+
+    .saveActionButton:hover {
+        filter:brightness(80%);
+    }
+
+    .saveDeleteButton,#nectarCondenserX {
+        background-color:rgb(255,0,0);
+    }
+
+    .saveExportButton {
+        background-color:rgb(195,100,255);
+    }
+
+    .savePlayButton,#nectarCondenserYes {
+        background-color:rgb(50,210,50);
+    }
+
+    #nectarCondenserX {
+        transition-duration:0s;
+    }
+
+    #nectarCondenserX:hover {
+        background-color:rgb(200,0,0);
+    }
+
+    #nectarCondenserYes:hover,#nectarCondenserNo:hover {
+        filter:brightness(85%);
+    }
     
     #purchaseButton {
         
@@ -4717,9 +4759,9 @@
     
 </div>
 
-<div id='nectarCondenserMenu' style='position:fixed;width:400px;max-width:calc(100vw - 20px);height:350px;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
+<div id='nectarCondenserMenu' style='position:fixed;width:400px;max-width:calc(100vw - 20px);height:300px;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
 
-    <button id='nectarCondenserX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:comic sans ms;padding-bottom:5px;background-color:rgb(30,70,255)'>X</button>
+    <button id='nectarCondenserX' style='border-radius:3px;margin-left:-365px;margin-top:3px;width:30px;height:30px;font-family:comic sans ms;padding-bottom:5px'>X</button>
 
     <p style='margin: -27px 0 8px 15px;font-size:22px'>Nectar Condenser</p>
     <p style='font-size:15px;margin:12px 16px'>Convert every 2 hours of Nectar into one Nectar Vial. Unconverted Nectar remains active.</p>
@@ -4742,11 +4784,13 @@
         </div>
     </div>
 
-    <div id='nectarCondenserConfirm' style='position:absolute;inset:0;background-color:rgb(0,30,205);border-radius:4px;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;box-sizing:border-box'>
-        <div id='nectarCondenserConfirmText' style='font-size:19px;line-height:1.4;margin-bottom:24px'></div>
-        <div style='display:flex;gap:18px'>
-            <button id='nectarCondenserYes' style='width:90px;height:42px;border-radius:8px;background-color:rgb(70,210,90);font-size:18px;cursor:pointer'>Yes</button>
-            <button id='nectarCondenserNo' style='width:90px;height:42px;border-radius:8px;background-color:rgb(230,70,70);font-size:18px;cursor:pointer'>No</button>
+    <div id='nectarCondenserConfirm' style='position:absolute;inset:0;background-color:rgb(0,0,0,0.6);border-radius:4px;display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box'>
+        <div style='width:100%;max-width:320px;min-height:145px;background-color:rgb(0,30,205);border:3px solid rgb(100,100,100);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:22px;box-sizing:border-box'>
+            <div id='nectarCondenserConfirmText' style='font-size:19px;line-height:1.4;margin-bottom:20px'></div>
+            <div style='display:flex;gap:18px'>
+                <button id='nectarCondenserYes' style='width:90px;height:42px;border-radius:8px;border:3px solid rgb(130,130,130);font-size:18px;cursor:pointer'>Yes</button>
+                <button id='nectarCondenserNo' style='width:90px;height:42px;border-radius:8px;border:3px solid rgb(130,130,130);background-color:rgb(230,70,70);font-size:18px;cursor:pointer'>No</button>
+            </div>
         </div>
     </div>
 

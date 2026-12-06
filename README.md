@@ -31,7 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 - [x] Bee conversion lines.
   - [x] Diamond bee line is blue.
-- [ ] Conform the Nectar Condenser UI and align it properly.
+- [x] Conform the Nectar Condenser UI and align it properly.
 - [ ] Create documentation for the game?
   - [ ] Replace the "Instructions" button?
 - [ ] Overhaul beequips.

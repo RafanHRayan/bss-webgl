@@ -274,7 +274,7 @@ function main(){
     
                 let lastSavedDate=`${(date.getMonth()+1).toString().padStart(2,'0')}/${date.getDate().toString().padStart(2,'0')}/${date.getFullYear()}&nbsp;&nbsp;${(dgh>=12?dgh-12:dgh).toString().padStart(2,'0').replace('00','12')}:${date.getMinutes().toString().padStart(2,'0')}:${date.getSeconds().toString().padStart(2,'0')} ${dgh>=12?'PM':'AM'}`
     
-                div.innerHTML="<input id='saveName"+i+"' style='margin-top:3px;margin-left:3px;font-size:22px;background-color:rgb(0,0,0,0);border:none;font-family:comic sans ms;padding-left:4px;padding-bottom:5px;background-color:rgb(0,0,0,0.1)' spellcheck='false' size='17' value='"+res[i].data.name+"' onchange='window.renameSave("+i+")'><div style='margin-top:7px;margin-left:5px;font-size:14px;color:rgb(60,60,60)'>Last Saved: "+lastSavedDate+"</div><div style='margin-left:460px;margin-top:-25px;width:52px;height:27px;transform:translate(-50%,-50%);background-color:rgb(210,50,50);border-radius:4px;border:2px solid black;text-align:center;font-size:16px;cursor:pointer' onclick='window.deleteSave("+i+")'>Delete</div><div style='margin-left:395px;margin-top:-31px;width:52px;height:27px;transform:translate(-50%,-50%);background-color:rgb(195,100,255);border-radius:4px;border:2px solid black;text-align:center;font-size:16px;cursor:pointer' onclick='window.getSave("+i+")'>Export</div><div style='margin-left:330px;margin-top:-31px;width:52px;height:27px;transform:translate(-50%,-50%);background-color:rgb(50,210,50);border-radius:4px;border:2px solid black;text-align:center;font-size:16px;cursor:pointer' onclick='window.initSave("+i+")'>Play</div>"
+                div.innerHTML="<input id='saveName"+i+"' style='margin-top:3px;margin-left:3px;font-size:22px;background-color:rgb(0,0,0,0);border:none;font-family:comic sans ms;padding-left:4px;padding-bottom:5px;background-color:rgb(0,0,0,0.1)' spellcheck='false' size='17' value='"+res[i].data.name+"' onchange='window.renameSave("+i+")'><div style='margin-top:7px;margin-left:5px;font-size:14px;color:rgb(60,60,60)'>Last Saved: "+lastSavedDate+"</div><div class='saveActionButton saveDeleteButton' style='margin-left:460px;margin-top:-25px' onclick='window.deleteSave("+i+")'>Delete</div><div class='saveActionButton saveExportButton' style='margin-left:395px;margin-top:-31px' onclick='window.getSave("+i+")'>Export</div><div class='saveActionButton savePlayButton' style='margin-left:330px;margin-top:-31px' onclick='window.initSave("+i+")'>Play</div>"
     
                 document.getElementById('savedGames').appendChild(div)
             }
@@ -1052,7 +1052,7 @@ function BeeSwarmSimulator(DATA){
 
         nectarCondenser:{
 
-            minX:73,maxX:78,minY:19,maxY:26,minZ:-14,maxZ:-7,isMachine:true,message:'Inspect the Nectar Condenser',
+            minX:73,maxX:78,minY:19,maxY:26,minZ:-15,maxZ:-8,isMachine:true,message:'Inspect the Nectar Condenser',
             requirements:function(){
 
                 if(document.getElementById('nectarCondenserMenu').style.display==='block')
