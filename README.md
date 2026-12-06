@@ -34,9 +34,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Conform the Nectar Condenser UI and align it properly.
 - [ ] Create documentation for the game?
   - [ ] Replace the "Instructions" button?
-- [ ] Overhaul beequips.
+- [x] Overhaul beequips.
   - [x] Make beequip title and descriptions match that of inventory.
-  - [ ] Make Stockings have a chance to give a beequip (max of one).
+  - [x] Make Stockings have a chance to give a beequip (max of one).
 - [ ] Overhaul dialogue.
   - [ ] Go through literally every dialogue in the game.
   - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
