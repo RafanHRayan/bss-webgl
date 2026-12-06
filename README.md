@@ -43,6 +43,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
   - [ ] Abbreviate his name with "B.B.M." instead too.
 - [ ] Glowing tokens?
   - [ ] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
+    - [ ] Blue on normal drops, light blue on glow.
   - [ ] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
   - [ ] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
     - [ ] Check if they can spawn from fireflies.
