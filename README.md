@@ -2,11 +2,7 @@
 
 # Bee Swarm Simulator WebGL Edition
 
-[Original Webpage](https://dddatt.github.io/bss)
-
-[This Version's Webpage](https://rafanhrayan.github.io/bss-webgl/)
-
-[Game Wiki](https://github.com/RafanHRayan/bss-webgl/wiki)
+[Original Webpage](https://dddatt.github.io/bss)<br>[This Version's Webpage](https://rafanhrayan.github.io/bss-webgl/)<br>[Game Wiki](https://github.com/RafanHRayan/bss-webgl/wiki)
 
 An HTML remake of Bee Swarm Simulator, made with WebGL2 and JS.
 
