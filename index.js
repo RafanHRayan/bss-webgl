@@ -100,20 +100,6 @@ function main(){
         ctx.drawImage(document.getElementById('thumbnailCanv'),0,0)
     }
     
-    document.getElementById('mainNew').onclick=function(){
-    
-        for(let i in addedDivsToSplice){
-    
-            document.getElementById('savedGames').removeChild(addedDivsToSplice[i])
-        }
-
-        let w=window.open()
-        w.document.open()
-        w.document.write('<!doctype html><html>'+document.querySelector('html').innerHTML)
-        w.document.close()
-    
-    }
-    
     let addedDivsToSplice=[],ableToImport,printedCode
     
     document.getElementById('mainPlay').onclick=function(){
@@ -188,7 +174,6 @@ function main(){
             window.initSave=function(index){
     
                 document.getElementById('mainSelectMenu').style.display='none'
-                document.getElementById('mainInfoMenu').style.display='none'
                 document.getElementById('mainMenu').style.display='none'
                 
                 BeeSwarmSimulator({id:res[index].id,name:res[index].data.name,saveCode:res[index].data.saveCode})
@@ -292,17 +277,8 @@ function main(){
         })
     }
     
-    document.getElementById('mainInfo').onclick=function(){
+    document.getElementById('select_mainBack').onclick=function(){
     
-        copyThumbnail('info')
-        
-        document.getElementById('mainMenu').style.display='none'
-        document.getElementById('mainInfoMenu').style.display='block'
-    }
-    
-    document.getElementById('info_mainBack').onclick=document.getElementById('select_mainBack').onclick=function(){
-    
-        document.getElementById('mainInfoMenu').style.display='none'
         document.getElementById('mainSelectMenu').style.display='none'
         document.getElementById('mainMenu').style.display='block'
     }
@@ -22245,7 +22221,7 @@ function BeeSwarmSimulator(DATA){
                 out.restrictionInfo.openedGifts=out.extraInfo.openedGifts||[]
             }
             
-            out.restrictionInfo.wall=[0.3*(out.targetLight<0.9?0:1),0.7*(out.targetLight<0.9?0:1),1.2*(out.targetLight<0.9?0:1)]
+            out.restrictionInfo.wall=[0.3,0.7,1.2]
 
             let amountOfBees=0,redTypes=0,blueTypes=0,epicTypes=0,legendaryTypes=0
 
