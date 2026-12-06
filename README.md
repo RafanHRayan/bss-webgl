@@ -33,7 +33,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
   - [x] Diamond bee line is blue.
 - [ ] Conform the Nectar Condenser UI and align it properly.
 - [ ] Create documentation for the game?
-  - [ ] Replace the "Instructions" button
+  - [ ] Replace the "Instructions" button?
+- [ ] Overhaul beequips.
+  - [ ] Make beequip title and descriptions match that of inventory.
+  - [ ] Make Stockings have a chance to give a beequip (max of one).
+- [ ] Overhaul dialogue.
+  - [ ] Go through literally every dialogue in the game.
+- [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
+  - [ ] Abbreviate his name with "B.B.M." instead too.
 
 ### Audios
 
