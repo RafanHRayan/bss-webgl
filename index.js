@@ -1052,7 +1052,7 @@ function BeeSwarmSimulator(DATA){
 
         nectarCondenser:{
 
-            minX:73,maxX:78,minY:19,maxY:26,minZ:-35,maxZ:-28,isMachine:true,message:'Inspect the Nectar Condenser',
+            minX:73,maxX:78,minY:19,maxY:26,minZ:-16,maxZ:-9,isMachine:true,message:'Inspect the Nectar Condenser',
             requirements:function(){
 
                 if(document.getElementById('nectarCondenserMenu').style.display==='block')
