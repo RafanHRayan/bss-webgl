@@ -29,14 +29,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 
 ### General
 
-- [x] A random snowstorm still says the player summoned it.
-  - [x] Check for random honeystorms as well.
-- [x] Night and day transitions are unsynced with the music.
-- [x] Exclamation alert for when quest is completed.
-- [x] Quest tab doesn't need to be opened just to claim them after joining.
 - [x] Bee conversion lines.
   - [x] Diamond bee line is blue.
 - [ ] Conform the Nectar Condenser UI and align it properly.
+- [ ] Create documentation for the game?
+  - [ ] Replace the "Instructions" button
 
 ### Audios
 
