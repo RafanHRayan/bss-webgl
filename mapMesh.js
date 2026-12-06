@@ -153,7 +153,7 @@ box(-1.5-0.75,23+0.5,73.5,0.25,0.25,1.5,[-10,0,0],[1.1,1.1,1.1],false,false);
 box(-1.5+0.75,23+0.5,73.5,0.25,0.25,1.5,[-10,0,0],[1.1,1.1,1.1],false,false);
 }
 
-let condenserX=75.5,condenserY=20.5,condenserZ=-21.5,
+let condenserX=75.5,condenserY=23.1,condenserZ=-21.5,
     condenserColors={
         comforting:[0.52,0.81,1],
         invigorating:[0.98,0.38,0.38],
@@ -163,11 +163,20 @@ let condenserX=75.5,condenserY=20.5,condenserZ=-21.5,
     },
     condenserColor=condenserColors[window.nectarCondenserNectarType]||condenserColors.motivating;
 
-box(condenserX,condenserY+1.65,condenserZ,1.8,3.3,1.8,false,[0,0,0,0],true,false,false);
-cylinder(condenserX,condenserY+0.12,condenserZ,1.08,0.24,8,0.35,0.31,0.25,1,-90,0,0);
-cylinder(condenserX,condenserY+1.3,condenserZ,0.14,2.1,8,...condenserColor,1,-90,0,0,0.88);
-cylinder(condenserX,condenserY+2.35,condenserZ,0.3,0.85,8,0.62,0.72,0.76,0.8,-90,0,0);
-cylinder(condenserX,condenserY+2.85,condenserZ,0.34,0.28,8,0.45,0.27,0.12,1,-90,0,0);
+box(condenserX,condenserY+1.65,condenserZ,2.2,3.3,2.2,false,[0,0,0,0],true,false,false);
+
+// Wooden base and metal bands
+cylinder(condenserX,condenserY+0.12,condenserZ,1.18,0.24,10,0.35,0.31,0.25,1,-90,0,0);
+cylinder(condenserX,condenserY+0.32,condenserZ,1.08,0.16,10,0.62,0.72,0.76,1,-90,0,0);
+
+// Faceted glass vial body
+cylinder(condenserX,condenserY+1.28,condenserZ,1.02,1.92,10,...condenserColor,0.96,-90,0,0,0.92);
+cylinder(condenserX,condenserY+2.28,condenserZ,0.92,0.24,10,0.82,0.92,1,0.72,-90,0,0,0.92);
+cylinder(condenserX,condenserY+2.53,condenserZ,0.82,0.26,10,...condenserColor,0.92,-90,0,0,0.46);
+
+// Narrow neck and cork
+cylinder(condenserX,condenserY+2.94,condenserZ,0.38,0.58,10,0.62,0.72,0.76,0.88,-90,0,0);
+cylinder(condenserX,condenserY+3.42,condenserZ,0.46,0.38,10,0.45,0.27,0.12,1,-90,0,0);
 
 
 box(-27,38.925,132,8,5,0.5,false,[1.1,1.1,1.1],true,false);

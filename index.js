@@ -1052,7 +1052,7 @@ function BeeSwarmSimulator(DATA){
 
         nectarCondenser:{
 
-            minX:72.5,maxX:78.5,minY:17,maxY:25,minZ:-24.5,maxZ:-18.5,isMachine:true,message:'Inspect the Nectar Condenser',
+            minX:71.5,maxX:79.5,minY:22,maxY:29,minZ:-25,maxZ:-18,isMachine:true,message:'Inspect the Nectar Condenser',
             requirements:function(){
 
                 if(document.getElementById('nectarCondenserMenu').style.display==='block')
@@ -30600,7 +30600,7 @@ function BeeSwarmSimulator(DATA){
         }
 
         player.updateInventory()
-        player.addMessage('+'+vialCount+' '+nectar.name+' Nectar Vials (from Nectar Condenser)')
+        player.addMessage('+'+vialCount+' '+nectar.name+' Nectar Vial'+(vialCount===1?'':'s')+' (from Nectar Condenser)')
         window.nectarCondenserNectarType=nectar.type
         UPDATE_MAP_MESH()
 
