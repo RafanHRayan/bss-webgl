@@ -35,7 +35,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Create documentation for the game?
   - [ ] Replace the "Instructions" button?
 - [ ] Overhaul beequips.
-  - [ ] Make beequip title and descriptions match that of inventory.
+  - [x] Make beequip title and descriptions match that of inventory.
   - [ ] Make Stockings have a chance to give a beequip (max of one).
 - [ ] Overhaul dialogue.
   - [ ] Go through literally every dialogue in the game.

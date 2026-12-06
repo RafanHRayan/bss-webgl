@@ -2256,7 +2256,7 @@ function BeeSwarmSimulator(DATA){
 
                         let p=[pp[0]+i*2.5,pp[1],pp[2]+2.5]
 
-                        if(i===0){
+                        if(i===0&&Math.random()<0.25){
 
                             let beequipDrops=[
                                 ['pencil',32],
