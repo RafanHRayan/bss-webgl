@@ -39,8 +39,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Make Stockings have a chance to give a beequip (max of one).
 - [ ] Overhaul dialogue.
   - [ ] Go through literally every dialogue in the game.
-- [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
-  - [ ] Abbreviate his name with "B.B.M." instead too.
+  - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
+    - [ ] Abbreviate his name with "B.B.M." instead too.
 - [ ] Glowing tokens?
   - [ ] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
     - [ ] Blue on normal drops, light blue on glow.
