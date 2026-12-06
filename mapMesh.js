@@ -153,7 +153,7 @@ box(-1.5-0.75,23+0.5,73.5,0.25,0.25,1.5,[-10,0,0],[1.1,1.1,1.1],false,false);
 box(-1.5+0.75,23+0.5,73.5,0.25,0.25,1.5,[-10,0,0],[1.1,1.1,1.1],false,false);
 }
 
-let condenserX=93.5,condenserY=15.8,condenserZ=-31.5,
+let condenserX=76,condenserY=20.55,condenserZ=-31.5,
     condenserColors={
         comforting:[0.52,0.81,1],
         invigorating:[0.98,0.38,0.38],
