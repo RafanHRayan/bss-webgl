@@ -7427,7 +7427,7 @@ function BeeSwarmSimulator(DATA){
             
             getMessage:(amount)=>{
                 
-                return 'Festive Cheer\n+100% instant conversion\nx1.5 convert rate'
+                return 'Beesmas Cheer\n+100% instant conversion\nx1.5 convert rate'
             }
         },
         
@@ -7518,7 +7518,7 @@ function BeeSwarmSimulator(DATA){
 
         festiveGifts:{
             
-            desc:"Creates a ring of 7(+1 per 4 lvls) gifts and grants Festive Cheer. Festive Cheer applies +100% instant conversion and x1.5 convert rate for 10s. Gifts given can include<br><br>• Common Gifts: honey, red boost tokens, treats, fruits, royal jelly, gumdrops.<br><br>• Rare Gifts: tickets, extracts, micro-converters, and magic beans.<br><br>• If the bee is gifted, these additional gifts maybe rewarded: glitter, oil, enzymes, field dice, and star jelly.",
+            desc:"Creates a ring of 7(+1 per 4 lvls) gifts and grants Beesmas Cheer. Beesmas Cheer applies +100% instant conversion and x1.5 convert rate for 10s. Gifts given can include<br><br>• Common Gifts: honey, red boost tokens, treats, fruits, royal jelly, gumdrops.<br><br>• Rare Gifts: tickets, extracts, micro-converters, and magic beans.<br><br>• If the bee is gifted, these additional gifts maybe rewarded: glitter, oil, enzymes, field dice, and star jelly.",
             trialCooldown:100,trialRate:0.05,
             u:128*6/2048,v:128*13/2048,
             tokenLife:8,
