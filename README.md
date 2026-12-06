@@ -42,10 +42,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
     - [ ] Abbreviate his name with "B.B.M." instead too.
 - [ ] Glowing tokens?
-  - [ ] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
-  - [ ] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
-  - [ ] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
-    - [ ] Check if they can spawn from fireflies.
+  - [x] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
+  - [x] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
+  - [x] Glitter, Star Treat, and Star Jelly but only when dropped from fireflies.
+    - [x] Check if they can spawn from fireflies.
 - [x] Improve mob AI.
 
 ### Audios
