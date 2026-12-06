@@ -19524,7 +19524,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(DIS.type==='festive'&&Math.random()<0.25)
                         
-                        objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'festiveBlessing'))
+                        objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'festiveBlessing',undefined,false,1,'Sprout'))
                     else
                         objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,DIS.type==='moon'?'Moon Sprout':'Sprout',['tokensFromSprouts']))
 
@@ -23896,6 +23896,7 @@ function BeeSwarmSimulator(DATA){
                 document.exitPointerLock()
             NPCName.innerHTML=MATH.doGrammar(out.currentNPC)
             NPCDialogue.innerHTML=NPCs[out.currentNPC][diag][NPCs[out.currentNPC][diagIndex]]
+            NPCs[out.currentNPC][diagIndex]++
             out.viewMatrixToChange=NPCs[out.currentNPC].viewMatrix
             out.viewMatrixCopy=out.viewMatrix.slice()
             out.easeAmount=0
@@ -30662,7 +30663,7 @@ function BeeSwarmSimulator(DATA){
 
                 let token=objects.tokens[i]
 
-                if(token.canBeLinked&&!(token instanceof DupedToken))
+                if(token.canBeLinked&&!isExcludedFromTokenLink(token.from)&&!(token instanceof DupedToken))
                     token.collect()
             }
 
@@ -30744,9 +30745,16 @@ function BeeSwarmSimulator(DATA){
         return false
     }
 
+    const tokenLinkExcludedSources=new Set(['sprout','moon sprout','mondo chick','stump snail','coconut crab'])
+
+    function isExcludedFromTokenLink(source){
+
+        return tokenLinkExcludedSources.has(String(source||'').toLowerCase())
+    }
+
     class Token {
         
-        constructor(life,pos,type,funcParams,backupFunc,amplify=1){
+        constructor(life,pos,type,funcParams,backupFunc,amplify=1,source){
             
             this.amplify=amplify
             this.funcParams=funcParams
@@ -30754,6 +30762,7 @@ function BeeSwarmSimulator(DATA){
             this.life=life*player.tokenLifespan*1.5
             this.pos=pos
             this.type=type
+            this.from=source
             this.glowColor=getTokenGlowColor(type)
             this.rotation=Math.random()*MATH.TWO_PI
             this.func=effects[type].svg?false:effects[type].func

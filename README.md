@@ -45,6 +45,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Go through literally every dialogue in the game.
   - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
     - [ ] Abbreviate his name with "B.B.M." instead too.
+- [ ] Find out how to obtain Bear Bee.
+- [ ] Make token links ignore drops from sprouts, Coconut Crab, Mondo Chick, and Stump Snail.
 
 ### Audios
 
