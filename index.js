@@ -315,6 +315,8 @@ var _M=Math
 
 function BeeSwarmSimulator(DATA){
 
+    window.nectarCondenserNectarType='motivating'
+
     let Math=_M,width=window.thisProgramIsInFullScreen?500:window.innerWidth+1,height=window.thisProgramIsInFullScreen?500:window.innerHeight+1,half_width=width*0.5,half_height=height*0.5,aspect=width/height,FETCHED_CODE={},beeCanvas,UPDATE_FLOWER_MESH=true,GIFTED_BEE_TEXTURE_OFFSET=768/2048
 
     //eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
@@ -1045,6 +1047,20 @@ function BeeSwarmSimulator(DATA){
                 player.updateShrineMenu()
                 if(player.extraInfo.beesmasMachines&&player.extraInfo.beesmasMachines.spiritBear&&!player.extraInfo.activatedGalentine)
                     player.addMessage('Donate strawberries to activate the Galentine Shrine!',[255,100,100])
+            }
+        },
+
+        nectarCondenser:{
+
+            minX:72.5,maxX:78.5,minY:17,maxY:25,minZ:-24.5,maxZ:-18.5,isMachine:true,message:'Inspect the Nectar Condenser',
+            requirements:function(){
+
+                if(document.getElementById('nectarCondenserMenu').style.display==='block')
+                    return "You're inspecting the Nectar Condenser"
+            },
+            func:function(){
+
+                openNectarCondenserMenu()
             }
         },
 
@@ -30487,6 +30503,130 @@ function BeeSwarmSimulator(DATA){
         trigger.func(player)
     }
 
+    const nectarCondenserTypes=[
+        {type:'comforting',name:'Comforting',color:'rgb(133,206,255)'},
+        {type:'invigorating',name:'Invigorating',color:'rgb(250,97,97)'},
+        {type:'satisfying',name:'Satisfying',color:'rgb(255,135,185)'},
+        {type:'motivating',name:'Motivating',color:'rgb(169,86,252)'},
+        {type:'refreshing',name:'Refreshing',color:'rgb(87,232,76)'},
+    ]
+
+    let nectarCondenserSelection
+
+    function getNectarEffect(type){
+
+        return player.effects.find(effect=>effect.type===type+'Nectar')
+    }
+
+    function updateNectarCondenserMenu(){
+
+        if(document.getElementById('nectarCondenserMenu').style.display!=='block')
+            return
+
+        for(let i=0;i<nectarCondenserTypes.length;i++){
+
+            let nectar=nectarCondenserTypes[i],effect=getNectarEffect(nectar.type),duration=effect?Math.max(effect.cooldown,0):0,
+                button=document.getElementById('nectarCondenser_'+nectar.type),
+                amount=document.getElementById('nectarCondenser_'+nectar.type+'_amount'),
+                available=duration>=2*60*60
+
+            amount.textContent=duration>0?MATH.doTime(Math.floor(duration)+''):'Empty'
+            button.style.backgroundColor=available?nectar.color:'rgb(75,75,90)'
+            button.style.opacity=available?'1':'0.55'
+            button.style.cursor=available?'pointer':'default'
+            button.style.filter=available?'none':'brightness(0.7)'
+        }
+    }
+
+    function openNectarCondenserMenu(){
+
+        if(document.exitPointerLock)
+            document.exitPointerLock()
+
+        document.getElementById('nectarCondenserMenu').style.display='block'
+        document.getElementById('nectarCondenserConfirm').style.display='none'
+        updateNectarCondenserMenu()
+    }
+
+    function closeNectarCondenserMenu(){
+
+        document.getElementById('nectarCondenserMenu').style.display='none'
+        document.getElementById('nectarCondenserConfirm').style.display='none'
+        nectarCondenserSelection=undefined
+    }
+
+    function showNectarCondenserConfirmation(type){
+
+        let nectar=nectarCondenserTypes.find(entry=>entry.type===type),effect=getNectarEffect(type)
+
+        if(!nectar||!effect||effect.cooldown<2*60*60)
+            return
+
+        let durationMinutes=Math.floor(effect.cooldown/60),
+            durationText=Math.floor(durationMinutes/60)+'h '+durationMinutes%60+'m',
+            vialCount=Math.floor(effect.cooldown/(2*60*60)),
+            vialName=nectar.name+' Nectar Vial'
+
+        document.getElementById('nectarCondenserConfirmText').textContent='Are you sure you want to condense '+durationText+' of '+nectar.name+' Nectar? You will receive '+vialCount+' '+vialName+(vialCount===1?'':'s')+'.'
+        nectarCondenserSelection=type
+        document.getElementById('nectarCondenserConfirm').style.display='flex'
+    }
+
+    function confirmNectarCondenser(){
+
+        let nectar=nectarCondenserTypes.find(entry=>entry.type===nectarCondenserSelection),
+            effect=nectar&&getNectarEffect(nectar.type),
+            vialCount=effect?Math.floor(effect.cooldown/(2*60*60)):0
+
+        if(!nectar||!effect||vialCount<1){
+
+            document.getElementById('nectarCondenserConfirm').style.display='none'
+            updateNectarCondenserMenu()
+            return
+        }
+
+        effect.cooldown-=vialCount*2*60*60
+        items[nectar.type+'Vial'].amount+=vialCount
+
+        if(effect.cooldown<=0){
+
+            player.effects.splice(player.effects.indexOf(effect),1)
+            effects[effect.type].svg.style.display='none'
+
+        } else {
+
+            effect.amount=effect.cooldown/effects[effect.type].maxCooldown
+            effects[effect.type].cooldown.setAttribute('height',(30-effect.cooldown*30/effects[effect.type].maxCooldown)||30)
+        }
+
+        player.updateInventory()
+        player.addMessage('+'+vialCount+' '+nectar.name+' Nectar Vials (from Nectar Condenser)')
+        window.nectarCondenserNectarType=nectar.type
+        UPDATE_MAP_MESH()
+
+        document.getElementById('nectarCondenserConfirm').style.display='none'
+        document.getElementById('nectarCondenserMenu').style.display='none'
+        updateNectarCondenserMenu()
+    }
+
+    for(let i=0;i<nectarCondenserTypes.length;i++){
+
+        let nectar=nectarCondenserTypes[i],button=document.getElementById('nectarCondenser_'+nectar.type)
+        button.onclick=function(){
+
+            showNectarCondenserConfirmation(nectar.type)
+        }
+    }
+
+    document.getElementById('nectarCondenserX').onclick=closeNectarCondenserMenu
+    document.getElementById('nectarCondenserNo').onclick=function(){
+
+        document.getElementById('nectarCondenserConfirm').style.display='none'
+        nectarCondenserSelection=undefined
+        updateNectarCondenserMenu()
+    }
+    document.getElementById('nectarCondenserYes').onclick=confirmNectarCondenser
+
     function collectLinkedTokens(){
 
         const previousBatch=linkCollectionSoundBatch
@@ -35827,6 +35967,7 @@ function BeeSwarmSimulator(DATA){
         textRenderer.draw()
         
         player.updateUI()
+        updateNectarCondenserMenu()
         
         user.update()
 
