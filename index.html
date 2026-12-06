@@ -50,16 +50,20 @@
     }
 
     .saveActionButton {
+        position:absolute;
+        top:50%;
         width:52px;
         height:27px;
         box-sizing:border-box;
-        transform:translate(-50%,-50%);
-        border:2px solid black;
+        transform:translateY(-50%);
         border-radius:5px;
         text-align:center;
         font-size:16px;
+        font-family:inherit;
+        color:black;
         line-height:23px;
         cursor:pointer;
+        padding:0;
         transition:filter 0.2s ease;
     }
 
@@ -71,8 +75,29 @@
         background-color:rgb(255,0,0);
     }
 
+    .saveDeleteButton {
+        right:8px;
+    }
+
+    .saveDeleteButton:hover {
+        background-color:rgb(200,0,0);
+    }
+
     .saveExportButton {
+        right:68px;
         background-color:rgb(195,100,255);
+    }
+
+    .saveExportButton:hover {
+        background-color:rgb(160,70,220);
+    }
+
+    .savePlayButton {
+        right:128px;
+    }
+
+    .savePlayButton:hover {
+        background-color:rgb(30,170,30);
     }
 
     .savePlayButton,#nectarCondenserYes {
