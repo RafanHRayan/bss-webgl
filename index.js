@@ -10546,7 +10546,7 @@ function BeeSwarmSimulator(DATA){
 
             this.honeyTrail.color[3]=0.9
 
-            let start=this.pos,end=[player.body.position.x,player.body.position.y+1.25,player.body.position.z]
+            let start=this.pos,end=[player.body.position.x,player.body.position.y+0.5,player.body.position.z]
             let dx=end[0]-start[0],dz=end[2]-start[2]
             let horizontalLength=Math.hypot(dx,dz)||1
             let sideX=(dx||dz)?-dz/horizontalLength:1
