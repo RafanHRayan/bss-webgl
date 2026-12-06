@@ -35,6 +35,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) bss WebGL remake, int
 - [x] Exclamation alert for when quest is completed.
 - [x] Quest tab doesn't need to be opened just to claim them after joining.
 - [x] Bee conversion lines.
+- [ ] Conform the Nectar Condenser UI and align it properly.
 
 ### Audios
 
