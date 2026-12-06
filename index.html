@@ -49,13 +49,10 @@
         filter: brightness(85%);
     }
 
-    .saveActionButton {
-        position:absolute;
-        top:50%;
+    .saveActionButton,.beequipActionButton {
         width:52px;
         height:27px;
         box-sizing:border-box;
-        transform:translateY(-50%);
         border-radius:5px;
         text-align:center;
         font-size:13px;
@@ -67,11 +64,17 @@
         transition:filter 0.2s ease;
     }
 
-    .saveActionButton:hover {
+    .saveActionButton {
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    .saveActionButton:hover,.beequipActionButton:hover {
         filter:brightness(80%);
     }
 
-    .saveDeleteButton,#nectarCondenserX {
+    .saveDeleteButton,#nectarCondenserX,.beequipDeleteButton,.beequipDetailClose {
         background-color:rgb(255,0,0);
     }
 
@@ -79,7 +82,7 @@
         right:8px;
     }
 
-    .saveDeleteButton:hover {
+    .saveDeleteButton:hover,.beequipDeleteButton:hover,.beequipDetailClose:hover {
         background-color:rgb(200,0,0);
     }
 
@@ -96,11 +99,11 @@
         right:128px;
     }
 
-    .savePlayButton:hover {
+    .savePlayButton:hover,.beequipEquipButton:hover {
         background-color:rgb(30,170,30);
     }
 
-    .savePlayButton,#nectarCondenserYes {
+    .savePlayButton,#nectarCondenserYes,.beequipEquipButton {
         background-color:rgb(50,210,50);
     }
 
@@ -151,16 +154,14 @@
         width:20px;
         height:20px;
         padding:0;
-        border:2px solid black;
-        border-radius:4px;
-        background-color:rgb(240,0,0);
+        border-radius:5px;
         color:black;
         font-size:14px;
         line-height:14px;
     }
 
     .beequipDetailClose:hover {
-        background-color:rgb(200,0,0);
+        filter:brightness(80%);
     }
 
     .beequipWaxes {
@@ -195,25 +196,9 @@
 
     .beequipDetailActions {
         display:flex;
+        justify-content:center;
         gap:8px;
         margin-top:5px;
-    }
-
-    .beequipDetailActions button {
-        width:96px;
-        height:26px;
-        border:1px solid black;
-        border-radius:4px;
-        font-family:inherit;
-        font-size:13px;
-    }
-
-    .beequipEquipButton {
-        background-color:rgb(240,196,0);
-    }
-
-    .beequipDeleteButton {
-        background-color:rgb(240,0,0);
     }
 
     #nectarCondenserX {

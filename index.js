@@ -24822,7 +24822,7 @@ function BeeSwarmSimulator(DATA){
                     beequipName=MATH.doGrammar(beequip.type.replaceAll('candycane','candyCane')),
                     isEquipped=beequip.bee&&out.hive[beequip.bee[1]][beequip.bee[0]].type
 
-                out.beequipPageHTML="<div class='beequipDetail'><div class='beequipDetailHeader'><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailSummary'><div class='beequipDetailName'>"+beequipName+"</div><div class='beequipDetailFacts'>Level: "+beequipInfo.level+"<br>Color: "+MATH.doGrammar(beequipInfo.color)+"<br>Potential: "+beequip.potential+"</div></div><button type='button' class='beequipDetailClose' onmousedown='window.exitBeequipLooking()'>X</button></div><div class='beequipWaxes'>"+waxesCode.map(code=>"<div class='beequipWaxSlot'>"+code+"</div>").join('')+"</div><div class='beequipDetailText'>"+_d+beequipInfo.reqStr+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?'<p>+Ability: '+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div><div class='beequipDetailActions'><button type='button' class='beequipEquipButton' onmousedown='window.selectBeequip()'>Equip"+(isEquipped?'ped':'')+"</button><button type='button' class='beequipDeleteButton' onmousedown='window.deleteBeequip()'>Delete</button></div></div>"
+                out.beequipPageHTML="<div class='beequipDetail'><div class='beequipDetailHeader'><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailSummary'><div class='beequipDetailName'>"+beequipName+"</div><div class='beequipDetailFacts'>Level: "+beequipInfo.level+"<br>Color: "+MATH.doGrammar(beequipInfo.color)+"<br>Potential: "+beequip.potential+"</div></div><button type='button' class='beequipDetailClose' onmousedown='window.exitBeequipLooking()'>X</button></div><div class='beequipWaxes'>"+waxesCode.map(code=>"<div class='beequipWaxSlot'>"+code+"</div>").join('')+"</div><div class='beequipDetailText'>"+_d+beequipInfo.reqStr+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?'<p>+Ability: '+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div><div class='beequipDetailActions'><button type='button' class='beequipActionButton beequipEquipButton' onmousedown='window.selectBeequip(event)'>Equip"+(isEquipped?'ped':'')+"</button><button type='button' class='beequipActionButton beequipDeleteButton' onmousedown='window.deleteBeequip()'>Delete</button></div></div>"
             }
         }
 
@@ -34297,9 +34297,15 @@ function BeeSwarmSimulator(DATA){
         player.updateBeequipPage()
     }
 
-    window.selectBeequip=function(){
+    window.selectBeequip=function(e){
         
         player.beequipDragging=player.currentGear.beequips[player.beequipLookingAt]
+        user.dragOrigin=e&&typeof e.clientX==='number'?[e.clientX,e.clientY]:false
+        user.dragActive=false
+        user.dragDropHandled=false
+
+        if(e&&e.preventDefault)
+            e.preventDefault()
         
         player.updateBeequipPage()
     }
