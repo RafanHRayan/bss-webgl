@@ -10543,7 +10543,7 @@ function BeeSwarmSimulator(DATA){
             this.speed*=newLevel*0.03+1
             this.gatherAmount*=newLevel*0.1+1
             this.convertAmount*=newLevel*0.1+1
-            this.maxEnergy*=newLevel*0.05+1
+            this.maxEnergy*=newLevel*0.1+1
             
             if(this.gifted){
                 
@@ -15940,7 +15940,7 @@ function BeeSwarmSimulator(DATA){
 
                                 if(Math.random()<0.06) tt=Math.random()<0.5?'gumdrops':'royalJelly'
                                 
-                                objects.tokens.push(new LootToken(30,[f.pos[0],fieldInfo[this.field].y+1,f.pos[2]],tt,1,false,'Fireflies'))
+                                objects.tokens.push(new LootToken(30,[f.pos[0],fieldInfo[this.field].y+1,f.pos[2]],tt,1,false,'Sparkles'))
                             }
     
                         break
@@ -15980,7 +15980,11 @@ function BeeSwarmSimulator(DATA){
 
                 let tt='moonCharm'
 
-                if(Math.random()<0.07) tt=Math.random()<0.1?'starJelly':'glitter'
+                if(Math.random()<0.07){
+
+                    let specialDropRoll=Math.random()
+                    tt=specialDropRoll<0.08?'starTreat':specialDropRoll<0.18?'starJelly':'glitter'
+                }
 
                 objects.tokens.push(new LootToken(30,[fieldInfo[this.field].x+this.x,fieldInfo[this.field].y+1,fieldInfo[this.field].z+this.z],tt,1,false,'Fireflies'))
 
@@ -19546,7 +19550,7 @@ function BeeSwarmSimulator(DATA){
                         
                         objects.tokens.push(new Token(15,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],'festiveBlessing'))
                     else
-                        objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,'Sprout',['tokensFromSprouts']))
+                        objects.tokens.push(new LootToken(10,[fieldInfo[DIS.field].x+((fieldInfo[DIS.field].width*Math.random())|0),fieldInfo[DIS.field].y+1,fieldInfo[DIS.field].z+((fieldInfo[DIS.field].length*Math.random())|0),0],it,1,false,DIS.type==='moon'?'Moon Sprout':'Sprout',['tokensFromSprouts']))
 
                 },200*i)
             }
@@ -30748,6 +30752,22 @@ function BeeSwarmSimulator(DATA){
         return namedSounds[normalizedType]||'Collect'
     }
 
+    function getTokenGlowColor(type,source){
+
+        if(type==='festiveGifts')
+            return [1,0,0]
+
+        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='festiveCheer')
+            return [0,1,0]
+
+        let isMoonlitSource=['fireflies','sparkles','moon sprout'].indexOf(String(source||'').toLowerCase())>-1
+
+        if(isMoonlitSource&&['moonCharm','glitter','starTreat','starJelly'].indexOf(type)>-1)
+            return [0.45,0.8,1]
+
+        return false
+    }
+
     class Token {
         
         constructor(life,pos,type,funcParams,backupFunc,amplify=1){
@@ -30758,6 +30778,7 @@ function BeeSwarmSimulator(DATA){
             this.life=life*player.tokenLifespan*1.5
             this.pos=pos
             this.type=type
+            this.glowColor=getTokenGlowColor(type)
             this.rotation=Math.random()*MATH.TWO_PI
             this.func=effects[type].svg?false:effects[type].func
             this.canBeLinked=effects[type].canBeLinked===undefined||effects[type].canBeLinked
@@ -30871,6 +30892,9 @@ function BeeSwarmSimulator(DATA){
             } else {
                 
                 this.rotation+=dt*2.6
+
+                if(this.glowColor)
+                    textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
                 
                 meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,effects[this.type].u,effects[this.type].v,this.life*0.3,1)
                 
@@ -30896,6 +30920,7 @@ function BeeSwarmSimulator(DATA){
             this.rotation=Math.random()*MATH.TWO_PI
             this.canBeLinked=canBeLinked
             this.from=source
+            this.glowColor=getTokenGlowColor(type,source)
             
             if(this.type==='honey'){
                 
@@ -30906,6 +30931,12 @@ function BeeSwarmSimulator(DATA){
                 
                 this.u=items[this.type].u
                 this.v=items[this.type].v
+            }
+
+            if(this.glowColor&&['glitter','starTreat','starJelly'].indexOf(this.type)>-1){
+
+                this.u=items.moonCharm.u
+                this.v=items.moonCharm.v
             }
 
             playEffectSound('TokenSpawn',this.pos)
@@ -30968,6 +30999,9 @@ function BeeSwarmSimulator(DATA){
             } else {
                 
                 this.rotation+=dt*2.6
+
+                if(this.glowColor)
+                    textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
                 
                 instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*0.3,1)
                 
