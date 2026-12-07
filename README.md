@@ -39,8 +39,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make token links ignore drops from sprouts, Coconut Crab, Mondo Chick, and Stump Snail.
 - [ ] Make buttons in settings have the same default button behavior.
 
----
-
 ## Dialogue Revamp (in order)
 
 - [ ] Black Bear
