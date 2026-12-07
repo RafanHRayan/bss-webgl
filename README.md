@@ -12,8 +12,6 @@ An HTML remake of Bee Swarm Simulator, made with WebGL2 and JS.
 
 </div>
 
----
-
 This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator WebGL remake, intended to fix bugs and make improvements. You can see the changes made on the GitHub releases page for this fork.
 
 > [!WARNING]
