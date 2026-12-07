@@ -42,10 +42,13 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Improve mob AI.
 - [x] Make the blue walls not turn black at night.
 - [ ] Overhaul dialogue.
-  - [ ] Go through literally every dialogue in the game.
   - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
     - [ ] Abbreviate his name with "B.B.M." instead too.
 - [x] Make token links ignore drops from sprouts, Coconut Crab, Mondo Chick, and Stump Snail.
+
+## Dialogue Revamp
+- [ ] Black Bear
+  - [ ] Add more quests to the line, before continuing.
 
 ### Audios
 
