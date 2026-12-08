@@ -24971,7 +24971,7 @@ function BeeSwarmSimulator(DATA){
                 return hash
             }
 
-            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:monospace">Beesmas ends in:<br>['+MATH.doTime_withDays(secondsUntil(1,2))+']<div>'
+            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:monospace">'+(isBeesmas?'Beesmas ends in':'Beesmas is in')+'<br>'+MATH.doTime_withDays(secondsUntil(isBeesmas?1:17,isBeesmas?2:11))+'<div>'
 
             for(let i in bundles){
 
