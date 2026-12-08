@@ -38,6 +38,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [ ] Abbreviate his name with "B.B.M." instead, too.
 - [x] Make token links ignore drops from sprouts, Coconut Crab, Mondo Chick, and Stump Snail.
 - [x] Make buttons in settings have the same default button behavior.
+- [ ] Round the two right corners of the gray background behind the menu tab buttons.
+- [ ] Fix descriptions of items/beequips/bees due to new borders and corner rounding.
 
 ## Dialogue Revamp
 
