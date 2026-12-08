@@ -40,6 +40,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make buttons in settings have the same default button behavior.
 - [ ] Round the two right corners of the gray background behind the menu tab buttons.
 - [ ] Fix descriptions of items/beequips/bees due to new borders and corner rounding.
+- [ ] Very first quest in lists is partially overflowing out of the menu..
 
 ## Dialogue Revamp
 
