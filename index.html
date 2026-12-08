@@ -61,6 +61,22 @@
         filter:brightness(85%);
     }
 
+    .settingsButton {
+        cursor:pointer;
+        background-color:rgb(170,170,170);
+        border:2px outset ButtonBorder;
+        border-radius:8px;
+        color:rgb(0,0,0);
+        font-family:'Comic Sans MS', Comic Sans, trebuchet ms;
+        text-align:center;
+        transition:filter 0.2s ease;
+    }
+
+    .settingsButton:hover {
+        cursor:pointer;
+        filter:brightness(85%);
+    }
+
     .saveActionButton,.beequipActionButton {
         width:52px;
         height:27px;
@@ -4684,14 +4700,14 @@
 
     <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
 
-        <div style="cursor:pointer;margin-top:5px;background-color:rgb(170,170,170);font-size:23px;border-radius:3px;color:rgb(0,0,0);text-align:center" id="saveGame">Save Game</div>
+        <div class="settingsButton" style="margin-top:5px;font-size:23px" id="saveGame">Save Game</div>
         
-        <div style="cursor:pointer;margin-top:5px;background-color:rgb(170,170,170);font-size:23px;border-radius:3px;color:rgb(0,0,0);text-align:center" id="resetChar">Respawn</div>
+        <div class="settingsButton" style="margin-top:5px;font-size:23px" id="resetChar">Respawn</div>
         
-        <div style="cursor:pointer;margin-top:10px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="togglePollenText"></div>
-        <div style="cursor:pointer;margin-top:5px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="togglePollenAbv"></div>
-        <div style="cursor:pointer;margin-top:5px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="toggleLowGraph"></div>
-        <div style="cursor:pointer;margin-top:5px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="toggleAudio"></div>
+        <div class="settingsButton" style="margin-top:10px;font-size:15px;" id="togglePollenText"></div>
+        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="togglePollenAbv"></div>
+        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="toggleLowGraph"></div>
+        <div class="settingsButton" style="margin-top:5px;font-size:15px;" id="toggleAudio"></div>
         <div style="margin-top:5px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;">Sensitivity: <input id='sensitivitySetting' type='number' value='10' min='0' max='100' style='background-color:rgb(255,255,255,0.5);padding-left:4px;width:40px;transform:scale(0.8,0.8);font-family:comic sans ms'></input></div>
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Statistics</div>
@@ -4700,8 +4716,8 @@
 
         <div style='font-size:17px;text-align:center;margin-top:10px'>Auto Jelly Settings<br><div style='font-size:12px'>When you use a royal jelly or star jelly, more will be automatically used until the following requirements(or better) are met:</div></div>
 
-        <div style="cursor:pointer;margin-top:10px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="autoJellySettingsUntil">Roll until: Rare</div>
-        <div style="cursor:pointer;margin-top:3px;background-color:rgb(170,170,170);font-size:15px;border-radius:3px;" id="autoJellySettingsGifted">Require gifted: No</div>
+        <div class="settingsButton" style="margin-top:10px;font-size:15px;" id="autoJellySettingsUntil">Roll until: Rare</div>
+        <div class="settingsButton" style="margin-top:3px;font-size:15px;" id="autoJellySettingsGifted">Require gifted: No</div>
 
     </div>
 
