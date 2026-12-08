@@ -83,6 +83,22 @@
         border-radius:8px;
         color:rgb(0,0,0);
         font-family:'Comic Sans MS', Comic Sans, trebuchet ms;
+        text-align:center;
+    }
+
+    /* Inset card border so item/entry containers keep their existing sizes. */
+    .uiCard,
+    .inventoryPage > svg,
+    .beequipPage > svg,
+    .beesPage > div,
+    .beesPage > canvas,
+    .catalogPage > div,
+    .beequipDetailHeader,
+    .beequipDetailText,
+    .beequipWaxSlot {
+        outline:2px outset ButtonBorder;
+        outline-offset:-2px;
+        border-radius:8px !important;
     }
 
     .saveActionButton,.beequipActionButton {
@@ -2730,7 +2746,7 @@
 
     </div>
         
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;'>
+    <div class='uiPage inventoryPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;'>
         
         <div id='noItemsMessage' style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>(You have no items)</div>
 
@@ -4706,11 +4722,11 @@
 
     </div>
 
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
+    <div class='uiPage questsPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
 
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
+    <div class='uiPage beesPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
 
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
+    <div class='uiPage settingsPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
 
         <div class="settingsButton" style="margin-top:5px;font-size:23px" id="saveGame">Save Game</div>
         
@@ -4733,9 +4749,9 @@
 
     </div>
 
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
+    <div class='uiPage beequipPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'></div>
 
-    <div class='uiPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(0,255,0,0.5);margin-top:5px;display:none;padding:3px;padding-top:0px;font-size:13px;'></div>
+    <div class='uiPage catalogPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(0,255,0,0.5);margin-top:5px;display:none;padding:3px;padding-top:0px;font-size:13px;'></div>
 
 </div>
 
