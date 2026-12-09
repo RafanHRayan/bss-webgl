@@ -101,8 +101,10 @@
         border-radius:8px !important;
     }
 
+    /* First child of a quest card is the header band; round its top corners so
+       it never sticks out past the card's rounded border. Its default top margin
+       collapses with the card's own margin, so it must stay at the default. */
     .uiCard > p:first-child {
-        margin-top:0;
         border-radius:8px 8px 0 0;
     }
 
@@ -2783,8 +2785,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Gumdrops</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Use while standing in a</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field to cover flowers in</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>goo, giving bonus honey.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field to cover flowers</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>in goo, giving bonus</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>honey.</text>
             <text id='gumdrops_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path fill='rgb(255,100,255)' stroke='black' stroke-width='2' d='M30 60C 26 25 64 25 60 60C55 67 35 67 30 60' transform='translate(10,-6) scale(0.75,0.75)'></path>
             <path fill='rgb(0,255,100)' stroke='black' stroke-width='2' d='M30 60C 26 25 64 25 60 60C55 67 35 67 30 60' transform='translate(-7,3) scale(0.75,0.75)'></path><circle cx='49' cy='36' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='43' cy='24' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='50' cy='29' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='42' cy='32' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='41' cy='39' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='38' cy='27' r='0.25' stroke='rgb(255,255,255)'></circle><circle cx='25' cy='32' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='33' cy='40' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='28' cy='46' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='21' cy='40' r='0.75' stroke='rgb(255,255,255)'></circle><circle cx='27' cy='38' r='0.75' stroke='rgb(255,255,255)'></circle>
@@ -2796,8 +2799,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Coconut</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Drops a coconut into the</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field. Catch it to convert</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen into honey tokens.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field. Catch it to</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>convert pollen into</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>honey tokens.</text>
             <text id='coconut_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <circle fill='rgb(160,80,20)' cx='35' cy='35' r='15' stroke='black' stroke-width='2'></circle><circle fill='rgb(70,20,0)' cx='43' cy='35' r='2.5'></circle><circle fill='rgb(70,20,0)' cx='36' cy='27' r='2.5'></circle><circle fill='rgb(70,20,0)' cx='33' cy='37' r='2.5'></circle>
         </svg>
@@ -2807,8 +2811,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Stinger</text>
-            <text x='75' y='35' style='font-family:trebuchet ms;font-size:10.5px;' fill='rgb(0,0,0)' text-anchor='left'>Grants your bees 1.5x</text>
-            <text x='75' y='47' style='font-family:trebuchet ms;font-size:10.5px;' fill='rgb(0,0,0)' text-anchor='left'>attack for 30 seconds.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants your bees 1.5x</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>attack for 30 seconds.</text>
             <text id='stinger_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='translate(0,-2) scale(0.9,0.9)'>
             <path stroke='black' stroke-width='2' fill='rgb(255,255,255)' d='M30 20L50 50C 73 53 13 71 30 54z'></path><path stroke='black' stroke-width='1' fill='rgb(0,0,0,0)' d='M 48 51 C 42 56 39 55 33 56'></path>
@@ -2821,8 +2825,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Snowflake</text>
-            <text x='75' y='35' style='font-family:trebuchet ms;font-size:10.5px;' fill='rgb(0,0,0)' text-anchor='left'>Sends a cool breeze,</text>
-            <text x='75' y='47' style='font-family:trebuchet ms;font-size:10.5px;' fill='rgb(0,0,0)' text-anchor='left'>granting buffs.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Sends a cool breeze,</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting buffs.</text>
             <text x='117' y='67' style='font-family:trebuchet ms;font-size:8px;' fill='rgb(90,210,255)' text-anchor='left'>[Melts after Beesmas!]</text>
             <text id='snowflake_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='translate(35,35) scale(0.8,0.8) rotate(8)'>
@@ -2881,8 +2885,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Honeysuckle</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Makes bees convert</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen when your bag</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>is full.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen when your bag is</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>full.</text>
             <text id='honeysuckle_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform=' scale(0.567,0.675) translate(51,28)'>
@@ -3071,8 +3075,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Loaded Dice</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts 3 fields with 4x</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen for 15 mins. Biased</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to the field you're in.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>pollen for 15 mins.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Biased to the field</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>you're in.</text>
             <text id='loadedDice_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(14,-3) rotate(-7) scale(0.8,0.8)'>
@@ -3200,8 +3205,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Jelly Beans</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Scatters various buff-</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting beans on</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nearby flowers.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting beans on nearby</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>flowers.</text>
             <text id='jellyBeans_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(52,33) rotate(-14) scale(0.7,0.9)'>
@@ -3328,7 +3333,8 @@
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Enzymes</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants 1.5x convert rate</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and 10% instant</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>conversion for 10 minutes.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>conversion for 10</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
             <text id='enzymes_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <path d='M20 45 C20 30 50 30 50 45M20 45L20 47C20 60 50 60 50 47 L50 45' fill='rgb(100,255,100)' stroke='rgb(0,0,0)' strokeWeight='1.5' transform='translate(36,-15) scale(0.9,0.9) rotate(25)'></path>
@@ -3376,8 +3382,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Super Smoothie</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants improved buffs</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>of all items for 10</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grants improved buffs of</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>all items for 10</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes.</text>
             <text id='superSmoothie_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path d='M 20 45C20 55 50 55 50 45L 50 35 L20 35' fill='rgb(50,255,50)' transform='translate(0,3)'></path>
@@ -3445,9 +3451,9 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Cloud Vial</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Summons a cloud</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>on the field you're in,</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>lasting for 3 mins.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Summons a cloud on the</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>field you're in, lasting</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 mins.</text>
             <text id='cloudVial_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(36,33) rotate(-7)'>
@@ -3532,8 +3538,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Cog</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used in the Robo</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge. Removed</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>when the challenge ends.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge. Removed when</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the challenge ends.</text>
             <text id='cog_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(35,35) scale(1.2,1.2)'>
@@ -3553,8 +3559,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Translator</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A device used to</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>decipher languages</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>you don't understand.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>decipher languages you</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>don't understand.</text>
             <text id='translator_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='scale(-1,1) rotate(-45) scale(1,1.3) rotate(58) scale(1,1) translate(-28,37) scale(0.9,0.9)'>
@@ -3579,9 +3585,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Present</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A festively wrapped gift.</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Exchange it with an NPC</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for Beesmas prizes!</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A festively wrapped</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gift. Exchange it with</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>an NPC for Beesmas</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>prizes!</text>
             <text id='present_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(36,25) scale(1.2,1.2)'>
@@ -3617,8 +3624,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Spirit Petal</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A delicate flower</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>petal used for crafting</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A delicate flower petal</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>used for crafting</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>powerful rare items.</text>
             <text id='spiritPetal_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -3638,8 +3645,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Treat</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 10.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>10.</text>
             <text id='treat_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-5,0)'></path>
@@ -3653,8 +3660,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Star Treat</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 1,000 and makes it</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>1,000 and makes it</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gifted.</text>
             <text id='starTreat_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -3671,8 +3678,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Atomic Treat</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 1,000 and causes a</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>1,000 and causes a</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mutation.</text>
             <text id='atomicTreat_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -3695,8 +3702,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Blueberry</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 25.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
             <text id='blueberry_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <circle cx='16' cy='47' r='17' stroke='rgb(0,0,0)' strokeWeight='1.5' fill='rgb(88, 88, 219)' transform='scale(1,0.9) rotate(-26)'></circle>
@@ -3709,8 +3716,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Strawberry</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 25.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
             <text id='strawberry_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(255,0,25)' d='M 24 27 L 46 22C 83 11 41 71 42 61C 20 39 15 36 24 27' transform='translate(7,3) scale(0.7,0.8)'></path>
             <path stroke='rgb(0,200,0)' stroke-width='3' fill='rgb(0,0,0,0)' d='M 38 24 C 37 16 34 16 24 11M 38 24 C 43 16 34 16 38 6M 38 24 C 37 16 21 16 24 21M 38 24 C 46 16 46 16 45 8' transform='translate(7,3) scale(0.7,0.8)'></path>
@@ -3723,8 +3730,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pineapple</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 25.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
             <text id='pineapple_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path transform='scale(1.1,1.1) translate(-10,-5)'stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(255,255,25)' d='M37 20L50 25L60 45C 56 52 43 53 34 49L 22 43Z' ></path><path fill='rgb(0,0,0,0.1)' d='M50 25L60 45C 56 52 43 53 34 49Z' transform='scale(1.1,1.1) translate(-10,-5)'></path><path stroke='white' stroke-width='3' d='M38 22L30 35'transform='scale(1.1,1.1) translate(-10,-5)'></path><path stroke='rgb(0,0,0,0.3)' stroke-width='2' d='M35 35 L 38 30M 45 52 L 46 45M 51 51 L 50 45M 58 48 L 54 44' transform='scale(1.1,1.1) translate(-10,-5)'></path>
             
@@ -3735,8 +3742,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Sunflower Seed</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 25.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>25.</text>
             <text id='sunflowerSeed_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path stroke='rgb(0,0,0)' stroke-width='1.5' fill='rgb(252,231,202)' d='M37 20C 8 36 11 46 20 50C 44 63 43 31 37 20' transform='translate(5,0)'></path>
             
@@ -3749,9 +3756,9 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Bitterberry</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 100 and has a chance</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to mutate it.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>100 and has a chance to</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mutate it.</text>
             <text id='bitterberry_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='scale(0.85,0.85) translate(6,7)'>
@@ -3773,8 +3780,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Neonberry</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 500 and makes it</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>500 and makes it</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>radioactive.</text>
             <text id='neonberry_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -3797,9 +3804,9 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Moon Charm</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 250. Also used to</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>make special items.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>250. Also used to make</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>special items.</text>
             <text id='moonCharm_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='scale(1.2,1.2) translate(14,16) rotate(-24)'>
@@ -3814,9 +3821,9 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Gingerbread Bear</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 250 and has a 1%</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>chance to turn it gifted.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>250 and has a 1% chance</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to turn it gifted.</text>
             <text id='gingerbreadBear_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='translate(35,35) scale(0.8,0.8) rotate(-15)'>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)'></path>
@@ -3842,9 +3849,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Aged Gingerbread Bear</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 5,000 and has a 3%</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'> chance to turn it gifted.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Improves a bee's bond by</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>5,000 and has a 3%</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>chance to turn it</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>gifted.</text>
             <text id='agedGingerbreadBear_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='translate(35,35) scale(0.8,0.8) rotate(-15)'>
                 <path stroke='rgb(0,0,0)' stroke-width='1.5' d='M3 -6L -9 -6C -29 -14 -28 8 -15 5C -9 5 -12 3 -15 12C -31 28 -12 29 -9 26C -4 25 0 14 0 18' fill='rgba(177,116,71)'></path>
@@ -3872,8 +3880,8 @@
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Red Drive</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts red pollen,</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the Robo</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
             <text id='redDrive_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(35,29)'>
@@ -3898,8 +3906,8 @@
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>White Drive</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts white pollen,</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the Robo</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
             <text id='whiteDrive_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(35,29)'>
@@ -3924,8 +3932,8 @@
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Blue Drive</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts blue pollen,</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity, and bee attack</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the Robo</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Challenge.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>for 3 minutes in the</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Robo Challenge.</text>
             <text id='blueDrive_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(35,29)'>
@@ -4116,8 +4124,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pink Balloon</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Floats for 3 minutes</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 1x your capacity.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 2x.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 1x your</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 2x.</text>
             <text id='pinkBalloon_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
@@ -4132,10 +4141,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Red Balloon</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Floats for 3 minutes</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 5x your capacity.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 1.5x</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>(1.75x if red pollen).</text>
+            <text x='75' y='29' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Floats for 3 minutes</text>
+            <text x='75' y='38' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>storing 5x your capacity.</text>
+            <text x='75' y='47' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 1.5x</text>
+            <text x='75' y='56' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>(1.75x if red pollen).</text>
             <text id='redBalloon_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
@@ -4150,9 +4159,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>White Balloon</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Floats for 5 minutes</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 10x your capacity.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 1.75x (2x</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>if white).</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 10x your</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 1.75x (2x if white).</text>
             <text id='whiteBalloon_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
@@ -4168,8 +4177,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Black Balloon</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Floats for 5 minutes</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 25x your capacity.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Boosts pollen by 4x.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>storing 25x your</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>capacity. Boosts pollen</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>by 4x.</text>
             <text id='blackBalloon_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <g transform='scale(2,2) translate(6,0)'>
                 <path stroke='rgb(0,0,0)' stroke-width='3' d='M13 18C 1 26 23 21 8.5 29' fill='rgba(0,0,0,0)'></path>
@@ -4185,8 +4195,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Soft Wax</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A squishy hunk of</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>beeswax. Guaranteed</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to slightly improve a</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>beeswax. Guaranteed to</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>slightly improve a</text>
             <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>beequip.</text>
             <text id='softWax_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -4225,10 +4235,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Caustic Wax</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A glowing hunk of wax. Has</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>a 25% chance to greatly</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>improve and a 75% chance</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>to destroy a beequip.</text>
+            <text x='75' y='29' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>A glowing hunk of wax. Has</text>
+            <text x='75' y='38' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>a 25% chance to greatly</text>
+            <text x='75' y='47' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>improve and a 75% chance</text>
+            <text x='75' y='56' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>to destroy a beequip.</text>
             <text id='causticWax_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-4,-2)'>
@@ -4247,8 +4257,8 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Swirled Wax</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A spiraled hunk of wax.</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used to redetermine</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>the stats of a beequip.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Used to redetermine the</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>stats of a beequip.</text>
             <text id='swirledWax_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-4,-2)'>
@@ -4286,8 +4296,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Basic Egg</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>basic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a basic</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             <text id='basicEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             <path fill='rgb(255,255,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path>
             <path fill='rgb(0,0,0)' d='M20 30 C 20 40 50 40 50 30L50 40C50 50 20 50 20 40'></path>
@@ -4316,9 +4326,9 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Gold Egg</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into an</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary, or</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into an epic,</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary, or mythic</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             
             <text id='goldEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -4333,9 +4343,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Diamond Egg</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary or</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a legendary</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>or mythic bee.</text>
             
             <text id='diamondEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -4350,8 +4359,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Mythic Egg</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a mythic</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             
             <text id='mythicEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -4407,8 +4416,7 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Gifted Diamond Egg</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into a gifted</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary or</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary or mythic bee.</text>
             
             <text id='giftedDiamondEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
@@ -4443,8 +4451,7 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Star Egg</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Hatches into any</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>non-owned gifted</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>non-owned gifted bee.</text>
             <text id='starEgg_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <path fill='rgb(250,250,250)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55'></path>
@@ -4460,10 +4467,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Royal Jelly</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Transforms a bee</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>into a random rare,</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary,</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>or mythic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Transforms a bee into a</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>random rare, epic,</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>legendary, or mythic</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>bee.</text>
             <text id='royalJelly_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='scale(1.1,1.1) translate(-6,-6)'>
@@ -4482,10 +4489,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='130' y='18' style='font-family:trebuchet ms;font-size:17px;' fill='rgb(0,0,0)' text-anchor='middle'>Star Jelly</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Transforms a bee</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>into a random gifted</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rare, epic, legendary,</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>or mythic bee.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Transforms a bee into a</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>random gifted rare,</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>epic, legendary, or</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>mythic bee.</text>
             <text id='starJelly_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='scale(1.1,1.1) translate(-6,-6)'>
@@ -4504,9 +4511,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Paper Planter</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A biodegradeable pot</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>that grows in 10 minutes,</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>giving rewards and nectar</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>boosts.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>that grows in 10</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>minutes, giving rewards</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and nectar boosts.</text>
             <text id='paperPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-2,12)'>
@@ -4533,7 +4540,7 @@
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A reuseable planter that</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>grows in 17 minutes,</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>giving rewards and</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
             <text id='plasticPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-4,1)'>
@@ -4553,7 +4560,8 @@
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Candy Planter</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>A planter that grows in</text>
             <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>about 25 minutes, giving</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rewards and nectar boosts.</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rewards and nectar</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>boosts.</text>
             <text id='candyPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-4,1)'>
@@ -4575,8 +4583,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Red Clay Planter</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 32 minutes,</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>but faster by red flowers,</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 32 minutes, but</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster by red flowers,</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting rewards and</text>
             <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
             <text id='redClayPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
@@ -4599,8 +4607,8 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15.5px;' fill='rgb(0,0,0)' text-anchor='middle'>Blue Clay Planter</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 32 minutes,</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>but faster by blue flowers.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 32 minutes, but</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster by blue flowers.</text>
             <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>granting rewards and</text>
             <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
             <text id='blueClayPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
@@ -4622,10 +4630,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Tacky Planter</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 39 minutes,</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>but faster in the</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>starting zone. Grants</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>rewards and nectar boosts.</text>
+            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 39 minutes, but</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in the starting</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>zone. Grants rewards and</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
             <text id='tackyPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(-2,2) rotate(-4)'>
@@ -4647,8 +4655,9 @@
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pesticide Planter</text>
             <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 45 minutes, but</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in the 5 bee zone.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Gives rewards and nectar boosts.</text>
+            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in the 5 bee</text>
+            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>zone. Gives rewards and</text>
+            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>nectar boosts.</text>
             <text id='pesticidePlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <g transform='translate(14,18)'>
@@ -4709,10 +4718,10 @@
             <rect width='200' height='70' fill='rgb(255,255,255)'></rect>
             <rect width='70' height='70' fill='rgb(225,225,225)'></rect>
             <text x='135' y='18' style='font-family:trebuchet ms;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Planter O' Plenty</text>
-            <text x='75' y='32' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 60 minutes, but</text>
-            <text x='75' y='42' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>faster in end-game fields.</text>
-            <text x='75' y='52' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>Gives many rare rewards</text>
-            <text x='75' y='62' style='font-family:trebuchet ms;font-size:10px;' fill='rgb(0,0,0)' text-anchor='left'>and nectar boosts.</text>
+            <text x='75' y='29' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Grows in 60 minutes, but</text>
+            <text x='75' y='38' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>faster in end-game fields.</text>
+            <text x='75' y='47' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>Gives many rare rewards</text>
+            <text x='75' y='56' style='font-family:trebuchet ms;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>and nectar boosts.</text>
             <text id='plentyPlanter_amount' x='67' y='67' style='font-family:calibri;font-size:14px;' fill='rgb(0,0,0)' text-anchor='end'></text>
             
             <path stroke='black' stroke-width='1.5' fill='rgb(255, 210, 0)' d='M 25 51 C 20 54 40 54 40 50C 37 46 35 42 37 33C 44 34 51 27 51 20C 42 9 14 14 13 20C 13 27 19 35 25 33C 31 36 28 51 24 52'></path>
