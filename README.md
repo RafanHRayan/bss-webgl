@@ -23,9 +23,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [ ] Overhaul dialogue.
-  - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
-    - [ ] Abbreviate his name with "B.B.M." instead, too.
 - [x] Make token links ignore drops from sprouts, Coconut Crab, Mondo Chick, and Stump Snail.
 - [x] Make buttons in settings have the same default button behavior.
 - [x] Round the two right corners of the gray background behind the menu tab buttons.
@@ -35,15 +32,20 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## Dialogue Revamp
 
-- [ ] Black Bear (in progress)
-- [ ] Mother Bear
-- [ ] Brown and Polar Bear
-- [ ] Panda Bear
-- [ ] Science Bear
-- [ ] Dat
-- [ ] Gifted Bucko Bee
-- [ ] Gifted Riley Bee
-- [ ] Spirit Bear (i'm cooked for this)
+- [ ] Overhaul dialogue.
+  - [ ] Black Bear (in progress)
+  - [ ] Mother Bear
+  - [ ] Brown and Polar Bear
+  - [ ] Panda Bear
+  - [ ] Science Bear
+  - [ ] Dat
+  - [ ] Gifted Bucko Bee
+  - [ ] Gifted Riley Bee
+  - [ ] Spirit Bear (i'm cooked for this)
+  - [ ] BBM
+    - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
+      - [ ] Abbreviate his name with "B.B.M." instead, too.
+    - [ ] Find a way to replace his model.
 
 ## Audios
 
