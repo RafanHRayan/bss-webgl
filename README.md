@@ -55,7 +55,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [ ] Gingerbread House
     - [x] Beesmas Feast
     - [x] Beesmas Lights
-    - [ ] Stockings
+    - [x] Stockings
     - [ ] Does Snow Bear have sounds?
     - [x] Samovar
     - [ ] Snow Machine and Candles
