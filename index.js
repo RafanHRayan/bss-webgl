@@ -25272,7 +25272,7 @@ function BeeSwarmSimulator(DATA){
 
                     img_ctx.drawImage(beeCanvas,beeInfo[i].u*2048,beeInfo[i].v*2048,128,128,0,0,70,70)
 
-                    text.innerHTML="<p style='position:absolute;left:70px;top:1px;width:125px;margin:0;font-family:trebuchet ms;font-size:17px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:trebuchet ms;font-size:8.5px;line-height:8.5px;text-align:center'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
+                    text.innerHTML="<p style='position:absolute;left:70px;top:1px;width:125px;margin:0;font-family:trebuchet ms;font-size:17px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:trebuchet ms;font-size:8.5px;line-height:8.5px;text-align:left'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
 
                     div.appendChild(img)
                     div.appendChild(text)
