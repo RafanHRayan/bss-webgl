@@ -34773,19 +34773,7 @@ function BeeSwarmSimulator(DATA){
         items.basicEgg.amount=1
         player.updateInventory()
 
-        let tut=['Welcome to Bee Swarm Simulator!',5000,'Click the egg icon on the bar on','the left to open your inventory!',4000,'Click on the Basic Egg to select it!',4000,'Hover your mouse over a hive slot','and click to hatch it!',4000,'Collect pollen in fields with your bee!',4000,'After filling up your bag, stand near','your hive to convert the pollen into honey!',4000,'Use honey to buy more bee eggs and new tools!',5000,'Talk to bears and complete their quests!',3000,'Have fun!'],t=1000
-
-        for(let i in tut){
-
-            if(typeof tut[i]==='number'){
-
-                t+=tut[i]
-
-            } else {
-
-                window.setTimeout(function(){player.addMessage(tut[i],[35,75,255])},t)
-            }
-        }
+        window.setTimeout(function(){player.addMessage('Welcome to Bee Swarm Simulator!',[35,75,255])},1000)
     }
 
     function SAVE_GAME(){
