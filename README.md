@@ -23,16 +23,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Conform the Nectar Condenser UI and align it properly.
-- [x] Create a wiki for the game.
-  - [x] Replace the "Instructions" button.
-- [x] Glowing tokens
-  - [x] Moons Charms (only when dropped from fireflies, sparkles, or moons sprouts).
-  - [x] Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
-  - [x] Glitter, Star Treat, and Star Jelly, but only when dropped from fireflies.
-    - [x] Check if they can spawn from fireflies.
-- [x] Improve mob AI.
-- [x] Make the blue walls not turn black at night.
 - [ ] Overhaul dialogue.
   - [ ] Replace every instance of Bubble HBee Man with "Bubble Bee Man".
     - [ ] Abbreviate his name with "B.B.M." instead, too.
@@ -40,7 +30,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make buttons in settings have the same default button behavior.
 - [x] Round the two right corners of the gray background behind the menu tab buttons.
 - [x] Fix descriptions of items/beequips/bees due to new borders and corner rounding.
-- [x] Very first quest in lists is partially overflowing out of the menu..
+- [x] Very first quest in lists is partially overflowing out of the menu.
+- [ ] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
 
 ## Dialogue Revamp
 
