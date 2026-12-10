@@ -1201,7 +1201,7 @@ function BeeSwarmSimulator(DATA){
         },
         bubbleHbeeMan_NPC:{
 
-            minX:-25-2.5,maxX:-25+2.5,minY:47.5,maxY:56.5,minZ:125-2.5,maxZ:125+2.5
+            minX:-25-2.5,maxX:-25+2.5,minY:47.5,maxY:58.5,minZ:127-2.5,maxZ:127+2.5
         },
 
         noob_shop:{
@@ -27840,14 +27840,14 @@ function BeeSwarmSimulator(DATA){
         },
         bubbleHbeeMan:{
             
-            viewMatrix:[-25,49.8,125.1,Math.PI,-0.15],
-            exclaimPos:[-25,50.4,125],
+            viewMatrix:[-25,55.5,125.1,Math.PI,-0.15],
+            exclaimPos:[-25,57.2,125],
             dialogueIndex:0,
             dialogue:[],
             dialogueIndex_beesmas:0,
             dialogue_beesmas:window.dialogue_bubbleHbeeMan_beesmas(player,items,NPCs),
             mesh:new Mesh(),
-            meshParams:{x:25,y:49.4,z:-127,r:2,s:0.4,texture:{face:{u:2,v:1},torso:{texture:true,u:1,v:2},extremities:{u:0,v:0},ears:{u:0,v:0.1}}},
+            meshParams:{x:25,y:55.5,z:-127,r:2,s:1.2,texture:{face:{u:2,v:1},torso:{texture:true,u:1,v:2},extremities:{u:0,v:0},ears:{u:0,v:0.1}}},
             ornamentID:14,
             present:()=>{
                 let unlockedAll=1
@@ -35743,7 +35743,8 @@ function BeeSwarmSimulator(DATA){
 
                     if(minNPC==='bubbleHbeeMan'){
 
-                        let float=Math.sin(t*2.1)*s*0.09,
+                        let maskRadius=1.25*s,
+                            float=Math.sin(t*2.1)*s*0.09,
                             sway=Math.sin(t*1.7)*s*0.025,
                             place=(lx,ly,lz)=>{
                                 let wx=x+lx,wy=y+ly+float,wz=z+lz
@@ -35767,18 +35768,21 @@ function BeeSwarmSimulator(DATA){
 
                                 return [wx,wy,wz]
                             },
-                            addFeature=(lx,ly,lz,rad,detail,col,ys=1)=>{
-                                let p=place(lx+sway,ly,lz)
+                            addFeature=(lx,ly,rad,detail,col,ys=1)=>{
+                                let surface=Math.sqrt(maskRadius*maskRadius-lx*lx-ly*ly),
+                                    lz=surface+rad*0.55,
+                                    p=place(lx+sway,ly,lz)
                                 sphere(p[0],p[1],p[2],rad,detail,...col,1,ys)
                             }
 
-                        addFeature(0,0,0,1.25*s,1,[0.58,0.54,0.38],0.92)
-                        addFeature(-0.31*s,0.13*s,1.34*s,0.12*s,0,[0.25,0.27,0.27],0.65)
-                        addFeature(0.31*s,0.13*s,1.34*s,0.12*s,0,[0.25,0.27,0.27],0.65)
-                        addFeature(-0.29*s,0.31*s,1.34*s,0.15*s,0,[0.08,0.08,0.07],0.18)
-                        addFeature(0.29*s,0.31*s,1.34*s,0.15*s,0,[0.08,0.08,0.07],0.18)
-                        addFeature(0,-0.04*s,1.43*s,0.16*s,0,[0.66,0.04,0.02],0.72)
-                        addFeature(0,-0.27*s,1.39*s,0.09*s,0,[0.08,0.07,0.06],0.22)
+                        let mask=place(0,0,0)
+                        sphere(mask[0],mask[1],mask[2],maskRadius,1,0.58,0.54,0.38,1,0.92)
+                        addFeature(-0.31*s,0.13*s,0.12*s,0,[0.25,0.27,0.27],0.65)
+                        addFeature(0.31*s,0.13*s,0.12*s,0,[0.25,0.27,0.27],0.65)
+                        addFeature(-0.29*s,0.31*s,0.15*s,0,[0.08,0.08,0.07],0.18)
+                        addFeature(0.29*s,0.31*s,0.15*s,0,[0.08,0.08,0.07],0.18)
+                        addFeature(0,-0.04*s,0.16*s,0,[0.66,0.04,0.02],0.72)
+                        addFeature(0,-0.27*s,0.09*s,0,[0.08,0.07,0.06],0.22)
 
                         let cord=place(0,1.45*s,0)
                         cylinder(cord[0],cord[1],cord[2],0.012*s,0.60*s,4,0.05,0.05,0.045,1,MATH.HALF_PI,0,0)
