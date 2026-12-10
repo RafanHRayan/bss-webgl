@@ -28,7 +28,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Round the two right corners of the gray background behind the menu tab buttons.
 - [x] Fix descriptions of items/beequips/bees due to new borders and corner rounding.
 - [x] Very first quest in lists is partially overflowing out of the menu.
-- [ ] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
+- [x] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
 
 ## Dialogue Revamp
 
