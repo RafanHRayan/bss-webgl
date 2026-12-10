@@ -30,6 +30,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Very first quest in lists is partially overflowing out of the menu.
 - [x] Remove the introductory messages except for the initial "Welcome to Bee Swarm Simulator!" message.
 - [ ] Fix small stutter when opening a save.
+- [ ] Multiple "Inspire" effects not scaling?
 
 ## Dialogue Revamp
 
