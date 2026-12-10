@@ -27847,7 +27847,7 @@ function BeeSwarmSimulator(DATA){
             dialogueIndex_beesmas:0,
             dialogue_beesmas:window.dialogue_bubbleHbeeMan_beesmas(player,items,NPCs),
             mesh:new Mesh(),
-            meshParams:{x:25,y:49.4,z:-127,r:2,s:0.4,texture:{face:{u:0,v:0},torso:{texture:true,u:1,v:2},extremities:{u:0,v:0},ears:{u:0,v:0.1}}},
+            meshParams:{x:25,y:49.4,z:-127,r:2,s:0.4,texture:{face:{u:2,v:1},torso:{texture:true,u:1,v:2},extremities:{u:0,v:0},ears:{u:0,v:0.1}}},
             ornamentID:14,
             present:()=>{
                 let unlockedAll=1
@@ -35739,9 +35739,7 @@ function BeeSwarmSimulator(DATA){
                     
                     NPCs[minNPC].animation+=dt+dt+dt
 
-                    let x=NPCs[minNPC].meshParams.x,y=NPCs[minNPC].meshParams.y,z=NPCs[minNPC].meshParams.z,r=NPCs[minNPC].meshParams.r,s=NPCs[minNPC].meshParams.s,t=NPCs[minNPC].animation
-
-                    let t1=Math.sin(t*2.1)*5-0.5,npcTex=NPCs[minNPC].meshParams.texture
+                    let x=NPCs[minNPC].meshParams.x,y=NPCs[minNPC].meshParams.y,z=NPCs[minNPC].meshParams.z,r=NPCs[minNPC].meshParams.r,s=NPCs[minNPC].meshParams.s,t=NPCs[minNPC].animation,t1=Math.sin(t*2.1)*5-0.5,npcTex=NPCs[minNPC].meshParams.texture
 
                     limbBox(r,x,y+Math.cos(t1*MATH.TO_RAD*2)*s*0.6,z+Math.sin(t1*MATH.TO_RAD*2)*s*0.6,1.1*s,0.9*s,0.6*s,[t1*2,0,0],npcTex.torso.u*128/1024,npcTex.torso.v*128/1024,npcTex.torso.texture)
                     limbBox(r,x,y+Math.cos(t1*MATH.TO_RAD*2.75)*s*1.65,z+Math.sin(t1*MATH.TO_RAD*2.75)*s*1.65,1.2*s,1.15*s,0.6*s,[t1*4,0,0],npcTex.face.u*128/1024,npcTex.face.v*128/1024,true)
