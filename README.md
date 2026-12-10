@@ -61,9 +61,12 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [x] Stockings
     - [ ] Does Snow Bear have sounds?
     - [x] Samovar
-    - [ ] Snow Machine and Candles
+    - [ ] Snow Machine
+    - [ ] Honeyday Candles
     - [ ] B.B.M.'s Naughty List
-    - [ ] I forgot the others but need to do them too...
+    - [ ] Gummy Beacon
+    - [ ] Wall Art
+    - [ ] Galentine Shrine
 - [x] Sprout sounds.
 - [x] Bubble pop sound.
 - [x] Coconut impact sound.
