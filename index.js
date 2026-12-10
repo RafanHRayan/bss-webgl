@@ -28927,7 +28927,7 @@ function BeeSwarmSimulator(DATA){
         },
         {
             realName:'candyCaneReindeer',
-            descrb:'A peppermint candy cane with plastic googly-eyes and antlers made of pipe-cleaners.<br><br>From: Fake Onett<br><br>x1.15 mark duration<br>x1.25 mountain top field capacity<br>x1.15 pollen from tools',
+            descrb:'A peppermint candy cane with plastic googly-eyes and antlers made of pipe-cleaners.<br><br>From: Dat<br><br>x1.15 mark duration<br>x1.25 mountain top field capacity<br>x1.15 pollen from tools',
             applyStats:function(stats,player){
                 stats.markDuration*=1.15
                 stats.MountainTopFieldCapacity*=1.25
