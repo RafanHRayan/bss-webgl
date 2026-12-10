@@ -35746,7 +35746,7 @@ function BeeSwarmSimulator(DATA){
                         let float=Math.sin(t*2.1)*s*0.09,
                             sway=Math.sin(t*1.7)*s*0.025,
                             place=(lx,ly,lz)=>{
-                                let wx=x+lx,wy=y+ly+lfloat,wz=z+lz
+                                let wx=x+lx,wy=y+ly+float,wz=z+lz
 
                                 switch(r){
                                     case 1:
