@@ -32830,8 +32830,7 @@ function BeeSwarmSimulator(DATA){
                 
                 this.rotation+=dt*2.6
 
-                if(this.glowColor)
-                    textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
+                // token glow removed
                 
                 meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,effects[this.type].u,effects[this.type].v,this.life*0.3,1)
                 
@@ -32938,8 +32937,7 @@ function BeeSwarmSimulator(DATA){
                 
                 this.rotation+=dt*2.6
 
-                if(this.glowColor)
-                    textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
+                // token glow removed
                 
                 instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*0.3,1)
                 

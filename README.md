@@ -34,32 +34,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [ ] Also increase amount of cadet badges needed to access Bade Bearer's Guild.
-- [ ] Text stroke changes.
-  - [x] Make all white text in game, except when on black background, have black stroke border.
-  - [x] Make all effect modifier text (the x2 text on the icon's bottom right corner) also have white text only with a black stroke border.
-  - [x] Make hotbar slots have a "[{key}]" in the top right corner, where key is the number key needed. It is also white with black stroke border.
-  - [x] Why is some text so blurry or low quality?
-  - [x] Make every single inch of text the same font. EVERY.
-    - [x] Use "Average Sans".
-    - [x] Make it consistent with browsers too.
-- [x] Buttons with dual border color and hover feedback need click feedback.
-  - [x] Dual border's colors swap on mouse press.
 - [ ] Make Nectar Condenser look like a vial.
-- [ ] Quest rewards modal.
-  - [ ] Possibly borrow from Stickbug and Robo Challenge modals.
-- [ ] Quest requirements that have been completed say "Complete" is the parentheses instead of the number.
-- [x] Center the text in log messages properly.
-- [ ] Show rewards in the badges menu.
-- [ ] Improve Gummy Bear logic.
-  - [ ] Gummy Bear should only kill the player if they don't own any of the three items available in the Gummy Lair's Shop.
-  - [ ] Player shouldn't be able to get his beesmas quest unless they can normally talk to him (buying at least one item).
-- [ ] Fix the height of tokens spawned from honey wreath, beesmas fast, and samovar.
-- [x] In the “View Hive” window, make it so that the hive preview doesn’t scroll.
-- [x] Make x-buttons red!
-	- [x] Use Blender UIs button.
-	- [x] Nectar Condenser UI
-	- [x] View Hive UI
-- [x] Remove the white text black stroke for all bottom-right message logs.
 
 ## Dialogue Revamp
 
