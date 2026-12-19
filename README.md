@@ -38,6 +38,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Make it possible to spawn multiple sprinklers at once just like base game.
   - [ ] One for normal, two for silver, etc.
 - [ ] Fix Digital Bee Token Duplication textures later.
+  - [ ] Make the duping ring match the sieze of the pink confirmation icon.
+- [ ] Make gentle inclines not make the player start sliding down them.
 
 ## Dialogue Revamp
 
