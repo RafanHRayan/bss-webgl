@@ -7290,7 +7290,7 @@ function BeeSwarmSimulator(DATA){
             
             desc:"Corrupts a random field 15x(+0.5x per bee lvl)(+ up to 15x depending on the bee's drives). Corruption stacks up to 100x, and standing in corrupted fields grant 5% to 15% ability dupication chance.<br><br>Ability dupication chance allows ability tokens to be duped, being reposition somewhere else on the field, lasting for x2(+0.1x per bee lvl) the original token's lifespan.<br><br>Standing under duped tokens for 1s will activate them. There is a 10%(+0.1% per glitched drive) that the duped token will become a ☺ token. ☺ tokens activate all duped tokens, add 3x corruption to the field, and collect x3 the bee's gather amount of pollen, instantly converting 50%. The pollen is multiplied by 25% for each duped token collected.",
             trialCooldown:120,trialRate:0.35,
-            u:128*7/2048,v:128*9/2048,
+            u:128*14/2048,v:128*9/2048,
             tokenLife:8,
             
             func:function(params){
@@ -7331,7 +7331,7 @@ function BeeSwarmSimulator(DATA){
             
             desc:"Corrupts a random field you're not in by 30x(+2x per bee lvl)(+ up to 15x depending on the bee's drives and the field's color).",
             trialCooldown:100,trialRate:0.25,
-            u:128*10/2048,v:128*15/2048,
+            u:128*14/2048,v:128*10/2048,
             tokenLife:8,
             
             func:function(params){
@@ -7360,7 +7360,7 @@ function BeeSwarmSimulator(DATA){
         smiley:{
             
             trialCooldown:0,trialRate:0,
-            u:128*2/2048,v:128*10/2048,
+            u:128*4/2048,v:128*10/2048,
             tokenLife:12,
             
             func:function(params){
@@ -33065,9 +33065,9 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,3,3,0)
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-3,-3,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
                 
                 this.rotation+=dt*2.6
                 
