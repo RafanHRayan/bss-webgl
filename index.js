@@ -16682,6 +16682,12 @@ function BeeSwarmSimulator(DATA){
                         case 'flyUp':
     
                             vec3.sub(f.vel,f.toPos,f.pos)
+    
+                            // Keep a tiny horizontal component: a purely vertical
+                            // direction makes the bee shader compute atan(0,0),
+                            // which is NaN on some GPUs and hides the firefly.
+                            if(Math.abs(f.vel[0])+Math.abs(f.vel[2])<0.0001) f.vel[0]=0.0001
+    
                             vec3.normalize(f.vel,f.vel)
     
                             vec3.scaleAndAdd(f.pos,f.pos,f.vel,dt*4)
