@@ -27213,7 +27213,7 @@ function BeeSwarmSimulator(DATA){
                             actionWarning.style.display='block'
                             actionName.innerHTML=(i!=='antChallengeSign'?'Talk To ':'Look at ')+MATH.doGrammar(i)
                             actionNameBox.style.backgroundColor='rgb(30,70,255,0.8)'
-                            document.getElementById('actionEButton').style.display='block'
+                            document.getElementById('actionEButton').style.display='flex'
                             actionWarning.style.cursor='pointer'
                             
                             if(user.clickedKeys.e||actionEButtonTapped){
@@ -27239,7 +27239,7 @@ function BeeSwarmSimulator(DATA){
                             actionWarning.style.display='block'
                             actionName.innerHTML=shops[i].message
                             actionNameBox.style.backgroundColor='rgb(30,70,255,0.8)'
-                            document.getElementById('actionEButton').style.display='block'
+                            document.getElementById('actionEButton').style.display='flex'
                             actionWarning.style.cursor='pointer'
                             
                             if(user.clickedKeys.e||actionEButtonTapped){
@@ -37463,7 +37463,7 @@ function BeeSwarmSimulator(DATA){
 
                                 actionName.innerHTML=triggers[i].message
                                 actionNameBox.style.backgroundColor='rgb(30,70,255,0.8)'
-                                document.getElementById('actionEButton').style.display='block'
+                                document.getElementById('actionEButton').style.display='flex'
                                 actionWarning.style.cursor='pointer'
                                 player.currentMachineTrigger=triggers[i]
 
