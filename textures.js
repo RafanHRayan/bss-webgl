@@ -29,6 +29,32 @@
     
     window.textures_effects=function(tex_ctx){
     
+        // Token smiley icons are drawn with paths instead of the '☺' glyph so
+        // they always fit inside their 128px tile (the glyph overflows and
+        // bleeds into neighboring token tiles).
+        function tokenSmiley(faceColor,featureColor){
+
+            tex_ctx.save()
+            tex_ctx.fillStyle=faceColor
+            tex_ctx.beginPath()
+            tex_ctx.arc(0,0,54,0,7)
+            tex_ctx.fill()
+            tex_ctx.fillStyle=featureColor
+            tex_ctx.beginPath()
+            tex_ctx.ellipse(-18,-15,6,8.5,0,0,7)
+            tex_ctx.fill()
+            tex_ctx.beginPath()
+            tex_ctx.ellipse(18,-15,6,8.5,0,0,7)
+            tex_ctx.fill()
+            tex_ctx.strokeStyle=featureColor
+            tex_ctx.lineWidth=8
+            tex_ctx.lineCap='round'
+            tex_ctx.beginPath()
+            tex_ctx.arc(0,-2,31,Math.PI*0.25,Math.PI*0.75)
+            tex_ctx.stroke()
+            tex_ctx.restore()
+        }
+    
         tex_ctx.textBaseline='middle'
         tex_ctx.clearRect(0,0,2048,2048)
         tex_ctx.fillStyle='rgb(235,235,235)'
@@ -2668,34 +2694,26 @@
         
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.fillRect(128*7,256+256*3.5,128,128)
-        tex_ctx.fillStyle='rgb(255, 0, 200)'
         tex_ctx.translate(128*7+128*0.5,256+128*7.5)
-        tex_ctx.font='204px Average Sans'
-        tex_ctx.fillText('☺',0.5,-5)
+        tokenSmiley('rgb(255, 0, 200)','rgb(0,0,0)')
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.fillRect(128*0,256+256*4,128,128)
-        tex_ctx.fillStyle='rgb(255, 0, 0)'
         tex_ctx.translate(128*0+128*0.5,256+128*8.5)
-        tex_ctx.font='204px Average Sans'
-        tex_ctx.fillText('☺',0.5,-5)
+        tokenSmiley('rgb(255, 0, 0)','rgb(0,0,0)')
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.fillStyle='rgb(22, 2, 201)'
         tex_ctx.fillRect(128*1,256+256*4,128,128)
-        tex_ctx.fillStyle='rgb(255, 0, 251)'
         tex_ctx.translate(128*1+128*0.5,256+128*8.5)
-        tex_ctx.font='204px Average Sans'
-        tex_ctx.fillText('☺',0.5,-5)
+        tokenSmiley('rgb(255, 0, 251)','rgb(0,0,0)')
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.fillStyle='rgb(255,255,255)'
         tex_ctx.fillRect(128*2,256+256*4,128,128)
-        tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.translate(128*2+128*0.5,256+128*8.5)
-        tex_ctx.font='204px Average Sans'
-        tex_ctx.fillText('☺',0.5,-5)
+        tokenSmiley('rgb(0,0,0)','rgb(255,255,255)')
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.fillStyle='rgb(100,200,255)'
