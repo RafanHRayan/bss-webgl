@@ -31,14 +31,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add a 5s cooldown to cannons and slingshot.
 - [ ] Hive combos?
 - [ ] Improve mobile.
-- [ ] Add all the field badges.
-  - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
-  - [ ] Also increase amount of cadet badges needed to access Bade Bearer's Guild.
+- [x] Add all the field badges.
+  - [x] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
+  - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [x] Make Nectar Condenser look like a vial.
 - [ ] Make it possible to spawn multiple sprinklers at once just like base game.
   - [ ] One for normal, two for silver, etc.
 - [ ] Fix Digital Bee Token Duplication textures later.
-  - [ ] Make the duping ring match the sieze of the pink confirmation icon.
+  - [ ] Make the duping ring match the size of the pink confirmation icon.
 - [ ] Make gentle inclines not make the player start sliding down them.
 
 ## Dialogue Revamp

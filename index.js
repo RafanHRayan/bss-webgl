@@ -11651,7 +11651,8 @@ function BeeSwarmSimulator(DATA){
                     if(this.collectTimer<=0){
                         
                         this.energy--
-                        collectPollen({x:this.flowerCollecting[0],z:this.flowerCollecting[1],pattern:[[0,0]],amount:this.gatherAmount,yOffset:MATH.random(0.7,1.3),multiplier:{r:beeInfo[this.type].color==='red'?player.pollenFromBees*1.2*(this.type==='tabby'?player.tabbyLoveStacks:1):player.pollenFromBees*(this.type==='tabby'?player.tabbyLoveStacks:1),b:beeInfo[this.type].color==='blue'?player.pollenFromBees*1.2*(this.type==='tabby'?player.tabbyLoveStacks:1):player.pollenFromBees*(this.type==='tabby'?player.tabbyLoveStacks:1),w:player.pollenFromBees*(this.type==='tabby'?player.tabbyLoveStacks:1)}})
+                        let beePollen=player.pollenFromBees*(this.gifted?player.giftedBeePollen:1),tabbyPollen=this.type==='tabby'?player.tabbyLoveStacks:1
+                        collectPollen({x:this.flowerCollecting[0],z:this.flowerCollecting[1],pattern:[[0,0]],amount:this.gatherAmount,yOffset:MATH.random(0.7,1.3),multiplier:{r:beeInfo[this.type].color==='red'?beePollen*1.2*tabbyPollen:beePollen*tabbyPollen,b:beeInfo[this.type].color==='blue'?beePollen*1.2*tabbyPollen:beePollen*tabbyPollen,w:beePollen*tabbyPollen}})
 
                         if(beeInfo[this.type].gatheringPassive){
                             
@@ -12349,7 +12350,7 @@ function BeeSwarmSimulator(DATA){
                         
                         this.energy--
                         
-                        collectPollen({x:this.flowerCollecting[0],z:this.flowerCollecting[1],pattern:[[0,0]],amount:this.gatherAmount,yOffset:MATH.random(0.7,1.3),multiplier:player.pollenFromBees})
+                        collectPollen({x:this.flowerCollecting[0],z:this.flowerCollecting[1],pattern:[[0,0]],amount:this.gatherAmount,yOffset:MATH.random(0.7,1.3),multiplier:player.pollenFromBees*(this.gifted?player.giftedBeePollen:1)})
                         if(beeInfo[this.type].gatheringPassive){
                             
                             beeInfo[this.type].gatheringPassive(this)
@@ -22333,7 +22334,8 @@ function BeeSwarmSimulator(DATA){
         rightShopButton=document.getElementById('rightShopButton'),
         itemName=document.getElementById('itemName'),
         itemDesc=document.getElementById('itemDesc'),
-        itemCostSVG=document.getElementById('itemCostSVG')
+        itemCostSVG=document.getElementById('itemCostSVG'),
+        shopLockMessage=document.getElementById('shopLockMessage')
 
     let playerMesh=new Mesh(false)
 
@@ -22884,6 +22886,7 @@ function BeeSwarmSimulator(DATA){
                 ParticleRenderer.add({x:player.body.position.x+x,y:player.body.position.y+y,z:player.body.position.z+z,vx:-player.bodyDir[2]*2,vy:1.75,vz:player.bodyDir[0]*2,grav:0,size:MATH.random(70,120),col:[1,0,Math.random()],life:1,rotVel:MATH.random(-3,3),alpha:4.5})
             },
             desc:'Swipe through flames to unlock their dark potential. Ensue dark chaos in fields and refuel burning flames, collecting more pollen and dealing more damage. Tend a destructive field of violet fire to enhance your Super-Crit power and Instant Red Conversion.',
+            questReq:{npc:'giftedRileyBee',name:'Riley Bee',amount:100},
             cost:['2500000000000 honey','1000 redExtract','200 stinger','50 hardWax','15 superSmoothie']
         },
         
@@ -22933,6 +22936,7 @@ function BeeSwarmSimulator(DATA){
                 
             },
             desc:'Pierce through flowers and bubbles with torriental waves, washing away tokens and converting pollen from bees. Swings faster and ramps up the more you pop, then unleashes tidal waves in a violent surge at 500 bubbles. Splash Balloons with tall waves to earn Tide Blessing and re-energize tidal waves with the destruction of bubbles.',
+            questReq:{npc:'giftedBuckoBee',name:'Bucko Bee',amount:100},
             cost:['2500000000000 honey','1000 blueExtract','200 stinger','30 swirledWax','15 superSmoothie']
         },
         
@@ -23033,7 +23037,7 @@ function BeeSwarmSimulator(DATA){
             out.restrictionInfo.allowed_35=amountOfBees>=35?true:'You need 35 bees to enter the 35 Bee Zone!'
             out.restrictionInfo.allowed_redHQ=redTypes>=4?true:'Discover 4 red bee types to enter the Red HQ!'
             out.restrictionInfo.allowed_blueHQ=blueTypes>=4?true:'Discover 4 blue bee types to enter the Blue HQ!'
-            out.restrictionInfo.allowed_badgeBearerGuild=badgesAboveJunior>=5?true:'Earn at least 5 badges over Junior rank to enter the Badge Bearer\'s Guild'
+            out.restrictionInfo.allowed_badgeBearerGuild=badgesAboveJunior>=10?true:'Earn at least 10 badges over Junior rank to enter the Badge Bearer\'s Guild'
             out.restrictionInfo.allowed_ace=badgesAtLeastAce>=1?true:'Earn at least 1 Ace rank badge to enter the Ace Shop!'
             out.restrictionInfo.allowed_dapper=out.currentGear.mask!=='helmet'&&out.currentGear.mask!=='none'&&out.currentGear.boots!=='basicBoots'&&out.currentGear.boots!=='none'?true:'You must wear a nice hat and cool boots to enter the Dapper Shop!'
             out.restrictionInfo.allowed_cocoCave=!out.extraInfo.mob_coco||out.extraInfo.mob_coco<=0
@@ -24375,14 +24379,31 @@ function BeeSwarmSimulator(DATA){
         // sprout, diamond, and the supreme sprout green without its glow.
         out.badgeRankColors=[[255,255,255],[205,127,50],[130,130,130],[210,170,0],[140,225,255],[30,220,90]]
 
-        out.badgeTypes=['honey','quest','battle','ability','goo']
+        out.badgeTypes=['honey','quest','battle','ability','goo','sunflower','dandelion','mushroom','blueFlower','clover','spiderField','strawberry','bamboo','pineapple','stump','pumpkin','cactus','rose','pineTree','mountainTop','coconut','pepper']
 
         out.badgeInfo={
             honey:{name:'Honey',unit:'Honey',thresholds:[1000000,10000000,100000000,1000000000,20000000000],stat:'convertRate',values:[1.3,1.6,1.9,2.2,2.5],oper:'*'},
             quest:{name:'Quest',unit:'Quests',thresholds:[10,50,250,1000,5000],stat:'capacity',values:[1.25,1.5,1.75,2,2.25],oper:'*'},
             battle:{name:'Battle',unit:'Battle Points',thresholds:[100,1000,10000,50000,500000],stat:'criticalPower',values:[0.1,0.2,0.4,0.7,1],oper:'+'},
             ability:{name:'Ability',unit:'Ability Tokens',thresholds:[2500,25000,100000,1000000,5000000],stat:'capacity',values:[25000,50000,100000,150000,250000],oper:'+'},
-            goo:{name:'Goo',unit:'Goo',thresholds:[500000,5000000,50000000,500000000,10000000000],stat:'honeyPerPollen',values:[0.02,0.04,0.06,0.08,0.1],oper:'+'}
+            goo:{name:'Goo',unit:'Goo',thresholds:[500000,5000000,50000000,500000000,10000000000],stat:'honeyPerPollen',values:[0.02,0.04,0.06,0.08,0.1],oper:'+'},
+            sunflower:{name:'Sunflower',unit:'Pollen',progressStat:'pollenFromSunflowerField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'capacityMultiplier',values:[1.1,1.2,1.3,1.4,1.5],oper:'*'},
+            dandelion:{name:'Dandelion',unit:'Pollen',progressStat:'pollenFromDandelionField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'honeyAtHive',values:[1.03,1.06,1.09,1.12,1.15],oper:'*'},
+            mushroom:{name:'Mushroom',unit:'Pollen',progressStat:'pollenFromMushroomField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'instantRedConversion',values:[0.03,0.06,0.09,0.12,0.15],oper:'+'},
+            blueFlower:{name:'Blue Flower',unit:'Pollen',progressStat:'pollenFromBlueFlowerField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'instantBlueConversion',values:[0.03,0.06,0.09,0.12,0.15],oper:'+'},
+            clover:{name:'Clover',unit:'Pollen',progressStat:'pollenFromCloverField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'lootLuck',values:[1.1,1.2,1.3,1.4,1.5],oper:'*'},
+            spiderField:{name:'Spider',unit:'Pollen',progressStat:'pollenFromSpiderField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'whitePollen',values:[1.1,1.15,1.2,1.25,1.3],oper:'*'},
+            strawberry:{name:'Strawberry',unit:'Pollen',progressStat:'pollenFromStrawberryField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'redPollen',values:[1.1,1.15,1.2,1.25,1.3],oper:'*'},
+            bamboo:{name:'Bamboo',unit:'Pollen',progressStat:'pollenFromBambooField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'bluePollen',values:[1.1,1.15,1.2,1.25,1.3],oper:'*'},
+            pineapple:{name:'Pineapple',unit:'Pollen',progressStat:'pollenFromPineapplePatch',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'instantWhiteConversion',values:[0.03,0.06,0.09,0.12,0.15],oper:'+'},
+            stump:{name:'Stump',unit:'Pollen',progressStat:'pollenFromStumpField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'pollenFromTools',values:[1.05,1.1,1.15,1.2,1.25],oper:'*'},
+            pumpkin:{name:'Pumpkin',unit:'Pollen',progressStat:'pollenFromPumpkinPatch',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'convertRateAtHive',values:[1.2,1.4,1.6,1.8,2],oper:'*'},
+            cactus:{name:'Cactus',unit:'Pollen',progressStat:'pollenFromCactusField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'instantConversion',stats:['instantRedConversion','instantBlueConversion','instantWhiteConversion'],values:[0.01,0.02,0.03,0.04,0.05],oper:'+'},
+            rose:{name:'Rose',unit:'Pollen',progressStat:'pollenFromRoseField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'redFieldCapacity',values:[1.05,1.1,1.15,1.2,1.25],oper:'*'},
+            pineTree:{name:'Pine Tree',unit:'Pollen',progressStat:'pollenFromPineTreeForest',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'blueFieldCapacity',values:[1.05,1.1,1.15,1.2,1.25],oper:'*'},
+            mountainTop:{name:'Mountain Top',unit:'Pollen',progressStat:'pollenFromMountainTopField',thresholds:[100000000,10000000000,1000000000000,100000000000000,1000000000000000],stat:'giftedBeePollen',values:[1.01,1.02,1.03,1.04,1.05],oper:'*'},
+            coconut:{name:'Coconut',unit:'Pollen',progressStat:'pollenFromCoconutField',thresholds:[50000000,500000000,5000000000,50000000000,1000000000000],stat:'whitePollen',values:[1.04,1.08,1.12,1.16,1.2],oper:'*'},
+            pepper:{name:'Pepper',unit:'Pollen',progressStat:'pollenFromPepperPatch',thresholds:[50000000,500000000,5000000000,50000000000,1000000000000],stat:'flamePollen',values:[1.05,1.1,1.15,1.2,1.25],oper:'*'}
         }
 
         out.badgeTickets=[0,5,10,15,25,40]
@@ -24393,6 +24414,8 @@ function BeeSwarmSimulator(DATA){
         }
 
         out.getBadgeProgress=function(type){
+            let info=out.badgeInfo[type]
+            if(info&&info.progressStat) return out.stats[info.progressStat]||0
             switch(type){
                 case 'honey': return out.stats.totalHoneyCollected||0
                 case 'quest': return out.stats.questsCompleted||0
@@ -24459,15 +24482,16 @@ function BeeSwarmSimulator(DATA){
                 n=Math.floor(n)
                 return n<1000?n.toString():MATH.abvNumber(n.toString()).replace(/\.0([KMBTQ])$/,'$1')
             }
-            let fmtTier=function(v,oper){
+            let fmtTier=function(v,oper,stat){
                 if(oper==='*') return '+'+Math.round((v-1)*1000)/10+'%'
+                if(stat&&stat.indexOf('Conversion')>-1) return '+'+Math.round(v*1000)/10+'%'
                 return '+'+(v<1000?(Math.round(v*100)/100).toString():fmtNumber(v))
             }
             let s=''
             for(let i in out.badgeTypes){
                 let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+' '+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
                 for(let t=0;t<info.values.length;t++)
-                    tiers+="<span class='badgeTier"+(t<rank-1?" done":"")+(t===rank-1?" current":"")+"'>"+fmtTier(info.values[t],info.oper)+"</span>"
+                    tiers+="<span class='badgeTier"+(t<rank-1?" done":"")+(t===rank-1?" current":"")+"'>"+fmtTier(info.values[t],info.oper,info.stat)+"</span>"
                 s+="<div class='badgeCardWrap'><div class='uiCard badgeCard' style='background-color:rgb("+bgColor.join(',')+");font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'>"
                     +"<div class='badgeCardHeader'><span class='badgeCardTitle'>"+info.name+"</span><span class='badgeRankChip' style='background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+rankName+"</span></div>"
                     +"<div class='badgeCardBonus'>Badge Bonus: "+MATH.doGrammar(info.stat)+"</div>"
@@ -24559,6 +24583,7 @@ function BeeSwarmSimulator(DATA){
             movementCollection:0,
             pollenFromBees:1,
             pollenFromTools:1,
+            giftedBeePollen:1,
             pollenFromCoconuts:1,
             instantFlameConversion:0,
             markDuration:1,
@@ -24858,10 +24883,48 @@ function BeeSwarmSimulator(DATA){
             out.easeAmount=0
         }
         
+        // Returns the unlock message for a shop item, or null if it can be
+        // bought/equipped. Gear that an old save already owns and has equipped
+        // stays usable; once unequipped it is locked like everything else.
+        out.getShopItemLockMessage=function(item){
+
+            if(!item) return null
+
+            if(out.currentGear[item.slot]===item.name) return null
+
+            let g=gear[item.slot]&&gear[item.slot][item.name]
+
+            if(!g) return null
+
+            if(g.badgeReq){
+
+                let count=0
+
+                for(let i in out.badgeTypes)
+                    if(out.getBadgeRank(out.badgeTypes[i])>=g.badgeReq.rank) count++
+
+                if(count<g.badgeReq.amount)
+                    return 'Earn '+g.badgeReq.amount+' '+out.badgeRankNames[g.badgeReq.rank]+' Badges to unlock ('+count+'/'+g.badgeReq.amount+')'
+            }
+
+            if(g.questReq){
+
+                let count=Math.min((NPCs[g.questReq.npc]&&NPCs[g.questReq.npc].portionsDone)||0,g.questReq.amount)
+
+                if(count<g.questReq.amount)
+                    return 'Complete '+g.questReq.amount+' '+g.questReq.name+' Quests to unlock ('+count+'/'+g.questReq.amount+')'
+            }
+
+            return null
+        }
+        
         out.onStartShop=function(){
 
             if(shops[out.currentShop].increments)
                 shops[out.currentShop].currentIncrement=0
+            
+            shopLockMessage.style.display='none'
+            shopLockMessage.innerHTML=''
             
             player.itemDragging=false
             player.beequipDragging=false
@@ -25026,6 +25089,8 @@ function BeeSwarmSimulator(DATA){
                     
                     incre=shops[out.currentShop].increments[shops[out.currentShop].currentIncrement]
                 }
+                
+                if(out.getShopItemLockMessage(shops[out.currentShop].items[shops[out.currentShop].currentIndex])) return
                 
                 if(shops[out.currentShop].items[shops[out.currentShop].currentIndex].owned){
                     
@@ -25679,10 +25744,15 @@ function BeeSwarmSimulator(DATA){
 
                 if(rank>0){
 
-                    if(info.oper==='*')
-                        out.defaultStats[info.stat]*=info.values[rank-1]
-                    else
-                        out.defaultStats[info.stat]+=info.values[rank-1]
+                    let statsApplied=info.stats||[info.stat]
+
+                    for(let j in statsApplied){
+
+                        if(info.oper==='*')
+                            out.defaultStats[statsApplied[j]]*=info.values[rank-1]
+                        else
+                            out.defaultStats[statsApplied[j]]+=info.values[rank-1]
+                    }
                 }
             }
 
@@ -27257,22 +27327,22 @@ function BeeSwarmSimulator(DATA){
                     
                     if(!shops[out.currentShop].isBeesmasTree){
 
-                        let cost,canBuy=true
+                        let currentItem=shops[out.currentShop].items[shops[out.currentShop].currentIndex],lockMessage=out.getShopItemLockMessage(currentItem),cost,canBuy=true
                         
-                        if(shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot==='item'||shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot==='beequip'){
+                        if(currentItem.slot==='item'||currentItem.slot==='beequip'){
 
-                            cost=shops[out.currentShop].items[shops[out.currentShop].currentIndex].cost.slice()
+                            cost=currentItem.cost.slice()
                             
                         } else {
 
-                            cost=gear[shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot][shops[out.currentShop].items[shops[out.currentShop].currentIndex].name].cost
+                            cost=gear[currentItem.slot][currentItem.name].cost
                         }
                         
                         for(let j in cost){
                             
                             if(typeof cost[j]==='function'){
 
-                                cost[j]=cost[j](shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased,shops[out.currentShop].increments?shops[out.currentShop].increments[shops[out.currentShop].currentIncrement]:1)
+                                cost[j]=cost[j](currentItem.amountPurchased,shops[out.currentShop].increments?shops[out.currentShop].increments[shops[out.currentShop].currentIncrement]:1)
                             }
                             
                             let c=cost[j].split(' ')
@@ -27283,19 +27353,28 @@ function BeeSwarmSimulator(DATA){
                             }
                         }
                         
-                        if(shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot==='item'||shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot==='beequip'){
+                        if(lockMessage){
 
-                            purchaseButton.innerHTML=shops[out.currentShop].items[shops[out.currentShop].currentIndex].owned?'Sold Out':canBuy?'Purchase':'Not Enough'
+                            purchaseButton.innerHTML='Locked'
 
-                            purchaseButton.style.backgroundColor=shops[out.currentShop].items[shops[out.currentShop].currentIndex].owned?'rgb(255,50,50)':canBuy?'rgb(0,200,0)':'rgb(225,0,0)'
+                            purchaseButton.style.backgroundColor='rgb(225,0,0)'
+
+                        } else if(currentItem.slot==='item'||currentItem.slot==='beequip'){
+
+                            purchaseButton.innerHTML=currentItem.owned?'Sold Out':canBuy?'Purchase':'Not Enough'
+
+                            purchaseButton.style.backgroundColor=currentItem.owned?'rgb(255,50,50)':canBuy?'rgb(0,200,0)':'rgb(225,0,0)'
 
                         } else {
 
-                            purchaseButton.innerHTML=shops[out.currentShop].items[shops[out.currentShop].currentIndex].owned?out.currentGear[shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot]===shops[out.currentShop].items[shops[out.currentShop].currentIndex].name?'Equipped':'Equip':canBuy?'Purchase':'Not Enough'
+                            purchaseButton.innerHTML=currentItem.owned?out.currentGear[currentItem.slot]===currentItem.name?'Equipped':'Equip':canBuy?'Purchase':'Not Enough'
 
-                            purchaseButton.style.backgroundColor=shops[out.currentShop].items[shops[out.currentShop].currentIndex].owned?out.currentGear[shops[out.currentShop].items[shops[out.currentShop].currentIndex].slot]===shops[out.currentShop].items[shops[out.currentShop].currentIndex].name?'rgb(100,200,100)':'rgb(0,200,0)':canBuy?'rgb(0,200,0)':'rgb(225,0,0)'
+                            purchaseButton.style.backgroundColor=currentItem.owned?out.currentGear[currentItem.slot]===currentItem.name?'rgb(100,200,100)':'rgb(0,200,0)':canBuy?'rgb(0,200,0)':'rgb(225,0,0)'
 
                         }
+
+                        shopLockMessage.innerHTML=lockMessage||''
+                        shopLockMessage.style.display=lockMessage?'block':'none'
                     }
                     
                     if(user.clickedKeys.e||actionEButtonTapped){
@@ -27304,6 +27383,7 @@ function BeeSwarmSimulator(DATA){
                         out.currentShop=undefined
                         out.viewMatrixToChange=undefined
                         shopUI.style.display='none'
+                        shopLockMessage.style.display='none'
                     }
                 }
             }
