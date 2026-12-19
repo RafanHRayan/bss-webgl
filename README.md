@@ -34,8 +34,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add all the field badges.
   - [ ] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [ ] Also increase amount of cadet badges needed to access Bade Bearer's Guild.
-- [ ] Make Nectar Condenser look like a vial.
-- [ ] Make Beamstorm beams yellow.
+- [x] Make Nectar Condenser look like a vial.
+- [ ] Make it possible to spawn multiple sprinklers at once just like base game.
+  - [ ] One for normal, two for silver, etc.
+- [ ] Fix Digital Bee Token Duplication textures later.
 
 ## Dialogue Revamp
 
