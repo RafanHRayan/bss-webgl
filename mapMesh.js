@@ -161,19 +161,7 @@ let condenserX=76,condenserY=20.55,condenserZ=-11.5,
         motivating:[0.66,0.34,0.99],
         refreshing:[0.34,0.91,0.29]
     },
-    condenserIconColors={
-        comforting:[0.85,0.95,1],
-        invigorating:[1,0.78,0.72],
-        satisfying:[1,0.92,0.96],
-        motivating:[0.9,0.8,1],
-        refreshing:[0.85,1,0.82]
-    },
-    condenserType=window.nectarCondenserNectarType,
-    condenserColor=condenserColors[condenserType]||condenserColors.motivating,
-    condenserIconColor=condenserIconColors[condenserType]||condenserIconColors.motivating,
-    condenserIconDetail=condenserColor.map(c=>c*0.55);
-
-condenserType=condenserIconColors[condenserType]?condenserType:'motivating';
+    condenserColor=condenserColors[window.nectarCondenserNectarType]||condenserColors.motivating;
 
 box(condenserX,condenserY+1.65,condenserZ,2.2,3.3,2.2,false,[0,0,0,0],true,false,false);
 
@@ -181,91 +169,9 @@ box(condenserX,condenserY+1.65,condenserZ,2.2,3.3,2.2,false,[0,0,0,0],true,false
 cylinder(condenserX,condenserY+0.12,condenserZ,1.18,0.24,10,0.35,0.31,0.25,1,-90,0,0);
 cylinder(condenserX,condenserY+0.32,condenserZ,1.08,0.16,10,0.62,0.72,0.76,1,-90,0,0);
 
-// Nectar symbol helpers - flat shapes hugging the front of the liquid cone
-let condenserIconCY=condenserY+1.3,
-    condenserIconSlope=-0.2975,
-    condenserIconZ0=condenserZ+0.675,
-    condenserIconS=2;
-
-function condenserIconZ(dy){
-    return condenserIconZ0+dy*condenserIconSlope
-}
-
-function condenserIconBox(x,dy,w,h,rot,c,zb){
-    c=c||condenserIconColor
-    x*=condenserIconS;dy*=condenserIconS;w*=condenserIconS;h*=condenserIconS
-    box(condenserX+x,condenserIconCY+dy,condenserIconZ(dy)+(zb||0),w,h,0.05,[-16.6,0,rot||0],[c[0]/1.5,c[1]/1.5,c[2]/1.5,1],false,false)
-}
-
-function condenserIconDisc(x,dy,r,c,zb){
-    c=c||condenserIconColor
-    x*=condenserIconS;dy*=condenserIconS;r*=condenserIconS
-    cylinder(condenserX+x,condenserIconCY+dy,condenserIconZ(dy)+(zb||0),r,0.05,12,c[0]/1.2,c[1]/1.2,c[2]/1.2,1,-16.6,0,0)
-}
-
-function condenserIconSphere(x,dy,r,ys,c,zb){
-    c=c||condenserIconColor
-    ys=ys||1
-    x*=condenserIconS;dy*=condenserIconS;r*=condenserIconS
-    sphere(condenserX+x,condenserIconCY+dy,condenserIconZ(dy-r*ys)+(zb||0),r,1,c[0]/1.2,c[1]/1.2,c[2]/1.2,1,ys)
-}
-
 // Liquid filling the cone, with its surface near the shoulder
 cylinder(condenserX,condenserY+1.375,condenserZ,0.34,1.95,12,...condenserColor,0.97,-90,0,0,0.95);
 cylinder(condenserX,condenserY+2.34,condenserZ,0.34,0.03,12,...condenserColor,1,-90,0,0);
-
-// Nectar symbol label, matching the icon of the nectar inside
-if(condenserType==='comforting'){
-
-    condenserIconSphere(0.10,-0.13,0.06,1);
-    condenserIconSphere(0.02,-0.13,0.07,1);
-    condenserIconSphere(-0.06,-0.07,0.07,1);
-    condenserIconSphere(-0.09,0.02,0.065,1);
-    condenserIconSphere(-0.07,0.10,0.055,1);
-    condenserIconSphere(0.01,0.15,0.045,1);
-    condenserIconSphere(0.07,0.12,0.035,1);
-
-}else if(condenserType==='invigorating'){
-
-    condenserIconSphere(0,-0.11,0.10,0.9);
-    condenserIconSphere(-0.06,-0.06,0.09,1);
-    condenserIconSphere(0.06,-0.06,0.09,1);
-    condenserIconSphere(0,-0.01,0.095,1);
-    condenserIconSphere(-0.04,0.06,0.065,1);
-    condenserIconSphere(0.04,0.06,0.065,1);
-    condenserIconSphere(0,0.12,0.05,1.2);
-    condenserIconSphere(-0.09,0.02,0.04,1);
-    condenserIconSphere(0.09,0.02,0.04,1);
-
-}else if(condenserType==='satisfying'){
-
-    condenserIconDisc(0,0,0.165);
-    condenserIconSphere(0.05,0.09,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(0.0,0.06,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(-0.03,0.02,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(0.0,-0.015,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(0.03,-0.05,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(0.0,-0.08,0.028,1,condenserIconDetail,0.06);
-    condenserIconSphere(-0.04,-0.1,0.028,1,condenserIconDetail,0.06);
-
-}else if(condenserType==='refreshing'){
-
-    condenserIconSphere(0,0.04,0.12,1.55);
-    condenserIconSphere(-0.03,0.10,0.026,1,condenserIconDetail,0.26);
-    condenserIconSphere(0.02,-0.03,0.023,1,condenserIconDetail,0.26);
-    condenserIconBox(0,-0.15,0.03,0.08,0,condenserIconDetail);
-
-}else{
-
-    condenserIconDisc(0,0.05,0.16);
-    condenserIconBox(0,-0.13,0.16,0.06);
-    condenserIconSphere(-0.08,-0.13,0.03,1);
-    condenserIconSphere(0.08,-0.13,0.03,1);
-    condenserIconBox(-0.045,0.035,0.025,0.07,40,condenserIconDetail,0.06);
-    condenserIconBox(0,0.07,0.025,0.07,-40,condenserIconDetail,0.06);
-    condenserIconBox(0.045,0.035,0.025,0.07,40,condenserIconDetail,0.06);
-
-}
 
 // Glass shell around the liquid, then the neck and cork
 cylinder(condenserX,condenserY+1.45,condenserZ,0.40,2.14,12,0.80,0.90,1,0.22,-90,0,0,1.04);
