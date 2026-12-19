@@ -12056,13 +12056,12 @@ function BeeSwarmSimulator(DATA){
 
             if(player.hive[this.hiveY][this.hiveX].radioactive>0){
                 
-                textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,0,1,0,2.5,2.5,0)
+                textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,0,1,0,2.5,2.5,0)
             }
 
             if(this.type==='buoyant'){
                 
-                if(this.gifted)textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,1,1,0.2,1.35,1.35,0)
-                textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.lightrays,1,1,0.2,2.25,2.25,(TIME*1.25+this.hiveX+this.hiveY*5)*(this.hiveY%2?1:-1))
+                if(this.gifted)textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,1,1,0.2,1.35,1.35,0)
             }
         }
         
@@ -16709,8 +16708,6 @@ function BeeSwarmSimulator(DATA){
                 }
 
                 meshes.bees.instanceData.push(f.pos[0],f.pos[1],f.pos[2],1,f.vel[0],f.vel[1],f.vel[2],BEE_FLY,0.875,0.625,0)
-                textRenderer.addDecalRaw(...f.pos,0,0,...textRenderer.decalUV.glow,1,1,0.2,2.5,2.5,0)
-                textRenderer.addDecalRaw(...f.pos,0,0,...textRenderer.decalUV.lightrays,1,1,0.2,3,3,TIME+i*0.5)
                 meshes.explosions.instanceData.push(...f.pos,1,1,0.2,0.2,0.95,1)
                 
             }
