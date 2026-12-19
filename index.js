@@ -33082,9 +33082,9 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
+                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
+                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
                 
                 this.rotation+=dt*2.6
                 
@@ -33119,8 +33119,8 @@ function BeeSwarmSimulator(DATA){
         
         let s=Math.sin(i),c=Math.cos(i),texSize=128/2048
         
-        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(c*0.495+0.5)*texSize,
-                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(c*0.495+0.5)*texSize)
+        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize,
+                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize)
         
     }
 
