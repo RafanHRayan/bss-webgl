@@ -33088,7 +33088,7 @@ function BeeSwarmSimulator(DATA){
                 
                 this.rotation+=dt*2.6
                 
-                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,128*14/2048,128*9/2048,this.life*0.15,1.5)
+                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,effects[this.type].u,effects[this.type].v,this.life*0.15,1.5)
                 
                 if(Math.abs(this.pos[0]-player.body.position.x)+Math.abs(this.pos[1]-3.5-player.body.position.y)+Math.abs(this.pos[2]-player.body.position.z)<3.5){
                     
@@ -33119,8 +33119,8 @@ function BeeSwarmSimulator(DATA){
         
         let s=Math.sin(i),c=Math.cos(i),texSize=128/2048
         
-        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize,
-                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize)
+        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(c*0.495+0.5)*texSize,
+                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(c*0.495+0.5)*texSize)
         
     }
 
