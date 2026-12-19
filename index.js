@@ -33119,8 +33119,8 @@ function BeeSwarmSimulator(DATA){
         
         let s=Math.sin(i),c=Math.cos(i),texSize=128/2048
         
-        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*4,(-c*0.495+0.5)*texSize,
-                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*4,(-c*0.495+0.5)*texSize)
+        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize,
+                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize)
         
     }
 
@@ -33147,7 +33147,7 @@ function BeeSwarmSimulator(DATA){
     let beequipTokenVerts=Float32Array.from(verts)
     for(let i=3;i<beequipTokenVerts.length;i+=5){
 
-        beequipTokenVerts[i]*=4
+        beequipTokenVerts[i]*=8
         beequipTokenVerts[i+1]*=16
     }
     meshes.beequipTokenVertBuffer=gl.createBuffer()
