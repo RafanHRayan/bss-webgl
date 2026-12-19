@@ -30959,6 +30959,12 @@ function BeeSwarmSimulator(DATA){
             out.decal_instanceData.push(...arguments)
         }
         
+        out.glowDecalData=[]
+        out.addDecalGlow=function(){
+            
+            out.glowDecalData.push(...arguments)
+        }
+        
         out.render=function(dt,SIN_TIME){
             
             gl.useProgram(textRendererProgram)
@@ -30971,7 +30977,6 @@ function BeeSwarmSimulator(DATA){
             gl.vertexAttribPointer(glCache.text_vertPos,2,gl.FLOAT,gl.FALSE,16,0)
             gl.vertexAttribPointer(glCache.text_vertUV,2,gl.FLOAT,gl.FALSE,16,8)
             gl.bindBuffer(gl.ARRAY_BUFFER,out.instanceBuffer)
-            gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(out.decal_instanceData),gl.DYNAMIC_DRAW)
             gl.vertexAttribPointer(glCache.text_instanceOrigin,3,gl.FLOAT,gl.FALSE,52,0)
             gl.vertexAttribDivisor(glCache.text_instanceOrigin,1)
             gl.vertexAttribPointer(glCache.text_instanceOffset,2,gl.FLOAT,gl.FALSE,52,12)
@@ -30982,6 +30987,21 @@ function BeeSwarmSimulator(DATA){
             gl.vertexAttribDivisor(glCache.text_instanceColor,1)
             gl.vertexAttribPointer(glCache.text_instanceInfo,3,gl.FLOAT,gl.FALSE,52,40)
             gl.vertexAttribDivisor(glCache.text_instanceInfo,1)
+
+            // Glows are drawn on top without depth testing, so they
+            // always show as full round halos instead of clipped arcs.
+            if(out.glowDecalData.length){
+
+                gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(out.glowDecalData),gl.DYNAMIC_DRAW)
+                gl.depthMask(false)
+                gl.disable(gl.DEPTH_TEST)
+                gl.drawElementsInstanced(gl.TRIANGLES,out.decal_indexAmount,gl.UNSIGNED_SHORT,0,out.glowDecalData.length*MATH.INV_13)
+                gl.enable(gl.DEPTH_TEST)
+                gl.depthMask(true)
+                out.glowDecalData=[]
+            }
+
+            gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(out.decal_instanceData),gl.DYNAMIC_DRAW)
             gl.drawElementsInstanced(gl.TRIANGLES,out.decal_indexAmount,gl.UNSIGNED_SHORT,0,out.decal_instanceData.length*MATH.INV_13)
 
             let n=player.isNight,o
@@ -32818,7 +32838,7 @@ function BeeSwarmSimulator(DATA){
                 this.rotation+=dt*2.6
 
                 if(this.glowColor)
-                    textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
+                    textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
                 
                 meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,effects[this.type].u,effects[this.type].v,this.life*0.3,1)
                 
@@ -32926,7 +32946,7 @@ function BeeSwarmSimulator(DATA){
                 this.rotation+=dt*2.6
 
                 if(this.glowColor)
-                    textRenderer.addDecalRaw(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
+                    textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,...this.glowColor,1.5,1.5,0)
                 
                 instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,this.life*0.3,1)
                 
@@ -33061,7 +33081,7 @@ function BeeSwarmSimulator(DATA){
             
             if(this.collected){
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.smiley,1,0,0.85,-3,-3,0)
+                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.smiley,1,0,0.85,-3,-3,0)
                 
             } else {
                 
