@@ -33082,13 +33082,13 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4*aspect,4,0)
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4*aspect,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
                 
                 this.rotation+=dt*2.6
                 
-                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,effects[this.type].u,effects[this.type].v,this.life*0.15,1.5)
+                meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,128*14/2048,128*9/2048,this.life*0.15,1.5)
                 
                 if(Math.abs(this.pos[0]-player.body.position.x)+Math.abs(this.pos[1]-3.5-player.body.position.y)+Math.abs(this.pos[2]-player.body.position.z)<3.5){
                     
