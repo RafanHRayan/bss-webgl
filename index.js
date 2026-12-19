@@ -497,7 +497,6 @@ function BeeSwarmSimulator(DATA){
         particleRendererProgram=createProgram('particle_renderer_vsh','particle_renderer_fsh')
         explosionRendererProgram=createProgram('explosion_renderer_vsh','explosion_renderer_fsh')
         textRendererProgram=createProgram('text_renderer_vsh','text_renderer_fsh')
-        window.__textShaderAspect=aspect
         mobRendererProgram=createProgram('mob_renderer_vsh','mob_renderer_fsh')
         trailRendererProgram=createProgram('trail_renderer_vsh','trail_renderer_fsh')
 
@@ -33083,9 +33082,9 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4*(window.__textShaderAspect||aspect),4,0)
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
                 
-                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4*(window.__textShaderAspect||aspect),-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
+                textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
                 
                 this.rotation+=dt*2.6
                 
