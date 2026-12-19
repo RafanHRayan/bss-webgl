@@ -12059,10 +12059,6 @@ function BeeSwarmSimulator(DATA){
                 textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,0,1,0,2.5,2.5,0)
             }
 
-            if(this.type==='buoyant'){
-                
-                if(this.gifted)textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,1,1,0.2,1.35,1.35,0)
-            }
         }
         
         startTargetPractice(){
