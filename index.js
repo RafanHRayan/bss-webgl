@@ -24489,7 +24489,7 @@ function BeeSwarmSimulator(DATA){
             }
             let s=''
             for(let i in out.badgeTypes){
-                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+' '+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
+                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+'<br>'+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
                 for(let t=0;t<info.values.length;t++)
                     tiers+="<span class='badgeTier"+(t<rank-1?" done":"")+(t===rank-1?" current":"")+"'>"+fmtTier(info.values[t],info.oper,info.stat)+"</span>"
                 s+="<div class='badgeCardWrap'><div class='uiCard badgeCard' style='background-color:rgb("+bgColor.join(',')+");font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'>"
@@ -27324,6 +27324,7 @@ function BeeSwarmSimulator(DATA){
                     
                     actionWarning.style.display='block'
                     actionName.innerHTML='Leave Shop'
+                    actionNameBox.style.backgroundColor='rgb(255,0,0,0.6)'
                     
                     if(!shops[out.currentShop].isBeesmasTree){
 

@@ -39,6 +39,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] One for normal, two for silver, etc.
 - [ ] Fix Digital Bee Token Duplication textures later.
   - [ ] Make the duping ring match the size of the pink confirmation icon.
+  - [ ] Why on earth is the Corrpution token a field die token?????
 - [ ] Make gentle inclines not make the player start sliding down them.
 
 ## Dialogue Revamp
