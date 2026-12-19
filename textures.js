@@ -4166,12 +4166,13 @@
         tex_ctx.restore()
         tex_ctx.setTransform(1,0,0,1,0,0)
 
-        // Map Corruption token icon (effects.mapCorruption.u/v point to cols 10-11, row 15)
-        tex_ctx.translate(128*10,128*15)
+        // Map Corruption token icon (effects.mapCorruption.u/v point to col 14, row 15)
+        tex_ctx.translate(128*7,128*15)
         tex_ctx.fillStyle='rgb(10,10,10)'
-        tex_ctx.fillRect(0,0,256,128)
+        tex_ctx.fillRect(0,0,128,128)
         tex_ctx.save()
-        tex_ctx.translate(128,64)
+        tex_ctx.translate(64,64)
+        tex_ctx.scale(0.7,0.7)
         tex_ctx.fillStyle='rgb(255,0,200)'
         tex_ctx.beginPath()
         tex_ctx.arc(0,0,44,0,7)
@@ -8882,11 +8883,25 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*3+128*0.5,128*1+128*0.5)
+        tex_ctx.save()
         tex_ctx.fillStyle='rgb(255,255,255)'
-        tex_ctx.font='175px Average Sans'
-        tex_ctx.textBaseline='middle'
-        tex_ctx.textAlign='center'
-        tex_ctx.fillText('☺',2,-5)
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,0,54,0,7)
+        tex_ctx.fill()
+        tex_ctx.fillStyle='rgb(0,0,0)'
+        tex_ctx.beginPath()
+        tex_ctx.ellipse(-18,-15,6,8.5,0,0,7)
+        tex_ctx.fill()
+        tex_ctx.beginPath()
+        tex_ctx.ellipse(18,-15,6,8.5,0,0,7)
+        tex_ctx.fill()
+        tex_ctx.strokeStyle='rgb(0,0,0)'
+        tex_ctx.lineWidth=8
+        tex_ctx.lineCap='round'
+        tex_ctx.beginPath()
+        tex_ctx.arc(0,-2,31,Math.PI*0.25,Math.PI*0.75)
+        tex_ctx.stroke()
+        tex_ctx.restore()
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*4+128*0.5,128*1+128*0.5-10)

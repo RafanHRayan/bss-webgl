@@ -7331,7 +7331,7 @@ function BeeSwarmSimulator(DATA){
             
             desc:"Corrupts a random field you're not in by 30x(+2x per bee lvl)(+ up to 15x depending on the bee's drives and the field's color).",
             trialCooldown:100,trialRate:0.25,
-            u:128*14/2048,v:128*10/2048,
+            u:128*14/2048,v:128*15/2048,
             tokenLife:8,
             
             func:function(params){
@@ -33163,9 +33163,9 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,4,4,0)
+                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.circle,0.1,0.1,0.1,3,3,0)
                 
-                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-4,-4,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
+                textRenderer.addDecalGlow(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV.arc,1,1,1,-3,-3,MATH.dupedTokenLoadingArcRotation(this.activationTimer))
                 
                 this.rotation+=dt*2.6
                 
