@@ -678,7 +678,9 @@ function BeeSwarmSimulator(DATA){
 
         itemSVGCode[name+'_description'].shift()
         itemSVGCode[name+'_description'].shift()
-        itemSVGCode[name+'_description']=itemSVGCode[name+'_description'].join(' ')
+        // Single letters inside an icon (like the M on the Mythic Egg) are
+        // artwork, not description text, so leave them out.
+        itemSVGCode[name+'_description']=itemSVGCode[name+'_description'].filter(s=>s.trim().length>1).join(' ')
         
         // Build the bare item icon: drop the outer svg tag, every text label
         // and the 200x70 / 70x70 background rects, no matter where the labels
@@ -25947,54 +25949,49 @@ function BeeSwarmSimulator(DATA){
                     items:[['present',1]],
                     cost:[250,10],
                     svgs:[['present',-3,11,0.75,0.75]],
-                    desc:'<br>A festively wrapped gift. Exchange with an NPC for Beesmas prizes!',
+                    topDesc:17,
                 },{
                     name:'Royal Jelly',
                     items:[['royalJelly',1]],
                     cost:[10],
                     svgs:[['royalJelly',0,15,0.75,0.75]],
-                    desc:'<br><br>Transforms a bee into a special bee!'
+                    topDesc:30,
                 },{
                     name:'Star Jelly',
                     items:[['starJelly',1]],
                     cost:[250],
                     svgs:[['starJelly',0,15,0.75,0.75]],
-                    desc:'<br><br>Transforms a bee into a random gifted bee!'
+                    topDesc:30,
                 },{
                     name:'Star Treat',
                     items:[['starTreat',1]],
                     cost:[10000],
                     svgs:[['starTreat',0,11,0.75,0.75]],
-                    desc:'<br>Turns a bee into a Gifted Bee!',
-                    topDesc:13
+                    topDesc:26
                 },{
                     name:'Silver Egg',
                     items:[['silverEgg',1]],
                     cost:[25,5],
                     svgs:[['silverEgg',0,11,0.75,0.75]],
-                    desc:'<br>Hatches into a Rare, Epic, Legendary, or Mythic Bee!',
-                    topDesc:13,fntSize:10
+                    topDesc:26,fntSize:10
                 },{
                     name:'Gold Egg',
                     items:[['goldEgg',1]],
                     cost:[0,10],
                     svgs:[['goldEgg',0,11,0.75,0.75]],
-                    desc:'<br>Hatches into an Epic, Legendary, or Mythic Bee!',
-                    topDesc:13,fntSize:10
+                    topDesc:26,fntSize:10
                 },{
                     name:'Diamond Egg',
                     items:[['diamondEgg',1]],
                     cost:[750,0],
                     svgs:[['diamondEgg',0,11,0.75,0.75]],
-                    desc:'<br>Always hatches into a Legendary or Mythic Bee!',
-                    topDesc:13,fntSize:10
+                    topDesc:26,fntSize:10
                 },{
                     name:'Mythic Egg',
                     items:[['mythicEgg',1]],
                     cost:[500,100],
                     svgs:[['mythicEgg',0,11,0.75,0.75]],
-                    desc:'<br>Always hatches into a random Mythic Bee!',
-                    topDesc:15,
+                    topDesc:28,
                 },{
                     name:'Arts & Crafts Bundle',
                     items:[['glue',1],['glitter',1],['redExtract',1],['blueExtract',1],['softWax',3],['stinger',5]],
@@ -26162,19 +26159,24 @@ function BeeSwarmSimulator(DATA){
                 div.innerHTML+=itemsvgs
 
                 let costDiv=document.createElement('div')
-                costDiv.style="background:rgb(0,0,0,0.1);border-radius:4px;position:absolute;left:50%;bottom:4px;width:150px;height:14px;font-size:10px;color:white;padding:4px;transform:translate(-50%,0px)"
+                costDiv.style="display:flex;align-items:baseline;background:rgb(0,0,0,0.1);border-radius:4px;position:absolute;left:50%;bottom:4px;width:150px;height:14px;font-size:10px;color:white;padding:4px;transform:translate(-50%,0px)"
                 costDiv.className='textStrokeWhite'
-                costDiv.innerHTML='Cost:'
-                let shiftOver=0,costFntSizes=[10,12.5,12,11.5,11,10],costFnt
-                if(bundle.cost[0]){
-                    costFnt=costFntSizes[(bundle.cost[0]+'').length]
-                    costDiv.innerHTML+='<div style="position:absolute">'+itemSVGCode.snowflake.replace('SCALE','translate(5px,-42px) scale(0.4,0.4)')+'</div><div style="position:absolute;transform:translate(50px,'+(-14-(costFnt-10))+'px)'+(canBuys[0]?'':';color:rgb(150,0,0)')+';font-size:'+costFnt+'px;"><b>x'+MATH.addCommas(bundle.cost[0])+'</b></div>'
-                    shiftOver=65
+                costDiv.innerHTML='<span>Cost:</span>'
+                let costFntSizes=[10,12.5,12,11.5,11,10],costFnt
+
+                function addCost(icon,scale,amount,canAfford,isFirst){
+                    costFnt=costFntSizes[(amount+'').length]
+                    // The icon wrapper is a fixed 18x18 box. The 70x70 icon is
+                    // centered in it (its center is at 35,35), so the icon and
+                    // the xN text line up with the Cost: text.
+                    costDiv.innerHTML+='<span style="display:inline-flex;align-items:baseline;margin-left:'+(isFirst?12:10)+'px"><span style="position:relative;width:18px;height:18px;align-self:center;flex:none">'+icon.replace('SCALE','translate(-26px,-26px) scale('+scale+')')+'</span><b style="font-size:'+costFnt+'px;margin-left:1px'+(canAfford?'':';color:rgb(150,0,0)')+'">x'+MATH.addCommas(amount)+'</b></span>'
                 }
-                if(bundle.cost[1]){
-                    costFnt=costFntSizes[(bundle.cost[1]+'').length]
-                    costDiv.innerHTML+='<div style="position:absolute">'+itemSVGCode.gingerbreadBear.replace('SCALE','translate('+shiftOver+'px,-44px) scale(0.37,0.37)')+'</div><div style="position:absolute;transform:translate('+(shiftOver+47)+'px,'+(-14-(costFnt-10))+'px)'+(canBuys[1]?'':';color:rgb(150,0,0)')+';font-size:'+costFnt+'px;"><b>x'+MATH.addCommas(bundle.cost[1])+'</b></div>'
-                }
+
+                if(bundle.cost[0])
+                    addCost(itemSVGCode.snowflake,'0.4,0.4',bundle.cost[0],canBuys[0],true)
+                if(bundle.cost[1])
+                    addCost(itemSVGCode.gingerbreadBear,'0.37,0.37',bundle.cost[1],canBuys[1],!bundle.cost[0])
+
                 div.appendChild(costDiv)
 
 
@@ -26182,7 +26184,14 @@ function BeeSwarmSimulator(DATA){
                 bunDesc.style="position:absolute;left:66px;top:"+(bundle.topDesc||4)+"px;width:129px;height:65px;text-align:center;font-size:"+(bundle.fntSize||11)+"px;color:white"
                 bunDesc.className='textStrokeWhite'
 
-                if(bundle.desc)
+                // Items sold on their own use the description shown in the
+                // inventory. The catalog keeps its centered text alignment;
+                // only the wording is taken from the inventory.
+                let singleItemDesc=bundle.items.length===1&&bundle.items[0][1]===1?(itemSVGCode[bundle.items[0][0]+'_description']||'').trim():''
+
+                if(singleItemDesc)
+                    bunDesc.innerHTML=singleItemDesc
+                else if(bundle.desc)
                     bunDesc.innerHTML=bundle.desc
                 else{
                     let s=''
