@@ -28,12 +28,12 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [x] Make Nectar Condenser look like a vial.
 - [x] Make gentle inclines not make the player start sliding down them.
+- [x] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Improve mobile.
 - [ ] Fix Digital Bees tokens being blank and black.
 - [ ] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [ ] Give the sprinkler model on top of the Badge Bearer's Guild collision.
-- [ ] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Upgrade the bee hatched UI (the one from when you hatch an egg, or use a treat, jelly, etc.).
 
 ## Dialogue Revamp
