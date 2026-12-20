@@ -11337,6 +11337,17 @@ function BeeSwarmSimulator(DATA){
                 meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.16,4.2,4.2)
                 meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.34,2.4,2.4)
             }
+
+            // Radioactivity rides on the bee too: the in-game trefoil decal
+            // floats above it and the timer keeps ticking wherever it flies.
+            let hiveSlot=player.hive[this.hiveY]&&player.hive[this.hiveY][this.hiveX]
+
+            if(hiveSlot&&hiveSlot.radioactive>0){
+
+                hiveSlot.radioactive-=dt
+
+                textRenderer.addDecal([this.pos[0],this.pos[1]+0.35,this.pos[2]+0.1],'radioactive',[0.9,0.9])
+            }
             
             for(let i in this.trails){
                 
@@ -24272,7 +24283,6 @@ function BeeSwarmSimulator(DATA){
         
         out.targetLight=1
         
-        out.radioactiveParticleTimer=0
         
         out.damage=(am)=>{
             
@@ -25318,7 +25328,7 @@ function BeeSwarmSimulator(DATA){
 
                     // Keep the xN inside the 70px icon square: shrink the font
                     // as the amount gets longer instead of spilling out.
-                    let amountText=i==='sprinklerBuilder'?'':'x'+items[i].amount
+                    let amountText=i==='sprinklerBuilder'?'':'x'+MATH.addCommas(items[i].amount+'')
                     items[i].amountText.textContent=amountText
 
                     let amountFontSize=14
@@ -28539,8 +28549,6 @@ function BeeSwarmSimulator(DATA){
             
             if(triggers.hiveEffects.colliding){
                 
-                player.radioactiveParticleTimer-=dt
-                
                 for(let y=0;y<player.hive.length;y++){
                     
                     for(let x=0;x<player.hive[y].length;x++){
@@ -28568,22 +28576,7 @@ function BeeSwarmSimulator(DATA){
                             
                         }
                             
-                        if(player.hive[y][x].radioactive>0){
 
-                            let slotPos=player.hiveSlotPos(x,y)
-                            
-                            player.hive[y][x].radioactive-=dt
-                            
-                            textRenderer.addDecal([slotPos[0]+0.25,slotPos[1]-0.25,slotPos[2]+0.1],'radioactive',[1.3,1.3])
-                            
-                            if(player.radioactiveParticleTimer<=0){
-                                
-                                player.radioactiveParticleTimer=1
-                                
-                                ParticleRenderer.add({x:slotPos[0],y:slotPos[1],z:slotPos[2]+0.1,vx:MATH.random(-0.15,0.15),vy:MATH.random(-0.15,0.15),vz:0,grav:0,size:250,col:[0,1,0],life:2,rotVel:MATH.random(-3,3),alpha:0.5})
-                                
-                            }
-                        }
                     }
                 }
             }
@@ -32479,6 +32472,16 @@ function BeeSwarmSimulator(DATA){
     }
 
     // Flat icons that match the in-game decals instead of modern round badges.
+    function getGiftedIcon(size=16){
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 9.7 6.3 15.2 8 9.7 9.7 8 15.2 6.3 9.7 0.8 8 6.3 6.3Z' fill='rgb(255,205,40)' stroke='rgb(0,0,0)' stroke-width='0.8'/></svg></span>"
+    }
+
+    function getBeequipIcon(size=16){
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 15.2 8 8 15.2 0.8 8Z' fill='rgb(90,170,255)' stroke='rgb(0,0,0)' stroke-width='0.8'/></svg></span>"
+    }
+
     function getMutationIcon(size=16){
 
         return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 14.8 4.6v6.8L8 15.2 1.2 11.4V4.6Z' fill='rgb(255,140,0)' stroke='rgb(0,0,0)' stroke-width='1'/><path d='M7.1 3.2h1.8v3.9h3.2L8 12.8 3.9 7.1h3.2Z' fill='rgb(0,0,0)'/></svg></span>"
@@ -32627,11 +32630,11 @@ function BeeSwarmSimulator(DATA){
         html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
 
         html+=hiveOverviewSection('Status')
-        html+=hiveOverviewRow('Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
+        html+=hiveOverviewRow(getGiftedIcon(16)+' Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
         let mutationColor=slot.mutation?getMutationColor(slot.mutation.stat):null
 
         html+=hiveOverviewRow(getMutationIcon(16)+' Mutation',slot.mutation?"<span style='color:rgb("+mutationColor[0]+","+mutationColor[1]+","+mutationColor[2]+")'>"+getMutationText(slot.mutation)+"</span>":"None")
-        html+=hiveOverviewRow('Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
+        html+=hiveOverviewRow(getBeequipIcon(16)+' Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
         html+=hiveOverviewRow(getRadioactiveIcon(16)+' Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
 
         if(slot.beequip){
