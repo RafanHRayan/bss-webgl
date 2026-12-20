@@ -26974,7 +26974,10 @@ function BeeSwarmSimulator(DATA){
         let maxStepHeight=0.5,
             // Slopes up to 35 degrees are walked normally. Anything steeper
             // (like the ticket tent's exterior) still makes the player slide.
-            minWalkableSlopeNormalY=Math.cos(35*MATH.TO_RAD)
+            minWalkableSlopeNormalY=Math.cos(35*MATH.TO_RAD),
+            // A ledge is only worth stepping onto if its top is close to
+            // horizontal; otherwise the AABB top is just a corner.
+            minStepTopNormalY=Math.cos(10*MATH.TO_RAD)
         
         out.body=new CANNON.Body({
             
@@ -27008,11 +27011,22 @@ function BeeSwarmSimulator(DATA){
                 }
 
                 if(out.grounded){
-                    let stepHeight=aabb.upperBound.y-(p.y-0.5)
-                    if(stepHeight>0.01&&stepHeight<=maxStepHeight){
-                        p.y+=stepHeight+0.01
-                        out.body.velocity.y=0
-                        out.grounded=true
+
+                    // Only step onto tops that are actually horizontal. On a
+                    // tilted box the AABB top is a high corner, not a surface,
+                    // and lifting the player to it makes them bounce over and
+                    // over on spiked hills.
+                    let q=e.body.quaternion
+
+                    if(1-2*(q.x*q.x+q.z*q.z)>minStepTopNormalY){
+
+                        let stepHeight=aabb.upperBound.y-(p.y-0.5)
+
+                        if(stepHeight>0.01&&stepHeight<=maxStepHeight){
+                            p.y+=stepHeight+0.01
+                            out.body.velocity.y=0
+                            out.grounded=true
+                        }
                     }
                 }
             }
