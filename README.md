@@ -31,7 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Improve mobile.
 - [ ] Fix Digital Bees tokens being blank and black.
-- [ ] Fix Bear Morph token icon inconsistency.
+- [x] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [ ] Give the sprinkler model on top of the Badge Bearer's Guild collision.
 - [ ] Upgrade the bee hatched UI (the one from when you hatch an egg, or use a treat, jelly, etc.).

@@ -32582,13 +32582,15 @@ function BeeSwarmSimulator(DATA){
         grid.innerHTML=''
         hiveOverviewSelectedCell=null
 
-        let rows=player.hive.length,cols=0
+        let hiveRows=player.hive.length
 
-        for(let y=0;y<rows;y++)
-            cols=Math.max(cols,player.hive[y]?player.hive[y].length:0)
-
-        if(!rows||!cols)
+        if(!hiveRows)
             return
+
+        // Reserve the full 50-slot honeycomb area so the hive keeps the same
+        // position as it grows. Slots stay anchored to the bottom-left of that
+        // area, matching how the hive is laid out in the world.
+        let rows=HIVE_ROWS,cols=HIVE_COLS
 
         let padding=2,
             hexBase=HIVE_SLOT_X_SPACING/1.5*2,
@@ -32614,7 +32616,7 @@ function BeeSwarmSimulator(DATA){
         grid.style.width=((cols-1)*xSpacing+hexWidth+padding*2)+'px'
         grid.style.height=((rows-1)*ySpacing+ySpacing*0.5+hexHeight+padding*2)+'px'
 
-        for(let y=0;y<rows;y++){
+        for(let y=0;y<hiveRows;y++){
 
             let row=player.hive[y]
 

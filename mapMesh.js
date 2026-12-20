@@ -1346,6 +1346,10 @@ box(59-2+0.65,13+2.5-1.5*0.5,50.5,0.2,1.5,0.2,[0,0,90],[0.9,0,0],false,false);
 cylinder(57,24.5,50.5,1.5,10,10,0.15,0.15,0.2,1,-90,0,0,1.5,true,true);
 cylinder(57,24.5+5,50.5,1.75,1,10,0.15,0.15,0.2,1,-90,0,0,1.75,true,true);
 
+// Invisible collision for the sprinkler on the Badge Bearer's Guild roof,
+// so the player can't walk through it.
+box(57,24.75,50.5,3.4,10.5,3.4,false,[0,0,0],true,false,false);
+
 
 cylinder(62-28-0.7,5.5+10,8+50.6-2,1.2,6,10,0,0.3,0.9,1,30,-30+90,0,1.2);
 box(64-28,3+10,8.5+50-2,1,2.5,2.5,[0,-30+90,0],[0.1,0.1,0.1],false,false);
