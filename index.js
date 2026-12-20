@@ -22340,7 +22340,7 @@ function BeeSwarmSimulator(DATA){
         c.height=128
         x=c.getContext('2d')
         x.translate(64,64)
-        x.scale(3,3)
+        x.scale(2,2)
 
         // Same design as the hive view menu icon, drawn in its 24-unit space.
         x.fillStyle='rgb(245,225,70)'
@@ -22350,7 +22350,8 @@ function BeeSwarmSimulator(DATA){
 
         x.fillStyle='rgb(0,0,0)'
 
-        let trefoil=new Path2D('M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z')
+        // Same trefoil as the hive view icon, but centered at (0,0).
+        let trefoil=new Path2D('M-2 -3.46 -5 -8.66A10 10 0 0 1 5 -8.66L2 -3.46A4 4 0 0 0 -2 -3.46Z')
 
         for(let i=0;i<3;i++){
 
