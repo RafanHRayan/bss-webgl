@@ -11326,29 +11326,22 @@ function BeeSwarmSimulator(DATA){
 
             if(this.fetchBall&&this.fetchBall.turn) this.state='moveToFetch'
 
-            // Thick colored glow around mutated bees, matching the mutation
-            // stat color. Two layers make it much wider and softer than a
-            // firefly's single small glow, and it follows the bee itself.
+            // Soft mutation glow, matching the old radioactive particle but
+            // tinted with the mutation stat color. It follows the bee itself.
             if(this.mutation){
 
-                let mc=getMutationColor(this.mutation.stat),
-                    r=mc[0]/255,g=mc[1]/255,b=mc[2]/255
+                this.mutationParticleTimer=(this.mutationParticleTimer===undefined?Math.random():this.mutationParticleTimer)-dt
 
-                meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.16,4.2,4.2)
-                meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.34,2.4,2.4)
+                if(this.mutationParticleTimer<=0){
+
+                    this.mutationParticleTimer=1
+
+                    let mc=getMutationColor(this.mutation.stat)
+
+                    ParticleRenderer.add({x:this.pos[0],y:this.pos[1],z:this.pos[2],vx:MATH.random(-0.15,0.15),vy:MATH.random(-0.15,0.15),vz:0,grav:0,size:250,col:[mc[0]/255,mc[1]/255,mc[2]/255],life:2,rotVel:MATH.random(-3,3),alpha:0.5})
+                }
             }
 
-            // Radioactivity rides on the bee too: the in-game trefoil decal
-            // floats above it and the timer keeps ticking wherever it flies.
-            let hiveSlot=player.hive[this.hiveY]&&player.hive[this.hiveY][this.hiveX]
-
-            if(hiveSlot&&hiveSlot.radioactive>0){
-
-                hiveSlot.radioactive-=dt
-
-                textRenderer.addDecal([this.pos[0],this.pos[1]+0.35,this.pos[2]+0.1],'radioactive',[0.9,0.9])
-            }
-            
             for(let i in this.trails){
                 
                 this.trails[i].addPos([this.pos[0],this.pos[1]+this.beeOffsets[i],this.pos[2]])
@@ -26547,7 +26540,7 @@ function BeeSwarmSimulator(DATA){
                 discoveries+="<div style='margin-top:2px;font-size:11px;font-weight:bold;color:rgb(255,205,40)'>New Gifted Type Discovered!</div>"
 
             html+="<div style='flex:1;min-width:0'>"
-            html+="<div style='font-size:19px;font-weight:bold;line-height:1.05;color:"+rarityColor+"'>"+name+"</div>"
+            html+="<div class='"+(gifted?'beeHatchRainbow':'')+"' style='font-size:19px;font-weight:bold;line-height:1.05;"+(gifted?'':'color:'+rarityColor)+"'>"+name+"</div>"
             html+="<div style='margin-top:5px;font-size:12px;color:rgb(175,195,255)'>"+MATH.doGrammar(info.color)+' '+MATH.doGrammar(info.rarity)+"</div>"
             if(discoveries) html+=discoveries
             html+="</div></div>"
@@ -26589,21 +26582,6 @@ function BeeSwarmSimulator(DATA){
                 document.getElementById('beeHatchBeeHolder').appendChild(beeHatchBeeCanvas)
                 beeHatchPopupElement.style.display='flex'
                 drawBeeHatchBee(popup.type)
-
-                let mutationBox=document.getElementById('beeHatchMutation')
-
-                if(popup.mutation){
-
-                    let mc=getMutationColor(popup.mutation.stat)
-
-                    document.getElementById('beeHatchMutationIcon').innerHTML=getMutationIcon(16)
-                    document.getElementById('beeHatchMutationBuff').innerHTML="<span style='color:rgb("+mc[0]+","+mc[1]+","+mc[2]+")'>"+getMutationText(popup.mutation)+"</span>"
-                    mutationBox.style.display='block'
-
-                } else {
-
-                    mutationBox.style.display='none'
-                }
             }
 
             let scale=Math.min(1,(TIME-popup.time)*10)
@@ -28564,7 +28542,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let slotPos=player.hiveSlotPos(x,y)
 
-                            textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]-0.25,slotPos[1]-0.25,slotPos[2]+0.1],c,-1.5)
+                            textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]+0.25,slotPos[1]-0.25,slotPos[2]+0.1],c,-1.5)
                             
                         }
                         
@@ -28574,6 +28552,15 @@ function BeeSwarmSimulator(DATA){
                             
                             textRenderer.addDecal([slotPos[0],slotPos[1]-0.25,slotPos[2]+0.2],player.hive[y][x].beequip.type,[-1,-1])
                             
+                        }
+
+                        if(player.hive[y][x].radioactive>0){
+
+                            let slotPos=player.hiveSlotPos(x,y)
+
+                            player.hive[y][x].radioactive-=dt
+
+                            textRenderer.addDecal([slotPos[0]-0.25,slotPos[1]-0.25,slotPos[2]+0.1],'radioactive',[1.3,1.3])
                         }
                             
 
@@ -32472,25 +32459,27 @@ function BeeSwarmSimulator(DATA){
     }
 
     // Flat icons that match the in-game decals instead of modern round badges.
-    function getGiftedIcon(size=16){
+    // Round status icons matching the in-game look: a colored disc with a
+    // black glyph. Shared by the hive overview rows and the hive grid.
+    function beeStatusIcon(kind,size=16){
 
-        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 9.7 6.3 15.2 8 9.7 9.7 8 15.2 6.3 9.7 0.8 8 6.3 6.3Z' fill='rgb(255,205,40)' stroke='rgb(0,0,0)' stroke-width='0.8'/></svg></span>"
+        let colors={
+                gifted:'rgb(255,205,40)',
+                beequip:'rgb(90,170,255)',
+                mutation:'rgb(90,235,130)',
+                radioactive:'rgb(245,225,70)'
+            },
+            glyphs={
+                gifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/>",
+                beequip:"<path fill='rgb(0,0,0)' d='M12 2 22 12 12 22 2 12Z'/>",
+                mutation:"<path fill='rgb(0,0,0)' d='M11 3h2v6h5l-6 12-6-12h5Z'/>",
+                radioactive:"<circle cx='12' cy='12' r='2.7' fill='rgb(0,0,0)'/><path fill='rgb(0,0,0)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/>"
+            }
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;border-radius:50%;background-color:"+colors[kind]+";box-shadow:inset 0 0 0 1px rgb(0,0,0,0.35);vertical-align:middle'><svg viewBox='0 0 24 24' width='"+(size-4)+"' height='"+(size-4)+"'>"+glyphs[kind]+"</svg></span>"
     }
 
-    function getBeequipIcon(size=16){
 
-        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 15.2 8 8 15.2 0.8 8Z' fill='rgb(90,170,255)' stroke='rgb(0,0,0)' stroke-width='0.8'/></svg></span>"
-    }
-
-    function getMutationIcon(size=16){
-
-        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 14.8 4.6v6.8L8 15.2 1.2 11.4V4.6Z' fill='rgb(255,140,0)' stroke='rgb(0,0,0)' stroke-width='1'/><path d='M7.1 3.2h1.8v3.9h3.2L8 12.8 3.9 7.1h3.2Z' fill='rgb(0,0,0)'/></svg></span>"
-    }
-
-    function getRadioactiveIcon(size=16){
-
-        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 24 24' width='"+size+"' height='"+size+"'><circle cx='12' cy='12' r='2.7' fill='rgb(255,255,255)'/><path fill='rgb(255,80,40)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(255,80,40)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(255,80,40)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/></svg></span>"
-    }
 
     function getHiveOverviewFace(type,gifted){
 
@@ -32630,12 +32619,12 @@ function BeeSwarmSimulator(DATA){
         html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
 
         html+=hiveOverviewSection('Status')
-        html+=hiveOverviewRow(getGiftedIcon(16)+' Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
+        html+=hiveOverviewRow(beeStatusIcon('gifted',16)+' Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
         let mutationColor=slot.mutation?getMutationColor(slot.mutation.stat):null
 
-        html+=hiveOverviewRow(getMutationIcon(16)+' Mutation',slot.mutation?"<span style='color:rgb("+mutationColor[0]+","+mutationColor[1]+","+mutationColor[2]+")'>"+getMutationText(slot.mutation)+"</span>":"None")
-        html+=hiveOverviewRow(getBeequipIcon(16)+' Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
-        html+=hiveOverviewRow(getRadioactiveIcon(16)+' Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
+        html+=hiveOverviewRow(beeStatusIcon('mutation',16)+' Mutation',slot.mutation?"<span style='color:rgb("+mutationColor[0]+","+mutationColor[1]+","+mutationColor[2]+")'>"+getMutationText(slot.mutation)+"</span>":"None")
+        html+=hiveOverviewRow(beeStatusIcon('beequip',16)+' Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
+        html+=hiveOverviewRow(beeStatusIcon('radioactive',16)+' Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
 
         if(slot.beequip){
 
@@ -32833,6 +32822,33 @@ function BeeSwarmSimulator(DATA){
 
                 hex.appendChild(inner)
                 cell.appendChild(hex)
+
+                let statusIcons=[]
+
+                if(!empty&&slot.gifted) statusIcons.push('gifted')
+                if(!empty&&slot.beequip) statusIcons.push('beequip')
+                if(!empty&&slot.mutation) statusIcons.push('mutation')
+                if(!empty&&slot.radioactive>0) statusIcons.push('radioactive')
+
+                if(statusIcons.length){
+
+                    let iconSize=statusIcons.length===1?14:statusIcons.length===2?13:statusIcons.length===3?12:11,
+                        iconRow=document.createElement('div')
+
+                    iconRow.style.position='absolute'
+                    iconRow.style.left='50%'
+                    iconRow.style.bottom='5px'
+                    iconRow.style.transform='translateX(-50%)'
+                    iconRow.style.display='flex'
+                    iconRow.style.alignItems='center'
+                    iconRow.style.justifyContent='center'
+                    iconRow.style.gap='1px'
+                    iconRow.style.pointerEvents='none'
+                    iconRow.style.zIndex='2'
+                    iconRow.innerHTML=statusIcons.map(kind=>beeStatusIcon(kind,iconSize)).join('')
+
+                    cell.appendChild(iconRow)
+                }
 
                 hex.onmouseenter=function(){
 
