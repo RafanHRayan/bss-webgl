@@ -26966,11 +26966,15 @@ function BeeSwarmSimulator(DATA){
         
         out.cameraRaycastPoint=new CANNON.Vec3()
         out.cameraRaycastResult=new CANNON.RaycastResult()
+        out.slopeRaycastResult=new CANNON.RaycastResult()
         out.cameraRaycastFilter={collisionFilterMask:STATIC_PHYSICS_GROUP}
         
         out.viewMatrix=new Float32Array(16)
         out.modelMatrix=new Float32Array(16)
-        let maxStepHeight=0.5
+        let maxStepHeight=0.5,
+            // Slopes up to 35 degrees are walked normally. Anything steeper
+            // (like the ticket tent's exterior) still makes the player slide.
+            minWalkableSlopeNormalY=Math.cos(35*MATH.TO_RAD)
         
         out.body=new CANNON.Body({
             
@@ -28464,6 +28468,32 @@ function BeeSwarmSimulator(DATA){
             if(user.keys.arrowright){
                 player.yaw+=(dt*250)*player.sensitivity
                 out.raycastCameraClipping()
+            }
+            
+            // Gravity pulls the player downhill on every slope, which made
+            // them creep down even nearly-flat ramps. Look at the surface
+            // under the player and cancel that pull when the slope is gentle
+            // enough to walk on. Steeper faces still slide.
+            let slopeResult=out.slopeRaycastResult
+            slopeResult.reset()
+            world.raycastClosest(
+                new CANNON.Vec3(out.body.position.x,out.body.position.y+0.1,out.body.position.z),
+                new CANNON.Vec3(out.body.position.x,out.body.position.y-0.75,out.body.position.z),
+                out.cameraRaycastFilter,slopeResult)
+            
+            if(slopeResult.hasHit){
+                
+                let n=slopeResult.hitNormalWorld,ny=n.y
+                
+                if(ny>minWalkableSlopeNormalY&&ny<0.999){
+                    
+                    let g=world.gravity.y,dot=g*ny,
+                        tx=-dot*n.x,ty=g-dot*ny,tz=-dot*n.z
+                    
+                    out.body.velocity.x-=tx*dt
+                    out.body.velocity.y-=ty*dt
+                    out.body.velocity.z-=tz*dt
+                }
             }
         }
         

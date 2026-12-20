@@ -23,20 +23,13 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Create a new "Sprinkler Builder" item.
-  - [x] Right after tickets, cogs, and snowflakes when ordered in inventory.
-  - [x] Not there if player doesn't own any sprinklers.
-  - [x] Remove 'r' keybind in wiki.
-  - [x] Dragging item onto field places a sprinkler instead of pressing 'r'.
-- [x] Add a 5s cooldown to cannons and slingshot.
-- [ ] Hive combos?
-- [ ] Improve mobile.
 - [x] Add all the field badges.
   - [x] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [x] Make Nectar Condenser look like a vial.
+- [x] Make gentle inclines not make the player start sliding down them.
 - [ ] Fix Digital Bees tokens being blank and black.
-- [ ] Make gentle inclines not make the player start sliding down them.
+- [ ] Improve mobile.
 
 ## Dialogue Revamp
 
