@@ -5585,7 +5585,7 @@ function BeeSwarmSimulator(DATA){
                             
                             type=type[(Math.random()*type.length)|0]
                             
-                            objects.tokens.push(new Token(effects[type].tokenLife,[b.pos[0],Math.round(params.bee.pos)+0.5,b.pos[2]],type,{field:b.field,x:b.x,z:b.z,bee:params.bee}))
+                            objects.tokens.push(new Token(effects[type].tokenLife,[b.pos[0],Math.round(params.bee.pos[1])+0.5,b.pos[2]],type,{field:b.field,x:b.x,z:b.z,bee:params.bee}))
                             objects.explosions.push(new ReverseExplosion({col:[0,1,0.4],pos:b.pos,life:0.75,size:b.displaySize+1,alpha:0.9,height:1,primitive:'explosions',transformHeight:true}))
                         }
                     }
