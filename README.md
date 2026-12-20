@@ -76,3 +76,5 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Coconut impact sound.
 - [ ] Mondo Chick noises.
 - [ ] All items if they have one.
+- [ ] Bee level up sound.
+- [ ] Bee hatched sound for each rarity.

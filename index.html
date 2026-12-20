@@ -90,14 +90,6 @@
         filter: brightness(85%);
     }
 
-    #beeHatchX {
-        transition:filter 0.2s ease, border-color 0.4s;
-    }
-
-    #beeHatchX:hover {
-        filter:brightness(85%);
-    }
-
     #beeHatchBody::-webkit-scrollbar {
         display:none;
     }
@@ -279,8 +271,7 @@
     .settingsButton:active,
     .menuSwitchButton:active,
     .settingsField:active,
-    .questFilterSelect:active,
-    #beeHatchX:active {
+    .questFilterSelect:active {
         border-color:var(--ui-bevel-dark);
         border-right-color:var(--ui-bevel-light);
         border-bottom-color:var(--ui-bevel-light);
@@ -423,7 +414,7 @@
         filter:brightness(80%);
     }
 
-    .saveDeleteButton,.beequipDeleteButton,.beequipDetailClose {
+    .saveDeleteButton,.beequipDeleteButton {
         background-color:rgb(255,0,0);
     }
 
@@ -431,7 +422,7 @@
         right:8px;
     }
 
-    .saveDeleteButton:hover,.beequipDeleteButton:hover,.beequipDetailClose:hover {
+    .saveDeleteButton:hover,.beequipDeleteButton:hover {
         background-color:rgb(200,0,0);
     }
 
@@ -506,17 +497,6 @@
         position:absolute;
         left:2px;
         top:2px;
-        width:20px;
-        height:20px;
-        padding:0;
-        border-radius:5px;
-        color:black;
-        font-size:14px;
-        line-height:14px;
-    }
-
-    .beequipDetailClose:hover {
-        filter:brightness(80%);
     }
 
     .beequipWaxes {
@@ -562,14 +542,40 @@
         margin-top:5px;
     }
 
-    /* Every close "X" button in the game shares the Blender UI's red style. */
-    #blenderX,#shrineX,#nectarCondenserX,#hiveOverviewX,.beequipDetailClose {
+    /* Shared look for every close "X" button in the game. Each button keeps
+       its own position so every window stays laid out the same. */
+    .uiXButton {
         display:flex;
         align-items:center;
         justify-content:center;
+        width:24px;
+        height:24px;
         padding:0;
+        box-sizing:border-box;
         background-color:rgb(255,0,0);
-        transition-duration:0s;
+        color:rgb(0,0,0);
+        font-family:Average Sans, sans-serif;
+        font-size:17px;
+        font-weight:bold;
+        line-height:1;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:4px;
+        cursor:pointer;
+        user-select:none;
+        transition:filter 0.2s ease, border-color 0.4s;
+    }
+
+    .uiXButton:hover {
+        background-color:rgb(200,0,0);
+        filter:brightness(85%);
+    }
+
+    .uiXButton:active {
+        border-color:var(--ui-bevel-dark);
+        border-right-color:var(--ui-bevel-light);
+        border-bottom-color:var(--ui-bevel-light);
     }
 
     /* Pin each window's X to its own top-left corner instead of relying on
@@ -579,10 +585,6 @@
         left:6px;
         top:6px;
         margin:0;
-    }
-
-    #blenderX:hover,#shrineX:hover,#nectarCondenserX:hover,#hiveOverviewX:hover,.beequipDetailClose:hover {
-        background-color:rgb(200,0,0);
     }
 
     #nectarCondenserYes:hover,#nectarCondenserNo:hover {
@@ -5354,7 +5356,7 @@
 
 <div id='blenderMenu' style='position:fixed;width:400px;height:300px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22, 54, 196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
     
-    <button id='blenderX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
+    <button id='blenderX' class='uiXButton'>X</button>
     
     <p id='blenderTitle' style='margin-top:6px;font-size:18px'></p>
     
@@ -5390,7 +5392,7 @@
 
 <div id='shrineMenu' style='position:fixed;width:400px;height:300px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22, 54, 196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
     
-    <button id='shrineX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
+    <button id='shrineX' class='uiXButton'>X</button>
     
     <p style='margin-left:15px;margin-top:6px;font-size:22px;font-weight:bold'>What would you like to donate<br>to the Wind Shrine?</p>
     
@@ -5411,7 +5413,7 @@
 
 <div id='nectarCondenserMenu' style='position:fixed;width:400px;max-width:calc(100vw - 20px);height:auto;padding-bottom:12px;box-sizing:border-box;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:4px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none'>
 
-    <button id='nectarCondenserX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;'>X</button>
+    <button id='nectarCondenserX' class='uiXButton'>X</button>
 
     <p style='margin: 6px 0 8px 15px;font-size:22px;font-weight:bold'>Nectar Condenser</p>
     <p style='font-size:15px;margin:12px 16px'>Convert every 2 hours of Nectar into one Nectar Vial. Unconverted Nectar remains active.</p>
@@ -5450,7 +5452,7 @@
 
     <div style='display:flex;align-items:center;gap:5px;padding:5px 6px 4px;text-align:left;flex:none'>
 
-        <div id='beeHatchX' style='flex:none;width:24px;height:24px;background-color:rgb(255,0,0);color:rgb(0,0,0);font-weight:bold;font-size:17px;line-height:17px;text-align:center;border-radius:4px;border:2px solid var(--ui-bevel-light);border-right-color:var(--ui-bevel-dark);border-bottom-color:var(--ui-bevel-dark);cursor:pointer;box-sizing:border-box;user-select:none'>x</div>
+        <div id='beeHatchX' class='uiXButton' style='flex:none'>X</div>
 
         <div id='beeHatchMessage' style='flex:1;font-size:12px;font-weight:bold;color:rgb(175,195,255)'></div>
 
@@ -5463,7 +5465,7 @@
 <div id='hiveOverviewMenu' style='position:fixed;width:900px;max-width:calc(100vw - 20px);height:640px;max-height:calc(100vh - 20px);z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:6px;color:rgb(255,255,255);font-size:17px;text-align:center;display:none;box-sizing:border-box;box-shadow:0 12px 45px rgb(0,0,0,0.55);overflow:hidden'>
 
     <div style='display:flex;align-items:center;padding:8px 10px 0 10px;min-height:30px'>
-        <button id='hiveOverviewX' style='border-radius:3px;width:30px;height:30px;font-family:Average Sans;cursor:pointer'>X</button>
+        <button id='hiveOverviewX' class='uiXButton'>X</button>
         <div style='flex:1;font-size:22px;font-weight:bold'>Your Hive</div>
     </div>
 
