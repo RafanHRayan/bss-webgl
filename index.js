@@ -25228,13 +25228,36 @@ function BeeSwarmSimulator(DATA){
         out.respawnTimer=3
         out.dead=false
         
+        // Rather than trusting a hardcoded spawn point, put the player just
+        // above whatever solid surface is actually under it. This keeps a
+        // spawn from ever landing inside the map if the geometry changes.
+        out.getSpawnPosition=function(){
+            
+            let x=8,z=7,result=new CANNON.RaycastResult()
+            
+            world.raycastClosest(new CANNON.Vec3(x,150,z),new CANNON.Vec3(x,-100,z),{collisionFilterMask:STATIC_PHYSICS_GROUP},result)
+            
+            return [x,result.hasHit?result.hitPointWorld.y+0.55:0,z]
+        }
+        
+        out.teleportToSpawn=function(){
+            
+            let p=out.getSpawnPosition()
+            
+            out.body.position.set(p[0],p[1],p[2])
+            out.body.velocity.setZero()
+            out.body.angularVelocity.setZero()
+            out.grounded=false
+            out.isGliding=false
+            out.removeAirFrictionUntilGrounded=false
+            out.spawnProtection=2
+        }
+        
         out.respawn=function(){
             
             out.health=100
             out.dead=false
-            out.body.position.x=8
-            out.body.position.y=0
-            out.body.position.z=7
+            out.teleportToSpawn()
             out.endAntChallenge()
         }
         
@@ -26961,16 +26984,37 @@ function BeeSwarmSimulator(DATA){
         
         out.body.addEventListener('collide',function(e){
             
-            if(Math.abs(e.contact.ni.y)>0.5){
-                out.grounded=true
-            }else if(out.grounded&&e.body.collisionFilterGroup===STATIC_PHYSICS_GROUP&&e.body.shapes[0] instanceof CANNON.Box){
+            if(e.body.collisionFilterGroup===STATIC_PHYSICS_GROUP&&e.body.shapes[0] instanceof CANNON.Box){
+
                 e.body.computeAABB()
-                let stepHeight=e.body.aabb.upperBound.y-(out.body.position.y-0.5)
-                if(stepHeight>0.01&&stepHeight<=maxStepHeight){
-                    out.body.position.y+=stepHeight+0.01
+
+                let aabb=e.body.aabb,p=out.body.position
+
+                // If the body ended up fully inside a solid box (a bad spawn
+                // or teleport can do this), the solver may push it out
+                // downwards, straight through the map. Lift it onto the box
+                // instead. Only done right after a spawn, and only for a
+                // nearby top surface, so normal collisions are untouched.
+                if(out.spawnProtection>0&&aabb.lowerBound.y<p.y-0.5&&p.x>aabb.lowerBound.x&&p.x<aabb.upperBound.x&&p.y>aabb.lowerBound.y&&p.y<aabb.upperBound.y&&p.z>aabb.lowerBound.z&&p.z<aabb.upperBound.z){
+
+                    p.y=aabb.upperBound.y+0.51
                     out.body.velocity.y=0
                     out.grounded=true
+                    return
                 }
+
+                if(out.grounded){
+                    let stepHeight=aabb.upperBound.y-(p.y-0.5)
+                    if(stepHeight>0.01&&stepHeight<=maxStepHeight){
+                        p.y+=stepHeight+0.01
+                        out.body.velocity.y=0
+                        out.grounded=true
+                    }
+                }
+            }
+
+            if(Math.abs(e.contact.ni.y)>0.5){
+                out.grounded=true
             }
 
             if(e.body.isBannedGate){
@@ -28194,6 +28238,17 @@ function BeeSwarmSimulator(DATA){
         }
         
         out.updatePhysics=function(){
+            
+            // The map's collision bodies only exist once the first frame
+            // runs, so the initial spawn is validated here.
+            if(!out.spawnPlaced){
+                
+                out.spawnPlaced=true
+                out.teleportToSpawn()
+            }
+
+            if(out.spawnProtection>0)
+                out.spawnProtection-=dt
             
             out.cosYaw=Math.cos(out.yaw)
             out.sinYaw=Math.sin(out.yaw)

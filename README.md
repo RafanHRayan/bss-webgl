@@ -35,11 +35,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [x] Make Nectar Condenser look like a vial.
-- [ ] Make it possible to spawn multiple sprinklers at once just like base game.
-  - [ ] One for normal, two for silver, etc.
-- [x] Fix Digital Bee Token Duplication textures later.
-  - [x] Make the duping ring match the size of the pink confirmation icon.
-  - [x] Why on earth is the Corrpution token a field die token?????
+- [ ] Fix Digital Bees tokens being blank and black.
 - [ ] Make gentle inclines not make the player start sliding down them.
 
 ## Dialogue Revamp
