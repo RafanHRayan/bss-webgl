@@ -9817,7 +9817,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -9864,7 +9864,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -9911,7 +9911,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -9958,7 +9958,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -9992,7 +9992,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -10039,7 +10039,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 
                 player.updateHive()
@@ -10087,7 +10087,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -10134,7 +10134,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -10168,7 +10168,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -10210,7 +10210,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
                 
                 player.updateHive()
             }
@@ -10270,7 +10270,7 @@ function BeeSwarmSimulator(DATA){
                     player.addMessage('After using '+MATH.addCommas((250000-max)+'')+' jellies...')
 
                 player.stats.royalJelly+=(250000-max)
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
 
                 player.updateInventory()
                 player.updateHive()
@@ -10331,7 +10331,7 @@ function BeeSwarmSimulator(DATA){
                     player.addMessage('After using '+MATH.addCommas((250000-max)+'')+' jellies...')
 
                 player.stats.starJelly+=(250000-max)
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
 
                 player.updateInventory()
                 player.updateHive()
@@ -10618,7 +10618,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(!isEvent) items[id].amount--
 
-                player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted}
+                player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation}
 
                 player.updateHive()
             }
@@ -11325,6 +11325,18 @@ function BeeSwarmSimulator(DATA){
         update(){
 
             if(this.fetchBall&&this.fetchBall.turn) this.state='moveToFetch'
+
+            // Thick colored glow around mutated bees, matching the mutation
+            // stat color. Two layers make it much wider and softer than a
+            // firefly's single small glow, and it follows the bee itself.
+            if(this.mutation){
+
+                let mc=getMutationColor(this.mutation.stat),
+                    r=mc[0]/255,g=mc[1]/255,b=mc[2]/255
+
+                meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.16,4.2,4.2)
+                meshes.explosions.instanceData.push(this.pos[0],this.pos[1],this.pos[2],r,g,b,0.34,2.4,2.4)
+            }
             
             for(let i in this.trails){
                 
@@ -22983,32 +22995,6 @@ function BeeSwarmSimulator(DATA){
         },
     }
 
-    // Small round markers used everywhere a bee status or discovery is shown.
-    // Each kind gets its own color and shape so they stay readable at a glance
-    // even when several sit side by side. Shared by the player UI and the hive
-    // overview, which live in different scopes.
-    function beeMarker(kind,size=16){
-
-        let colors={
-                gifted:'rgb(255,205,40)',
-                mutation:'rgb(90,235,130)',
-                radioactive:'rgb(245,225,70)',
-                beequip:'rgb(90,170,255)',
-                newBee:'rgb(80,215,255)',
-                newGifted:'rgb(255,145,220)'
-            },
-            glyphs={
-                gifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/>",
-                mutation:"<path fill='rgb(0,0,0)' d='M12 2.2 20.4 7v10L12 21.8 3.6 17V7Z'/><path fill='"+colors.mutation+"' d='M11 6.5h2v5h4l-5 6-5-6h4Z'/>",
-                radioactive:"<circle cx='12' cy='12' r='2.7' fill='rgb(0,0,0)'/><path fill='rgb(0,0,0)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/>",
-                beequip:"<path fill='rgb(0,0,0)' d='M12 2 22 12 12 22 2 12Z'/>",
-                newBee:"<path fill='rgb(0,0,0)' d='M12 1.6 21.6 7v10L12 22.4 2.4 17V7Z'/><path fill='"+colors.newBee+"' d='M11 6h2v7h-2Zm0 9h2v3h-2Z'/>",
-                newGifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/><path fill='"+colors.newGifted+"' d='M11 7h2v3.1h3.1v2H13V15h-2v-2.9H7.9v-2H11Z'/>"
-            }
-
-        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;border-radius:50%;background-color:"+colors[kind]+";box-shadow:inset 0 0 0 1px rgb(0,0,0,0.35);vertical-align:middle'><svg viewBox='0 0 24 24' width='"+(size-4)+"' height='"+(size-4)+"'>"+glyphs[kind]+"</svg></span>"
-    }
-
     player=(function(out){
 
         out.autoRJSettings={until:'off',type:'off',gifted:false}
@@ -23960,7 +23946,7 @@ function BeeSwarmSimulator(DATA){
 
                         img_ctx.drawImage(beeCanvas,beeInfo[bee.type].u*2048,beeInfo[bee.type].v*2048+(bee.gifted?768:0),128,128,0,0,80,80)
 
-                        let descStr='Level: '+bee.level+'<br>'+(bee.gifted?beeMarker('gifted',14)+' Gifted':'')+(bee.mutation?'<br>'+beeMarker('mutation',14)+' '+bee.mutation.oper.replace('*','x')+bee.mutation.num+' '+MATH.doGrammar(bee.mutation.stat):'')+(out.hive[_bee[1]][_bee[0]].beequip?'<br>Beequip: '+MATH.doGrammar(out.hive[_bee[1]][_bee[0]].beequip.type):'')
+                        let descStr='Level: '+bee.level+'<br>'+(bee.gifted?'Gifted':'')+(bee.mutation?'<br>Mutation: '+bee.mutation.oper.replace('*','x')+bee.mutation.num+' '+MATH.doGrammar(bee.mutation.stat):'')+(out.hive[_bee[1]][_bee[0]].beequip?'<br>Beequip: '+MATH.doGrammar(out.hive[_bee[1]][_bee[0]].beequip.type):'')
 
                         document.getElementById('roboBeeChoice'+(i+1)).innerHTML="<p style='position:fixed;width:200px;height:30px;left:67%;top:-3%;transform:translate(-50%,-50%)'>"+MATH.doGrammar(bee.type)+" Bee</p><p style='position:fixed;width:200px;left:67%;top:50%;transform:translate(-50%,-50%);font-size:11px'>"+descStr+"</p>"
                         document.getElementById('roboBeeChoice'+(i+1)).appendChild(img)
@@ -26362,17 +26348,17 @@ function BeeSwarmSimulator(DATA){
             return giftedBonusStr
         }
 
-        function getBeeDiscoveryMarkers(bee,size=14){
+        function getBeeDiscoveryTags(bee){
 
             let html=''
 
             if(out.discoveredBees.indexOf(bee)>-1){
 
                 if(out.seenBeeTypes.indexOf(bee)<0)
-                    html+=beeMarker('newBee',size)
+                    html+="<div style='color:rgb(0,190,0);font-weight:bold;font-size:9px;line-height:11px;white-space:nowrap'>New Type!</div>"
 
-                if(out.discoveredGifteds.indexOf(bee)>-1)
-                    html+=out.seenGiftedTypes.indexOf(bee)<0?beeMarker('newGifted',size):beeMarker('gifted',size)
+                if(out.discoveredGifteds.indexOf(bee)>-1&&out.seenGiftedTypes.indexOf(bee)<0)
+                    html+="<div style='color:rgb(190,135,0);font-weight:bold;font-size:9px;line-height:11px;white-space:nowrap'>New Gifted Type!</div>"
             }
 
             return html
@@ -26424,7 +26410,7 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
 
-                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div class='uiXButton uiBevel' style='position:absolute;left:2px;top:2px;z-index:1' onclick='window.exitBeesPageBee()'>X</div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;'+beeMarker('gifted',14):'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
+                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div class='uiXButton uiBevel' style='position:absolute;left:2px;top:2px;z-index:1' onclick='window.exitBeesPageBee()'>X</div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b></div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
 
                 let tokens=getBeeTokens(out.beesPageBee)
 
@@ -26447,7 +26433,7 @@ function BeeSwarmSimulator(DATA){
                 let newBeeTypes=out.discoveredBees.filter(bee=>out.seenBeeTypes.indexOf(bee)<0).length,
                     newGiftedTypes=out.discoveredGifteds.filter(bee=>out.seenGiftedTypes.indexOf(bee)<0).length
 
-                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types'+(newBeeTypes?'&nbsp;&nbsp;'+beeMarker('newBee',14)+' '+newBeeTypes+' new':'')+'</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types'+(newGiftedTypes?'&nbsp;&nbsp;'+beeMarker('newGifted',14)+' '+newGiftedTypes+' new':'')+'</div>'
+                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types'+(newBeeTypes?'&nbsp;&nbsp;'+'<span style="color:rgb(0,190,0);font-weight:bold">'+newBeeTypes+' New Type'+(newBeeTypes===1?'':'s')+' Discovered!</span>':'')+'</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types'+(newGiftedTypes?'&nbsp;&nbsp;'+'<span style="color:rgb(190,135,0);font-weight:bold">'+newGiftedTypes+' New Gifted Type'+(newGiftedTypes===1?'':'s')+' Discovered!</span>':'')+'</div>'
 
                 let sortedBeeInfo={},unsorted=[]
 
@@ -26482,10 +26468,10 @@ function BeeSwarmSimulator(DATA){
 
                     text.innerHTML="<p style='position:absolute;left:70px;top:4px;width:125px;margin:0;font-family:Average Sans;font-size:15px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:Average Sans;font-size:8.5px;line-height:8.5px;text-align:left'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
 
-                    let markers=getBeeDiscoveryMarkers(i)
+                    let markers=getBeeDiscoveryTags(i)
 
                     if(markers)
-                        text.innerHTML+="<div style='position:absolute;left:2px;top:52px;display:flex;gap:1px'>"+markers+"</div>"
+                        text.innerHTML+="<div style='position:absolute;left:2px;top:52px;display:flex;flex-direction:column;align-items:flex-start'>"+markers+"</div>"
 
                     div.appendChild(img)
                     div.appendChild(text)
@@ -26538,20 +26524,22 @@ function BeeSwarmSimulator(DATA){
                 rarityColor=getBeeRarityColor(info.rarity),
                 col=getBeeStatColors(bee),
                 html='',
-                name=(gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[info.rarity]||1)
+                name=(gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat(gifted?4:({common:0,rare:1,epic:2,legendary:3,mythic:4,event:4}[info.rarity]??1))
 
             html+="<div style='display:flex;gap:8px;align-items:center'>"
             html+="<div id='beeHatchBeeHolder' style='flex:none;width:90px;height:90px;border-radius:6px;background-color:rgb(10,20,70);display:flex;align-items:center;justify-content:center;overflow:hidden'></div>"
-            let markers=''
+            let discoveries=''
 
-            if(gifted) markers+=beeMarker('gifted',15)
-            if(out.discoveredBees.indexOf(bee)>-1&&out.seenBeeTypes.indexOf(bee)<0) markers+=beeMarker('newBee',15)
-            if(out.discoveredGifteds.indexOf(bee)>-1&&out.seenGiftedTypes.indexOf(bee)<0) markers+=beeMarker('newGifted',15)
+            if(out.discoveredBees.indexOf(bee)>-1&&out.seenBeeTypes.indexOf(bee)<0)
+                discoveries+="<div style='margin-top:4px;font-size:11px;font-weight:bold;color:rgb(70,255,70)'>New Type Discovered!</div>"
+
+            if(out.discoveredGifteds.indexOf(bee)>-1&&out.seenGiftedTypes.indexOf(bee)<0)
+                discoveries+="<div style='margin-top:2px;font-size:11px;font-weight:bold;color:rgb(255,205,40)'>New Gifted Type Discovered!</div>"
 
             html+="<div style='flex:1;min-width:0'>"
             html+="<div style='font-size:19px;font-weight:bold;line-height:1.05;color:"+rarityColor+"'>"+name+"</div>"
-            html+="<div style='margin-top:5px;font-size:12px;color:rgb(175,195,255)'>"+MATH.doGrammar(info.rarity)+' '+MATH.doGrammar(info.color)+"</div>"
-            if(markers) html+="<div style='margin-top:5px;display:flex;gap:3px'>"+markers+"</div>"
+            html+="<div style='margin-top:5px;font-size:12px;color:rgb(175,195,255)'>"+MATH.doGrammar(info.color)+' '+MATH.doGrammar(info.rarity)+"</div>"
+            if(discoveries) html+=discoveries
             html+="</div></div>"
 
             html+="<div style='margin-top:6px;display:flex;gap:3px'>"
@@ -26591,6 +26579,21 @@ function BeeSwarmSimulator(DATA){
                 document.getElementById('beeHatchBeeHolder').appendChild(beeHatchBeeCanvas)
                 beeHatchPopupElement.style.display='flex'
                 drawBeeHatchBee(popup.type)
+
+                let mutationBox=document.getElementById('beeHatchMutation')
+
+                if(popup.mutation){
+
+                    let mc=getMutationColor(popup.mutation.stat)
+
+                    document.getElementById('beeHatchMutationIcon').innerHTML=getMutationIcon(16)
+                    document.getElementById('beeHatchMutationBuff').innerHTML="<span style='color:rgb("+mc[0]+","+mc[1]+","+mc[2]+")'>"+getMutationText(popup.mutation)+"</span>"
+                    mutationBox.style.display='block'
+
+                } else {
+
+                    mutationBox.style.display='none'
+                }
             }
 
             let scale=Math.min(1,(TIME-popup.time)*10)
@@ -28548,7 +28551,7 @@ function BeeSwarmSimulator(DATA){
                             
                             if(m){
                                 
-                                c=({maxEnergy:[100,170,255],attack:[255,20,20],gatherAmount:[100,255,100],convertAmount:COLORS.honey,abilityRate:[255,100,255]})[m.stat]
+                                c=getMutationColor(m.stat)
                             }
                             
                             let slotPos=player.hiveSlotPos(x,y)
@@ -32463,6 +32466,29 @@ function BeeSwarmSimulator(DATA){
 
     let hiveOverviewFaceCache={},hiveOverviewSelectedCell=null
 
+    // The color a mutation stat uses everywhere in the game: the tinted level
+    // number at the hive, the glow around mutated bees, and the UI icons.
+    function getMutationColor(stat){
+
+        return ({maxEnergy:[100,170,255],attack:[255,20,20],gatherAmount:[100,255,100],convertAmount:COLORS.honey,abilityRate:[255,100,255]})[stat]||COLORS.whiteArr
+    }
+
+    function getMutationText(mutation){
+
+        return (mutation.oper==='*'?'x':mutation.oper)+mutation.num+' '+MATH.doGrammar(mutation.stat)
+    }
+
+    // Flat icons that match the in-game decals instead of modern round badges.
+    function getMutationIcon(size=16){
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 16 16' width='"+size+"' height='"+size+"'><path d='M8 0.8 14.8 4.6v6.8L8 15.2 1.2 11.4V4.6Z' fill='rgb(255,140,0)' stroke='rgb(0,0,0)' stroke-width='1'/><path d='M7.1 3.2h1.8v3.9h3.2L8 12.8 3.9 7.1h3.2Z' fill='rgb(0,0,0)'/></svg></span>"
+    }
+
+    function getRadioactiveIcon(size=16){
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;vertical-align:middle'><svg viewBox='0 0 24 24' width='"+size+"' height='"+size+"'><circle cx='12' cy='12' r='2.7' fill='rgb(255,255,255)'/><path fill='rgb(255,80,40)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(255,80,40)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(255,80,40)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/></svg></span>"
+    }
+
     function getHiveOverviewFace(type,gifted){
 
         let key=type+(gifted?'_gifted':'')
@@ -32601,10 +32627,12 @@ function BeeSwarmSimulator(DATA){
         html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
 
         html+=hiveOverviewSection('Status')
-        html+=hiveOverviewRow('Gifted',slot.gifted?beeMarker('gifted',16)+" <span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
-        html+=hiveOverviewRow('Mutation',slot.mutation?beeMarker('mutation',16)+" <span style='color:rgb(120,240,140)'>"+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
+        html+=hiveOverviewRow('Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
+        let mutationColor=slot.mutation?getMutationColor(slot.mutation.stat):null
+
+        html+=hiveOverviewRow(getMutationIcon(16)+' Mutation',slot.mutation?"<span style='color:rgb("+mutationColor[0]+","+mutationColor[1]+","+mutationColor[2]+")'>"+getMutationText(slot.mutation)+"</span>":"None")
         html+=hiveOverviewRow('Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
-        html+=hiveOverviewRow('Radioactive',slot.radioactive>0?beeMarker('radioactive',16)+" <span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
+        html+=hiveOverviewRow(getRadioactiveIcon(16)+' Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
 
         if(slot.beequip){
 
@@ -32802,34 +32830,6 @@ function BeeSwarmSimulator(DATA){
 
                 hex.appendChild(inner)
                 cell.appendChild(hex)
-
-                let badges=[]
-
-                if(!empty&&slot.gifted) badges.push('gifted')
-                if(!empty&&slot.beequip) badges.push('beequip')
-                if(!empty&&slot.mutation) badges.push('mutation')
-                if(!empty&&slot.radioactive>0) badges.push('radioactive')
-
-                if(badges.length){
-
-                    let badgeSize=badges.length===1?18:badges.length===2?16:badges.length===3?14:12,
-                        badgeRow=document.createElement('div')
-
-                    badgeRow.style.position='absolute'
-                    badgeRow.style.left='50%'
-                    badgeRow.style.top='50%'
-                    badgeRow.style.transform='translate(-50%,-50%)'
-                    badgeRow.style.display='flex'
-                    badgeRow.style.alignItems='center'
-                    badgeRow.style.justifyContent='center'
-                    badgeRow.style.gap=(badges.length>3?1:2)+'px'
-                    badgeRow.style.pointerEvents='none'
-                    badgeRow.style.zIndex='2'
-
-                    badgeRow.innerHTML=badges.map(kind=>beeMarker(kind,badgeSize)).join('')
-
-                    hex.appendChild(badgeRow)
-                }
 
                 hex.onmouseenter=function(){
 
