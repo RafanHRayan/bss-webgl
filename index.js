@@ -22983,6 +22983,32 @@ function BeeSwarmSimulator(DATA){
         },
     }
 
+    // Small round markers used everywhere a bee status or discovery is shown.
+    // Each kind gets its own color and shape so they stay readable at a glance
+    // even when several sit side by side. Shared by the player UI and the hive
+    // overview, which live in different scopes.
+    function beeMarker(kind,size=16){
+
+        let colors={
+                gifted:'rgb(255,205,40)',
+                mutation:'rgb(90,235,130)',
+                radioactive:'rgb(245,225,70)',
+                beequip:'rgb(90,170,255)',
+                newBee:'rgb(80,215,255)',
+                newGifted:'rgb(255,145,220)'
+            },
+            glyphs={
+                gifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/>",
+                mutation:"<path fill='rgb(0,0,0)' d='M12 2.2 20.4 7v10L12 21.8 3.6 17V7Z'/><path fill='"+colors.mutation+"' d='M11 6.5h2v5h4l-5 6-5-6h4Z'/>",
+                radioactive:"<circle cx='12' cy='12' r='2.7' fill='rgb(0,0,0)'/><path fill='rgb(0,0,0)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/>",
+                beequip:"<path fill='rgb(0,0,0)' d='M12 2 22 12 12 22 2 12Z'/>",
+                newBee:"<path fill='rgb(0,0,0)' d='M12 1.6 21.6 7v10L12 22.4 2.4 17V7Z'/><path fill='"+colors.newBee+"' d='M11 6h2v7h-2Zm0 9h2v3h-2Z'/>",
+                newGifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/><path fill='"+colors.newGifted+"' d='M11 7h2v3.1h3.1v2H13V15h-2v-2.9H7.9v-2H11Z'/>"
+            }
+
+        return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;border-radius:50%;background-color:"+colors[kind]+";box-shadow:inset 0 0 0 1px rgb(0,0,0,0.35);vertical-align:middle'><svg viewBox='0 0 24 24' width='"+(size-4)+"' height='"+(size-4)+"'>"+glyphs[kind]+"</svg></span>"
+    }
+
     player=(function(out){
 
         out.autoRJSettings={until:'off',type:'off',gifted:false}
@@ -26357,31 +26383,6 @@ function BeeSwarmSimulator(DATA){
             return {common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)'
         }
 
-        // Small round markers used everywhere a bee status or discovery is
-        // shown. Each kind gets its own color and shape so they stay readable
-        // at a glance even when several sit side by side.
-        function beeMarker(kind,size=16){
-
-            let colors={
-                    gifted:'rgb(255,205,40)',
-                    mutation:'rgb(90,235,130)',
-                    radioactive:'rgb(245,225,70)',
-                    beequip:'rgb(90,170,255)',
-                    newBee:'rgb(80,215,255)',
-                    newGifted:'rgb(255,145,220)'
-                },
-                glyphs={
-                    gifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/>",
-                    mutation:"<path fill='rgb(0,0,0)' d='M12 2.2 20.4 7v10L12 21.8 3.6 17V7Z'/><path fill='"+colors.mutation+"' d='M11 6.5h2v5h4l-5 6-5-6h4Z'/>",
-                    radioactive:"<circle cx='12' cy='12' r='2.7' fill='rgb(0,0,0)'/><path fill='rgb(0,0,0)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/>",
-                    beequip:"<path fill='rgb(0,0,0)' d='M12 2 22 12 12 22 2 12Z'/>",
-                    newBee:"<path fill='rgb(0,0,0)' d='M12 1.6 21.6 7v10L12 22.4 2.4 17V7Z'/><path fill='"+colors.newBee+"' d='M11 6h2v7h-2Zm0 9h2v3h-2Z'/>",
-                    newGifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/><path fill='"+colors.newGifted+"' d='M11 7h2v3.1h3.1v2H13V15h-2v-2.9H7.9v-2H11Z'/>"
-                }
-
-            return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;border-radius:50%;background-color:"+colors[kind]+";box-shadow:inset 0 0 0 1px rgb(0,0,0,0.35);vertical-align:middle'><svg viewBox='0 0 24 24' width='"+(size-4)+"' height='"+(size-4)+"'>"+glyphs[kind]+"</svg></span>"
-        }
-
         out.updateBeesPage=function(){
 
             pages[2].scrollTop=0
@@ -26520,6 +26521,14 @@ function BeeSwarmSimulator(DATA){
 
         document.getElementById('beeHatchX').onclick=function(){
 
+            if(player.beePopup){
+
+                let bee=player.beePopup.type
+
+                if(player.seenBeeTypes.indexOf(bee)<0) player.seenBeeTypes.push(bee)
+                if(player.discoveredGifteds.indexOf(bee)>-1&&player.seenGiftedTypes.indexOf(bee)<0) player.seenGiftedTypes.push(bee)
+            }
+
             player.beePopup=false
         }
 
@@ -26533,9 +26542,16 @@ function BeeSwarmSimulator(DATA){
 
             html+="<div style='display:flex;gap:8px;align-items:center'>"
             html+="<div id='beeHatchBeeHolder' style='flex:none;width:90px;height:90px;border-radius:6px;background-color:rgb(10,20,70);display:flex;align-items:center;justify-content:center;overflow:hidden'></div>"
+            let markers=''
+
+            if(gifted) markers+=beeMarker('gifted',15)
+            if(out.discoveredBees.indexOf(bee)>-1&&out.seenBeeTypes.indexOf(bee)<0) markers+=beeMarker('newBee',15)
+            if(out.discoveredGifteds.indexOf(bee)>-1&&out.seenGiftedTypes.indexOf(bee)<0) markers+=beeMarker('newGifted',15)
+
             html+="<div style='flex:1;min-width:0'>"
             html+="<div style='font-size:19px;font-weight:bold;line-height:1.05;color:"+rarityColor+"'>"+name+"</div>"
             html+="<div style='margin-top:5px;font-size:12px;color:rgb(175,195,255)'>"+MATH.doGrammar(info.rarity)+' '+MATH.doGrammar(info.color)+"</div>"
+            if(markers) html+="<div style='margin-top:5px;display:flex;gap:3px'>"+markers+"</div>"
             html+="</div></div>"
 
             html+="<div style='margin-top:6px;display:flex;gap:3px'>"
