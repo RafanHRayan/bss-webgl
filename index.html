@@ -90,6 +90,10 @@
         filter: brightness(85%);
     }
 
+    #beeHatchX {
+        transition:filter 0.2s ease, border-color 0.4s;
+    }
+
     #beeHatchX:hover {
         filter:brightness(85%);
     }
@@ -275,7 +279,8 @@
     .settingsButton:active,
     .menuSwitchButton:active,
     .settingsField:active,
-    .questFilterSelect:active {
+    .questFilterSelect:active,
+    #beeHatchX:active {
         border-color:var(--ui-bevel-dark);
         border-right-color:var(--ui-bevel-light);
         border-bottom-color:var(--ui-bevel-light);
