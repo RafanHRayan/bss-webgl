@@ -34,7 +34,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [x] Give the sprinkler model on top of the Badge Bearer's Guild collision.
-- [x] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
+- [ ] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
+  - [x] Make it look better and not blurry.
+  - [ ] Add the "Use Another" button.
 - [ ] Puffshroom changes.
   - [ ] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
 - [ ] Make the hive slots in-game be slightly inward of the borders and not flush with the edges of the borders.

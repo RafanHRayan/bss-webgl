@@ -11326,20 +11326,13 @@ function BeeSwarmSimulator(DATA){
 
             if(this.fetchBall&&this.fetchBall.turn) this.state='moveToFetch'
 
-            // Soft mutation glow, matching the old radioactive particle but
-            // tinted with the mutation stat color. It follows the bee itself.
+            // Mutation glow uses the same soft radial glow radioactive bees
+            // have always had on their bee model, tinted by the mutation color.
             if(this.mutation){
 
-                this.mutationParticleTimer=(this.mutationParticleTimer===undefined?Math.random():this.mutationParticleTimer)-dt
+                let mc=getMutationColor(this.mutation.stat)
 
-                if(this.mutationParticleTimer<=0){
-
-                    this.mutationParticleTimer=1
-
-                    let mc=getMutationColor(this.mutation.stat)
-
-                    ParticleRenderer.add({x:this.pos[0],y:this.pos[1],z:this.pos[2],vx:MATH.random(-0.15,0.15),vy:MATH.random(-0.15,0.15),vz:0,grav:0,size:250,col:[mc[0]/255,mc[1]/255,mc[2]/255],life:2,rotVel:MATH.random(-3,3),alpha:0.5})
-                }
+                textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,mc[0]/255,mc[1]/255,mc[2]/255,2.5,2.5,0)
             }
 
             for(let i in this.trails){
@@ -22337,6 +22330,47 @@ function BeeSwarmSimulator(DATA){
         return out
         
     })({})
+
+    // Redraw the in-game radioactive decal so the hive slot shows the same
+    // round trefoil icon as the hive overview menu.
+    function redrawRadioactiveDecal(){
+
+        let c=document.createElement('canvas'),
+            x
+
+        c.width=128
+        c.height=128
+        x=c.getContext('2d')
+        x.translate(64,64)
+
+        x.fillStyle='rgb(245,225,70)'
+        x.beginPath()
+        x.arc(0,0,47,0,MATH.TWO_PI)
+        x.fill()
+
+        x.fillStyle='rgb(0,0,0)'
+        x.beginPath()
+        x.arc(0,0,11,0,MATH.TWO_PI)
+        x.fill()
+
+        for(let i=0;i<3;i++){
+
+            x.save()
+            x.rotate(i*MATH.TWO_PI/3)
+            x.beginPath()
+            x.arc(0,0,41,-MATH.TWO_PI/3,-MATH.PI/3)
+            x.arc(0,0,16,-MATH.PI/3,-MATH.TWO_PI/3,true)
+            x.closePath()
+            x.fill()
+            x.restore()
+        }
+
+        gl.bindTexture(gl.TEXTURE_2D,textures.decals)
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,c)
+        gl.generateMipmap(gl.TEXTURE_2D)
+    }
+
+    redrawRadioactiveDecal()
 
     refreshBeeEggIcons()
 
