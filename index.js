@@ -23934,7 +23934,7 @@ function BeeSwarmSimulator(DATA){
 
                         img_ctx.drawImage(beeCanvas,beeInfo[bee.type].u*2048,beeInfo[bee.type].v*2048+(bee.gifted?768:0),128,128,0,0,80,80)
 
-                        let descStr='Level: '+bee.level+'<br>'+(bee.gifted?'⭐ Gifted ⭐':'')+(bee.mutation?'<br>☢️ '+bee.mutation.oper.replace('*','x')+bee.mutation.num+' '+MATH.doGrammar(bee.mutation.stat)+' ☢️':'')+(out.hive[_bee[1]][_bee[0]].beequip?'<br>Beequip: '+MATH.doGrammar(out.hive[_bee[1]][_bee[0]].beequip.type):'')
+                        let descStr='Level: '+bee.level+'<br>'+(bee.gifted?beeMarker('gifted',14)+' Gifted':'')+(bee.mutation?'<br>'+beeMarker('mutation',14)+' '+bee.mutation.oper.replace('*','x')+bee.mutation.num+' '+MATH.doGrammar(bee.mutation.stat):'')+(out.hive[_bee[1]][_bee[0]].beequip?'<br>Beequip: '+MATH.doGrammar(out.hive[_bee[1]][_bee[0]].beequip.type):'')
 
                         document.getElementById('roboBeeChoice'+(i+1)).innerHTML="<p style='position:fixed;width:200px;height:30px;left:67%;top:-3%;transform:translate(-50%,-50%)'>"+MATH.doGrammar(bee.type)+" Bee</p><p style='position:fixed;width:200px;left:67%;top:50%;transform:translate(-50%,-50%);font-size:11px'>"+descStr+"</p>"
                         document.getElementById('roboBeeChoice'+(i+1)).appendChild(img)
@@ -24273,6 +24273,8 @@ function BeeSwarmSimulator(DATA){
 
         out.discoveredBees=[]
         out.discoveredGifteds=[]
+        out.seenBeeTypes=[]
+        out.seenGiftedTypes=[]
 
         out.stats={
             
@@ -26334,9 +26336,50 @@ function BeeSwarmSimulator(DATA){
             return giftedBonusStr
         }
 
+        function getBeeDiscoveryMarkers(bee,size=14){
+
+            let html=''
+
+            if(out.discoveredBees.indexOf(bee)>-1){
+
+                if(out.seenBeeTypes.indexOf(bee)<0)
+                    html+=beeMarker('newBee',size)
+
+                if(out.discoveredGifteds.indexOf(bee)>-1)
+                    html+=out.seenGiftedTypes.indexOf(bee)<0?beeMarker('newGifted',size):beeMarker('gifted',size)
+            }
+
+            return html
+        }
+
         function getBeeRarityColor(rarity){
 
             return {common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)'
+        }
+
+        // Small round markers used everywhere a bee status or discovery is
+        // shown. Each kind gets its own color and shape so they stay readable
+        // at a glance even when several sit side by side.
+        function beeMarker(kind,size=16){
+
+            let colors={
+                    gifted:'rgb(255,205,40)',
+                    mutation:'rgb(90,235,130)',
+                    radioactive:'rgb(245,225,70)',
+                    beequip:'rgb(90,170,255)',
+                    newBee:'rgb(80,215,255)',
+                    newGifted:'rgb(255,145,220)'
+                },
+                glyphs={
+                    gifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/>",
+                    mutation:"<path fill='rgb(0,0,0)' d='M12 2.2 20.4 7v10L12 21.8 3.6 17V7Z'/><path fill='"+colors.mutation+"' d='M11 6.5h2v5h4l-5 6-5-6h4Z'/>",
+                    radioactive:"<circle cx='12' cy='12' r='2.7' fill='rgb(0,0,0)'/><path fill='rgb(0,0,0)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(120 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/><path fill='rgb(0,0,0)' transform='rotate(240 12 12)' d='M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z'/>",
+                    beequip:"<path fill='rgb(0,0,0)' d='M12 2 22 12 12 22 2 12Z'/>",
+                    newBee:"<path fill='rgb(0,0,0)' d='M12 1.6 21.6 7v10L12 22.4 2.4 17V7Z'/><path fill='"+colors.newBee+"' d='M11 6h2v7h-2Zm0 9h2v3h-2Z'/>",
+                    newGifted:"<path fill='rgb(0,0,0)' d='M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z'/><path fill='"+colors.newGifted+"' d='M11 7h2v3.1h3.1v2H13V15h-2v-2.9H7.9v-2H11Z'/>"
+                }
+
+            return "<span style='display:inline-flex;align-items:center;justify-content:center;flex:none;width:"+size+"px;height:"+size+"px;border-radius:50%;background-color:"+colors[kind]+";box-shadow:inset 0 0 0 1px rgb(0,0,0,0.35);vertical-align:middle'><svg viewBox='0 0 24 24' width='"+(size-4)+"' height='"+(size-4)+"'>"+glyphs[kind]+"</svg></span>"
         }
 
         out.updateBeesPage=function(){
@@ -26380,7 +26423,7 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
 
-                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div class='uiXButton uiBevel' style='position:absolute;left:2px;top:2px;z-index:1' onclick='window.exitBeesPageBee()'>X</div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;&nbsp;&nbsp;⭐':'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
+                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div class='uiXButton uiBevel' style='position:absolute;left:2px;top:2px;z-index:1' onclick='window.exitBeesPageBee()'>X</div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;'+beeMarker('gifted',14):'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
 
                 let tokens=getBeeTokens(out.beesPageBee)
 
@@ -26400,7 +26443,10 @@ function BeeSwarmSimulator(DATA){
 
             } else {
 
-                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types</div>'
+                let newBeeTypes=out.discoveredBees.filter(bee=>out.seenBeeTypes.indexOf(bee)<0).length,
+                    newGiftedTypes=out.discoveredGifteds.filter(bee=>out.seenGiftedTypes.indexOf(bee)<0).length
+
+                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types'+(newBeeTypes?'&nbsp;&nbsp;'+beeMarker('newBee',14)+' '+newBeeTypes+' new':'')+'</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types'+(newGiftedTypes?'&nbsp;&nbsp;'+beeMarker('newGifted',14)+' '+newGiftedTypes+' new':'')+'</div>'
 
                 let sortedBeeInfo={},unsorted=[]
 
@@ -26435,11 +26481,19 @@ function BeeSwarmSimulator(DATA){
 
                     text.innerHTML="<p style='position:absolute;left:70px;top:4px;width:125px;margin:0;font-family:Average Sans;font-size:15px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:Average Sans;font-size:8.5px;line-height:8.5px;text-align:left'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
 
+                    let markers=getBeeDiscoveryMarkers(i)
+
+                    if(markers)
+                        text.innerHTML+="<div style='position:absolute;left:2px;top:52px;display:flex;gap:1px'>"+markers+"</div>"
+
                     div.appendChild(img)
                     div.appendChild(text)
 
                     div.onclick=function(){
-                        
+
+                        if(out.seenBeeTypes.indexOf(i)<0) out.seenBeeTypes.push(i)
+                        if(out.discoveredGifteds.indexOf(i)>-1&&out.seenGiftedTypes.indexOf(i)<0) out.seenGiftedTypes.push(i)
+
                         out.beesPageBee=i
                         out.updateBeesPage()
                     }
@@ -32531,10 +32585,10 @@ function BeeSwarmSimulator(DATA){
         html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
 
         html+=hiveOverviewSection('Status')
-        html+=hiveOverviewRow('Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>⭐ Gifted</span>":"Not gifted")
-        html+=hiveOverviewRow('Mutation',slot.mutation?"<span style='color:rgb(120,240,140)'>⚠ "+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
+        html+=hiveOverviewRow('Gifted',slot.gifted?beeMarker('gifted',16)+" <span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
+        html+=hiveOverviewRow('Mutation',slot.mutation?beeMarker('mutation',16)+" <span style='color:rgb(120,240,140)'>"+(slot.mutation.oper==='*'?'x':slot.mutation.oper)+slot.mutation.num+' '+MATH.doGrammar(slot.mutation.stat)+"</span>":"None")
         html+=hiveOverviewRow('Beequip',slot.beequip?MATH.doGrammar(slot.beequip.type):'None')
-        html+=hiveOverviewRow('Radioactive',slot.radioactive>0?"<span style='color:rgb(240,220,60)'>☢️ "+MATH.doTime(slot.radioactive+'')+"</span>":'No')
+        html+=hiveOverviewRow('Radioactive',slot.radioactive>0?beeMarker('radioactive',16)+" <span style='color:rgb(240,220,60)'>"+MATH.doTime(slot.radioactive+'')+"</span>":'No')
 
         if(slot.beequip){
 
@@ -32735,14 +32789,14 @@ function BeeSwarmSimulator(DATA){
 
                 let badges=[]
 
-                if(!empty&&slot.gifted) badges.push(['★','rgb(255,205,40)'])
-                if(!empty&&slot.beequip) badges.push(['◆','rgb(90,170,255)'])
-                if(!empty&&slot.mutation) badges.push(['⚠','rgb(70,225,110)'])
-                if(!empty&&slot.radioactive>0) badges.push(['☢','rgb(240,220,60)'])
+                if(!empty&&slot.gifted) badges.push('gifted')
+                if(!empty&&slot.beequip) badges.push('beequip')
+                if(!empty&&slot.mutation) badges.push('mutation')
+                if(!empty&&slot.radioactive>0) badges.push('radioactive')
 
                 if(badges.length){
 
-                    let badgeSize=badges.length===1?16:badges.length===2?14:badges.length===3?12:10,
+                    let badgeSize=badges.length===1?18:badges.length===2?16:badges.length===3?14:12,
                         badgeRow=document.createElement('div')
 
                     badgeRow.style.position='absolute'
@@ -32756,24 +32810,7 @@ function BeeSwarmSimulator(DATA){
                     badgeRow.style.pointerEvents='none'
                     badgeRow.style.zIndex='2'
 
-                    for(let i=0;i<badges.length;i++){
-
-                        let badge=document.createElement('div')
-
-                        badge.textContent=badges[i][0]
-                        badge.style.width=badgeSize+'px'
-                        badge.style.height=badgeSize+'px'
-                        badge.style.lineHeight=badgeSize+'px'
-                        badge.style.borderRadius='50%'
-                        badge.style.backgroundColor=badges[i][1]
-                        badge.style.color='rgb(0,0,0)'
-                        badge.style.fontSize=Math.max(7,badgeSize-4)+'px'
-                        badge.style.fontWeight='bold'
-                        badge.style.textAlign='center'
-                        badge.style.boxShadow='0 0 0 1px rgb(0,0,0,0.45)'
-
-                        badgeRow.appendChild(badge)
-                    }
+                    badgeRow.innerHTML=badges.map(kind=>beeMarker(kind,badgeSize)).join('')
 
                     hex.appendChild(badgeRow)
                 }
@@ -36598,6 +36635,8 @@ function BeeSwarmSimulator(DATA){
         save.stats={}
         save.discoveredBees=player.discoveredBees
         save.discoveredGifteds=player.discoveredGifteds
+        save.seenBeeTypes=player.seenBeeTypes
+        save.seenGiftedTypes=player.seenGiftedTypes
         save.degration={}
         save.planters=[]
 
@@ -36824,6 +36863,10 @@ function BeeSwarmSimulator(DATA){
         player.hiveBalloon=save.hiveBalloon
         player.discoveredBees=save.discoveredBees
         player.discoveredGifteds=save.discoveredGifteds
+        // Older saves have no seen lists: treat everything already discovered
+        // as seen so only discoveries made after loading get the NEW marker.
+        player.seenBeeTypes=save.seenBeeTypes||(save.discoveredBees||[]).slice()
+        player.seenGiftedTypes=save.seenGiftedTypes||(save.discoveredGifteds||[]).slice()
 
         for(let i in save.stats){
 
