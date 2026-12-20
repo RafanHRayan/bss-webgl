@@ -8,7 +8,7 @@
 
 An HTML remake of Bee Swarm Simulator, made with WebGL2 and JavaScript.
 
-<img src="icon-image.png" alt="Description" width="15%" />
+<img src="icon-image.png" alt="Basic bee winking." width="15%" />
 
 </div>
 
@@ -28,8 +28,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [x] Make Nectar Condenser look like a vial.
 - [x] Make gentle inclines not make the player start sliding down them.
-- [ ] Fix Digital Bees tokens being blank and black.
 - [ ] Improve mobile.
+- [ ] Fix Digital Bees tokens being blank and black.
+- [ ] Fix Bear Morph token icon inconsistency.
+- [ ] Add stuff to Bee Bear's Catalog.
 
 ## Dialogue Revamp
 
