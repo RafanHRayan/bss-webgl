@@ -33,7 +33,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Fix Digital Bees tokens being blank and black.
 - [x] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
-- [ ] Give the sprinkler model on top of the Badge Bearer's Guild collision.
+- [x] Give the sprinkler model on top of the Badge Bearer's Guild collision.
 - [ ] Upgrade the bee hatched UI (the one from when you hatch an egg, or use a treat, jelly, etc.).
 
 ## Dialogue Revamp

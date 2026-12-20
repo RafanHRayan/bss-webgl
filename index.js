@@ -26226,6 +26226,119 @@ function BeeSwarmSimulator(DATA){
             out.updateBeesPage()
         }
 
+        function getBeeTokens(bee){
+
+            let tokens=[]
+
+            if(beeInfo[bee].tokens)
+                tokens.push(...beeInfo[bee].tokens)
+
+            if(beeInfo[bee].attackTokens)
+                tokens.push(...beeInfo[bee].attackTokens)
+
+            for(let i=tokens.length;i--;){
+
+                if(tokens.indexOf(tokens[i])!==i){
+
+                    tokens.splice(i,1)
+                }
+            }
+
+            return tokens
+        }
+
+        function getBeePassive(bee){
+
+            let passive
+
+            switch(bee){
+
+                case 'fire':passive=['Gathering Flames',"Has a 35%(50% if gifted) to summon a flame when collecting.<br><br>Flames last for 3s, collecting 10R/4W/1B pollen from 9 nearby flowers every second. Pollen collected is multiplied by 4% per red bee(8% is gifted). Flames also deal 15 damage to mobs every second. Standing in flames grant Flame Heat, lasting for 20s, and giving up to x2 red pollen and x1.2 bee attack."]
+                break
+
+                case 'bubble':passive=['Gathering Bubbbles',"Has a 35%(50% if gifted) to summon a bubble when collecting.<br><br>Bubbles last for 10s. When popped, they collect 10B/6W/2R pollen and replenish 33 flowers. Pollen collected is multiplied by 10% per gifted blue bee type."]
+                break
+
+                case 'demon':passive=['Gathering Flames',"Has a 55%(75% if gifted) to summon a flame when collecting.<br><br>Flames last for 3s, collecting 10R/4W/1B pollen from 9 nearby flowers every second. Pollen collected is multiplied by 4% per red bee(8% is gifted). Flames also deal 15 damage to mobs every second. Standing in flames grant Flame Heat, lasting for 20s, and giving up to x2 red pollen and x1.2 bee attack."]
+                break
+
+                case 'diamond':passive=['Shimmering Honey',"Whenever this bee converts at the hive, it grants 40% bonus honey (+3% per level). This bonus is doubled if the bee is gifted."]
+                break
+
+                case 'shy':passive=['Nectar Lover',"Shy Bee is x2(x2.5 if gifted) as likely to drink from a planter than any other bee. When drinking it also collects x2(x2.5 if gifted) as much nectar and contributes x2(x2.5 if gifted) as much to the growth of the planter."]
+                break
+
+                case 'tadpole':passive=['Gathering Bubbbles+',"Has a 55%(75% if gifted) to summon a bubble when collecting.<br><br>Bubbles last for 10s. When popped, they collect 10B/6W/2R pollen and replenish 33 flowers. Pollen collected is multiplied by 10% per gifted blue bee type."]
+                break
+
+                case 'digital':passive=['Drive Expansion',"When using drives, this bee is permanently upgraded. A maximum of 50 drives of each type can be applied.<br><br>• Red drives grant up to +15 attack.<br><br>• Blue drives grant up to +1,000 convert amount.<br><br>• White drives grant up to +125 gather amount.<br><br>• Glitched drives grant up to +37.5% ability rate.<br><br>• Maxing out all types of drives grants the bee +10 speed.<br><br>"]
+                break
+
+                case 'fuzzy':passive=['Fuzzy Coat',"When collecting, this bee has a large chance to pollinate nearby flowers.<br><br>When a flower is pollinated, it moves up a tier. If the flower is already at it's maximum pollination, it is replenished. Flowers can be at the single, double, triple, large, or star tier. Pollen from the flower is multiplied based on it's tier, and higher tier flowers deplete slower. Over time, flowers naturally downgrade to it's original tier."]
+                break
+
+                case 'spicy':passive=['Steam Engine',"This bee's gather speed and movespeed increases up to x1.5 with Flame Heat."]
+                break
+
+                case 'precise':passive=['Sniper',"This bee uses slower, long ranged attacks. Its attack's accuracy is calculated as if the bee's lvl is 1(2 if gifted) higher and can never be below 5%. It deals x1.5(x2 if gifted) damage per hit."]
+                break
+
+                case 'buoyant':passive=['Balloon Enthusiast',"As Dat's favorite bee, this bee gains the advantage of *favoritism*. With *favoritism*, it emits a shiny golden glowing effect. It also recieves x1.5 bond and is x1.15 more likely to become gifted when fed its favorite treat.<br><br>When converting from balloons, this bee gains x3(x4 if gifted, buffed due to *favoritism*) convert rate. Additionally, this bee's base attack scales up to x3 with Balloon Blessing."]
+                break
+            }
+
+            return passive
+        }
+
+        function getBeeStatColors(bee){
+
+            let col=['energy','speed','attack','gather','convert']
+
+            for(let i in col){
+
+                let c=col[i],color=[230,220,150]
+
+                if(c==='gather'||c==='convert'){
+
+                    let value=MATH.constrain(((beeInfo[bee][c+'Amount']/beeInfo[bee][c+'Speed'])-(beeInfo.basic[c+'Amount']/beeInfo.basic[c+'Speed']))*0.05,-1,1),_v=value
+
+                    value*=value
+
+                    if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
+
+                } else {
+
+                    let value=MATH.constrain((beeInfo[bee][c]-beeInfo.basic[c])*{attack:0.4,energy:0.15,speed:0.3}[c],-1,1),_v=value
+
+                    value*=value
+
+                    if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
+
+                }
+
+                col[i]='rgb('+color[0]+','+color[1]+','+color[2]+')'
+            }
+
+            return col
+        }
+
+        function getGiftedHiveBonusHTML(bee){
+
+            let gb=beeInfo[bee].giftedHiveBonus,giftedBonusStr='',_gb=gb.stat.split(',')
+
+            for(let i in _gb){
+
+                giftedBonusStr+='<br>'+gb.oper.replace('*','x')+(gb.oper=='*'?gb.num:(gb.num*100)+'%')+' '+MATH.doGrammar(_gb[i])
+            }
+
+            return giftedBonusStr
+        }
+
+        function getBeeRarityColor(rarity){
+
+            return {common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)'
+        }
+
         out.updateBeesPage=function(){
 
             pages[2].scrollTop=0
@@ -26249,12 +26362,7 @@ function BeeSwarmSimulator(DATA){
 
                 img_ctx.drawImage(beeCanvas,beeInfo[out.beesPageBee].u*2048,beeInfo[out.beesPageBee].v*2048,128,128,0,0,76,76)
 
-                let count=0,gifted,gb=beeInfo[out.beesPageBee].giftedHiveBonus,giftedBonusStr='',_gb=gb.stat.split(','),col=['energy','speed','attack','gather','convert']
-
-                for(let i in _gb){
-
-                    giftedBonusStr+='<br>'+gb.oper.replace('*','x')+(gb.oper=='*'?gb.num:(gb.num*100)+'%')+' '+MATH.doGrammar(_gb[i])
-                }
+                let count=0,gifted,giftedBonusStr=getGiftedHiveBonusHTML(out.beesPageBee),col=getBeeStatColors(out.beesPageBee)
 
                 for(let y in out.hive){
 
@@ -26272,91 +26380,16 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
 
-                for(let i in col){
-
-                    let c=col[i],color=[230,220,150]
-
-                    if(c==='gather'||c==='convert'){
-
-                        let value=MATH.constrain(((beeInfo[out.beesPageBee][c+'Amount']/beeInfo[out.beesPageBee][c+'Speed'])-(beeInfo.basic[c+'Amount']/beeInfo.basic[c+'Speed']))*0.05,-1,1),_v=value
-
-                        value*=value
-
-                        if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
-
-                    } else {
-
-                        let value=MATH.constrain((beeInfo[out.beesPageBee][c]-beeInfo.basic[c])*{attack:0.4,energy:0.15,speed:0.3}[c],-1,1),_v=value
-
-                        value*=value
-
-                        if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
-
-                    }
-
-                    col[i]='rgb('+color[0]+','+color[1]+','+color[2]+')'
-                }
-
                 pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div style='position:absolute;left:2px;top:2px;width:20px;height:20px;font-size:19px;background-color:rgb(255,0,0);cursor:pointer;border:2px solid black;border-radius:4px;padding-top:0px;z-index:1'><div style='margin-top:-3px' onclick='window.exitBeesPageBee()'>x</div></div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b>"+(gifted?'&nbsp;&nbsp;&nbsp;&nbsp;⭐':'')+"</div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
 
-                let tokens=[]
-
-                if(beeInfo[out.beesPageBee].tokens)
-                    tokens.push(...beeInfo[out.beesPageBee].tokens)
-
-                if(beeInfo[out.beesPageBee].attackTokens)
-                    tokens.push(...beeInfo[out.beesPageBee].attackTokens)
-
-                for(let i=tokens.length;i--;){
-
-                    if(tokens.indexOf(tokens[i])!==i){
-
-                        tokens.splice(i,1)
-                    }
-                }
+                let tokens=getBeeTokens(out.beesPageBee)
 
                 for(let i in tokens){
 
                     pages[2].innerHTML+="<div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:2px;padding-bottom:2px;'><b>["+(tokens[i].indexOf('*')>-1?'⭐':'')+MATH.doGrammar(tokens[i].replace('*','')).replace(' _','+')+"</b>"+(tokens[i].indexOf('*')>-1?'⭐':'')+"]<br><br><div style='font-size:11px;user-select:text;padding-left:4px;padding-right:4px;'>"+(effects[tokens[i].replace('*','')]?effects[tokens[i].replace('*','')].desc:'ERROR DESCRIPTION UNDEFINED')+"</div></div>"
                 }
 
-                let passive
-
-                switch(out.beesPageBee){
-
-                    case 'fire':passive=['Gathering Flames',"Has a 35%(50% if gifted) to summon a flame when collecting.<br><br>Flames last for 3s, collecting 10R/4W/1B pollen from 9 nearby flowers every second. Pollen collected is multiplied by 4% per red bee(8% is gifted). Flames also deal 15 damage to mobs every second. Standing in flames grant Flame Heat, lasting for 20s, and giving up to x2 red pollen and x1.2 bee attack."]
-                    break
-
-                    case 'bubble':passive=['Gathering Bubbbles',"Has a 35%(50% if gifted) to summon a bubble when collecting.<br><br>Bubbles last for 10s. When popped, they collect 10B/6W/2R pollen and replenish 33 flowers. Pollen collected is multiplied by 10% per gifted blue bee type."]
-                    break
-
-                    case 'demon':passive=['Gathering Flames',"Has a 55%(75% if gifted) to summon a flame when collecting.<br><br>Flames last for 3s, collecting 10R/4W/1B pollen from 9 nearby flowers every second. Pollen collected is multiplied by 4% per red bee(8% is gifted). Flames also deal 15 damage to mobs every second. Standing in flames grant Flame Heat, lasting for 20s, and giving up to x2 red pollen and x1.2 bee attack."]
-                    break
-
-                    case 'diamond':passive=['Shimmering Honey',"Whenever this bee converts at the hive, it grants 40% bonus honey (+3% per level). This bonus is doubled if the bee is gifted."]
-                    break
-
-                    case 'shy':passive=['Nectar Lover',"Shy Bee is x2(x2.5 if gifted) as likely to drink from a planter than any other bee. When drinking it also collects x2(x2.5 if gifted) as much nectar and contributes x2(x2.5 if gifted) as much to the growth of the planter."]
-                    break
-
-                    case 'tadpole':passive=['Gathering Bubbbles+',"Has a 55%(75% if gifted) to summon a bubble when collecting.<br><br>Bubbles last for 10s. When popped, they collect 10B/6W/2R pollen and replenish 33 flowers. Pollen collected is multiplied by 10% per gifted blue bee type."]
-                    break
-
-                    case 'digital':passive=['Drive Expansion',"When using drives, this bee is permanently upgraded. A maximum of 50 drives of each type can be applied.<br><br>• Red drives grant up to +15 attack.<br><br>• Blue drives grant up to +1,000 convert amount.<br><br>• White drives grant up to +125 gather amount.<br><br>• Glitched drives grant up to +37.5% ability rate.<br><br>• Maxing out all types of drives grants the bee +10 speed.<br><br>"]
-                    break
-
-                    case 'fuzzy':passive=['Fuzzy Coat',"When collecting, this bee has a large chance to pollinate nearby flowers.<br><br>When a flower is pollinated, it moves up a tier. If the flower is already at it's maximum pollination, it is replenished. Flowers can be at the single, double, triple, large, or star tier. Pollen from the flower is multiplied based on it's tier, and higher tier flowers deplete slower. Over time, flowers naturally downgrade to it's original tier."]
-                    break
-
-                    case 'spicy':passive=['Steam Engine',"This bee's gather speed and movespeed increases up to x1.5 with Flame Heat."]
-                    break
-
-                    case 'precise':passive=['Sniper',"This bee uses slower, long ranged attacks. Its attack's accuracy is calculated as if the bee's lvl is 1(2 if gifted) higher and can never be below 5%. It deals x1.5(x2 if gifted) damage per hit."]
-                    break
-
-                    case 'buoyant':passive=['Balloon Enthusiast',"As Dat's favorite bee, this bee gains the advantage of *favoritism*. With *favoritism*, it emits a shiny golden glowing effect. It also recieves x1.5 bond and is x1.15 more likely to become gifted when fed its favorite treat.<br><br>When converting from balloons, this bee gains x3(x4 if gifted, buffed due to *favoritism*) convert rate. Additionally, this bee's base attack scales up to x3 with Balloon Blessing."]
-                    break
-                }
+                let passive=getBeePassive(out.beesPageBee)
 
                 if(passive){
 
@@ -26418,6 +26451,81 @@ function BeeSwarmSimulator(DATA){
             }
         }
         
+        let beeHatchPopupElement=document.getElementById('beeHatchPopup'),
+            beeHatchMessageElement=document.getElementById('beeHatchMessage'),
+            beeHatchBodyElement=document.getElementById('beeHatchBody'),
+            beeHatchBeeCanvas=document.createElement('canvas'),
+            beeHatchBeeCtx=beeHatchBeeCanvas.getContext('2d'),
+            beeHatchBeeRatio=Math.min(window.devicePixelRatio||1,2),
+            beeHatchShownFor=null
+
+        beeHatchBeeCanvas.width=90*beeHatchBeeRatio
+        beeHatchBeeCanvas.height=90*beeHatchBeeRatio
+        beeHatchBeeCanvas.style.width='90px'
+        beeHatchBeeCanvas.style.height='90px'
+
+        document.getElementById('beeHatchX').onclick=function(){
+
+            player.beePopup=false
+        }
+
+        function buildBeeHatchPopupHTML(bee,gifted){
+
+            let info=beeInfo[bee],
+                rarityColor=getBeeRarityColor(info.rarity),
+                col=getBeeStatColors(bee),
+                html='',
+                name=(gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[info.rarity]||1)
+
+            html+="<div style='display:flex;gap:8px;align-items:center'>"
+            html+="<div id='beeHatchBeeHolder' style='flex:none;width:90px;height:90px;border-radius:6px;background-color:rgb(10,20,70);display:flex;align-items:center;justify-content:center;overflow:hidden'></div>"
+            html+="<div style='flex:1;min-width:0'>"
+            html+="<div style='font-size:19px;font-weight:bold;line-height:1.05;color:"+rarityColor+"'>"+name+"</div>"
+            html+="<div style='margin-top:5px;font-size:12px;color:rgb(175,195,255)'>"+MATH.doGrammar(info.rarity)+' '+MATH.doGrammar(info.color)+"</div>"
+            html+="</div></div>"
+
+            html+="<div style='margin-top:6px;display:flex;gap:3px'>"
+            html+="<div style='flex:1;background-color:"+col[0]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Energy: "+info.energy+"</div>"
+            html+="<div style='flex:1;background-color:"+col[1]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Speed: "+info.speed+"</div>"
+            html+="<div style='flex:1;background-color:"+col[2]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Attack: "+info.attack+"</div>"
+            html+="</div>"
+
+            html+="<div style='margin-top:3px;background-color:"+col[3]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center'>Collects "+info.gatherAmount+" pollen in "+info.gatherSpeed+"s</div>"
+            html+="<div style='margin-top:3px;background-color:"+col[4]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center'>Makes "+info.convertAmount+" honey in "+info.convertSpeed+"s</div>"
+
+            html+="<div style='margin-top:3px;background-color:rgb(19,49,133);border-radius:3px;padding:3px 5px;font-size:10.5px;text-align:center'><b style='color:rgb(255,215,90)'>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:2px;color:rgb(220,232,255)'>"+getGiftedHiveBonusHTML(bee)+"</div></div>"
+
+            html+="<div style='margin-top:6px;font-size:10.5px;line-height:1.2;font-style:italic;color:rgb(175,195,255)'>"+info.description+"</div>"
+
+            return html
+        }
+
+        function updateBeeHatchPopup(){
+
+            let popup=player.beePopup
+
+            if(popup!==beeHatchShownFor){
+
+                beeHatchShownFor=popup
+                beeHatchMessageElement.textContent=popup.message
+                beeHatchBodyElement.innerHTML=buildBeeHatchPopupHTML(popup.type,popup.gifted)
+                beeHatchBodyElement.scrollTop=0
+                document.getElementById('beeHatchBeeHolder').appendChild(beeHatchBeeCanvas)
+                beeHatchPopupElement.style.display='flex'
+            }
+
+            let scale=Math.min(1,(TIME-popup.time)*10)
+
+            beeHatchPopupElement.style.transform='translate(-50%,-50%) scale('+scale+')'
+
+            beeHatchBeeCtx.setTransform(1,0,0,1,0,0)
+            beeHatchBeeCtx.clearRect(0,0,beeHatchBeeCanvas.width,beeHatchBeeCanvas.height)
+            beeHatchBeeCtx.setTransform(beeHatchBeeRatio,0,0,beeHatchBeeRatio,0,0)
+            beeHatchBeeCtx.translate(45,45+Math.sin(TIME*2)*7)
+            beeHatchBeeCtx.rotate(Math.cos(TIME*5)*0.1)
+            beeHatchBeeCtx.drawImage(beeCanvas,beeInfo[popup.type].u*2048,beeInfo[popup.type].v*2048,128,128,-45,-45,90,90)
+        }
+
         out.updateGear=function(merelyAGliderStateChange){
             
             if(!merelyAGliderStateChange){
@@ -27486,91 +27594,16 @@ function BeeSwarmSimulator(DATA){
             }
             
             if(player.beePopup){
-                
+
                 if(document.exitPointerLock)
                     document.exitPointerLock()
-                
-                let bee=player.beePopup.type
-                
-                ctx.translate(half_width+40,half_height+20)
-                ctx.scale(Math.min(1,(TIME-player.beePopup.time)*10),Math.min(1,(TIME-player.beePopup.time)*10))
-                ctx.fillStyle=player.beePopup.gifted?'rgb('+((Math.sin(TIME*2)+0.85)*70)+','+((Math.cos(TIME*2.5)+0.85)*127)+','+((Math.sin(TIME*2+3.14)+0.85)*100)+')':'rgb(166, 166, 51)'
-                ctx.fillRect(-127,-177,245,330)
-                ctx.fillStyle='rgb(255,255,150)'
-                ctx.fillRect(-125,-175,240,30)
-                ctx.fillRect(-125,40,240,110)
-                
-                ctx.fillStyle=[beeInfo[bee].color]
-                ctx.fillRect(-125,10,240,25)
-                
-                if(user.mouseX>half_width+40-125&&user.mouseX<half_width-125+30+40&&user.mouseY>half_height-175+20&&user.mouseY<half_height-175+30+20){
-                    
-                    ctx.fillStyle='rgb(180,0,0)'
-                    
-                    if(user.mouseClicked||user.keys.j||touchPress){
-                        
-                        player.beePopup=false
-                    }
-                    
-                } else {
-                    
-                    ctx.fillStyle='rgb(255,0,0)'
-                }
-                
-                ctx.fillRect(-125,-175,30,30)
-                ctx.strokeStyle='rgb(0,0,0)'
-                ctx.lineWidth=2
-                ctx.beginPath()
-                ctx.moveTo(-120,-170)
-                ctx.lineTo(-120+20,-170+20)
-                ctx.moveTo(-120+20,-170)
-                ctx.lineTo(-120,-170+20)
-                ctx.stroke()
-                ctx.lineWidth=1.5
-                
-                let beePopupName=(player.beePopup.gifted?'Gifted ':'')+MATH.doGrammar(bee+'Bee')+'!'.repeat({common:1,rare:1,epic:2,legendary:3,mythic:4,event:5}[beeInfo[bee].rarity])
-                ctx.fillStyle={common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255, 0, 255)',event:'rgb(100,230,0)'}[beeInfo[bee].rarity]
-                ctx.font='bold 27px Average Sans'
-                ctx.strokeStyle='rgb(0,0,0)'
-                ctx.lineWidth=3
-                ctx.strokeText(beePopupName,0,-120)
-                ctx.fillText(beePopupName,0,-120)
-                
-                ctx.font='bold 13px Average Sans'
-                ctx.fillStyle='black'
-                ctx.textAlign='default'
-                ctx.fillText(player.beePopup.message,-40,-160)
-                ctx.textAlign='center'
-                ctx.font='bold 16px Average Sans'
-                
-                let d=beeInfo[bee].description.split(' '),m=0,t='',c=0
-                
-                for(let i in d){
-                    
-                    let met=ctx.measureText(d[i])
-                    
-                    m+=Math.abs(met.actualBoundingBoxLeft)+Math.abs(met.actualBoundingBoxRight)
-                    
-                    t+=d[i]+' '
-                    
-                    if(m>150){
-                        
-                        m=0
-                        ctx.fillText(t,0,c*20+60)
-                        t=''
-                        c++
-                    }
-                }
-                
-                ctx.fillText(t,0,c*20+60)
-                
-                ctx.font='bold 17px Average Sans'
-                ctx.fillText(MATH.doGrammar(beeInfo[bee].color)+' '+MATH.doGrammar(beeInfo[bee].rarity),0,23)
-                
-                ctx.rotate(Math.cos(TIME*5)*0.1)
-                ctx.drawImage(beeCanvas,beeInfo[bee].u*2048,beeInfo[bee].v*2048,128,128,-45,-95+Math.sin(TIME*2)*7,90,90)
-                
-                ctx.setTransform(uiPixelRatio,0,0,uiPixelRatio,0,0)
+
+                updateBeeHatchPopup()
+
+            } else if(beeHatchShownFor){
+
+                beeHatchShownFor=null
+                beeHatchPopupElement.style.display='none'
             }
             
             if(out.sunSwitchTimer>0)

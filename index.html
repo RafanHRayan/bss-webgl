@@ -90,6 +90,14 @@
         filter: brightness(85%);
     }
 
+    #beeHatchX:hover {
+        filter:brightness(85%);
+    }
+
+    #beeHatchBody::-webkit-scrollbar {
+        display:none;
+    }
+
     .mainMenuWiki {
         border:2px solid var(--ui-bevel-light);
         border-right-color:var(--ui-bevel-dark);
@@ -5430,6 +5438,20 @@
             </div>
         </div>
     </div>
+
+</div>
+
+<div id='beeHatchPopup' style='position:fixed;width:245px;height:330px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border:2px solid var(--ui-bevel-light);border-right-color:var(--ui-bevel-dark);border-bottom-color:var(--ui-bevel-dark);border-radius:6px;color:rgb(255,255,255);font-size:12px;text-align:center;display:none;box-sizing:border-box;box-shadow:0 12px 45px rgb(0,0,0,0.55);overflow:hidden;flex-direction:column'>
+
+    <div style='display:flex;align-items:center;gap:5px;padding:5px 6px 4px;text-align:left;flex:none'>
+
+        <div id='beeHatchX' style='flex:none;width:24px;height:24px;background-color:rgb(255,0,0);color:rgb(0,0,0);font-weight:bold;font-size:17px;line-height:17px;text-align:center;border-radius:4px;border:2px solid var(--ui-bevel-light);border-right-color:var(--ui-bevel-dark);border-bottom-color:var(--ui-bevel-dark);cursor:pointer;box-sizing:border-box;user-select:none'>x</div>
+
+        <div id='beeHatchMessage' style='flex:1;font-size:12px;font-weight:bold;color:rgb(175,195,255)'></div>
+
+    </div>
+
+    <div id='beeHatchBody' style='margin:0 6px 6px;background-color:rgb(0,30,145);border:2px solid rgb(0,20,105);border-radius:6px;padding:6px 8px;text-align:left;overflow-y:auto;scrollbar-width:none;flex:1;min-height:0;box-sizing:border-box'></div>
 
 </div>
 
