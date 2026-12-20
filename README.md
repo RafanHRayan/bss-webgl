@@ -30,7 +30,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Make gentle inclines not make the player start sliding down them.
 - [x] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Improve mobile.
-- [ ] Fix Digital Bees tokens being blank and black.
+- [x] Fix Digital Bees tokens being blank and black.
 - [x] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [ ] Give the sprinkler model on top of the Badge Bearer's Guild collision.

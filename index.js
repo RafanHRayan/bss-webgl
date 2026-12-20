@@ -7360,7 +7360,7 @@ function BeeSwarmSimulator(DATA){
         smiley:{
             
             trialCooldown:0,trialRate:0,
-            u:128*4/2048,v:128*10/2048,
+            u:128*10/2048,v:128*15/2048,
             tokenLife:12,
             
             func:function(params){
