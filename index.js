@@ -26296,7 +26296,7 @@ function BeeSwarmSimulator(DATA){
 
             for(let i in col){
 
-                let c=col[i],color=[230,220,150]
+                let c=col[i],color=[255,244,180]
 
                 if(c==='gather'||c==='convert'){
 
@@ -26304,7 +26304,7 @@ function BeeSwarmSimulator(DATA){
 
                     value*=value
 
-                    if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
+                    if(_v<0){vec3.lerp(color,color,[255,150,150],value)} else {vec3.lerp(color,color,[150,235,150],value)}
 
                 } else {
 
@@ -26312,7 +26312,7 @@ function BeeSwarmSimulator(DATA){
 
                     value*=value
 
-                    if(_v<0){vec3.lerp(color,color,[255,0,0],value)} else {vec3.lerp(color,color,[0,255,0],value)}
+                    if(_v<0){vec3.lerp(color,color,[255,150,150],value)} else {vec3.lerp(color,color,[150,235,150],value)}
 
                 }
 
@@ -26485,19 +26485,27 @@ function BeeSwarmSimulator(DATA){
             html+="</div></div>"
 
             html+="<div style='margin-top:6px;display:flex;gap:3px'>"
-            html+="<div style='flex:1;background-color:"+col[0]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Energy: "+info.energy+"</div>"
-            html+="<div style='flex:1;background-color:"+col[1]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Speed: "+info.speed+"</div>"
-            html+="<div style='flex:1;background-color:"+col[2]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center'>Attack: "+info.attack+"</div>"
+            html+="<div style='flex:1;background-color:"+col[0]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center;color:rgb(0,0,0)'>Energy: "+info.energy+"</div>"
+            html+="<div style='flex:1;background-color:"+col[1]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center;color:rgb(0,0,0)'>Speed: "+info.speed+"</div>"
+            html+="<div style='flex:1;background-color:"+col[2]+";border-radius:3px;padding:2px 3px;font-size:10.5px;text-align:center;color:rgb(0,0,0)'>Attack: "+info.attack+"</div>"
             html+="</div>"
 
-            html+="<div style='margin-top:3px;background-color:"+col[3]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center'>Collects "+info.gatherAmount+" pollen in "+info.gatherSpeed+"s</div>"
-            html+="<div style='margin-top:3px;background-color:"+col[4]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center'>Makes "+info.convertAmount+" honey in "+info.convertSpeed+"s</div>"
+            html+="<div style='margin-top:3px;background-color:"+col[3]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center;color:rgb(0,0,0)'>Collects "+info.gatherAmount+" pollen in "+info.gatherSpeed+"s</div>"
+            html+="<div style='margin-top:3px;background-color:"+col[4]+";border-radius:3px;padding:2px 5px;font-size:10.5px;text-align:center;color:rgb(0,0,0)'>Makes "+info.convertAmount+" honey in "+info.convertSpeed+"s</div>"
 
             html+="<div style='margin-top:3px;background-color:rgb(19,49,133);border-radius:3px;padding:3px 5px;font-size:10.5px;text-align:center'><b style='color:rgb(255,215,90)'>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:2px;color:rgb(220,232,255)'>"+getGiftedHiveBonusHTML(bee)+"</div></div>"
 
             html+="<div style='margin-top:6px;font-size:10.5px;line-height:1.2;font-style:italic;color:rgb(175,195,255)'>"+info.description+"</div>"
 
             return html
+        }
+
+        function drawBeeHatchBee(bee){
+
+            beeHatchBeeCtx.setTransform(1,0,0,1,0,0)
+            beeHatchBeeCtx.clearRect(0,0,beeHatchBeeCanvas.width,beeHatchBeeCanvas.height)
+            beeHatchBeeCtx.setTransform(beeHatchBeeRatio,0,0,beeHatchBeeRatio,0,0)
+            beeHatchBeeCtx.drawImage(beeCanvas,beeInfo[bee].u*2048,beeInfo[bee].v*2048,128,128,0,0,90,90)
         }
 
         function updateBeeHatchPopup(){
@@ -26512,18 +26520,12 @@ function BeeSwarmSimulator(DATA){
                 beeHatchBodyElement.scrollTop=0
                 document.getElementById('beeHatchBeeHolder').appendChild(beeHatchBeeCanvas)
                 beeHatchPopupElement.style.display='flex'
+                drawBeeHatchBee(popup.type)
             }
 
             let scale=Math.min(1,(TIME-popup.time)*10)
 
             beeHatchPopupElement.style.transform='translate(-50%,-50%) scale('+scale+')'
-
-            beeHatchBeeCtx.setTransform(1,0,0,1,0,0)
-            beeHatchBeeCtx.clearRect(0,0,beeHatchBeeCanvas.width,beeHatchBeeCanvas.height)
-            beeHatchBeeCtx.setTransform(beeHatchBeeRatio,0,0,beeHatchBeeRatio,0,0)
-            beeHatchBeeCtx.translate(45,45+Math.sin(TIME*2)*7)
-            beeHatchBeeCtx.rotate(Math.cos(TIME*5)*0.1)
-            beeHatchBeeCtx.drawImage(beeCanvas,beeInfo[popup.type].u*2048,beeInfo[popup.type].v*2048,128,128,-45,-45,90,90)
         }
 
         out.updateGear=function(merelyAGliderStateChange){
