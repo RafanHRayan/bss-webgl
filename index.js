@@ -37478,6 +37478,18 @@ function BeeSwarmSimulator(DATA){
 
         dt=Math.min((now-then)*0.001,0.07)
 
+        // The animation frame timestamp can be older than the last one we
+        // handled (the first frame after a long save load), which would make
+        // dt negative and throw the physics through the map. Skip such frames.
+        if(dt<0){
+
+            then=now
+
+            window.parent.raf=window.requestAnimationFrame(loop)
+
+            return
+        }
+
         TIME+=dt
         stormRandomTimer+=dt
 
