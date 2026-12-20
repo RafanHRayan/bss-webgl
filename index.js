@@ -11330,9 +11330,12 @@ function BeeSwarmSimulator(DATA){
             // have always had on their bee model, tinted by the mutation color.
             if(this.mutation){
 
-                let mc=getMutationColor(this.mutation.stat)
+                let mc=getMutationColor(this.mutation.stat),
+                    // Dimmed so the glow stays readable without washing out
+                    // the bee's own colors.
+                    glowBrightness=0.45
 
-                textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,mc[0]/255,mc[1]/255,mc[2]/255,2.5,2.5,0)
+                textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,mc[0]/255*glowBrightness,mc[1]/255*glowBrightness,mc[2]/255*glowBrightness,2.2,2.2,0)
             }
 
             for(let i in this.trails){
@@ -12064,11 +12067,6 @@ function BeeSwarmSimulator(DATA){
             if(beeInfo[this.type].particles&&TIME-this.emitParticle>0.2){
                 beeInfo[this.type].particles(this)
                 this.emitParticle=TIME
-            }
-
-            if(player.hive[this.hiveY][this.hiveX].radioactive>0){
-                
-                textRenderer.addDecalGlow(...this.pos,0,0,...textRenderer.decalUV.glow,0,1,0,2.5,2.5,0)
             }
 
         }
@@ -22342,28 +22340,29 @@ function BeeSwarmSimulator(DATA){
         c.height=128
         x=c.getContext('2d')
         x.translate(64,64)
+        x.scale(3,3)
 
+        // Same design as the hive view menu icon, drawn in its 24-unit space.
         x.fillStyle='rgb(245,225,70)'
         x.beginPath()
-        x.arc(0,0,47,0,MATH.TWO_PI)
+        x.arc(0,0,12,0,MATH.TWO_PI)
         x.fill()
 
         x.fillStyle='rgb(0,0,0)'
-        x.beginPath()
-        x.arc(0,0,11,0,MATH.TWO_PI)
-        x.fill()
+
+        let trefoil=new Path2D('M10 8.54 7 3.34A10 10 0 0 1 17 3.34L14 8.54A4 4 0 0 0 10 8.54Z')
 
         for(let i=0;i<3;i++){
 
             x.save()
             x.rotate(i*MATH.TWO_PI/3)
-            x.beginPath()
-            x.arc(0,0,41,-MATH.TWO_PI/3,-MATH.PI/3)
-            x.arc(0,0,16,-MATH.PI/3,-MATH.TWO_PI/3,true)
-            x.closePath()
-            x.fill()
+            x.fill(trefoil)
             x.restore()
         }
+
+        x.beginPath()
+        x.arc(0,0,2.7,0,MATH.TWO_PI)
+        x.fill()
 
         gl.bindTexture(gl.TEXTURE_2D,textures.decals)
         gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,c)
