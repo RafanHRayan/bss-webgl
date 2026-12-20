@@ -30696,6 +30696,12 @@ function BeeSwarmSimulator(DATA){
         out.keys={}
         out.clickedKeys={}
 
+        out.clearKeys=function(){
+
+            out.keys={}
+            out.clickedKeys={}
+        }
+
         function cancelDrag(){
 
             player.itemDragging=false
@@ -37151,6 +37157,12 @@ function BeeSwarmSimulator(DATA){
     document.addEventListener('pointerlockchange',function(e){
         
         player.pointerLocked=document.pointerLockElement===uiCanvas
+
+        // The browser exits pointer lock on Escape without necessarily sending
+        // keyup events for keys that are still held, so clear them to prevent
+        // the player from continuing to move after regaining focus.
+        if(!player.pointerLocked)
+            user.clearKeys()
         
     },false)
 
