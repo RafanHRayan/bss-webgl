@@ -35,6 +35,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Give the sprinkler model on top of the Badge Bearer's Guild collision.
 - [ ] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Upgrade the bee hatched UI (the one from when you hatch an egg, or use a treat, jelly, etc.).
+- [ ] The clip is happening again...
 
 ## Dialogue Revamp
 
