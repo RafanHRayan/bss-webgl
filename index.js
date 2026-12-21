@@ -28350,54 +28350,12 @@ function BeeSwarmSimulator(DATA){
             world.raycastClosest(out.body.position,out.cameraRaycastPoint,out.cameraRaycastFilter,out.cameraRaycastResult)
         }
 
-        // Turns a screen position into a ray and tests it against the hive
-        // slot bodies. Returns the clicked slot's [x,y] hive index or null.
-        out.raycastHiveSlot=function(mouseX,mouseY){
-
-            if(!out.cameraDir.length||!out.projectionMatrix)
-                return null
-
-            let x=(mouseX/half_width)-1,y=((height-mouseY)/half_height)-1,z=1,
-                v=out.viewMatrix,
-                mat=[v[0],v[1],v[2],v[4],v[5],v[6],v[8],v[9],v[10]]
-
-            mat3.invert(mat,mat)
-
-            let dir=vec3.transformMat3([],[x,y,z],mat)
-
-            vec3.normalize(dir,dir)
-
-            // Recover the camera's world position from the projection * view
-            // matrix so the ray starts where the camera actually is.
-            let projInv=mat4.invert([],out.projectionMatrix),
-                viewOnly=projInv?mat4.multiply([],projInv,out.viewMatrix):null,
-                invView=viewOnly?mat4.invert([],viewOnly):null
-
-            if(!invView)
-                return null
-
-            let origin=new CANNON.Vec3(invView[12],invView[13],invView[14]),
-                result=new CANNON.RaycastResult()
-
-            raycastWorld.raycastClosest(origin,new CANNON.Vec3(origin.x+dir[0]*10000,origin.y+dir[1]*10000,origin.z+dir[2]*10000),{},result)
-
-            if(result.body&&result.body.hiveIndex)
-                return result.body.hiveIndex.slice()
-
-            return null
-        }
-
-        out.updateHiveHoverCursor=function(){
-
-            if(!uiCanvas)
-                return
-
-            uiCanvas.style.cursor=out.raycastHiveSlot(out.mouseX,out.mouseY)?'pointer':''
-        }
-        
         out.updateCamera=function(){
             
-            if(out.shiftLock||out.zoom<=1){
+            if(user.clickedKeys.shift)
+                out.shiftLock=!out.shiftLock
+            
+            if(out.shiftLock){
                 
                 MATH.xRotate(MATH.yRotate(out.viewMatrix,out.cosYaw,out.sinYaw),out.cosPitch,out.sinPitch)
                 
@@ -28405,13 +28363,13 @@ function BeeSwarmSimulator(DATA){
                 out.cameraDir[1]=out.viewMatrix[6]
                 out.cameraDir[2]=out.viewMatrix[10]
                 
-                let d=out.zoom<=1?0:(out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance)
+                let d=out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance
                 
                 out.lookDir=[-out.cameraDir[0],-out.cameraDir[2]]
                 
-                let normalizedCamDir=vec2.normalize([],out.lookDir),shoulderOffset=out.zoom>1?1:0
+                let normalizedCamDir=vec2.normalize([],out.lookDir)
                 
-                MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d+normalizedCamDir[1]*shoulderOffset,-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d-normalizedCamDir[0]*shoulderOffset)
+                MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d+normalizedCamDir[1],-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d-normalizedCamDir[0])
                 
                 MATH.mult(out.viewMatrix,out.projectionMatrix,out.viewMatrix)
                 
@@ -28435,7 +28393,7 @@ function BeeSwarmSimulator(DATA){
                 out.cameraDir[1]=out.viewMatrix[6]
                 out.cameraDir[2]=out.viewMatrix[10]
                 
-                let d=out.zoom<=1?0:(out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance)
+                let d=out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance
                 
                 MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d,-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d)
                 MATH.mult(out.viewMatrix,out.projectionMatrix,out.viewMatrix)
@@ -30841,59 +30799,6 @@ function BeeSwarmSimulator(DATA){
         
         out.keys={}
         out.clickedKeys={}
-        out.cameraDragging=false
-
-        function rotateCamera(movementX,movementY){
-
-            player.yaw+=movementX*player.sensitivity
-            player.pitch=MATH.constrain(player.pitch-movementY*player.sensitivity,-MATH.HALF_PI,MATH.HALF_PI)
-
-            player.raycastCameraClipping()
-        }
-
-        // The pointer is only captured while the camera is being controlled,
-        // so it stays free for the UI at all other times.
-        function requestCameraLock(){
-
-            if(document.pointerLockElement===uiCanvas||!uiCanvas.requestPointerLock)
-                return
-
-            try{
-
-                let request=uiCanvas.requestPointerLock()
-
-                if(request&&request.catch)
-                    request.catch(function(){})
-
-            }catch(e){}
-        }
-
-        function releaseCameraLock(){
-
-            if(document.pointerLockElement===uiCanvas&&document.exitPointerLock)
-                document.exitPointerLock()
-        }
-
-        out.syncCameraLock=function(){
-
-            if(!(out.cameraDragging||player.shiftLock||player.zoom<=1))
-                releaseCameraLock()
-        }
-
-        document.addEventListener('pointerlockchange',function(){
-
-            if(document.pointerLockElement!==uiCanvas&&player.shiftLock){
-
-                player.shiftLock=false
-                out.syncCameraLock()
-            }
-        })
-
-        window.addEventListener('blur',function(){
-
-            out.cameraDragging=false
-            out.syncCameraLock()
-        })
 
         function cancelDrag(){
 
@@ -30907,35 +30812,10 @@ function BeeSwarmSimulator(DATA){
         uiCanvas.onmousedown=function(e){
 
             e=e||{}
-
-            let isLeft=e.button===undefined||e.button===0
-
-            if(e.button===2){
-
-                out.cameraDragging=false
-
-                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
-
-                    out.cameraDragging=true
-                    requestCameraLock()
-                }
-
-                out.syncCameraLock()
-
-                if(e.preventDefault)
-                    e.preventDefault()
-
-                return
-            }
-
-            if(!isLeft)
-                return
             
             out.mousePressed=true
-
-            let wasDragging=player.itemDragging||player.beequipDragging
             
-            if(wasDragging){
+            if(player.itemDragging||player.beequipDragging){
                 
                 if(player.canUseItem||player.itemDragging&&!items[player.itemDragging].canUseOnSlot){
                     
@@ -31017,30 +30897,32 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
                 
-            }
+            } else {
 
-            if(!wasDragging){
-
-                let mx=typeof e.clientX==='number'?e.clientX:out.mouseX,
-                    my=typeof e.clientY==='number'?e.clientY:out.mouseY,
-                    hiveSlot=player.raycastHiveSlot(mx,my)
-
-                if(hiveSlot){
-
-                    out.mousePressed=false
-                    openHiveOverviewMenu(hiveSlot[0],hiveSlot[1])
-                }
+                if(!player.pointerLocked&&uiCanvas.requestPointerLock&&!e.preventLock)
+                    uiCanvas.requestPointerLock()
             }
             
         }
         
         uiCanvas.onmouseup=function(e){
-
-            if(e&&e.button===2)
-                return
             
             out.mousePressed=false
             out.mouseClicked=true
+        }
+
+        uiCanvas.onmousemove=function(e){
+            
+            out.mouseX=e.x
+            out.mouseY=e.y
+            
+            if(player.pointerLocked){
+                
+                player.yaw+=e.movementX*player.sensitivity
+                player.pitch=MATH.constrain(player.pitch-e.movementY*player.sensitivity,-MATH.HALF_PI,MATH.HALF_PI)
+                
+                player.raycastCameraClipping()
+            }
         }
 
         document.addEventListener('mousemove',function(e){
@@ -31056,34 +30938,9 @@ function BeeSwarmSimulator(DATA){
                 if(dx*dx+dy*dy>=64)
                     out.dragActive=true
             }
-
-            if(player.viewMatrixToChange)
-                return
-
-            if(out.cameraDragging){
-
-                rotateCamera(e.movementX||0,e.movementY||0)
-                return
-            }
-
-            if(player.itemDragging||player.beequipDragging||isTextFieldFocused(e))
-                return
-
-            let target=e.target,
-                overWorld=target===uiCanvas||target===document||target===window||target===document.body||target===document.documentElement
-
-            if((player.shiftLock||player.zoom<=1)&&overWorld)
-                rotateCamera(e.movementX||0,e.movementY||0)
         })
 
         document.addEventListener('mouseup',function(e){
-
-            if(e.button===2){
-
-                out.cameraDragging=false
-                out.syncCameraLock()
-                return
-            }
 
             let dragDistance=out.dragOrigin?Math.pow(e.clientX-out.dragOrigin[0],2)+Math.pow(e.clientY-out.dragOrigin[1],2):0
             let isDrag=out.dragActive||dragDistance>=64
@@ -31116,7 +30973,7 @@ function BeeSwarmSimulator(DATA){
 
                     }else if(hotbarSlot===false){
 
-                        uiCanvas.onmousedown({button:0})
+                        uiCanvas.onmousedown({preventLock:true})
                         out.dragDropHandled=true
                     }
                 }
@@ -31181,35 +31038,15 @@ function BeeSwarmSimulator(DATA){
 
             let key=e.key.toLowerCase()
 
-            if(key==='escape'){
-
-                if(player.shiftLock){
-
-                    player.shiftLock=false
-                    out.syncCameraLock()
-                }
-
-                if(player.itemDragging||player.beequipDragging){
-
-                    cancelDrag()
-                    e.preventDefault()
-                    return
-                }
+            if(key==='escape'&&(player.itemDragging||player.beequipDragging)){
+                cancelDrag()
+                e.preventDefault()
+                return
             }
 
             if(isTextFieldFocused(e)){
                 out.keys[key]=false
                 return
-            }
-
-            if(key==='shift'&&!e.repeat){
-
-                player.shiftLock=!player.shiftLock
-
-                if(player.shiftLock)
-                    requestCameraLock()
-                else
-                    out.syncCameraLock()
             }
 
             if(key==='alt'&&e.ctrlKey){
@@ -31305,11 +31142,6 @@ function BeeSwarmSimulator(DATA){
             
             e.preventDefault()
             player.zoom=MATH.constrain(player.zoom+e.deltaY*0.01,0,30)
-
-            if(player.zoom<=1)
-                requestCameraLock()
-
-            out.syncCameraLock()
         }
         
         out.update=function(){
@@ -33099,7 +32931,6 @@ function BeeSwarmSimulator(DATA){
                 cell.style.width=hexWidth+'px'
                 cell.style.height=hexHeight+'px'
                 cell.style.pointerEvents='none'
-                cell.hiveIndex=[x,y]
 
                 let hex=document.createElement('div')
 
@@ -33212,7 +33043,7 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    function openHiveOverviewMenu(focusX,focusY){
+    function openHiveOverviewMenu(){
 
         actionWarning.style.display='none'
         document.getElementById('hiveOverviewMenu').style.display='block'
@@ -33220,22 +33051,6 @@ function BeeSwarmSimulator(DATA){
         buildHiveOverviewGrid()
         updateHiveOverviewSubtitle()
         showHiveOverviewDefault()
-
-        if(typeof focusX==='number'&&typeof focusY==='number'){
-
-            let grid=document.getElementById('hiveOverviewGrid')
-
-            for(let i=0;i<grid.children.length;i++){
-
-                let cell=grid.children[i]
-
-                if(cell.hiveIndex&&cell.hiveIndex[0]===focusX&&cell.hiveIndex[1]===focusY){
-
-                    cell.firstChild.onclick()
-                    break
-                }
-            }
-        }
     }
 
     function closeHiveOverviewMenu(){
@@ -37460,6 +37275,15 @@ function BeeSwarmSimulator(DATA){
     objects.mobs.push(new StumpSnail())
 
 
+    document.addEventListener('pointerlockchange',function(e){
+        
+        player.pointerLocked=document.pointerLockElement===uiCanvas
+        
+    },false)
+
+    if(uiCanvas.requestPointerLock)
+        uiCanvas.requestPointerLock()
+
     window.setInterval(()=>{SAVE_GAME();player.addMessage('Game Autosaved!')},30000)
 
     function setGlobalPuffshroomSpawn(){
@@ -38258,7 +38082,6 @@ function BeeSwarmSimulator(DATA){
         player.updatePhysics()
         world.step(dt)
         player.updateCamera()
-        player.updateHiveHoverCursor()
         
         gl.useProgram(dynamicGeometryProgram)
         gl.uniformMatrix4fv(glCache.dynamic_viewMatrix,gl.FALSE,player.viewMatrix)
