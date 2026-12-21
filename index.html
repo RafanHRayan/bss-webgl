@@ -833,6 +833,53 @@
         -webkit-text-stroke:0;
     }
 
+    /* Hotbar: fixed pixel sizes and a constant gap, centered with flex.
+       Nothing here depends on the window size, so slots never scale or
+       spread apart differently between browsers. */
+    #hotbarSlots,#autoHotbarButtonsRow{
+        position:fixed;
+        left:50%;
+        transform:translateX(-50%);
+        display:flex;
+        gap:5px;
+        pointer-events:none;
+    }
+
+    #hotbarSlots{
+        bottom:35px;
+    }
+
+    #autoHotbarButtonsRow{
+        bottom:15px;
+    }
+
+    .hotbarSlot{
+        position:relative;
+        flex:0 0 auto;
+        width:46px;
+        height:46px;
+        z-index:-1;
+        border-radius:10px;
+        border:6px solid rgb(200,200,200);
+        pointer-events:auto;
+    }
+
+    .autoHotbarButton{
+        position:relative;
+        flex:0 0 auto;
+        width:58px;
+        height:13px;
+        z-index:-1;
+        border-radius:10px;
+        padding-top:1px;
+        font-family:Average Sans, sans-serif;
+        font-size:8px;
+        text-align:center;
+        overflow:hidden;
+        white-space:nowrap;
+        pointer-events:auto;
+    }
+
     /* Stack count on a hotbar icon: always white with a black outline. */
     .hotbarAmount {
         position:absolute;
@@ -5583,18 +5630,22 @@
     
 </div>
 
-<div class='hotbarSlot' data-key='1' style='position:fixed;bottom:35px;left:25%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' data-key='2' style='position:fixed;bottom:35px;left:35%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' data-key='3' style='position:fixed;bottom:35px;left:45%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' data-key='4' style='position:fixed;bottom:35px;left:55%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' data-key='5' style='position:fixed;bottom:35px;left:65%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='hotbarSlot' data-key='6' style='position:fixed;bottom:35px;left:75%;width:46px;height:46px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;border:6px solid rgb(200,200,200)'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:25%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:35%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:45%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:55%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:65%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
-<div class='autoHotbarButton' style='position:fixed;bottom:15px;left:75%;width:45px;height:13px;z-index:-1;transform:translate(-50%,0%);border-radius:10px;padding-top:1px;font-family:Average Sans;font-size:8px;text-align:center'></div>
+<div id='hotbarSlots'>
+<div class='hotbarSlot' data-key='1'></div>
+<div class='hotbarSlot' data-key='2'></div>
+<div class='hotbarSlot' data-key='3'></div>
+<div class='hotbarSlot' data-key='4'></div>
+<div class='hotbarSlot' data-key='5'></div>
+<div class='hotbarSlot' data-key='6'></div>
+</div>
+<div id='autoHotbarButtonsRow'>
+<div class='autoHotbarButton'></div>
+<div class='autoHotbarButton'></div>
+<div class='autoHotbarButton'></div>
+<div class='autoHotbarButton'></div>
+<div class='autoHotbarButton'></div>
+<div class='autoHotbarButton'></div>
+</div>
 
 <div id='amuletUI' style='position:fixed;left:50%;top:50%;width:250px;height:350px;z-index:2;transform:translate(-50%,-50%) scale(1.25,1.25);background-color:rgb(255,255,100);border-radius:4px;display:none'>
     
