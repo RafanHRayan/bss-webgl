@@ -28677,7 +28677,7 @@ function BeeSwarmSimulator(DATA){
 
             if(dx*dx+dz*dz>100*100) return
 
-            let rate=f.width*f.length*0.12*(0.75+Math.min(boostAmount,15)*0.05)*(player.extraInfo.enableLowGraph?0.35:1)
+            let rate=f.width*f.length*0.3*(0.75+Math.min(boostAmount,15)*0.05)*(player.extraInfo.enableLowGraph?0.35:1)
 
             out.fieldBoostSparkleTimer[fieldName]=(out.fieldBoostSparkleTimer[fieldName]||0)+dt*rate
 
@@ -28686,13 +28686,13 @@ function BeeSwarmSimulator(DATA){
                 out.fieldBoostSparkleTimer[fieldName]--
 
                 let x=f.x+Math.random()*f.width,
-                    y=f.y+Math.random()*1.75,
+                    y=f.y+Math.random()*0.5,
                     z=f.z+Math.random()*f.length,
-                    vx=MATH.random(-0.3,0.3),
-                    vy=MATH.random(0.5,1.5),
-                    vz=MATH.random(-0.3,0.3),
-                    grav=MATH.random(0.2,0.7),
-                    life=MATH.random(1.25,2.75)
+                    vx=MATH.random(-0.08,0.08),
+                    vy=MATH.random(0.3,0.7),
+                    vz=MATH.random(-0.08,0.08),
+                    grav=MATH.random(0.05,0.15),
+                    life=MATH.random(2,3)
 
                 if(Math.random()<0.18)
                     ParticleRenderer.add({x:x,y:y,z:z,vx:vx*0.4,vy:vy*0.4,vz:vz*0.4,grav:grav*0.4,size:MATH.random(90,160),col:[1,1,1],life:life*1.2,rotVel:MATH.random(-2,2),alpha:0.22})
