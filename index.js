@@ -26404,22 +26404,6 @@ function BeeSwarmSimulator(DATA){
             return giftedBonusStr
         }
 
-        function getBeeDiscoveryTags(bee){
-
-            let html=''
-
-            if(out.discoveredBees.indexOf(bee)>-1){
-
-                if(out.seenBeeTypes.indexOf(bee)<0)
-                    html+="<div style='color:rgb(0,190,0);font-weight:bold;font-size:9px;line-height:11px;white-space:nowrap'>New Type!</div>"
-
-                if(out.discoveredGifteds.indexOf(bee)>-1&&out.seenGiftedTypes.indexOf(bee)<0)
-                    html+="<div style='color:rgb(190,135,0);font-weight:bold;font-size:9px;line-height:11px;white-space:nowrap'>New Gifted Type!</div>"
-            }
-
-            return html
-        }
-
         function getBeeRarityColor(rarity){
 
             return {common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)'
@@ -26486,10 +26470,7 @@ function BeeSwarmSimulator(DATA){
 
             } else {
 
-                let newBeeTypes=out.discoveredBees.filter(bee=>out.seenBeeTypes.indexOf(bee)<0).length,
-                    newGiftedTypes=out.discoveredGifteds.filter(bee=>out.seenGiftedTypes.indexOf(bee)<0).length
-
-                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types'+(newBeeTypes?'&nbsp;&nbsp;'+'<span style="color:rgb(0,190,0);font-weight:bold">'+newBeeTypes+' New Type'+(newBeeTypes===1?'':'s')+' Discovered!</span>':'')+'</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types'+(newGiftedTypes?'&nbsp;&nbsp;'+'<span style="color:rgb(190,135,0);font-weight:bold">'+newGiftedTypes+' New Gifted Type'+(newGiftedTypes===1?'':'s')+' Discovered!</span>':'')+'</div>'
+                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types</div>'
 
                 let sortedBeeInfo={},unsorted=[]
 
@@ -26524,18 +26505,10 @@ function BeeSwarmSimulator(DATA){
 
                     text.innerHTML="<p style='position:absolute;left:70px;top:4px;width:125px;margin:0;font-family:Average Sans;font-size:15px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:Average Sans;font-size:8.5px;line-height:8.5px;text-align:left'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
 
-                    let markers=getBeeDiscoveryTags(i)
-
-                    if(markers)
-                        text.innerHTML+="<div style='position:absolute;left:2px;top:52px;display:flex;flex-direction:column;align-items:flex-start'>"+markers+"</div>"
-
                     div.appendChild(img)
                     div.appendChild(text)
 
                     div.onclick=function(){
-
-                        if(out.seenBeeTypes.indexOf(i)<0) out.seenBeeTypes.push(i)
-                        if(out.discoveredGifteds.indexOf(i)>-1&&out.seenGiftedTypes.indexOf(i)<0) out.seenGiftedTypes.push(i)
 
                         out.beesPageBee=i
                         out.updateBeesPage()
