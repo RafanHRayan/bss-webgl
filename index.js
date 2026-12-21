@@ -1071,6 +1071,7 @@ function BeeSwarmSimulator(DATA){
                     user.dragOrigin=e&&typeof e.clientX==='number'?[e.clientX,e.clientY]:false
                     user.dragActive=false
                     user.dragDropHandled=false
+                    user.dragFromInventory=false
                     
                 } else {
                     
@@ -10645,6 +10646,9 @@ function BeeSwarmSimulator(DATA){
                 user.dragOrigin=typeof e.clientX==='number'?[e.clientX,e.clientY]:false
                 user.dragActive=false
                 user.dragDropHandled=false
+                // Inventory items are only meant to leave the inventory through
+                // an actual drag and drop, so remember where this press began.
+                user.dragFromInventory=true
                 
                 e.preventDefault()
             }
@@ -10671,6 +10675,8 @@ function BeeSwarmSimulator(DATA){
                     user.mousePressed=false
                 }else
                     player.itemDragging=false
+
+                user.dragFromInventory=false
             })
         }
     }
@@ -28317,6 +28323,43 @@ function BeeSwarmSimulator(DATA){
                 
             world.raycastClosest(out.body.position,out.cameraRaycastPoint,out.cameraRaycastFilter,out.cameraRaycastResult)
         }
+
+        // Turns a screen position into a ray and tests it against the hive
+        // slot bodies. Returns the clicked slot's [x,y] hive index or null.
+        out.raycastHiveSlot=function(mouseX,mouseY){
+
+            if(!out.cameraDir.length||!out.projectionMatrix)
+                return null
+
+            let x=(mouseX/half_width)-1,y=((height-mouseY)/half_height)-1,z=1,
+                v=out.viewMatrix,
+                mat=[v[0],v[1],v[2],v[4],v[5],v[6],v[8],v[9],v[10]]
+
+            mat3.invert(mat,mat)
+
+            let dir=vec3.transformMat3([],[x,y,z],mat)
+
+            vec3.normalize(dir,dir)
+
+            // Recover the camera's world position from the projection * view
+            // matrix so the ray starts where the camera actually is.
+            let projInv=mat4.invert([],out.projectionMatrix),
+                viewOnly=projInv?mat4.multiply([],projInv,out.viewMatrix):null,
+                invView=viewOnly?mat4.invert([],viewOnly):null
+
+            if(!invView)
+                return null
+
+            let origin=new CANNON.Vec3(invView[12],invView[13],invView[14]),
+                result=new CANNON.RaycastResult()
+
+            raycastWorld.raycastClosest(origin,new CANNON.Vec3(origin.x+dir[0]*10000,origin.y+dir[1]*10000,origin.z+dir[2]*10000),{},result)
+
+            if(result.body&&result.body.hiveIndex)
+                return result.body.hiveIndex.slice()
+
+            return null
+        }
         
         out.updateCamera=function(){
             
@@ -30760,6 +30803,7 @@ function BeeSwarmSimulator(DATA){
         out.dragOrigin=false
         out.dragActive=false
         out.dragDropHandled=false
+        out.dragFromInventory=false
         
         out.keys={}
         out.clickedKeys={}
@@ -30937,6 +30981,19 @@ function BeeSwarmSimulator(DATA){
                 }
                 
             }
+
+            if(!player.itemDragging&&!player.beequipDragging){
+
+                let mx=typeof e.clientX==='number'?e.clientX:out.mouseX,
+                    my=typeof e.clientY==='number'?e.clientY:out.mouseY,
+                    hiveSlot=player.raycastHiveSlot(mx,my)
+
+                if(hiveSlot){
+
+                    out.mousePressed=false
+                    openHiveOverviewMenu(hiveSlot[0],hiveSlot[1])
+                }
+            }
             
         }
         
@@ -31028,10 +31085,17 @@ function BeeSwarmSimulator(DATA){
                 }
             }
 
+            // A plain click on an inventory item must not latch it to the
+            // cursor; only a real drag and drop can take it out of the
+            // inventory.
+            if(!isDrag&&out.dragFromInventory)
+                player.itemDragging=false
+
             out.mousePressed=false
             out.mouseClicked=true
             out.dragOrigin=false
             out.dragActive=false
+            out.dragFromInventory=false
         })
 
         let touchStart=[0,0]
@@ -32997,6 +33061,7 @@ function BeeSwarmSimulator(DATA){
                 cell.style.width=hexWidth+'px'
                 cell.style.height=hexHeight+'px'
                 cell.style.pointerEvents='none'
+                cell.hiveIndex=[x,y]
 
                 let hex=document.createElement('div')
 
@@ -33109,9 +33174,7 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    function openHiveOverviewMenu(){
-
-
+    function openHiveOverviewMenu(focusX,focusY){
 
         actionWarning.style.display='none'
         document.getElementById('hiveOverviewMenu').style.display='block'
@@ -33119,6 +33182,22 @@ function BeeSwarmSimulator(DATA){
         buildHiveOverviewGrid()
         updateHiveOverviewSubtitle()
         showHiveOverviewDefault()
+
+        if(typeof focusX==='number'&&typeof focusY==='number'){
+
+            let grid=document.getElementById('hiveOverviewGrid')
+
+            for(let i=0;i<grid.children.length;i++){
+
+                let cell=grid.children[i]
+
+                if(cell.hiveIndex&&cell.hiveIndex[0]===focusX&&cell.hiveIndex[1]===focusY){
+
+                    cell.firstChild.onclick()
+                    break
+                }
+            }
+        }
     }
 
     function closeHiveOverviewMenu(){
@@ -36812,6 +36891,7 @@ function BeeSwarmSimulator(DATA){
         user.dragOrigin=e&&typeof e.clientX==='number'?[e.clientX,e.clientY]:false
         user.dragActive=false
         user.dragDropHandled=false
+        user.dragFromInventory=false
 
         if(e&&e.preventDefault)
             e.preventDefault()
