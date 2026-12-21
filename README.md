@@ -45,6 +45,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Digital Bee can get drives?
 - [x] Make clicking a hive slot in-game open the Hive View with that bee focused.
 - [ ] Make it so that clicking "equip" in beequip menu allows the player to click on a hive slot (slots will be highlighted green or red based on compatibility) to equip it onto a bee.
+- [ ] Make it so that F1, F2, etc. toggles the tabs.
+- [ ] Pushroom spawns should send a message log just like sprouts do.
+- [ ] Make hotbar spacing consistent.
+- [ ] Find out why HYPER+S removes the UI.
+- [ ] Revamp UI for when generating or receiving an amulet.
 
 ## Dialogue Revamp
 

@@ -31084,17 +31084,33 @@ function BeeSwarmSimulator(DATA){
         
         // Keep key state in sync even when focus moves to the UI. The capture
         // listener runs before any other keyup handler can stop the event from
-        // reaching the document.
-        window.addEventListener('keyup',function(e){
+        // reaching the document. Release by both key and code so a keyup still
+        // clears the movement key if the browser reports a different key name.
+        function releaseKey(e){
 
-            out.keys[e.key.toLowerCase()]=false
+            if(e.key)
+                out.keys[e.key.toLowerCase()]=false
 
-        },true)
+            if(e.code){
+
+                if(e.code.indexOf('Key')===0)
+                    out.keys[e.code.slice(3).toLowerCase()]=false
+                else if(e.code==='Space')
+                    out.keys[' ']=false
+                else if(e.code.indexOf('Arrow')===0)
+                    out.keys[e.code.toLowerCase()]=false
+                else if(e.code.indexOf('Digit')===0)
+                    out.keys[e.code.slice(5)]=false
+            }
+        }
+
+        window.addEventListener('keyup',releaseKey,true)
         
         document.onkeyup=function(e){
             
+            releaseKey(e)
+
             let key=e.key.toLowerCase()
-            out.keys[key]=false
 
             if(isTextFieldFocused(e))
                 return
@@ -37300,6 +37316,11 @@ function BeeSwarmSimulator(DATA){
     document.addEventListener('pointerlockchange',function(e){
         
         player.pointerLocked=document.pointerLockElement===uiCanvas
+
+        // ESC exits pointer lock in the browser. Keep the page focused so the
+        // matching keyup events still reach the game.
+        if(!player.pointerLocked)
+            window.focus()
         
     },false)
 
