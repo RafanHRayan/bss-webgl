@@ -28360,6 +28360,20 @@ function BeeSwarmSimulator(DATA){
 
             return null
         }
+
+        out.updateHiveHoverCursor=function(){
+
+            if(!uiCanvas)
+                return
+
+            if(out.itemDragging||out.beequipDragging||out.cameraDragging||document.pointerLockElement===uiCanvas){
+
+                uiCanvas.style.cursor=''
+                return
+            }
+
+            uiCanvas.style.cursor=out.raycastHiveSlot(out.mouseX,out.mouseY)?'pointer':''
+        }
         
         out.updateCamera=function(){
             
@@ -30898,8 +30912,10 @@ function BeeSwarmSimulator(DATA){
                 return
             
             out.mousePressed=true
+
+            let wasDragging=player.itemDragging||player.beequipDragging
             
-            if(player.itemDragging||player.beequipDragging){
+            if(wasDragging){
                 
                 if(player.canUseItem||player.itemDragging&&!items[player.itemDragging].canUseOnSlot){
                     
@@ -30982,7 +30998,7 @@ function BeeSwarmSimulator(DATA){
                 
             }
 
-            if(!player.itemDragging&&!player.beequipDragging){
+            if(!wasDragging){
 
                 let mx=typeof e.clientX==='number'?e.clientX:out.mouseX,
                     my=typeof e.clientY==='number'?e.clientY:out.mouseY,
@@ -38220,6 +38236,7 @@ function BeeSwarmSimulator(DATA){
         player.updatePhysics()
         world.step(dt)
         player.updateCamera()
+        player.updateHiveHoverCursor()
         
         gl.useProgram(dynamicGeometryProgram)
         gl.uniformMatrix4fv(glCache.dynamic_viewMatrix,gl.FALSE,player.viewMatrix)
