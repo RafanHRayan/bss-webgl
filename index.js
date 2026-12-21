@@ -28366,12 +28366,6 @@ function BeeSwarmSimulator(DATA){
             if(!uiCanvas)
                 return
 
-            if(out.itemDragging||out.beequipDragging||out.cameraDragging||document.pointerLockElement===uiCanvas){
-
-                uiCanvas.style.cursor=''
-                return
-            }
-
             uiCanvas.style.cursor=out.raycastHiveSlot(out.mouseX,out.mouseY)?'pointer':''
         }
         

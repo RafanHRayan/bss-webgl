@@ -37,6 +37,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
   - [x] Make it look better and not blurry.
   - [ ] Add the "Use Another" button.
+    - [ ] Button's icon is on the left and matches the icon of the item used just before.
 - [ ] Puffshroom changes.
   - [ ] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
 - [ ] Make the hive slots in-game be slightly inward of the borders and not flush with the edges of the borders.
