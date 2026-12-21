@@ -26648,7 +26648,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(canUseMore){
 
-                    document.getElementById('beeHatchUseAnotherIcon').innerHTML=(itemSVGCode[popup.item]||'').replace('SCALE','scale(0.4);transform-origin:0 0')
+                    document.getElementById('beeHatchUseAnotherIcon').innerHTML=(itemSVGCode[popup.item]||'').replace('SCALE','scale(0.4);transform-origin:0 0;position:absolute;left:0;top:0')
                     useAnother.style.display='flex'
 
                 } else {
