@@ -40,12 +40,12 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [x] Button's icon is on the left and matches the icon of the item used just before.
 - [ ] Puffshroom changes.
   - [ ] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
-- [x] Prevent WASD keys from getting stuck when the player presses ESC while moving.
+- [ ] Prevent WASD keys from getting stuck when the player presses ESC while moving.
 - [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
 - [ ] Digital Bee can get drives?
 - [x] Make clicking a hive slot in-game open the Hive View with that bee focused.
 - [ ] Make it so that clicking "equip" in beequip menu allows the player to click on a hive slot (slots will be highlighted green or red based on compatibility) to equip it onto a bee.
-- [ ] Make it so that F1, F2, etc. toggles the tabs.
+- [x] Make it so that F1, F2, etc. toggles the tabs.
 - [ ] Pushroom spawns should send a message log just like sprouts do.
 - [ ] Make hotbar spacing consistent.
 - [ ] Find out why HYPER+S removes the UI.

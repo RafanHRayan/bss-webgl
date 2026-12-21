@@ -31080,9 +31080,21 @@ function BeeSwarmSimulator(DATA){
                 out.clickedKeys[key]=true
             out.keys[key]=true
             
-            if(key==='i') inventoryButton.onclick()
-            if(key==='q') questButton.onclick()
-            if(key==='b') beesButton.onclick()
+            if(key==='f1'||key==='f2'||key==='f3'||key==='f4'||key==='f5'||key==='f6'){
+
+                // Function keys have browser defaults (help, reload, address bar).
+                e.preventDefault()
+
+                if(!e.repeat){
+
+                    if(key==='f1') inventoryButton.onclick()
+                    if(key==='f2') questButton.onclick()
+                    if(key==='f3') beesButton.onclick()
+                    if(key==='f4') badgesButton.onclick()
+                    if(key==='f5') catalogButton.onclick()
+                    if(key==='f6') settingsButton.onclick()
+                }
+            }
 
             if(player.currentMachineTrigger&&key==='e'){
                 activateMachineTrigger(player.currentMachineTrigger)
