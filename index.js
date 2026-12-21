@@ -21102,6 +21102,7 @@ function BeeSwarmSimulator(DATA){
         glCache.text_instanceInfo=gl.getAttribLocation(textRendererProgram,'instance_info')
         gl.enableVertexAttribArray(glCache.text_instanceInfo)
         glCache.text_viewMatrix=gl.getUniformLocation(textRendererProgram,'viewMatrix')
+        glCache.text_fogMult=gl.getUniformLocation(textRendererProgram,'fogMult')
         
         glCache.mob_viewMatrix=gl.getUniformLocation(mobRendererProgram,'viewMatrix')
         glCache.mob_isNight=gl.getUniformLocation(mobRendererProgram,'isNight')
@@ -31181,6 +31182,7 @@ function BeeSwarmSimulator(DATA){
         
         out.instanceData=[]
         out.decal_instanceData=[]
+        out.exclaim_instanceData=[]
         
         out.instanceBuffer=gl.createBuffer()
         out.vertBuffer=gl.createBuffer()
@@ -31393,6 +31395,13 @@ function BeeSwarmSimulator(DATA){
             out.decal_instanceData.push(...arguments)
         }
         
+        // Markers drawn in their own pass with distance fog disabled
+        // (still depth tested, so map geometry occludes them normally).
+        out.addExclaim=function(){
+            
+            out.exclaim_instanceData.push(...arguments)
+        }
+        
         out.glowDecalData=[]
         out.addDecalGlow=function(){
             
@@ -31403,6 +31412,7 @@ function BeeSwarmSimulator(DATA){
             
             gl.useProgram(textRendererProgram)
             gl.uniformMatrix4fv(glCache.text_viewMatrix,gl.FALSE,player.viewMatrix)
+            gl.uniform1f(glCache.text_fogMult,1)
 
             gl.bindTexture(gl.TEXTURE_2D,textures.decals)
             
@@ -31437,6 +31447,18 @@ function BeeSwarmSimulator(DATA){
 
             gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(out.decal_instanceData),gl.DYNAMIC_DRAW)
             gl.drawElementsInstanced(gl.TRIANGLES,out.decal_indexAmount,gl.UNSIGNED_SHORT,0,out.decal_instanceData.length*MATH.INV_13)
+
+            // NPC markers are drawn without distance fog so they stay
+            // visible across the whole map, but depth testing is kept so
+            // terrain and structures still occlude them.
+            if(out.exclaim_instanceData.length){
+
+                gl.uniform1f(glCache.text_fogMult,0)
+                gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(out.exclaim_instanceData),gl.DYNAMIC_DRAW)
+                gl.drawElementsInstanced(gl.TRIANGLES,out.decal_indexAmount,gl.UNSIGNED_SHORT,0,out.exclaim_instanceData.length*MATH.INV_13)
+                gl.uniform1f(glCache.text_fogMult,1)
+                out.exclaim_instanceData=[]
+            }
 
             let n=player.isNight,o
 
@@ -38231,7 +38253,7 @@ function BeeSwarmSimulator(DATA){
         
         if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||isBeesmas&&!NPCs[minNPC].activeQuest_beesmas&&NPCs[minNPC].dialogue_beesmas[NPCs[minNPC].dialogueIndex_beesmas]!==undefined||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
             
-            textRenderer.addDecalRaw(...NPCs[minNPC].exclaimPos,0,0,...textRenderer.decalUV.exclaim,1,1,1,5,4,Math.PI)
+            textRenderer.addExclaim(...NPCs[minNPC].exclaimPos,0,0,...textRenderer.decalUV.exclaim,1,1,1,5,4,Math.PI)
         }
         
         if(minDist<75){

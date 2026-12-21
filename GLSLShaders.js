@@ -607,6 +607,7 @@ window.glsl_text_renderer_vsh = `#version 300 es
     precision highp float;
     
     uniform mat4 viewMatrix;
+    uniform float fogMult;
     
     in vec2 vertPos;
     in vec2 vertUV;
@@ -640,9 +641,9 @@ window.glsl_text_renderer_vsh = `#version 300 es
 
         pixColor=instance_color;
         BEESMAS{
-            fogAmount=smoothstep(20.0,120.0,EXTRAFOGoriginPos.z);
+            fogAmount=smoothstep(20.0,120.0,EXTRAFOGoriginPos.z)*fogMult;
         }ELSE{
-            fogAmount=smoothstep(20.0,120.0,EXTRAFOGoriginPos.z);
+            fogAmount=smoothstep(20.0,120.0,EXTRAFOGoriginPos.z)*fogMult;
         }
     }
 `
