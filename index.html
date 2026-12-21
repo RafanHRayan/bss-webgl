@@ -54,6 +54,26 @@
         user-select:none;
     }
 
+    body.cameraLook,
+    body.cameraLook *{
+        cursor:none !important;
+    }
+
+    body.shiftLockLook::after{
+        content:'';
+        position:fixed;
+        left:50%;
+        top:50%;
+        width:7px;
+        height:7px;
+        margin:-3.5px 0 0 -3.5px;
+        border-radius:50%;
+        background:rgb(255,255,255,0.9);
+        box-shadow:0 0 0 1px rgb(0,0,0,0.55);
+        pointer-events:none;
+        z-index:0;
+    }
+
     input {
         
         height:24px;

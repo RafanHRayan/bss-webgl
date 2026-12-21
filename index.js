@@ -1439,8 +1439,7 @@ function BeeSwarmSimulator(DATA){
             },
             func:function(player){
                 
-                if(document.exitPointerLock)
-                    document.exitPointerLock()
+
                 player.shrineIndex=0
                 player.updateShrineMenu()
                 if(player.extraInfo.beesmasMachines&&player.extraInfo.beesmasMachines.spiritBear&&!player.extraInfo.activatedGalentine)
@@ -1470,8 +1469,7 @@ function BeeSwarmSimulator(DATA){
             },
             func:function(player){
                 
-                if(document.exitPointerLock)
-                    document.exitPointerLock()
+
                 player.blenderIndex=0
                 player.updateBlenderMenu()
             }
@@ -24182,8 +24180,7 @@ function BeeSwarmSimulator(DATA){
         
         out.showGeneratedAmulet=function(type,amulet){
 
-            if(document.exitPointerLock)
-                document.exitPointerLock()
+
 
             let prev_type=type.indexOf('Star')>-1?'Star':0
             prev_type=prev_type||(type.indexOf('Ant')>-1?'Ant':0)
@@ -24392,6 +24389,7 @@ function BeeSwarmSimulator(DATA){
             goo:0,
             totalHoneyCollected:0,
             questsCompleted:0,
+            playtime:0,
             popStar:0,
             scorchingStar:0,
             coconutShield:0,
@@ -24432,7 +24430,7 @@ function BeeSwarmSimulator(DATA){
         // sprout, diamond, and the supreme sprout green without its glow.
         out.badgeRankColors=[[255,255,255],[205,127,50],[130,130,130],[210,170,0],[140,225,255],[30,220,90]]
 
-        out.badgeTypes=['honey','quest','battle','ability','goo','sunflower','dandelion','mushroom','blueFlower','clover','spiderField','strawberry','bamboo','pineapple','stump','pumpkin','cactus','rose','pineTree','mountainTop','coconut','pepper']
+        out.badgeTypes=['honey','quest','battle','ability','goo','playtime','sunflower','dandelion','mushroom','blueFlower','clover','spiderField','strawberry','bamboo','pineapple','stump','pumpkin','cactus','rose','pineTree','mountainTop','coconut','pepper']
 
         out.badgeInfo={
             honey:{name:'Honey',unit:'Honey',thresholds:[1000000,10000000,100000000,1000000000,20000000000],stat:'convertRate',values:[1.3,1.6,1.9,2.2,2.5],oper:'*'},
@@ -24440,6 +24438,7 @@ function BeeSwarmSimulator(DATA){
             battle:{name:'Battle',unit:'Battle Points',thresholds:[100,1000,10000,50000,500000],stat:'criticalPower',values:[0.1,0.2,0.4,0.7,1],oper:'+'},
             ability:{name:'Ability',unit:'Ability Tokens',thresholds:[2500,25000,100000,1000000,5000000],stat:'capacity',values:[25000,50000,100000,150000,250000],oper:'+'},
             goo:{name:'Goo',unit:'Goo',thresholds:[500000,5000000,50000000,500000000,10000000000],stat:'honeyPerPollen',values:[0.02,0.04,0.06,0.08,0.1],oper:'+'},
+            playtime:{name:'Playtime',unit:'Playtime',progressStat:'playtime',thresholds:[43200,86400,864000,2160000,4320000],stat:'beeSpeed',values:[1.01,1.02,1.03,1.04,1.05],oper:'*',isTime:true},
             sunflower:{name:'Sunflower',unit:'Pollen',progressStat:'pollenFromSunflowerField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'capacityMultiplier',values:[1.1,1.2,1.3,1.4,1.5],oper:'*'},
             dandelion:{name:'Dandelion',unit:'Pollen',progressStat:'pollenFromDandelionField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'honeyAtHive',values:[1.03,1.06,1.09,1.12,1.15],oper:'*'},
             mushroom:{name:'Mushroom',unit:'Pollen',progressStat:'pollenFromMushroomField',thresholds:[250000,2500000,25000000,250000000,5000000000],stat:'instantRedConversion',values:[0.03,0.06,0.09,0.12,0.15],oper:'+'},
@@ -24540,9 +24539,21 @@ function BeeSwarmSimulator(DATA){
                 if(stat&&stat.indexOf('Conversion')>-1) return '+'+Math.round(v*1000)/10+'%'
                 return '+'+(v<1000?(Math.round(v*100)/100).toString():fmtNumber(v))
             }
+            let fmtTime=function(seconds){
+                seconds=Math.max(0,Math.floor(seconds))
+                let days=(seconds/86400)|0,hours=((seconds/3600)|0)%24,minutes=((seconds/60)|0)%60,secs=seconds%60,parts=[]
+                if(days) parts.push(days+'d')
+                if(hours) parts.push(hours+'h')
+                if(minutes) parts.push(minutes+'m')
+                if(secs||!parts.length) parts.push(secs+'s')
+                return parts.join(' ')
+            }
+            let fmtBar=function(v,info){
+                return info.isTime?fmtTime(v):MATH.addCommas(Math.floor(v).toString())
+            }
             let s=''
             for(let i in out.badgeTypes){
-                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=MATH.addCommas(Math.floor(progress).toString())+(isMax?'':'/'+MATH.addCommas(target.toString()))+'<br>'+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
+                let type=out.badgeTypes[i],info=out.badgeInfo[type],progress=out.getBadgeProgress(type),rank=out.getBadgeRank(type),rankName=out.badgeRankNames[rank],isMax=rank===out.badgeRankNames.length-1,color=out.badgeRankColors[rank],textColor=out.badgeTextColor(color),target=isMax?progress:info.thresholds[rank],percent=isMax?100:Math.min(Math.round(progress/target*1000)/10,100),barText=fmtBar(progress,info)+(isMax?'':'/'+fmtBar(target,info))+'<br>'+info.unit,tiers='',bgColor=color.map(v=>Math.round(255-(255-v)*0.2))
                 for(let t=0;t<info.values.length;t++)
                     tiers+="<span class='badgeTier uiBevel"+(t<rank-1?" done":"")+(t===rank-1?" current":"")+"'>"+fmtTier(info.values[t],info.oper,info.stat)+"</span>"
                 s+="<div class='badgeCardWrap'><div class='uiCard badgeCard' style='background-color:rgb("+bgColor.join(',')+");font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'>"
@@ -24859,8 +24870,7 @@ function BeeSwarmSimulator(DATA){
                 out.currentNPC=i
                 actionWarning.style.display='none'
                 dialogueBox.style.display='block'
-                if(document.exitPointerLock)
-                    document.exitPointerLock()
+
                 NPCName.innerHTML=MATH.doGrammar(out.currentNPC)
                 NPCDialogue.innerHTML=player.presentChat[player.presentChatIndex]
                 out.viewMatrixToChange=NPCs[player.currentNPC].viewMatrix
@@ -24926,8 +24936,7 @@ function BeeSwarmSimulator(DATA){
             out.currentNPC=i
             actionWarning.style.display='none'
             dialogueBox.style.display='block'
-            if(document.exitPointerLock)
-                document.exitPointerLock()
+
             NPCName.innerHTML=MATH.doGrammar(out.currentNPC)
             NPCDialogue.innerHTML=NPCs[out.currentNPC][diag][NPCs[out.currentNPC][diagIndex]]
             NPCs[out.currentNPC][diagIndex]++
@@ -24981,8 +24990,7 @@ function BeeSwarmSimulator(DATA){
             
             player.itemDragging=false
             player.beequipDragging=false
-            if(document.exitPointerLock)
-                document.exitPointerLock()
+
             shopUI.style.display='block'
             for(let i=nonTreeShopUIs.length-1;i>=0;i--){
                 nonTreeShopUIs[i].style.display=shops[out.currentShop].isBeesmasTree?'none':'block'
@@ -27692,8 +27700,7 @@ function BeeSwarmSimulator(DATA){
             
             if(player.beePopup){
 
-                if(document.exitPointerLock)
-                    document.exitPointerLock()
+
 
                 updateBeeHatchPopup()
 
@@ -28315,8 +28322,10 @@ function BeeSwarmSimulator(DATA){
             
             if(user.clickedKeys.shift)
                 out.shiftLock=!out.shiftLock
+
+            user.syncCameraLook()
             
-            if(out.shiftLock){
+            if(out.shiftLock||out.zoom<=1){
                 
                 MATH.xRotate(MATH.yRotate(out.viewMatrix,out.cosYaw,out.sinYaw),out.cosPitch,out.sinPitch)
                 
@@ -28324,13 +28333,13 @@ function BeeSwarmSimulator(DATA){
                 out.cameraDir[1]=out.viewMatrix[6]
                 out.cameraDir[2]=out.viewMatrix[10]
                 
-                let d=out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance
+                let d=out.zoom<=1?0:(out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance)
                 
                 out.lookDir=[-out.cameraDir[0],-out.cameraDir[2]]
                 
-                let normalizedCamDir=vec2.normalize([],out.lookDir)
+                let normalizedCamDir=vec2.normalize([],out.lookDir),shoulderOffset=out.zoom>1?1:0
                 
-                MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d+normalizedCamDir[1],-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d-normalizedCamDir[0])
+                MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d+normalizedCamDir[1]*shoulderOffset,-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d-normalizedCamDir[0]*shoulderOffset)
                 
                 MATH.mult(out.viewMatrix,out.projectionMatrix,out.viewMatrix)
                 
@@ -28354,7 +28363,7 @@ function BeeSwarmSimulator(DATA){
                 out.cameraDir[1]=out.viewMatrix[6]
                 out.cameraDir[2]=out.viewMatrix[10]
                 
-                let d=out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance
+                let d=out.zoom<=1?0:(out.cameraRaycastResult.distance<0?out.zoom:out.cameraRaycastResult.distance)
                 
                 MATH.translate(out.viewMatrix,-player.body.position.x-out.cameraDir[0]*d,-player.body.position.y-0.5-out.cameraDir[1]*d,-player.body.position.z-out.cameraDir[2]*d)
                 MATH.mult(out.viewMatrix,out.projectionMatrix,out.viewMatrix)
@@ -30695,12 +30704,73 @@ function BeeSwarmSimulator(DATA){
         
         out.keys={}
         out.clickedKeys={}
+        out.cameraDragging=false
+        out.cameraLookActive=false
+        out.shiftLockLookActive=false
 
-        out.clearKeys=function(){
+        function rotateCamera(movementX,movementY){
 
-            out.keys={}
-            out.clickedKeys={}
+            player.yaw+=movementX*player.sensitivity
+            player.pitch=MATH.constrain(player.pitch-movementY*player.sensitivity,-MATH.HALF_PI,MATH.HALF_PI)
+
+            player.raycastCameraClipping()
         }
+
+        // Pointer lock is only used while the camera is being controlled, so
+        // the mouse stays free for the UI at all other times.
+        function requestCameraLookLock(){
+
+            if(document.pointerLockElement===uiCanvas||!uiCanvas.requestPointerLock)
+                return
+
+            try{
+
+                let request=uiCanvas.requestPointerLock()
+
+                if(request&&request.catch)
+                    request.catch(function(){})
+
+            }catch(e){}
+        }
+
+        function releaseCameraLookLock(){
+
+            if(document.pointerLockElement===uiCanvas&&document.exitPointerLock)
+                document.exitPointerLock()
+        }
+
+        out.syncCameraLook=function(){
+
+            let active=out.cameraDragging||player.shiftLock||player.zoom<=1,
+                shiftLockLook=active&&player.shiftLock,
+                wasActive=out.cameraLookActive
+
+            if(active===out.cameraLookActive&&shiftLockLook===out.shiftLockLookActive)
+                return
+
+            out.cameraLookActive=active
+            out.shiftLockLookActive=shiftLockLook
+            document.body.classList.toggle('cameraLook',active)
+            document.body.classList.toggle('shiftLockLook',shiftLockLook)
+
+            if(!active&&wasActive)
+                releaseCameraLookLock()
+        }
+
+        document.addEventListener('pointerlockchange',function(){
+
+            if(document.pointerLockElement!==uiCanvas){
+
+                out.cameraDragging=false
+                out.syncCameraLook()
+            }
+        })
+
+        window.addEventListener('blur',function(){
+
+            out.cameraDragging=false
+            out.syncCameraLook()
+        })
 
         function cancelDrag(){
 
@@ -30712,6 +30782,40 @@ function BeeSwarmSimulator(DATA){
         }
         
         uiCanvas.onmousedown=function(e){
+
+            e=e||{}
+
+            let isLeft=e.button===undefined||e.button===0
+
+            if(e.button===2){
+
+                out.cameraDragging=false
+
+                if(player.shiftLock||player.zoom<=1)
+                    requestCameraLookLock()
+
+                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
+
+                    out.cameraDragging=true
+                    requestCameraLookLock()
+                }
+
+                out.syncCameraLook()
+
+                if(e.preventDefault)
+                    e.preventDefault()
+
+                return
+            }
+
+            if(!isLeft)
+                return
+
+            if(player.shiftLock||player.zoom<=1){
+
+                requestCameraLookLock()
+                out.syncCameraLook()
+            }
             
             out.mousePressed=true
             
@@ -30796,32 +30900,17 @@ function BeeSwarmSimulator(DATA){
                     }
                 }
                 
-            } else {
-                
-                if(!player.pointerLocked&&uiCanvas.requestPointerLock&&!e.preventLock)
-                    uiCanvas.requestPointerLock()
             }
             
         }
         
         uiCanvas.onmouseup=function(e){
+
+            if(e&&e.button===2)
+                return
             
             out.mousePressed=false
             out.mouseClicked=true
-        }
-        
-        uiCanvas.onmousemove=function(e){
-            
-            out.mouseX=e.x
-            out.mouseY=e.y
-            
-            if(player.pointerLocked){
-                
-                player.yaw+=e.movementX*player.sensitivity
-                player.pitch=MATH.constrain(player.pitch-e.movementY*player.sensitivity,-MATH.HALF_PI,MATH.HALF_PI)
-                
-                player.raycastCameraClipping()
-            }
         }
 
         document.addEventListener('mousemove',function(e){
@@ -30837,9 +30926,34 @@ function BeeSwarmSimulator(DATA){
                 if(dx*dx+dy*dy>=64)
                     out.dragActive=true
             }
+
+            if(player.viewMatrixToChange)
+                return
+
+            if(out.cameraDragging){
+
+                rotateCamera(e.movementX||0,e.movementY||0)
+                return
+            }
+
+            if(player.itemDragging||player.beequipDragging||isTextFieldFocused(e))
+                return
+
+            let target=e.target,
+                overWorld=target===uiCanvas||target===document||target===window||target===document.body||target===document.documentElement
+
+            if((player.shiftLock||player.zoom<=1)&&overWorld)
+                rotateCamera(e.movementX||0,e.movementY||0)
         })
 
         document.addEventListener('mouseup',function(e){
+
+            if(e.button===2){
+
+                out.cameraDragging=false
+                out.syncCameraLook()
+                return
+            }
 
             let dragDistance=out.dragOrigin?Math.pow(e.clientX-out.dragOrigin[0],2)+Math.pow(e.clientY-out.dragOrigin[1],2):0
             let isDrag=out.dragActive||dragDistance>=64
@@ -30872,7 +30986,7 @@ function BeeSwarmSimulator(DATA){
 
                     }else if(hotbarSlot===false){
 
-                        uiCanvas.onmousedown({preventLock:true})
+                        uiCanvas.onmousedown({button:0})
                         out.dragDropHandled=true
                     }
                 }
@@ -30941,6 +31055,11 @@ function BeeSwarmSimulator(DATA){
                 return
             }
 
+            if(key==='shift'&&!player.shiftLock&&!out.keys.shift)
+                requestCameraLookLock()
+            else if((player.shiftLock||player.zoom<=1)&&key!=='shift'&&document.pointerLockElement!==uiCanvas)
+                requestCameraLookLock()
+
             if(key==='alt'&&e.ctrlKey){
                 let v=Math.random()<0.5?'none':'block'
                 abilityUI.style.display=v
@@ -30972,6 +31091,15 @@ function BeeSwarmSimulator(DATA){
                 initMobileControls()
             }
         }
+        
+        // Keep key state in sync even when focus moves to the UI. The capture
+        // listener runs before any other keyup handler can stop the event from
+        // reaching the document.
+        window.addEventListener('keyup',function(e){
+
+            out.keys[e.key.toLowerCase()]=false
+
+        },true)
         
         document.onkeyup=function(e){
             
@@ -31024,6 +31152,11 @@ function BeeSwarmSimulator(DATA){
             
             e.preventDefault()
             player.zoom=MATH.constrain(player.zoom+e.deltaY*0.01,0,30)
+
+            if(player.zoom<=1)
+                requestCameraLookLock()
+
+            out.syncCameraLook()
         }
         
         out.update=function(){
@@ -32393,8 +32526,7 @@ function BeeSwarmSimulator(DATA){
 
     function openNectarCondenserMenu(){
 
-        if(document.exitPointerLock)
-            document.exitPointerLock()
+
 
         document.getElementById('nectarCondenserMenu').style.display='block'
         document.getElementById('nectarCondenserConfirm').style.display='none'
@@ -32928,8 +33060,7 @@ function BeeSwarmSimulator(DATA){
 
     function openHiveOverviewMenu(){
 
-        if(document.exitPointerLock)
-            document.exitPointerLock()
+
 
         actionWarning.style.display='none'
         document.getElementById('hiveOverviewMenu').style.display='block'
@@ -36953,6 +37084,12 @@ function BeeSwarmSimulator(DATA){
         if(!save.stats||save.stats.totalHoneyCollected===undefined)
             player.stats.totalHoneyCollected=Math.max(0,save.honey||0)
 
+        // Older saves have no playtime counter either. The game clock only
+        // advances while frames run (so never while tabbed out), so use it as
+        // the starting playtime. It is clamped per frame, so it can only be
+        // lower than the real playtime tracked since this was added.
+        player.stats.playtime=Math.max(player.stats.playtime||0,save.TIME||0)
+
         let activeQuests={},activeQuests_beesmas={}
 
         for(let i in player.quests){
@@ -37153,21 +37290,6 @@ function BeeSwarmSimulator(DATA){
     objects.mobs.push(new CoconutCrab())
     objects.mobs.push(new StumpSnail())
 
-
-    document.addEventListener('pointerlockchange',function(e){
-        
-        player.pointerLocked=document.pointerLockElement===uiCanvas
-
-        // The browser exits pointer lock on Escape without necessarily sending
-        // keyup events for keys that are still held, so clear them to prevent
-        // the player from continuing to move after regaining focus.
-        if(!player.pointerLocked)
-            user.clearKeys()
-        
-    },false)
-
-    if(uiCanvas.requestPointerLock)
-        uiCanvas.requestPointerLock()
 
     window.setInterval(()=>{SAVE_GAME();player.addMessage('Game Autosaved!')},30000)
 
@@ -37626,14 +37748,19 @@ function BeeSwarmSimulator(DATA){
 
         backgroundMusic.pause()
     })
+    let playtimeThen=0,playtimePaused=document.hidden
+
     window.addEventListener('focus',function(){playBackgroundMusic()})
     document.addEventListener('visibilitychange',function(){
 
         if(document.hidden){
 
+            playtimePaused=true
             backgroundMusic.pause()
         }else{
 
+            playtimePaused=false
+            playtimeThen=performance.now()
             playBackgroundMusic()
         }
     })
@@ -37645,6 +37772,15 @@ function BeeSwarmSimulator(DATA){
 
 
     function loop(now){
+
+        // Playtime uses the real frame timestamp instead of dt, which is
+        // clamped, so slow frames don't make it count slower. Hidden tabs
+        // pause it and the visibility handler resets the timestamp on return
+        // so the time spent tabbed out is never added.
+        if(!playtimePaused&&!document.hidden&&playtimeThen&&now>playtimeThen)
+            player.stats.playtime+=(now-playtimeThen)*0.001
+
+        playtimeThen=now
 
         dt=Math.min((now-then)*0.001,0.07)
 

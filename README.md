@@ -46,6 +46,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] For boosted fields (whether it's from field boosters or glitter).
   - [ ] The amulets that follow the player.
   - [ ] The Special Sprout Summoner.
+- [ ] Digital Bee can get drives?
 
 ## Dialogue Revamp
 
