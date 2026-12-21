@@ -28320,12 +28320,6 @@ function BeeSwarmSimulator(DATA){
         
         out.updateCamera=function(){
             
-            if(user.clickedKeys.shift){
-
-                out.shiftLock=!out.shiftLock
-                user.syncCameraLock()
-            }
-            
             if(out.shiftLock||out.zoom<=1){
                 
                 MATH.xRotate(MATH.yRotate(out.viewMatrix,out.cosYaw,out.sinYaw),out.cosPitch,out.sinPitch)
@@ -30808,12 +30802,6 @@ function BeeSwarmSimulator(DATA){
                 releaseCameraLock()
         }
 
-        document.addEventListener('pointerlockchange',function(){
-
-            if(document.pointerLockElement!==uiCanvas)
-                out.cameraDragging=false
-        })
-
         window.addEventListener('blur',function(){
 
             out.cameraDragging=false
@@ -30839,11 +30827,7 @@ function BeeSwarmSimulator(DATA){
 
                 out.cameraDragging=false
 
-                if(player.shiftLock||player.zoom<=1){
-
-                    requestCameraLock()
-
-                }else if(!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
+                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
 
                     out.cameraDragging=true
                     requestCameraLock()
@@ -30859,9 +30843,6 @@ function BeeSwarmSimulator(DATA){
 
             if(!isLeft)
                 return
-
-            if(player.shiftLock||player.zoom<=1)
-                requestCameraLock()
             
             out.mousePressed=true
             
@@ -31101,8 +31082,15 @@ function BeeSwarmSimulator(DATA){
                 return
             }
 
-            if(key==='shift'&&!player.shiftLock&&!out.keys.shift)
-                requestCameraLock()
+            if(key==='shift'&&!e.repeat){
+
+                player.shiftLock=!player.shiftLock
+
+                if(player.shiftLock)
+                    requestCameraLock()
+                else
+                    out.syncCameraLock()
+            }
 
             if(key==='alt'&&e.ctrlKey){
                 let v=Math.random()<0.5?'none':'block'
