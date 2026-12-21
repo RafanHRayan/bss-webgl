@@ -28685,21 +28685,31 @@ function BeeSwarmSimulator(DATA){
 
                 out.fieldBoostSparkleTimer[fieldName]--
 
-                let big=Math.random()<0.18
+                let x=f.x+Math.random()*f.width,
+                    y=f.y+Math.random()*1.75,
+                    z=f.z+Math.random()*f.length,
+                    vx=MATH.random(-0.3,0.3),
+                    vy=MATH.random(0.5,1.5),
+                    vz=MATH.random(-0.3,0.3),
+                    grav=MATH.random(0.2,0.7),
+                    life=MATH.random(1.25,2.75)
+
+                if(Math.random()<0.18)
+                    ParticleRenderer.add({x:x,y:y,z:z,vx:vx*0.4,vy:vy*0.4,vz:vz*0.4,grav:grav*0.4,size:MATH.random(90,160),col:[1,1,1],life:life*1.2,rotVel:MATH.random(-2,2),alpha:0.22})
 
                 ParticleRenderer.add({
-                    x:f.x+Math.random()*f.width,
-                    y:f.y+Math.random()*1.75,
-                    z:f.z+Math.random()*f.length,
-                    vx:MATH.random(-0.3,0.3),
-                    vy:MATH.random(0.5,1.5),
-                    vz:MATH.random(-0.3,0.3),
-                    grav:MATH.random(0.2,0.7),
-                    size:big?MATH.random(70,130):Math.random()<0.5?MATH.random(12,30):MATH.random(30,65),
-                    col:big?[1,0.92,0.55]:[1,MATH.random(0.82,1),MATH.random(0.4,0.8)],
-                    life:MATH.random(1.25,2.75),
+                    x:x,
+                    y:y,
+                    z:z,
+                    vx:vx,
+                    vy:vy,
+                    vz:vz,
+                    grav:grav,
+                    size:Math.random()<0.5?MATH.random(12,30):MATH.random(30,65),
+                    col:[1,1,1],
+                    life:life,
                     rotVel:MATH.random(-6,6),
-                    alpha:big?0.4:2.25
+                    alpha:2.25
                 })
             }
         }
