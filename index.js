@@ -30802,6 +30802,15 @@ function BeeSwarmSimulator(DATA){
                 releaseCameraLock()
         }
 
+        document.addEventListener('pointerlockchange',function(){
+
+            if(document.pointerLockElement!==uiCanvas&&player.shiftLock){
+
+                player.shiftLock=false
+                out.syncCameraLock()
+            }
+        })
+
         window.addEventListener('blur',function(){
 
             out.cameraDragging=false
@@ -31071,10 +31080,20 @@ function BeeSwarmSimulator(DATA){
 
             let key=e.key.toLowerCase()
 
-            if(key==='escape'&&(player.itemDragging||player.beequipDragging)){
-                cancelDrag()
-                e.preventDefault()
-                return
+            if(key==='escape'){
+
+                if(player.shiftLock){
+
+                    player.shiftLock=false
+                    out.syncCameraLock()
+                }
+
+                if(player.itemDragging||player.beequipDragging){
+
+                    cancelDrag()
+                    e.preventDefault()
+                    return
+                }
             }
 
             if(isTextFieldFocused(e)){
