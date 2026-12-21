@@ -28323,7 +28323,7 @@ function BeeSwarmSimulator(DATA){
             if(user.clickedKeys.shift){
 
                 out.shiftLock=!out.shiftLock
-                user.syncCameraLook()
+                user.syncCameraLock()
             }
             
             if(out.shiftLock||out.zoom<=1){
@@ -28652,6 +28652,58 @@ function BeeSwarmSimulator(DATA){
             }
         }
         
+        out.fieldBoostSparkleTimer={}
+
+        out.spawnFieldBoostSparkles=function(fieldName){
+
+            let f=fieldInfo[fieldName]
+
+            if(!f) return
+
+            let prefix=fieldName[0].toLowerCase()+fieldName.substring(1),boostAmount=0
+
+            for(let i in out.effects){
+
+                let e=out.effects[i]
+
+                if(e.cooldown>0&&(e.type===prefix+'Boost'||e.type===prefix+'Winds'))
+                    boostAmount=Math.max(boostAmount,e.amount)
+            }
+
+            if(!boostAmount) return
+
+            let dx=f.x+f.width*0.5-player.body.position.x,
+                dz=f.z+f.length*0.5-player.body.position.z
+
+            if(dx*dx+dz*dz>100*100) return
+
+            let rate=f.width*f.length*0.12*(0.75+Math.min(boostAmount,15)*0.05)*(player.extraInfo.enableLowGraph?0.35:1)
+
+            out.fieldBoostSparkleTimer[fieldName]=(out.fieldBoostSparkleTimer[fieldName]||0)+dt*rate
+
+            while(out.fieldBoostSparkleTimer[fieldName]>=1){
+
+                out.fieldBoostSparkleTimer[fieldName]--
+
+                let big=Math.random()<0.18
+
+                ParticleRenderer.add({
+                    x:f.x+Math.random()*f.width,
+                    y:f.y+Math.random()*1.75,
+                    z:f.z+Math.random()*f.length,
+                    vx:MATH.random(-0.3,0.3),
+                    vy:MATH.random(0.5,1.5),
+                    vz:MATH.random(-0.3,0.3),
+                    grav:MATH.random(0.2,0.7),
+                    size:big?MATH.random(70,130):Math.random()<0.5?MATH.random(12,30):MATH.random(30,65),
+                    col:big?[1,0.92,0.55]:[1,MATH.random(0.82,1),MATH.random(0.4,0.8)],
+                    life:MATH.random(1.25,2.75),
+                    rotVel:MATH.random(-6,6),
+                    alpha:big?0.4:2.25
+                })
+            }
+        }
+        
         out.updateFields=function(){
             
             player.fieldIn=null
@@ -28660,6 +28712,8 @@ function BeeSwarmSimulator(DATA){
 
                 fieldInfo[i].degration=Math.max(fieldInfo[i].degration-dt*0.00027777777,0)
                 fieldInfo[i].corruption=MATH.constrain(fieldInfo[i].corruption-dt*0.6,0,100)
+
+                out.spawnFieldBoostSparkles(i)
                 
                 updateFlower(i,MATH.random(0,fieldInfo[i].width)|0,MATH.random(0,fieldInfo[i].length)|0,function(f){
                     
@@ -30706,7 +30760,6 @@ function BeeSwarmSimulator(DATA){
         out.keys={}
         out.clickedKeys={}
         out.cameraDragging=false
-        out.cameraLookActive=false
 
         function rotateCamera(movementX,movementY){
 
@@ -30716,21 +30769,45 @@ function BeeSwarmSimulator(DATA){
             player.raycastCameraClipping()
         }
 
-        out.syncCameraLook=function(){
+        // The pointer is only captured while the camera is being controlled,
+        // so it stays free for the UI at all other times.
+        function requestCameraLock(){
 
-            let active=out.cameraDragging||player.shiftLock
-
-            if(active===out.cameraLookActive)
+            if(document.pointerLockElement===uiCanvas||!uiCanvas.requestPointerLock)
                 return
 
-            out.cameraLookActive=active
-            document.body.classList.toggle('cameraLook',active)
+            try{
+
+                let request=uiCanvas.requestPointerLock()
+
+                if(request&&request.catch)
+                    request.catch(function(){})
+
+            }catch(e){}
         }
+
+        function releaseCameraLock(){
+
+            if(document.pointerLockElement===uiCanvas&&document.exitPointerLock)
+                document.exitPointerLock()
+        }
+
+        out.syncCameraLock=function(){
+
+            if(!(out.cameraDragging||player.shiftLock||player.zoom<=1))
+                releaseCameraLock()
+        }
+
+        document.addEventListener('pointerlockchange',function(){
+
+            if(document.pointerLockElement!==uiCanvas)
+                out.cameraDragging=false
+        })
 
         window.addEventListener('blur',function(){
 
             out.cameraDragging=false
-            out.syncCameraLook()
+            out.syncCameraLock()
         })
 
         function cancelDrag(){
@@ -30752,10 +30829,17 @@ function BeeSwarmSimulator(DATA){
 
                 out.cameraDragging=false
 
-                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange)
-                    out.cameraDragging=true
+                if(player.shiftLock||player.zoom<=1){
 
-                out.syncCameraLook()
+                    requestCameraLock()
+
+                }else if(!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
+
+                    out.cameraDragging=true
+                    requestCameraLock()
+                }
+
+                out.syncCameraLock()
 
                 if(e.preventDefault)
                     e.preventDefault()
@@ -30765,6 +30849,9 @@ function BeeSwarmSimulator(DATA){
 
             if(!isLeft)
                 return
+
+            if(player.shiftLock||player.zoom<=1)
+                requestCameraLock()
             
             out.mousePressed=true
             
@@ -30900,7 +30987,7 @@ function BeeSwarmSimulator(DATA){
             if(e.button===2){
 
                 out.cameraDragging=false
-                out.syncCameraLook()
+                out.syncCameraLock()
                 return
             }
 
@@ -31004,6 +31091,9 @@ function BeeSwarmSimulator(DATA){
                 return
             }
 
+            if(key==='shift'&&!player.shiftLock&&!out.keys.shift)
+                requestCameraLock()
+
             if(key==='alt'&&e.ctrlKey){
                 let v=Math.random()<0.5?'none':'block'
                 abilityUI.style.display=v
@@ -31096,6 +31186,11 @@ function BeeSwarmSimulator(DATA){
             
             e.preventDefault()
             player.zoom=MATH.constrain(player.zoom+e.deltaY*0.01,0,30)
+
+            if(player.zoom<=1)
+                requestCameraLock()
+
+            out.syncCameraLock()
         }
         
         out.update=function(){

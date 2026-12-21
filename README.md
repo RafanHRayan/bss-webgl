@@ -43,7 +43,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Prevent WASD keys from getting stuck when the player presses ESC while moving.
 - [ ] Make the shape of eggs fatter.
 - [ ] Add sparkly effect.
-  - [ ] For boosted fields (whether it's from field boosters or glitter).
+  - [x] For boosted fields (whether it's from field boosters or glitter).
   - [ ] The amulets that follow the player.
   - [ ] The Special Sprout Summoner.
 - [ ] Digital Bee can get drives?
