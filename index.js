@@ -26577,6 +26577,7 @@ function BeeSwarmSimulator(DATA){
 
                 player.lastItemUsed=player.beePopup.item
                 items[player.beePopup.item].use()
+                player.updateInventory()
             }
         }
 
