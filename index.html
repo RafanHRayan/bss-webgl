@@ -29,7 +29,6 @@
 <canvas id='gl-canvas'></canvas>
 <canvas id='ui-canvas'></canvas>
 <canvas id='tex-canvas' width='2048' height='2048'></canvas>
-<div id='cameraDragCursor' aria-hidden='true'><svg width='20' height='24' viewBox='0 0 20 24'><path d='M2 2L2 20L7 15L11 23L14 22L10 14L17 14Z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='round'/></svg></div>
 <style>
     
     /* Chrome draws the default "outset ButtonBorder" control border with a
@@ -55,18 +54,9 @@
         user-select:none;
     }
 
-    body.cameraCursorActive,
-    body.cameraCursorActive *{
+    body.cameraLook,
+    body.cameraLook *{
         cursor:none !important;
-    }
-
-    #cameraDragCursor{
-        position:fixed;
-        display:none;
-        width:20px;
-        height:24px;
-        pointer-events:none;
-        z-index:0;
     }
 
     input {

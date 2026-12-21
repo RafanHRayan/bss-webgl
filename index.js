@@ -28323,7 +28323,7 @@ function BeeSwarmSimulator(DATA){
             if(user.clickedKeys.shift){
 
                 out.shiftLock=!out.shiftLock
-                user.syncCameraCursor()
+                user.syncCameraLook()
             }
             
             if(out.shiftLock||out.zoom<=1){
@@ -30706,39 +30706,7 @@ function BeeSwarmSimulator(DATA){
         out.keys={}
         out.clickedKeys={}
         out.cameraDragging=false
-        out.cameraCursorX=0
-        out.cameraCursorY=0
-
-        let cameraDragCursor=document.getElementById('cameraDragCursor')
-
-        out.syncCameraCursor=function(){
-
-            let show=player.shiftLock||out.cameraDragging,
-                x=player.shiftLock?window.innerWidth*0.5:out.cameraCursorX,
-                y=player.shiftLock?window.innerHeight*0.5:out.cameraCursorY
-
-            if(!cameraDragCursor)
-                return
-
-            if(show){
-
-                cameraDragCursor.style.left=(x-2)+'px'
-                cameraDragCursor.style.top=(y-2)+'px'
-                cameraDragCursor.style.display='block'
-                document.body.classList.add('cameraCursorActive')
-
-            }else{
-
-                cameraDragCursor.style.display='none'
-                document.body.classList.remove('cameraCursorActive')
-            }
-        }
-
-        out.stopCameraDrag=function(){
-
-            out.cameraDragging=false
-            out.syncCameraCursor()
-        }
+        out.cameraLookActive=false
 
         function rotateCamera(movementX,movementY){
 
@@ -30748,14 +30716,21 @@ function BeeSwarmSimulator(DATA){
             player.raycastCameraClipping()
         }
 
+        out.syncCameraLook=function(){
+
+            let active=out.cameraDragging||player.shiftLock
+
+            if(active===out.cameraLookActive)
+                return
+
+            out.cameraLookActive=active
+            document.body.classList.toggle('cameraLook',active)
+        }
+
         window.addEventListener('blur',function(){
 
-            out.stopCameraDrag()
-        })
-
-        window.addEventListener('resize',function(){
-
-            out.syncCameraCursor()
+            out.cameraDragging=false
+            out.syncCameraLook()
         })
 
         function cancelDrag(){
@@ -30777,14 +30752,10 @@ function BeeSwarmSimulator(DATA){
 
                 out.cameraDragging=false
 
-                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
-
+                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange)
                     out.cameraDragging=true
-                    out.cameraCursorX=e.clientX||0
-                    out.cameraCursorY=e.clientY||0
-                }
 
-                out.syncCameraCursor()
+                out.syncCameraLook()
 
                 if(e.preventDefault)
                     e.preventDefault()
@@ -30928,7 +30899,8 @@ function BeeSwarmSimulator(DATA){
 
             if(e.button===2){
 
-                out.stopCameraDrag()
+                out.cameraDragging=false
+                out.syncCameraLook()
                 return
             }
 
