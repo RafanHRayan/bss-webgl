@@ -5462,7 +5462,7 @@
 
 </div>
 
-<div id='beeHatchPopup' style='position:fixed;width:290px;height:330px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:6px;color:rgb(255,255,255);font-size:12px;text-align:center;display:none;box-sizing:border-box;box-shadow:0 12px 45px rgb(0,0,0,0.55);overflow:hidden;flex-direction:column'>
+<div id='beeHatchPopup' style='position:fixed;width:290px;height:330px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);background-color:rgb(22,54,196);border-radius:6px;color:rgb(255,255,255);font-size:12px;text-align:center;display:none;box-sizing:border-box;box-shadow:0 12px 45px rgb(0,0,0,0.55);overflow:visible;flex-direction:column'>
 
     <div style='display:flex;align-items:center;gap:5px;padding:5px 6px 4px;text-align:left;flex:none'>
 
@@ -5473,6 +5473,14 @@
     </div>
 
     <div id='beeHatchBody' style='margin:0 6px 6px;background-color:rgb(0,30,145);border:2px solid rgb(0,20,105);border-radius:6px;padding:6px 8px;text-align:left;overflow-y:auto;scrollbar-width:none;flex:1;min-height:0;box-sizing:border-box'></div>
+
+    <button id='beeHatchUseAnother' class='uiBevel' style='position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;display:none;align-items:center;justify-content:center;gap:4px;width:160px;height:32px;padding:0 6px;box-sizing:border-box;background-color:rgb(220,220,220);color:rgb(0,0,0);font-family:Average Sans, sans-serif;font-size:14px;font-weight:bold;border-radius:6px;cursor:pointer;user-select:none;z-index:1'>
+
+        <span id='beeHatchUseAnotherIcon' style='display:flex;width:28px;height:28px;overflow:hidden;position:relative;flex:none'></span>
+
+        <span>Use Another</span>
+
+    </button>
 
 </div>
 

@@ -34,18 +34,16 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Fix Bear Morph token icon inconsistency.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [x] Give the sprinkler model on top of the Badge Bearer's Guild collision.
-- [ ] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
+- [x] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
   - [x] Make it look better and not blurry.
-  - [ ] Add the "Use Another" button.
-    - [ ] Button's icon is on the left and matches the icon of the item used just before.
+  - [x] Add the "Use Another" button.
+    - [x] Button's icon is on the left and matches the icon of the item used just before.
 - [ ] Puffshroom changes.
   - [ ] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
-- [ ] Make the hive slots in-game be slightly inward of the borders and not flush with the edges of the borders.
 - [x] Prevent WASD keys from getting stuck when the player presses ESC while moving.
-- [ ] Make the shape of eggs fatter.
 - [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
 - [ ] Digital Bee can get drives?
-- [ ] Make clicking a hive slot in-game open the Hive View with that bee focused.
+- [x] Make clicking a hive slot in-game open the Hive View with that bee focused.
 - [ ] Make it so that clicking "equip" in beequip menu allows the player to click on a hive slot (slots will be highlighted green or red based on compatibility) to equip it onto a bee.
 
 ## Dialogue Revamp

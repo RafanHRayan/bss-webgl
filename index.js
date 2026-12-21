@@ -1015,6 +1015,7 @@ function BeeSwarmSimulator(DATA){
 
                                 let itemCountBefore=items[hotbarSlots[i].itemType].amount
                                 
+                                player.lastItemUsed=hotbarSlots[i].itemType
                                 items[hotbarSlots[i].itemType].use()
 
                                 if(items[hotbarSlots[i].itemType].amount!==itemCountBefore){
@@ -1081,6 +1082,7 @@ function BeeSwarmSimulator(DATA){
 
                             let itemCountBefore=items[hotbarSlots[i].itemType].amount
                             
+                            player.lastItemUsed=hotbarSlots[i].itemType
                             items[hotbarSlots[i].itemType].use()
 
                             if(items[hotbarSlots[i].itemType].amount!==itemCountBefore){
@@ -9816,7 +9818,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -9863,7 +9865,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -9910,7 +9912,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -9957,7 +9959,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -9991,7 +9993,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -10038,7 +10040,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 
                 player.updateHive()
@@ -10086,7 +10088,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -10133,7 +10135,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -10167,7 +10169,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -10209,7 +10211,7 @@ function BeeSwarmSimulator(DATA){
                 for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
                 player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -10269,7 +10271,7 @@ function BeeSwarmSimulator(DATA){
                     player.addMessage('After using '+MATH.addCommas((250000-max)+'')+' jellies...')
 
                 player.stats.royalJelly+=(250000-max)
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
 
                 player.updateInventory()
                 player.updateHive()
@@ -10330,7 +10332,7 @@ function BeeSwarmSimulator(DATA){
                     player.addMessage('After using '+MATH.addCommas((250000-max)+'')+' jellies...')
 
                 player.stats.starJelly+=(250000-max)
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation}
+                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
 
                 player.updateInventory()
                 player.updateHive()
@@ -10617,7 +10619,7 @@ function BeeSwarmSimulator(DATA){
 
                 if(!isEvent) items[id].amount--
 
-                player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation}
+                player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation,item:id}
 
                 player.updateHive()
             }
@@ -26569,6 +26571,15 @@ function BeeSwarmSimulator(DATA){
             player.beePopup=false
         }
 
+        document.getElementById('beeHatchUseAnother').onclick=function(){
+
+            if(player.beePopup&&player.beePopup.item&&items[player.beePopup.item]&&items[player.beePopup.item].amount>0){
+
+                player.lastItemUsed=player.beePopup.item
+                items[player.beePopup.item].use()
+            }
+        }
+
         function buildBeeHatchPopupHTML(bee,gifted){
 
             let info=beeInfo[bee],
@@ -26630,6 +26641,20 @@ function BeeSwarmSimulator(DATA){
                 document.getElementById('beeHatchBeeHolder').appendChild(beeHatchBeeCanvas)
                 beeHatchPopupElement.style.display='flex'
                 drawBeeHatchBee(popup.type)
+
+                let useAnother=document.getElementById('beeHatchUseAnother'),
+                    popupItem=popup.item&&items[popup.item],
+                    canUseMore=popupItem&&popupItem.amount>0&&(!popupItem.canUseOnSlot||popupItem.canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]]))
+
+                if(canUseMore){
+
+                    document.getElementById('beeHatchUseAnotherIcon').innerHTML=(itemSVGCode[popup.item]||'').replace('SCALE','scale(0.4);transform-origin:0 0')
+                    useAnother.style.display='flex'
+
+                } else {
+
+                    useAnother.style.display='none'
+                }
             }
 
             let scale=Math.min(1,(TIME-popup.time)*10)
@@ -30964,6 +30989,7 @@ function BeeSwarmSimulator(DATA){
 
                             let bef=items[player.itemDragging].amount
                             
+                            player.lastItemUsed=player.itemDragging
                             items[player.itemDragging].use()
 
                             let aft=items[player.itemDragging].amount
@@ -31246,6 +31272,7 @@ function BeeSwarmSimulator(DATA){
 
                             let itemCountBefore=items[hotbarSlots[n].itemType].amount
                             
+                            player.lastItemUsed=hotbarSlots[n].itemType
                             items[hotbarSlots[n].itemType].use()
 
                             if(items[hotbarSlots[n].itemType].amount!==itemCountBefore){
