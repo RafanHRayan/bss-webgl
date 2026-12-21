@@ -433,6 +433,8 @@ function BeeSwarmSimulator(DATA){
     let gl=glCanvas.getContext('webgl2',{antialias:true})
 
     let uiCanvas=document.getElementById('ui-canvas')
+    uiCanvas.tabIndex=-1
+    uiCanvas.style.outline='none'
     let ctx=uiCanvas.getContext('2d')
 
     let texCanvas=document.getElementById('tex-canvas')
@@ -31039,6 +31041,18 @@ function BeeSwarmSimulator(DATA){
 
             let key=e.key.toLowerCase()
 
+            // Exit pointer lock ourselves so the browser doesn't move focus
+            // away from the page and swallow the matching keyup events.
+            if(key==='escape'&&document.pointerLockElement===uiCanvas){
+
+                if(document.exitPointerLock)
+                    document.exitPointerLock()
+
+                uiCanvas.focus()
+                window.focus()
+                e.preventDefault()
+            }
+
             if(key==='escape'&&(player.itemDragging||player.beequipDragging)){
                 cancelDrag()
                 e.preventDefault()
@@ -37319,8 +37333,12 @@ function BeeSwarmSimulator(DATA){
 
         // ESC exits pointer lock in the browser. Keep the page focused so the
         // matching keyup events still reach the game.
-        if(!player.pointerLocked)
+        if(!player.pointerLocked){
+
+            uiCanvas.focus()
             window.focus()
+            setTimeout(function(){uiCanvas.focus();window.focus()},0)
+        }
         
     },false)
 
