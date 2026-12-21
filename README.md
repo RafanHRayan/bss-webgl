@@ -47,6 +47,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] The amulets that follow the player.
   - [ ] The Special Sprout Summoner.
 - [ ] Digital Bee can get drives?
+- [ ] Make clicking a hive slot in-game open the Hive View with that bee focused.
 
 ## Dialogue Revamp
 
