@@ -28322,8 +28322,6 @@ function BeeSwarmSimulator(DATA){
             
             if(user.clickedKeys.shift)
                 out.shiftLock=!out.shiftLock
-
-            user.syncCameraLook()
             
             if(out.shiftLock||out.zoom<=1){
                 
@@ -30705,8 +30703,6 @@ function BeeSwarmSimulator(DATA){
         out.keys={}
         out.clickedKeys={}
         out.cameraDragging=false
-        out.cameraLookActive=false
-        out.shiftLockLookActive=false
 
         function rotateCamera(movementX,movementY){
 
@@ -30716,60 +30712,9 @@ function BeeSwarmSimulator(DATA){
             player.raycastCameraClipping()
         }
 
-        // Pointer lock is only used while the camera is being controlled, so
-        // the mouse stays free for the UI at all other times.
-        function requestCameraLookLock(){
-
-            if(document.pointerLockElement===uiCanvas||!uiCanvas.requestPointerLock)
-                return
-
-            try{
-
-                let request=uiCanvas.requestPointerLock()
-
-                if(request&&request.catch)
-                    request.catch(function(){})
-
-            }catch(e){}
-        }
-
-        function releaseCameraLookLock(){
-
-            if(document.pointerLockElement===uiCanvas&&document.exitPointerLock)
-                document.exitPointerLock()
-        }
-
-        out.syncCameraLook=function(){
-
-            let active=out.cameraDragging||player.shiftLock||player.zoom<=1,
-                shiftLockLook=active&&player.shiftLock,
-                wasActive=out.cameraLookActive
-
-            if(active===out.cameraLookActive&&shiftLockLook===out.shiftLockLookActive)
-                return
-
-            out.cameraLookActive=active
-            out.shiftLockLookActive=shiftLockLook
-            document.body.classList.toggle('cameraLook',active)
-            document.body.classList.toggle('shiftLockLook',shiftLockLook)
-
-            if(!active&&wasActive)
-                releaseCameraLookLock()
-        }
-
-        document.addEventListener('pointerlockchange',function(){
-
-            if(document.pointerLockElement!==uiCanvas){
-
-                out.cameraDragging=false
-                out.syncCameraLook()
-            }
-        })
-
         window.addEventListener('blur',function(){
 
             out.cameraDragging=false
-            out.syncCameraLook()
         })
 
         function cancelDrag(){
@@ -30791,16 +30736,8 @@ function BeeSwarmSimulator(DATA){
 
                 out.cameraDragging=false
 
-                if(player.shiftLock||player.zoom<=1)
-                    requestCameraLookLock()
-
-                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange){
-
+                if(!player.shiftLock&&player.zoom>1&&!player.itemDragging&&!player.beequipDragging&&!player.viewMatrixToChange)
                     out.cameraDragging=true
-                    requestCameraLookLock()
-                }
-
-                out.syncCameraLook()
 
                 if(e.preventDefault)
                     e.preventDefault()
@@ -30810,12 +30747,6 @@ function BeeSwarmSimulator(DATA){
 
             if(!isLeft)
                 return
-
-            if(player.shiftLock||player.zoom<=1){
-
-                requestCameraLookLock()
-                out.syncCameraLook()
-            }
             
             out.mousePressed=true
             
@@ -30951,7 +30882,6 @@ function BeeSwarmSimulator(DATA){
             if(e.button===2){
 
                 out.cameraDragging=false
-                out.syncCameraLook()
                 return
             }
 
@@ -31055,11 +30985,6 @@ function BeeSwarmSimulator(DATA){
                 return
             }
 
-            if(key==='shift'&&!player.shiftLock&&!out.keys.shift)
-                requestCameraLookLock()
-            else if((player.shiftLock||player.zoom<=1)&&key!=='shift'&&document.pointerLockElement!==uiCanvas)
-                requestCameraLookLock()
-
             if(key==='alt'&&e.ctrlKey){
                 let v=Math.random()<0.5?'none':'block'
                 abilityUI.style.display=v
@@ -31152,11 +31077,6 @@ function BeeSwarmSimulator(DATA){
             
             e.preventDefault()
             player.zoom=MATH.constrain(player.zoom+e.deltaY*0.01,0,30)
-
-            if(player.zoom<=1)
-                requestCameraLookLock()
-
-            out.syncCameraLook()
         }
         
         out.update=function(){
