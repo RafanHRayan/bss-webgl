@@ -33030,8 +33030,8 @@ function BeeSwarmSimulator(DATA){
                         iconRow=document.createElement('div')
 
                     iconRow.style.position='absolute'
-                    iconRow.style.left='50%'
-                    iconRow.style.bottom='5px'
+                    iconRow.style.left='calc(50% - 1px)'
+                    iconRow.style.bottom='6px'
                     iconRow.style.transform='translateX(-50%)'
                     iconRow.style.display='flex'
                     iconRow.style.alignItems='center'
