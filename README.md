@@ -26,6 +26,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add all the field badges.
   - [x] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
   - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
+- [ ] Mods?
 - [x] Make Nectar Condenser look like a vial.
 - [x] Make gentle inclines not make the player start sliding down them.
 - [x] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
@@ -44,9 +45,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
 - [ ] Digital Bee can get drives?
 - [x] Make clicking a hive slot in-game open the Hive View with that bee focused.
-- [ ] Make it so that clicking "equip" in beequip menu allows the player to click on a hive slot (slots will be highlighted green or red based on compatibility) to equip it onto a bee.
 - [x] Make it so that F1, F2, etc. toggles the tabs.
-- [ ] Pushroom spawns should send a message log just like sprouts do.
+- [x] Pushroom spawns should send a message log just like sprouts do.
 - [x] Make hotbar spacing consistent.
 - [x] Revamp UI for when generating or receiving an amulet.
 - [x] Get rid of white and colored border pads on both machines in 20 Bee Zone.

@@ -20528,19 +20528,35 @@ function BeeSwarmSimulator(DATA){
 
                 for(let i=0,c=Math.random()*Math.random()*4+(this.level<3?1:this.level<5?0.5:0);i<c;i++){
 
-                    let _f=[]
+                    let _f=[],totalWeight=0
 
                     for(let j in fieldInfo){
 
                         if(j!=='AntField'){
                             
-                            let x=MATH.random(0.25,0.75)*fieldInfo[j].width|0,z=MATH.random(0.25,0.75)*fieldInfo[j].length|0
+                            let x=MATH.random(0.25,0.75)*fieldInfo[j].width|0,z=MATH.random(0.25,0.75)*fieldInfo[j].length|0,
+                                dist=Math.sqrt(vec2.sqrDist([this.pos[0],this.pos[2]],[fieldInfo[j].x+x,fieldInfo[j].z+z])),
+                                weight=Math.exp(-dist/30)*(j===this.field?2:1)
 
-                            _f.push([j,vec2.sqrDist([this.pos[0],this.pos[2]],[fieldInfo[j].x+x,fieldInfo[j].z+z]),x,z])
+                            _f.push([j,dist,x,z,weight])
+                            totalWeight+=weight
                         }
                     }
 
-                    _f=_f[(Math.random()*_f.length)|0]
+                    let roll=Math.random()*totalWeight,choice=_f[_f.length-1]
+
+                    for(let i=0;i<_f.length;i++){
+
+                        roll-=_f[i][4]
+
+                        if(roll<0){
+
+                            choice=_f[i]
+                            break
+                        }
+                    }
+
+                    _f=choice
 
                     let lvl=this.level,rep=this.prevFields.slice(this.prevFields.length-6).indexOf(_f[0]),type=10,types=(('puffshroom,'.repeat(6))+('rarePuffshroom,'.repeat(8))+('epicPuffshroom,'.repeat(7))+('legendaryPuffshroom,'.repeat(6))+('mythicPuffshroom,'.repeat(5))).split(',')
 
@@ -20606,6 +20622,8 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    const SPORE_SPEED=12
+
     class Spore {
         
         constructor(pos,field,x,z,level,plife,prevFields,type){
@@ -20624,6 +20642,7 @@ function BeeSwarmSimulator(DATA){
             this.displayScale=(this.level-1)*0.1+1.15
 
             this.t=0
+            this.duration=Math.min(10,Math.max(0.01,Math.sqrt(vec3.sqrDist(this.startPos,this.endPos))/SPORE_SPEED))
 
         }
         
@@ -20638,7 +20657,7 @@ function BeeSwarmSimulator(DATA){
         
         update(){
 
-            this.t+=dt*0.333
+            this.t+=dt/this.duration
 
             vec3.lerp(this.pos,vec3.lerp([],this.startPos,this.controlPos,this.t),vec3.lerp([],this.controlPos,this.endPos,this.t),this.t)
 
@@ -37343,6 +37362,8 @@ function BeeSwarmSimulator(DATA){
             field=field[(Math.random()*field.length)|0]
 
             objects.mobs.push(new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,z=MATH.random(0.25,0.75)*fieldInfo[field].length|0,5*60,1,'puffshroom'))
+
+            player.addMessage('🍄‍🟫 A Puffshroom has spawned! 🍄‍🟫')
 
             setGlobalPuffshroomSpawn()
 
