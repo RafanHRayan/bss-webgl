@@ -49,6 +49,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Pushroom spawns should send a message log just like sprouts do.
 - [x] Make hotbar spacing consistent.
 - [x] Revamp UI for when generating or receiving an amulet.
+- [ ] Get rid of white and colored border pads on both machines in 20 Bee Zone.
 
 ## Dialogue Revamp
 
