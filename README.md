@@ -23,33 +23,23 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Add all the field badges.
-  - [x] Sprinklers will require 10 badges of the rank corresponding to itself (cadet for regular, hotshot for silver soakers, etc.).
-  - [x] Also increase amount of cadet badges needed to access Badge Bearer's Guild.
 - [ ] Mods?
-- [x] Make Nectar Condenser look like a vial.
 - [x] Make gentle inclines not make the player start sliding down them.
-- [x] When players are at the top of a spiked hill (no flatness, just up and down), they spaz out.
 - [ ] Improve mobile.
-- [x] Fix Digital Bees tokens being blank and black.
-- [x] Fix Bear Morph token icon inconsistency.
+- [ ] Fix Digital Bees tokens being blank and black.
 - [ ] Add stuff to Bee Bear's Catalog.
-- [x] Give the sprinkler model on top of the Badge Bearer's Guild collision.
-- [x] Upgrade the bee hatched UI (the one from when you hatch an egg or jelly).
-  - [x] Make it look better and not blurry.
-  - [x] Add the "Use Another" button.
-    - [x] Button's icon is on the left and matches the icon of the item used just before.
 - [ ] Puffshroom changes.
   - [ ] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
 - [ ] Prevent WASD keys from getting stuck when the player presses ESC while moving.
 - [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
 - [ ] Digital Bee can get drives?
-- [x] Make clicking a hive slot in-game open the Hive View with that bee focused.
 - [x] Make it so that F1, F2, etc. toggles the tabs.
 - [x] Pushroom spawns should send a message log just like sprouts do.
-- [x] Make hotbar spacing consistent.
+- [ ] Hotbar fixing.
+  - [x] Make hotbar spacing consistent.
+  - [ ] Show cooldowns visually in each box.
+  - [ ] Check every item's cooldown and add ones if necessary.
 - [x] Revamp UI for when generating or receiving an amulet.
-- [x] Get rid of white and colored border pads on both machines in 20 Bee Zone.
 
 ## Dialogue Revamp
 
