@@ -1140,13 +1140,23 @@ function BeeSwarmSimulator(DATA){
 
                 let text=formatHotbarCooldownText(remaining)
 
-                if(slot.dataset.cooldownText!==text)
+                if(slot.dataset.cooldownText!==text){
+
                     slot.dataset.cooldownText=text
+
+                    // 14px is the cap; longer countdowns shrink so they stay
+                    // inside the 46px slot.
+                    let textWidth=measureTextWidth(text,'bold 14px Average Sans'),
+                        fontSize=textWidth>40?Math.max(8,14*40/textWidth):14
+
+                    slot.style.setProperty('--hotbar-cooldown-text-size',(Math.round(fontSize*100)/100)+'px')
+                }
 
             }else if(slot.dataset.cooldownText!==undefined){
 
                 slot.removeAttribute('data-cooldown-text')
                 slot.style.removeProperty('--hotbar-cooldown')
+                slot.style.removeProperty('--hotbar-cooldown-text-size')
             }
         }
     }
@@ -8283,7 +8293,7 @@ function BeeSwarmSimulator(DATA){
 
         jellyBeans:{
             
-            amount:0,u:128*3/2048,v:128*11/2048,value:10,cooldown:25,autoUse:true,
+            amount:0,u:128*3/2048,v:128*11/2048,value:10,cooldown:30,autoUse:true,
             use:function(){
                 
                 if(!player.fieldIn){
@@ -8335,7 +8345,7 @@ function BeeSwarmSimulator(DATA){
         
         cloudVial:{
             
-            amount:0,u:128*5/2048,v:128*12/2048,value:25,
+            amount:0,u:128*5/2048,v:128*12/2048,value:25,cooldown:1,
             use:function(){
                 
                 if(!player.fieldIn){
@@ -8374,7 +8384,7 @@ function BeeSwarmSimulator(DATA){
 
         nightBell:{
             
-            amount:0,u:128*4/2048,v:128*15/2048,value:250,
+            amount:0,u:128*4/2048,v:128*15/2048,value:250,cooldown:5*60,
             use:function(){
                 
                 items.nightBell.amount--
@@ -8426,7 +8436,7 @@ function BeeSwarmSimulator(DATA){
 
         magicBean:{
             
-            amount:0,u:128*4/2048,v:128*12/2048,value:25,
+            amount:0,u:128*4/2048,v:128*12/2048,value:25,cooldown:2,
             use:function(){
                 
                 if(!player.fieldIn){
@@ -8466,7 +8476,7 @@ function BeeSwarmSimulator(DATA){
 
         festiveBean:{
             
-            amount:0,u:128*0/2048,v:128*14/2048,value:Infinity,
+            amount:0,u:128*0/2048,v:128*14/2048,value:Infinity,cooldown:2*60*60,
             use:function(){
                 
                 if(!player.fieldIn){
@@ -8498,7 +8508,7 @@ function BeeSwarmSimulator(DATA){
         
         comfortingVial:{
             
-            amount:0,u:128*0/2048,v:128*0/2048,value:35,
+            amount:0,u:128*0/2048,v:128*0/2048,value:35,cooldown:1,
             use:function(){
                 
                 items.comfortingVial.amount--
@@ -8508,7 +8518,7 @@ function BeeSwarmSimulator(DATA){
         
         invigoratingVial:{
             
-            amount:0,u:128*0/2048,v:128*0/2048,value:35,
+            amount:0,u:128*0/2048,v:128*0/2048,value:35,cooldown:1,
             use:function(){
                 
                 items.invigoratingVial.amount--
@@ -8518,7 +8528,7 @@ function BeeSwarmSimulator(DATA){
         
         motivatingVial:{
             
-            amount:0,u:128*0/2048,v:128*0/2048,value:35,
+            amount:0,u:128*0/2048,v:128*0/2048,value:35,cooldown:1,
             use:function(){
                 
                 items.motivatingVial.amount--
@@ -8528,7 +8538,7 @@ function BeeSwarmSimulator(DATA){
         
         refreshingVial:{
             
-            amount:0,u:128*0/2048,v:128*0/2048,value:35,
+            amount:0,u:128*0/2048,v:128*0/2048,value:35,cooldown:1,
             use:function(){
                 
                 items.refreshingVial.amount--
@@ -8538,7 +8548,7 @@ function BeeSwarmSimulator(DATA){
         
         satisfyingVial:{
             
-            amount:0,u:128*0/2048,v:128*0/2048,value:35,
+            amount:0,u:128*0/2048,v:128*0/2048,value:35,cooldown:1,
             use:function(){
                 
                 items.satisfyingVial.amount--
@@ -8622,7 +8632,7 @@ function BeeSwarmSimulator(DATA){
         
         fieldDice:{
             
-            amount:0,u:128*5/2048,v:128*10/2048,value:12,
+            amount:0,u:128*5/2048,v:128*10/2048,value:12,cooldown:10,
             use:function(){
 
                 items.fieldDice.amount--
@@ -8650,7 +8660,7 @@ function BeeSwarmSimulator(DATA){
 
         smoothDice:{
             
-            amount:0,u:128*6/2048,v:128*10/2048,value:30,
+            amount:0,u:128*6/2048,v:128*10/2048,value:30,cooldown:20,
             use:function(){
 
                 items.smoothDice.amount--
@@ -8680,7 +8690,7 @@ function BeeSwarmSimulator(DATA){
 
         loadedDice:{
             
-            amount:0,u:128*7/2048,v:128*10/2048,value:50,
+            amount:0,u:128*7/2048,v:128*10/2048,value:50,cooldown:30,
             use:function(){
 
                 items.loadedDice.amount--
@@ -8726,7 +8736,7 @@ function BeeSwarmSimulator(DATA){
 
         microConverter:{
             
-            amount:0,u:128*0/2048,v:128*11/2048,value:16,cooldown:2,
+            amount:0,u:128*0/2048,v:128*11/2048,value:16,cooldown:5,
             use:function(){
 
                 if(player.pollen<1){
@@ -9323,7 +9333,7 @@ function BeeSwarmSimulator(DATA){
 
         gumdrops:{
             
-            amount:0,u:128/2048,v:128*7/2048,cooldown:4,autoUse:true,value:5,
+            amount:0,u:128/2048,v:128*7/2048,cooldown:3,autoUse:true,value:5,
             use:function(){
 
                 if(player.fieldIn){
@@ -9400,7 +9410,7 @@ function BeeSwarmSimulator(DATA){
         
         stinger:{
             
-            amount:0,u:128*3/2048,v:128*7/2048,value:10,
+            amount:0,u:128*3/2048,v:128*7/2048,value:10,cooldown:1,
             use:function(){
                 
                 items.stinger.amount--
@@ -9411,7 +9421,7 @@ function BeeSwarmSimulator(DATA){
         
         glue:{
             
-            amount:0,u:0,v:128*3/2048,value:19,
+            amount:0,u:0,v:128*3/2048,value:19,cooldown:1,
             use:function(){
                 
                 for(let i in player.effects){
@@ -9436,7 +9446,7 @@ function BeeSwarmSimulator(DATA){
         
         oil:{
             
-            amount:0,u:128/2048,v:128*3/2048,value:17,
+            amount:0,u:128/2048,v:128*3/2048,value:17,cooldown:1,
             use:function(){
                 
                 for(let i in player.effects){
@@ -9455,7 +9465,7 @@ function BeeSwarmSimulator(DATA){
         
         enzymes:{
             
-            amount:0,u:128*2/2048,v:128*3/2048,value:17,
+            amount:0,u:128*2/2048,v:128*3/2048,value:17,cooldown:1,
             use:function(){
 
                 for(let i in player.effects){
@@ -9474,7 +9484,7 @@ function BeeSwarmSimulator(DATA){
         
         redExtract:{
             
-            amount:0,u:128*3/2048,v:128*3/2048,value:17,
+            amount:0,u:128*3/2048,v:128*3/2048,value:17,cooldown:1,
             use:function(){
                 
                 for(let i in player.effects){
@@ -9499,7 +9509,7 @@ function BeeSwarmSimulator(DATA){
         
         blueExtract:{
             
-            amount:0,u:128*4/2048,v:128*3/2048,value:17,
+            amount:0,u:128*4/2048,v:128*3/2048,value:17,cooldown:1,
             use:function(){
 
                 for(let i in player.effects){
@@ -9524,7 +9534,7 @@ function BeeSwarmSimulator(DATA){
         
         tropicalDrink:{
             
-            amount:0,u:128*5/2048,v:128*3/2048,value:22,
+            amount:0,u:128*5/2048,v:128*3/2048,value:22,cooldown:1,
             use:function(){
 
                 for(let i in player.effects){
@@ -9543,7 +9553,7 @@ function BeeSwarmSimulator(DATA){
         
         purplePotion:{
             
-            amount:0,u:128*6/2048,v:128*3/2048,value:95,
+            amount:0,u:128*6/2048,v:128*3/2048,value:95,cooldown:1,
             use:function(){
 
                 for(let i in player.effects){
@@ -9580,7 +9590,7 @@ function BeeSwarmSimulator(DATA){
         
         superSmoothie:{
             
-            amount:0,u:128*7/2048,v:128*3/2048,value:120,
+            amount:0,u:128*7/2048,v:128*3/2048,value:120,cooldown:20*60,
             use:function(){
 
                 for(let i in player.effects){
@@ -10386,7 +10396,7 @@ function BeeSwarmSimulator(DATA){
         
         glitter:{
             
-            amount:0,u:0,v:128*7/2048,value:25,cooldown:15.1*60,
+            amount:0,u:0,v:128*7/2048,value:25,cooldown:5*60+5,
             use:function(){
                 
                 if(player.fieldIn){

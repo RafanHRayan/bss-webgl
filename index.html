@@ -913,12 +913,13 @@
         align-items:center;
         justify-content:center;
         font-family:Average Sans, sans-serif;
-        font-size:11px;
+        font-size:var(--hotbar-cooldown-text-size,14px);
         font-weight:bold;
         line-height:1;
         color:rgb(255,255,255);
         -webkit-text-stroke:2px rgb(0,0,0);
         paint-order:stroke fill;
+        white-space:nowrap;
         background:linear-gradient(to top,rgb(0,0,0,0.45) var(--hotbar-cooldown,0%),rgb(0,0,0,0) var(--hotbar-cooldown,0%));
         pointer-events:none;
     }
@@ -938,6 +939,12 @@
         -webkit-text-stroke:2px rgb(0,0,0);
         paint-order:stroke fill;
         pointer-events:none;
+    }
+
+    /* The [X] hotkey hint is only useful when the item can be used, so hide
+       it while the cooldown countdown is showing. */
+    .hotbarSlot[data-cooldown-text]::after {
+        display:none;
     }
 
     /* Effect and passive icon amounts (the x2 in the bottom-right corner). */
