@@ -20695,7 +20695,7 @@ function BeeSwarmSimulator(DATA){
             this.displayScale=(this.level-1)*0.1+1.15
 
             this.t=0
-            this.duration=Math.min(10,Math.max(0.01,Math.sqrt(vec3.sqrDist(this.startPos,this.endPos))/SPORE_SPEED))
+            this.duration=Math.min(10,Math.max(3,Math.sqrt(vec3.sqrDist(this.startPos,this.endPos))/SPORE_SPEED))
 
         }
         
@@ -38732,6 +38732,66 @@ function BeeSwarmSimulator(DATA){
         objects.mobs.push(puffshroom)
 
         return puffshroom
+    }
+
+    player.spawnSprout=function(field,rarity){
+
+        let rarities=[['basic',60],['rare',24],['epic',10],['legendary',4.5],['supreme',0.5],['gummy',1]]
+
+        if(field===undefined||field===null||field===''||(''+field).toLowerCase()==='random'){
+
+            let fields=Object.keys(fieldInfo).filter(f=>f!=='AntField')
+
+            field=fields[(Math.random()*fields.length)|0]
+
+        } else {
+
+            let match=Object.keys(fieldInfo).find(f=>f.toLowerCase()===(''+field).toLowerCase().replace(/\s/g,''))
+
+            field=match||field
+        }
+
+        if(field==='AntField'||!fieldInfo[field]){
+
+            console.warn('spawnSprout: "'+field+'" is not a valid field (Ant Field is not allowed)')
+            return
+        }
+
+        if(rarity===undefined||rarity===null||rarity===''||(''+rarity).toLowerCase()==='random'){
+
+            let roll=Math.random()*rarities.reduce((sum,r)=>sum+r[1],0),chosen=rarities[rarities.length-1][0]
+
+            for(let i=0;i<rarities.length;i++){
+
+                roll-=rarities[i][1]
+
+                if(roll<0){
+
+                    chosen=rarities[i][0]
+                    break
+                }
+            }
+
+            rarity=chosen
+
+        } else {
+
+            let key=(''+rarity).toLowerCase().replace(/sprout$/,'')
+
+            rarity={basic:'basic',common:'basic',normal:'basic','':'basic',rare:'rare',epic:'epic',legendary:'legendary',supreme:'supreme',gummy:'gummy',moon:'moon',festive:'festive'}[key]
+        }
+
+        if(!rarity){
+
+            console.warn('spawnSprout: unknown rarity (use basic, rare, epic, legendary, supreme, gummy, moon or festive)')
+            return
+        }
+
+        let sprout=new Sprout(field,rarity)
+
+        objects.mobs.push(sprout)
+
+        return sprout
     }
     
 }
