@@ -38673,5 +38673,65 @@ function BeeSwarmSimulator(DATA){
         window.NPCs=NPCs
         window.objects=objects
     }
+
+    player.spawnPuffshroom=function(field,rarity){
+
+        let rarities=[['puffshroom',60],['rarePuffshroom',25],['epicPuffshroom',10],['legendaryPuffshroom',4],['mythicPuffshroom',1]]
+
+        if(field===undefined||field===null||field===''||(''+field).toLowerCase()==='random'){
+
+            let fields=Object.keys(fieldInfo).filter(f=>f!=='AntField')
+
+            field=fields[(Math.random()*fields.length)|0]
+
+        } else {
+
+            let match=Object.keys(fieldInfo).find(f=>f.toLowerCase()===(''+field).toLowerCase().replace(/\s/g,''))
+
+            field=match||field
+        }
+
+        if(field==='AntField'||!fieldInfo[field]){
+
+            console.warn('spawnPuffshroom: "'+field+'" is not a valid field (Ant Field is not allowed)')
+            return
+        }
+
+        if(rarity===undefined||rarity===null||rarity===''||(''+rarity).toLowerCase()==='random'){
+
+            let roll=Math.random()*rarities.reduce((sum,r)=>sum+r[1],0),chosen=rarities[rarities.length-1][0]
+
+            for(let i=0;i<rarities.length;i++){
+
+                roll-=rarities[i][1]
+
+                if(roll<0){
+
+                    chosen=rarities[i][0]
+                    break
+                }
+            }
+
+            rarity=chosen
+
+        } else {
+
+            let key=(''+rarity).toLowerCase().replace(/puffshroom$/,'')
+
+            rarity={basic:'puffshroom',common:'puffshroom',normal:'puffshroom','':'puffshroom',rare:'rarePuffshroom',epic:'epicPuffshroom',legendary:'legendaryPuffshroom',mythic:'mythicPuffshroom'}[key]
+        }
+
+        if(!rarity){
+
+            console.warn('spawnPuffshroom: unknown rarity (use basic, rare, epic, legendary or mythic)')
+            return
+        }
+
+        let puffshroom=new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,MATH.random(0.25,0.75)*fieldInfo[field].length|0,5*60,1,rarity)
+
+        objects.mobs.push(puffshroom)
+
+        return puffshroom
+    }
     
 }
