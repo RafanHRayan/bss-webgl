@@ -896,6 +896,33 @@
         pointer-events:none;
     }
 
+    /* Cooldown dimming overlay + countdown on a hotbar slot. The dark part
+       stays anchored at the bottom and shrinks from the top down as the
+       cooldown runs out; the text only appears while the item is cooling
+       down. index.js drives both through data-cooldown-text and the
+       --hotbar-cooldown custom property. */
+    .hotbarSlot::before {
+        content:attr(data-cooldown-text);
+        position:absolute;
+        left:0;
+        top:0;
+        right:0;
+        bottom:0;
+        z-index:2;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family:Average Sans, sans-serif;
+        font-size:11px;
+        font-weight:bold;
+        line-height:1;
+        color:rgb(255,255,255);
+        -webkit-text-stroke:2px rgb(0,0,0);
+        paint-order:stroke fill;
+        background:linear-gradient(to top,rgb(0,0,0,0.45) var(--hotbar-cooldown,0%),rgb(0,0,0,0) var(--hotbar-cooldown,0%));
+        pointer-events:none;
+    }
+
     /* Number-key hint in the top-right corner of each hotbar slot. */
     .hotbarSlot::after {
         content:'[' attr(data-key) ']';

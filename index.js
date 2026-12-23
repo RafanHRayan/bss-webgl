@@ -1108,6 +1108,49 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    function formatHotbarCooldownText(remainingMs){
+
+        let s=Math.max(Math.ceil(remainingMs/1000),0)
+
+        if(s<60) return s+'s'
+
+        let m=(s/60)|0
+
+        if(m<60) return s%60?m+'m '+(s%60)+'s':m+'m'
+
+        let h=(m/60)|0
+
+        return m%60?h+'h '+(m%60)+'m':h+'h'
+    }
+
+    // Mirrors the cooldown rect of the effect icons above: a dark overlay
+    // whose remaining part shrinks from the top down, plus the countdown.
+    function updateHotbarCooldowns(){
+
+        let now=Date.now()
+
+        for(let i=0;i<hotbarSlots.length;i++){
+
+            let slot=hotbarSlots[i],item=slot.itemType?items[slot.itemType]:undefined,
+                remaining=item&&item.maxCooldown>0?item.maxCooldown-(now-item.cooldown):0
+
+            if(remaining>0){
+
+                slot.style.setProperty('--hotbar-cooldown',Math.min(remaining/item.maxCooldown,1)*100+'%')
+
+                let text=formatHotbarCooldownText(remaining)
+
+                if(slot.dataset.cooldownText!==text)
+                    slot.dataset.cooldownText=text
+
+            }else if(slot.dataset.cooldownText!==undefined){
+
+                slot.removeAttribute('data-cooldown-text')
+                slot.style.removeProperty('--hotbar-cooldown')
+            }
+        }
+    }
+
     document.getElementById('honey').style.display='none'
 
     inventoryButton.onclick=function(e){
@@ -38595,6 +38638,7 @@ function BeeSwarmSimulator(DATA){
         textRenderer.draw()
         
         player.updateUI()
+        updateHotbarCooldowns()
         updateNectarCondenserMenu()
         
         user.update()

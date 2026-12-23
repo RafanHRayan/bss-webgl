@@ -37,7 +37,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Pushroom spawns should send a message log just like sprouts do.
 - [ ] Hotbar fixing.
   - [x] Make hotbar spacing consistent.
-  - [ ] Show cooldowns visually in each box.
+  - [x] Show cooldowns visually in each box.
   - [ ] Check every item's cooldown and add ones if necessary.
 - [x] Revamp UI for when generating or receiving an amulet.
 
