@@ -26,7 +26,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Mods?
 - [x] Make gentle inclines not make the player start sliding down them.
 - [ ] Improve mobile.
-- [ ] Fix Digital Bees tokens being blank and black.
+- [x] Fix Digital Bees tokens being blank and black.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [x] Puffshroom changes.
   - [x] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.

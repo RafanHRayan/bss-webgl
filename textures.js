@@ -4167,13 +4167,14 @@
         tex_ctx.restore()
         tex_ctx.setTransform(1,0,0,1,0,0)
 
+        // Smiley token icon (effects.smiley.u/v point to col 5, row 15 after the u*=2 conversion)
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.fillRect(128*5,128*15,128,128)
         tex_ctx.translate(128*5+128*0.5,128*15+128*0.5)
         tokenSmiley('rgb(255,255,255)','rgb(0,0,0)')
         tex_ctx.setTransform(1,0,0,1,0,0)
         
-        // Map Corruption token icon (effects.mapCorruption.u/v point to col 14, row 15)
+        // Map Corruption token icon (effects.mapCorruption.u/v point to col 7, row 15 after the u*=2 conversion)
         tex_ctx.translate(128*7,128*15)
         tex_ctx.fillStyle='rgb(10,10,10)'
         tex_ctx.fillRect(0,0,128,128)

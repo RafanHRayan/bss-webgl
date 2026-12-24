@@ -7348,7 +7348,7 @@ function BeeSwarmSimulator(DATA){
             
             desc:"Corrupts a random field 15x(+0.5x per bee lvl)(+ up to 15x depending on the bee's drives). Corruption stacks up to 100x, and standing in corrupted fields grant 5% to 15% ability dupication chance.<br><br>Ability dupication chance allows ability tokens to be duped, being reposition somewhere else on the field, lasting for x2(+0.1x per bee lvl) the original token's lifespan.<br><br>Standing under duped tokens for 1s will activate them. There is a 10%(+0.1% per glitched drive) that the duped token will become a ☺ token. ☺ tokens activate all duped tokens, add 3x corruption to the field, and collect x3 the bee's gather amount of pollen, instantly converting 50%. The pollen is multiplied by 25% for each duped token collected.",
             trialCooldown:120,trialRate:0.35,
-            u:128*14/2048,v:128*9/2048,
+            u:128*7/2048,v:128*9/2048,
             tokenLife:8,
             
             func:function(params){
@@ -7389,7 +7389,7 @@ function BeeSwarmSimulator(DATA){
             
             desc:"Corrupts a random field you're not in by 30x(+2x per bee lvl)(+ up to 15x depending on the bee's drives and the field's color).",
             trialCooldown:100,trialRate:0.25,
-            u:128*14/2048,v:128*15/2048,
+            u:128*7/2048,v:128*15/2048,
             tokenLife:8,
             
             func:function(params){
@@ -7418,7 +7418,7 @@ function BeeSwarmSimulator(DATA){
         smiley:{
             
             trialCooldown:0,trialRate:0,
-            u:128*10/2048,v:128*15/2048,
+            u:128*5/2048,v:128*15/2048,
             tokenLife:12,
             
             func:function(params){
@@ -8117,6 +8117,8 @@ function BeeSwarmSimulator(DATA){
 
     for(let i in effects){
 
+        // The effects texture is 1024x2048 (8x16 tiles of 128px), while u is
+        // authored as 128*col/2048; doubling it maps col 0-7 to the right tile.
         effects[i].u*=2
 
         if(!effects[i].maxCooldown&&effects[i].cooldown)
