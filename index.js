@@ -3822,7 +3822,7 @@ function BeeSwarmSimulator(DATA){
 
         bear:{
             
-            u:128*10/2048,v:256*2/2048,meshPartId:16,gatherSpeed:2,gatherAmount:15,speed:14,convertSpeed:2,convertAmount:200,attack:5,energy:35,tokens:['bearMorphToken'],attackTokens:[],rarity:'event',color:'white',description:"A friendly bee who periodically transforms you into a bear!",giftedHiveBonus:{oper:'*',stat:'redPollen,bluePollen,whitePollen',num:1.1}
+            u:128*10/2048,v:256*2/2048,meshPartId:16,gatherSpeed:2,gatherAmount:15,speed:14,convertSpeed:2,convertAmount:200,attack:5,energy:35,tokens:['bearBlessingToken'],attackTokens:[],rarity:'event',color:'white',description:"A friendly bee who looks like a bear!",giftedHiveBonus:{oper:'*',stat:'redPollen,bluePollen,whitePollen',num:1.1}
         },
 
         puppy:{
@@ -7751,12 +7751,12 @@ function BeeSwarmSimulator(DATA){
             }
         },
 
-        bearMorph:{
+        bearBlessing:{
             
             u:0,v:0,
-            svg:document.getElementById('bearMorph'),
-            cooldown:document.getElementById('bearMorph_cooldown'),
-            amount:document.getElementById('bearMorph_amount'),
+            svg:document.getElementById('bearBlessing'),
+            cooldown:document.getElementById('bearBlessing_cooldown'),
+            amount:document.getElementById('bearBlessing_amount'),
             maxCooldown:30,
             maxAmount:1,
             
@@ -7771,16 +7771,16 @@ function BeeSwarmSimulator(DATA){
             
             getMessage:(amount)=>{
                 
-                return 'Bear Morph\nx1.25 pollen\nx1.1 walkspeed\nx1.2 jump power'
+                return 'Bear Blessing\nx1.25 pollen\nx1.1 walkspeed\nx1.2 jump power'
             }
         },
 
-        bearMorph_:{
+        bearBlessing_:{
             
             u:0,v:0,
-            svg:document.getElementById('bearMorph_'),
-            cooldown:document.getElementById('bearMorph__cooldown'),
-            amount:document.getElementById('bearMorph__amount'),
+            svg:document.getElementById('bearBlessing_'),
+            cooldown:document.getElementById('bearBlessing__cooldown'),
+            amount:document.getElementById('bearBlessing__amount'),
             maxCooldown:30,
             maxAmount:1,
             
@@ -7798,11 +7798,11 @@ function BeeSwarmSimulator(DATA){
             
             getMessage:(amount)=>{
                 
-                return 'Bear Morph+\nx1.25 pollen\nx1.5 convert rate\nx1.25 pollen from bees\nx1.25 pollen from tools\nx1.1 walkspeed\nx1.2 jump power'
+                return 'Bear Blessing+\nx1.25 pollen\nx1.5 convert rate\nx1.25 pollen from bees\nx1.25 pollen from tools\nx1.1 walkspeed\nx1.2 jump power'
             }
         },
 
-        bearMorphToken:{
+        bearBlessingToken:{
             
             desc:"Grants x1.25 pollen, x1.1 walkspeed, and x1.2 jump power for 10s. If the bee is gifted, this has a 20%(+1% per lvl) to grant an additional x1.5 convert rate, x1.25 pollen from bees, and x1.25 pollen from tools.",
             trialCooldown:80,trialRate:0.25,
@@ -7813,11 +7813,11 @@ function BeeSwarmSimulator(DATA){
                 
                 if(Math.random()<0.2+params.bee.level*0.01){
                     
-                    player.addEffect('bearMorph_')
+                    player.addEffect('bearBlessing_')
 
                 } else {
 
-                    player.addEffect('bearMorph')
+                    player.addEffect('bearBlessing')
                 }
             }
         },
@@ -11069,7 +11069,7 @@ function BeeSwarmSimulator(DATA){
 
     // These ability tokens spawn from the bee itself, anywhere on the map,
     // instead of at a flower in the field the player is standing in.
-    const ANYWHERE_TOKEN_TYPES=new Set(['haste','babyLove','festiveGifts','link','bearMorphToken','mapCorruption'])
+    const ANYWHERE_TOKEN_TYPES=new Set(['haste','babyLove','festiveGifts','link','bearBlessingToken','mapCorruption'])
     const ANYWHERE_TOKEN_MAX_DISTANCE=30
 
     function buildAnywhereTokens(bee){
@@ -29614,7 +29614,7 @@ function BeeSwarmSimulator(DATA){
             dialogueIndex_beesmas:0,
             dialogue_beesmas:window.dialogue_bubbleHbeeMan_beesmas(player,items,NPCs),
             mesh:new Mesh(),
-            meshParams:{x:25,y:49.4,z:-127,r:2,s:0.4,texture:{face:{u:2,v:1},torso:{texture:true,u:1,v:2},extremities:{u:0,v:0},ears:{u:0,v:0.1}}},
+            meshParams:{x:25,y:49.4,z:-127,r:2,s:0.4,texture:{face:{u:6,v:1},torso:{texture:false,u:7,v:1},extremities:{u:1,v:0},ears:{u:0,v:0.1}}},
             ornamentID:14,
             present:()=>{
                 let unlockedAll=1
@@ -33243,7 +33243,7 @@ function BeeSwarmSimulator(DATA){
         if(normalizedType==='redPulse'||normalizedType==='bluePulse')
             return 'Pulse'
 
-        if(normalizedType==='redBoost'||normalizedType==='whiteBoost'||normalizedType==='blueBoost'||normalizedType==='bearMorphToken')
+        if(normalizedType==='redBoost'||normalizedType==='whiteBoost'||normalizedType==='blueBoost'||normalizedType==='bearBlessingToken')
             return 'PollenBoost'
 
         const namedSounds={

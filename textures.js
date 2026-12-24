@@ -3930,7 +3930,7 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*3.5,256+256*5.75)
-        // Bear Morph token: use the same bear as the effect box (index.html),
+        // Bear Blessing token: use the same bear as the effect box (index.html),
         // drawn on a solid background, so the token and the effect match.
         tex_ctx.scale(128/30,128/30)
         tex_ctx.translate(-15,-15)
@@ -11307,6 +11307,29 @@
         tex_ctx.fillRect(-128*0.5,-128*0.5,128,128)
         tex_ctx.fillStyle='rgb(212, 194, 81)'
         tex_ctx.fillRect(-128*0.5,-128*0.5+128/3,128,128/3)
+        tex_ctx.setTransform(1,0,0,1,0,0)
+        
+        // Bubble Bee Man face (tile 6,1): #B9A981 head, dot nose, smirk
+        tex_ctx.translate(128*6+128*0.5,128*1+128*0.5)
+        tex_ctx.fillStyle='#B9A981'
+        tex_ctx.fillRect(-128*0.5,-128*0.5,128,128)
+        tex_ctx.fillStyle='rgb(0,0,0)'
+        e(-22,-20,3,6)
+        e(22,-20,3,6)
+        e(0,2,4.5,4.5)
+        tex_ctx.strokeStyle='rgb(0,0,0)'
+        tex_ctx.lineWidth=4
+        tex_ctx.lineCap='butt'
+        tex_ctx.beginPath()
+        tex_ctx.moveTo(-7,26)
+        tex_ctx.quadraticCurveTo(13,25,25,13)
+        tex_ctx.stroke()
+        tex_ctx.setTransform(1,0,0,1,0,0)
+        
+        // Bubble Bee Man limbs & torso (tile 7,1): solid #1E1F22
+        tex_ctx.translate(128*7+128*0.5,128*1+128*0.5)
+        tex_ctx.fillStyle='#1E1F22'
+        tex_ctx.fillRect(-128*0.5,-128*0.5,128,128)
         tex_ctx.setTransform(1,0,0,1,0,0)
     }
 })()
