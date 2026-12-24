@@ -694,7 +694,7 @@ function BeeSwarmSimulator(DATA){
             .replace(/<rect width=["']200["'] height=["']70["'][^>]*><\/rect>/,'')
             .replace(/<rect width=["']70["'] height=["']70["'][^>]*><\/rect>/,'')
 
-        itemSVGCode[name]='<svg style="pointer-events:none;width:70px;height:70px;transform:SCALE">'+iconCode+'<title>'+MATH.doGrammar(name)+'</title></svg>'
+        itemSVGCode[name]='<svg style="pointer-events:none;display:block;width:70px;height:70px;transform:SCALE">'+iconCode+'<title>'+MATH.doGrammar(name)+'</title></svg>'
     }
 
     let _textMeasureContext=null,_lastBeequipPageHTML=null
@@ -990,7 +990,7 @@ function BeeSwarmSimulator(DATA){
             
             if(player.itemDragging&&player.itemDragging!==hotbarSlots[i].itemType){
                 
-                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(player.itemDragging==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[player.itemDragging].amount+"</div>")
+                hotbarSlots[i].innerHTML=itemSVGCode[player.itemDragging].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-12px')+(player.itemDragging==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[player.itemDragging].amount+"</div>")
                 
                 hotbarSlots[i].style.backgroundColor=items[player.itemDragging].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
                 hotbarSlots[i].itemType=player.itemDragging
@@ -10744,7 +10744,7 @@ function BeeSwarmSimulator(DATA){
         
         pencil:{
             
-            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pencil</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A special pencil only</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for the smartest of</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>bees(and people).</text><g transform='scale(0.9,0.9) rotate(20) translate(12,-15)'><rect x='34' y='16' width='7' height='40' stroke='black' stroke-width='2' fill='rgb(86, 252, 136)'></rect><rect x='34' y='15' width='7' height='7' stroke='black' stroke-width='2' fill='rgb(250, 110, 147)'></rect><rect x='34' y='20' width='7' height='4' stroke='black' stroke-width='2' fill='rgb(170,170,170)'></rect><path stroke='black' stroke-width='2' fill='rgb(214, 193, 101)' d='M 34 57 L 41 57L 37.5 65z'></path><rect x='36.6' y='61' width='1' height='1' stroke='black' stroke-width='2' fill='rgb(0,0,0)'></rect></g></svg>`,
+            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Pencil</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A special pencil only</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for the smartest of</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>bees(and people).</text><g data-centered='1' transform='translate(0.8,-1.4)'><g transform='scale(0.9,0.9) rotate(20) translate(12,-15)'><rect x='34' y='16' width='7' height='40' stroke='black' stroke-width='2' fill='rgb(86, 252, 136)'></rect><rect x='34' y='15' width='7' height='7' stroke='black' stroke-width='2' fill='rgb(250, 110, 147)'></rect><rect x='34' y='20' width='7' height='4' stroke='black' stroke-width='2' fill='rgb(170,170,170)'></rect><path stroke='black' stroke-width='2' fill='rgb(214, 193, 101)' d='M 34 57 L 41 57L 37.5 65z'></path><rect x='36.6' y='61' width='1' height='1' stroke='black' stroke-width='2' fill='rgb(0,0,0)'></rect></g></g></svg>`,
             potentials:[1,2,2,2,3],
             level:4,
             color:'blue',
@@ -10779,7 +10779,7 @@ function BeeSwarmSimulator(DATA){
         
         bobertPlushie:{
             
-            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Bobert Plushie</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A slightly deformed</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>plushie. It loves to</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>terrorize bees and you.</text><circle cx='38' cy='38' r='20' fill='black'></circle><circle cx='35' cy='35' r='20' fill='black'></circle><circle cx='38' cy='38' r='18' fill='rgb(207, 162, 48)'></circle><circle cx='35' cy='35' r='18' fill='rgb(255, 203, 61)'></circle><circle cx='28' cy='28' r='1.5' fill='black'></circle><circle cx='41' cy='28' r='1.5' fill='black'></circle><path fill='rgb(0,0,0,0)' stroke='black' stroke-width='1' d='M 42 37 C 41 39 30 41 29 37'></path><rect fill='white' x='35' y='39' width='3' height='4' stroke='black' stroke-width='1'></rect></svg>`,
+            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Bobert Plushie</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A slightly deformed</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>plushie. It loves to</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>terrorize bees and you.</text><g data-centered='1' transform='translate(-1.5,-1.5)'><circle cx='38' cy='38' r='20' fill='black'></circle><circle cx='35' cy='35' r='20' fill='black'></circle><circle cx='38' cy='38' r='18' fill='rgb(207, 162, 48)'></circle><circle cx='35' cy='35' r='18' fill='rgb(255, 203, 61)'></circle><circle cx='28' cy='28' r='1.5' fill='black'></circle><circle cx='41' cy='28' r='1.5' fill='black'></circle><path fill='rgb(0,0,0,0)' stroke='black' stroke-width='1' d='M 42 37 C 41 39 30 41 29 37'></path><rect fill='white' x='35' y='39' width='3' height='4' stroke='black' stroke-width='1'></rect></g></svg>`,
             potentials:[1,2,2,2,2,2,2,2,3,3,3,3,4],
             level:5,
             color:'white',
@@ -10846,7 +10846,7 @@ function BeeSwarmSimulator(DATA){
         
         candycane:{
             
-            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Candy Cane</text><text x='132' y='29' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>This stick of candy causes</text><text x='132' y='38' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>dramatic bee</text><text x='132' y='47' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>hyperactivity, sticks to</text><text x='132' y='56' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>pollen, and turns into a</text><text x='132' y='65' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>deadly weapon.</text><defs><linearGradient id='candyStripes' x1='0' y1='0' x2='1' y2='-0.1'><stop offset='10%' stop-color='rgb(255,0,0)'/><stop offset='10%' stop-color='rgb(255,255,225)'/><stop offset='20%' stop-color='rgb(255,255,225)'/><stop offset='20%' stop-color='rgb(255,0,0)'/><stop offset='30%' stop-color='rgb(255,0,0)'/><stop offset='30%' stop-color='rgb(255,255,225)'/><stop offset='40%' stop-color='rgb(255,255,225)'/><stop offset='40%' stop-color='rgb(255,0,0)'/><stop offset='50%' stop-color='rgb(255,0,0)'/><stop offset='50%' stop-color='rgb(255,255,225)'/><stop offset='60%' stop-color='rgb(255,255,225)'/><stop offset='60%' stop-color='rgb(255,0,0)'/><stop offset='70%' stop-color='rgb(255,0,0)'/><stop offset='70%' stop-color='rgb(255,255,225)'/><stop offset='80%' stop-color='rgb(255,255,225)'/><stop offset='80%' stop-color='rgb(255,0,0)'/><stop offset='90%' stop-color='rgb(255,0,0)'/><stop offset='90%' stop-color='rgb(255,255,225)'/></linearGradient></defs><path fill='url(#candyStripes)' stroke='black' stroke-width='1' d='M-14 7L10 6C15 6 15 -5 10 -5L 8 -3C12 -3 12 3 8 3z' transform='translate(32,34) scale(1.75,1.75) rotate(-19.2)'></path></svg>`,
+            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Candy Cane</text><text x='132' y='29' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>This stick of candy causes</text><text x='132' y='38' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>dramatic bee</text><text x='132' y='47' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>hyperactivity, sticks to</text><text x='132' y='56' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>pollen, and turns into a</text><text x='132' y='65' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='middle'>deadly weapon.</text><g data-centered='1' transform='translate(2.6,-0.7)'><defs><linearGradient id='candyStripes' x1='0' y1='0' x2='1' y2='-0.1'><stop offset='10%' stop-color='rgb(255,0,0)'/><stop offset='10%' stop-color='rgb(255,255,225)'/><stop offset='20%' stop-color='rgb(255,255,225)'/><stop offset='20%' stop-color='rgb(255,0,0)'/><stop offset='30%' stop-color='rgb(255,0,0)'/><stop offset='30%' stop-color='rgb(255,255,225)'/><stop offset='40%' stop-color='rgb(255,255,225)'/><stop offset='40%' stop-color='rgb(255,0,0)'/><stop offset='50%' stop-color='rgb(255,0,0)'/><stop offset='50%' stop-color='rgb(255,255,225)'/><stop offset='60%' stop-color='rgb(255,255,225)'/><stop offset='60%' stop-color='rgb(255,0,0)'/><stop offset='70%' stop-color='rgb(255,0,0)'/><stop offset='70%' stop-color='rgb(255,255,225)'/><stop offset='80%' stop-color='rgb(255,255,225)'/><stop offset='80%' stop-color='rgb(255,0,0)'/><stop offset='90%' stop-color='rgb(255,0,0)'/><stop offset='90%' stop-color='rgb(255,255,225)'/></linearGradient></defs><path fill='url(#candyStripes)' stroke='black' stroke-width='1' d='M-14 7L10 6C15 6 15 -5 10 -5L 8 -3C12 -3 12 3 8 3z' transform='translate(32,34) scale(1.75,1.75) rotate(-19.2)'></path></g></svg>`,
             potentials:[1,2,2,4,3,3,3,3,3],
             level:8,
             color:'red',
@@ -10892,7 +10892,7 @@ function BeeSwarmSimulator(DATA){
 
         books:{
             
-            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Books</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A set of books for bees</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>to read. Improves the</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>performance of bees.</text><g transform='rotate(-15) translate(-30,-5)'><rect fill='rgb(242, 141, 119)' x='35' y='35' width='20' height='27' stroke='black' stroke-width='1.5' rx='2'></rect><path fill='rgb(0,0,0,0)' stroke='rgb(222, 199, 151)' stroke-width='7' d='M 35 47C 41 45 47 42 47 35'></path><path fill='rgb(0,0,0,0)' stroke='rgb(207, 119, 101)' stroke-width='2' d='M 38 47L 39 44L 43 44L 43 40L 48 40L 43 40'></path></g><g transform='rotate(20) translate(12,-27)'><rect fill='rgb(217, 159, 0)' x='35' y='35' width='20' height='27' stroke='black' stroke-width='1.5' rx='2'></rect><path fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.1)' stroke-width='4' d='M 40 63L 45 47L 50 63'></path><path fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.15)' stroke-width='1.5' d='M 39 42L 42 39L 44 41L 47 39L 51 42'></path></g></svg>`,
+            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Books</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A set of books for bees</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>to read. Improves the</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>performance of bees.</text><g data-centered='1' transform='translate(-1.4,-4.6)'><g transform='rotate(-15) translate(-30,-5)'><rect fill='rgb(242, 141, 119)' x='35' y='35' width='20' height='27' stroke='black' stroke-width='1.5' rx='2'></rect><path fill='rgb(0,0,0,0)' stroke='rgb(222, 199, 151)' stroke-width='7' d='M 35 47C 41 45 47 42 47 35'></path><path fill='rgb(0,0,0,0)' stroke='rgb(207, 119, 101)' stroke-width='2' d='M 38 47L 39 44L 43 44L 43 40L 48 40L 43 40'></path></g><g transform='rotate(20) translate(12,-27)'><rect fill='rgb(217, 159, 0)' x='35' y='35' width='20' height='27' stroke='black' stroke-width='1.5' rx='2'></rect><path fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.1)' stroke-width='4' d='M 40 63L 45 47L 50 63'></path><path fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.15)' stroke-width='1.5' d='M 39 42L 42 39L 44 41L 47 39L 51 42'></path></g></g></svg>`,
             potentials:[1,2,3,3,3,4,5],
             level:9,
             color:'any',
@@ -10928,7 +10928,7 @@ function BeeSwarmSimulator(DATA){
         
         coffeeMug:{
             
-            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Coffee Mug</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>Bees drink *whatever*</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>is in this coffee mug</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for a boost of energy!</text><path d='M20 45C20 55 50 55 50 45C65 45 65 20 50 20C50 10 20 10 20 20Z' fill='rgb(255,255,255)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><path d='M50 40 C 60 40 60 25 50 25M50 40 L 50 25' fill='rgb(225,225,225)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><path d='M50 20C50 25 20 25 20 20' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><circle cx='35' cy='53' r='8' fill='rgb(0,0,0,0.2)' transform='scale(1,0.4)'></circle><path d='M 27 36L 30 40L 33 37L 35 41L 38 36L 42 42' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.7)' stroke-width='1.5'></path></svg>`,
+            svgCode:`<svg onmousedown='window.functionToRunOnBeequipClick(#ID)' style='width:200px;height:70px;cursor:pointer;border-radius:8px'><rect width='200' height='70' fill='rgb(255,255,255)'></rect><rect width='70' height='70' fill='rgb(225,225,225)'></rect><text x='135' y='18' style='font-family:Average Sans;font-size:15px;' fill='rgb(0,0,0)' text-anchor='middle'>Coffee Mug</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>Bees drink *whatever*</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>is in this coffee mug</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for a boost of energy!</text><g data-centered='1' transform='translate(-5.6,-0.5)'><path d='M20 45C20 55 50 55 50 45C65 45 65 20 50 20C50 10 20 10 20 20Z' fill='rgb(255,255,255)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><path d='M50 40 C 60 40 60 25 50 25M50 40 L 50 25' fill='rgb(225,225,225)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><path d='M50 20C50 25 20 25 20 20' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0)' stroke-width='1.5' transform='translate(0,3)'></path><circle cx='35' cy='53' r='8' fill='rgb(0,0,0,0.2)' transform='scale(1,0.4)'></circle><path d='M 27 36L 30 40L 33 37L 35 41L 38 36L 42 42' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0,0.7)' stroke-width='1.5'></path></g></svg>`,
             potentials:[2,2,3,3,3,4,4,5],
             level:10,
             color:'any',
@@ -10972,7 +10972,7 @@ function BeeSwarmSimulator(DATA){
         },
         lumpOfCoal:{
             
-            svgCode:`<svg onmousedown="window.functionToRunOnBeequipClick(#ID)" style="width:200px;height:70px;cursor:pointer;border-radius:8px"><rect width="200" height="70" fill="rgb(255,255,255)"></rect><rect width="70" height="70" fill="rgb(225,225,225)"></rect><text x="135" y="18" style="font-family:Average Sans;font-size:15px;" fill="rgb(0,0,0)" text-anchor="middle">Lump Of Coal</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A special pencil only</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for the smartest of</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>bees(and people).</text><g transform="scale(0.9,0.9) rotate(20) translate(12,-15)"><g transform='translate(33,26) scale(1,1)'><path fill='rgb(50,50,50)' stroke='rgb(0,0,0)' stroke-width='4' d='M2 -7L-14 5L -12 24L 10 30L 23 19L 18 -3z'></path><path fill='rgb(50,50,50,0)' stroke='rgb(255,0,0)' stroke-width='2' transform='translate(26,48) scale(2,2)' d='M-10 -17 C-8 -11 -3 -16 -1 -7M-12 -16C -1 -33 -1 -11 -12 -16C -17 -33 -25 -11 -12 -16C -17 -6 -17 -14 -22 -5'></path></g></g></svg>`,
+            svgCode:`<svg onmousedown="window.functionToRunOnBeequipClick(#ID)" style="width:200px;height:70px;cursor:pointer;border-radius:8px"><rect width="200" height="70" fill="rgb(255,255,255)"></rect><rect width="70" height="70" fill="rgb(225,225,225)"></rect><text x="135" y="18" style="font-family:Average Sans;font-size:15px;" fill="rgb(0,0,0)" text-anchor="middle">Lump Of Coal</text><text x='132' y='31' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>A special pencil only</text><text x='132' y='42' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>for the smartest of</text><text x='132' y='53' style='font-family:Average Sans;font-size:10px;' fill='rgb(0,0,0)' text-anchor='middle'>bees(and people).</text><g data-centered='1' transform='translate(2.6,-2.2)'><g transform="scale(0.9,0.9) rotate(20) translate(12,-15)"><g transform='translate(33,26) scale(1,1)'><path fill='rgb(50,50,50)' stroke='rgb(0,0,0)' stroke-width='4' d='M2 -7L-14 5L -12 24L 10 30L 23 19L 18 -3z'></path><path fill='rgb(50,50,50,0)' stroke='rgb(255,0,0)' stroke-width='2' transform='translate(26,48) scale(2,2)' d='M-10 -17 C-8 -11 -3 -16 -1 -7M-12 -16C -1 -33 -1 -11 -12 -16C -17 -33 -25 -11 -12 -16C -17 -6 -17 -14 -22 -5'></path></g></g></g></svg>`,
             potentials:[1],
             level:13,
             color:'any',
@@ -25499,7 +25499,7 @@ function BeeSwarmSimulator(DATA){
                     
                     if(hotbarSlots[j].itemType===i){
 
-                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-15px')+(i==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[i].amount+"</div>")
+                        hotbarSlots[j].innerHTML=itemSVGCode[i].replace('SCALE','scale(0.67,0.67);margin-left:-12px;margin-top:-12px')+(i==='sprinklerBuilder'?'':"<div class='hotbarAmount'>x"+items[i].amount+"</div>")
 
                         hotbarSlots[j].style.backgroundColor=items[i].amount>0?'rgb(235,235,235)':'rgb(190,190,190)'
 
@@ -33569,13 +33569,8 @@ function BeeSwarmSimulator(DATA){
             canvas.width=128
             canvas.height=128
             let canvasContext=canvas.getContext('2d')
-            canvasContext.fillStyle='rgb(245,145,60)'
+            canvasContext.fillStyle='rgb(255,170,60)'
             canvasContext.fillRect(0,0,128,128)
-            canvasContext.strokeStyle='rgb(190,95,35)'
-            canvasContext.lineWidth=6
-            canvasContext.beginPath()
-            canvasContext.arc(64,64,61,0,MATH.TWO_PI)
-            canvasContext.stroke()
 
             this.texture=gl.createTexture()
             gl.bindTexture(gl.TEXTURE_2D,this.texture)
@@ -33587,13 +33582,36 @@ function BeeSwarmSimulator(DATA){
 
             let iconMarkup=beequips[beequipType].svgCode
                 .replace(/^<svg\b[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">')
+                .replace(/<text[\s\S]*?<\/text>/g,'')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]200['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
                 .replace(/<rect\b(?=[^>]*\bwidth=['"]70['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,'')
             let iconImage=new Image(),iconURL=URL.createObjectURL(new Blob([iconMarkup],{type:'image/svg+xml'}))
 
             iconImage.onload=()=>{
 
-                canvasContext.drawImage(iconImage,0,0,128,128)
+                // Fit the beequip's visible artwork to the token the same way
+                // item tokens are sized, so every beequip is centered and large.
+                let iconCanvas=document.createElement('canvas')
+                iconCanvas.width=280
+                iconCanvas.height=280
+                let iconCtx=iconCanvas.getContext('2d')
+                iconCtx.drawImage(iconImage,0,0,280,280)
+                let pixels=iconCtx.getImageData(0,0,280,280).data
+                let minX=280,minY=280,maxX=-1,maxY=-1
+                for(let y=0;y<280;y++)for(let x=0;x<280;x++){
+
+                    if(pixels[(y*280+x)*4+3]<10) continue
+                    if(x<minX)minX=x
+                    if(x>maxX)maxX=x
+                    if(y<minY)minY=y
+                    if(y>maxY)maxY=y
+                }
+                if(maxX>=0){
+
+                    let w=maxX-minX+1,h=maxY-minY+1
+                    let fit=Math.min(104/w,104/h)
+                    canvasContext.drawImage(iconCanvas,minX,minY,w,h,(128-w*fit)/2,(128-h*fit)/2,w*fit,h*fit)
+                }
                 gl.bindTexture(gl.TEXTURE_2D,this.texture)
                 gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
                 URL.revokeObjectURL(iconURL)

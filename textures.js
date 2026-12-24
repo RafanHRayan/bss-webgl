@@ -489,7 +489,7 @@
         tex_ctx.lineWidth=4
         tex_ctx.beginPath()
         tex_ctx.scale(0.4,0.4)
-        tex_ctx.translate(85,782)
+        tex_ctx.translate(92.5,802)
         tex_ctx.moveTo(0,-40)
         tex_ctx.bezierCurveTo(-35,0,-32,42,0,45)
         tex_ctx.moveTo(0,-40)
@@ -564,12 +564,12 @@
         tex_ctx.strokeStyle='rgb(130,130,130)'
         tex_ctx.fillStyle='rgb(200,200,200)'
         tex_ctx.lineWidth=4
-        tex_ctx.translate(128*2+128*0.5,256+128/2)
+        tex_ctx.translate(128*2+128*0.5,256+128/2+4)
         tex_ctx.beginPath()
         tex_ctx.arc(0,0,30,0,6)
-        tex_ctx.rect(-5,0,10,64)
-        tex_ctx.rect(-10,-50,20,7)
-        tex_ctx.rect(-3,-56,7,20)
+        tex_ctx.rect(-5,0,10,44)
+        tex_ctx.rect(-10,-46,20,7)
+        tex_ctx.rect(-3,-52,7,18)
         tex_ctx.fill()
         tex_ctx.beginPath()
         tex_ctx.moveTo(-20,-20)
@@ -600,7 +600,7 @@
         tex_ctx.fillStyle='rgb(255,255,0)'
         tex_ctx.fillRect(128*4,256,128,128)
         tex_ctx.fillStyle='rgb(0,0,255)'
-        tex_ctx.translate(128*4+128*0.5,256+128*0.5)
+        tex_ctx.translate(128*4+128*0.5-2,256+128*0.5-4)
         tex_ctx.beginPath()
         tex_ctx.moveTo(0,10)
         tex_ctx.bezierCurveTo(-36,-1,-36,-45,-9,-50)
@@ -626,7 +626,7 @@
         tex_ctx.fillStyle='rgb(255,255,0)'
         tex_ctx.fillRect(128*5,256,128,128)
         tex_ctx.fillStyle='rgb(0,100,255)'
-        tex_ctx.translate(128*5+128*0.5,256+128*0.5)
+        tex_ctx.translate(128*5+128*0.5-4,256+128*0.5+4)
         tex_ctx.beginPath()
         tex_ctx.moveTo(-40,35)
         tex_ctx.lineTo(36,18)
@@ -697,7 +697,7 @@
         tex_ctx.fillStyle='rgb(255,50,255)'
         tex_ctx.strokeStyle='rgb(255,50,255)'
         tex_ctx.lineWidth=3
-        tex_ctx.translate(128*7+128*0.5,256+128*0.5)
+        tex_ctx.translate(128*7+128*0.5,256+128*0.5+8)
         tex_ctx.beginPath()
         tex_ctx.moveTo(0,0)
         tex_ctx.arc(0,20,22,0,7)
@@ -1143,7 +1143,7 @@
         tex_ctx.fillRect(128*3,256+256,128,128)
         tex_ctx.fillStyle='rgb(222, 186, 42)'
         tex_ctx.strokeStyle='rgb(0,0,0)'
-        tex_ctx.translate(128*3+128*0.5,256+128*2.5+9)
+        tex_ctx.translate(128*3+128*0.5+1,256+128*2.5+4)
         tex_ctx.lineWidth=5
         tex_ctx.beginPath()
         tex_ctx.moveTo(0,30)
@@ -1267,7 +1267,7 @@
         tex_ctx.fillRect(0,0,128,128)
         tex_ctx.strokeStyle='rgb(235, 208, 89)'
         tex_ctx.lineWidth=10
-        tex_ctx.translate(128/2,128/2)
+        tex_ctx.translate(128/2+3,128/2+5)
         tex_ctx.beginPath()
         tex_ctx.moveTo(-50,-40)
         tex_ctx.bezierCurveTo(-28,0,20,-58,50,-40)
@@ -1700,7 +1700,7 @@
         tex_ctx.fillStyle='rgb(0,0,0)'
         tex_ctx.fillRect(128*5,256+256*2,128,128)
         tex_ctx.strokeStyle='rgb(255,255,0)'
-        tex_ctx.translate(128*5+128*0.5,256+128*4.5)
+        tex_ctx.translate(128*5+128*0.5,256+128*4.5+14)
         tex_ctx.beginPath()
         tex_ctx.moveTo(-34,-57)
         tex_ctx.lineTo(-34,24)
@@ -1720,7 +1720,7 @@
         tex_ctx.strokeStyle='rgb(255,255,255)'
         tex_ctx.fillStyle='rgb(255,255,255)'
         tex_ctx.lineWidth=3
-        tex_ctx.translate(128*6+128*0.5,256+128*4.5)
+        tex_ctx.translate(128*6+128*0.5,256+128*4.5-5)
         tex_ctx.beginPath()
         tex_ctx.ellipse(0-5,-30+5,20,20,0,0,7)
         tex_ctx.ellipse(-20-5,-25+5,15,15,0,0,7)
@@ -1757,7 +1757,7 @@
         tex_ctx.strokeStyle='rgb(255,255,255)'
         tex_ctx.fillStyle='rgb(255,255,255)'
         tex_ctx.lineWidth=3
-        tex_ctx.translate(128*7+128*0.5,256+128*4.5)
+        tex_ctx.translate(128*7+128*0.5-5,256+128*4.5-3)
         function e(x,y,w,h){
             tex_ctx.beginPath()
             tex_ctx.ellipse(x,y,w,h,0,0,7)
@@ -1888,7 +1888,7 @@
         tex_ctx.fillStyle='rgb(252, 186, 3)'
         tex_ctx.fillRect(128*4,256+256*2.5,128,128)
         tex_ctx.lineWidth=4
-        tex_ctx.translate(128*4+128*0.4,256+128*5.6)
+        tex_ctx.translate(128*4+128*0.4-9,256+128*5.6+8)
         tex_ctx.fillStyle='rgb(17, 32, 43)'
         tex_ctx.beginPath()
         tex_ctx.ellipse(0,0,23,25,0.5,0,7)
@@ -1915,7 +1915,8 @@
         tex_ctx.fillStyle='rgb(252, 186, 3)'
         tex_ctx.fillRect(128*5,256+256*2.5,128,128)
         tex_ctx.lineWidth=4
-        tex_ctx.translate(128*5+128*0.5,256+128*5.5)
+        tex_ctx.translate(128*5+128*0.5,256+128*5.5+10)
+        tex_ctx.scale(0.72,0.72)
         tex_ctx.fillStyle='rgb(99, 73, 39)'
         tex_ctx.beginPath()
         tex_ctx.translate(-25,0)
@@ -1939,7 +1940,8 @@
         tex_ctx.bezierCurveTo(-8,7,8,7,10,0)
         tex_ctx.bezierCurveTo(8,-7,-8,-7,-10,0)
         tex_ctx.setTransform(1,0,0,1,0,0)
-        tex_ctx.translate(128*5+128*0.5,256+128*5.5)
+        tex_ctx.translate(128*5+128*0.5,256+128*5.5+10)
+        tex_ctx.scale(0.72,0.72)
         tex_ctx.translate(25,-10)
         tex_ctx.scale(1.2,1.5)
         tex_ctx.rotate(-0.15)
@@ -1947,7 +1949,8 @@
         tex_ctx.bezierCurveTo(-8,7,8,7,10,0)
         tex_ctx.bezierCurveTo(8,-7,-8,-7,-10,0)
         tex_ctx.setTransform(1,0,0,1,0,0)
-        tex_ctx.translate(128*5+128*0.5,256+128*5.5)
+        tex_ctx.translate(128*5+128*0.5,256+128*5.5+10)
+        tex_ctx.scale(0.72,0.72)
         tex_ctx.fill()
         tex_ctx.beginPath()
         tex_ctx.moveTo(-7,10)
@@ -3556,7 +3559,7 @@
         
         tex_ctx.fillStyle='rgb(234,102,102)'
         tex_ctx.fillRect(128*4,256+256*4.5,128,128)
-        tex_ctx.translate(128*4+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*4+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3571,7 +3574,7 @@
         
         tex_ctx.fillStyle='rgb(234,102,102)'
         tex_ctx.fillRect(128*4,256+256*4.5,128,128)
-        tex_ctx.translate(128*4+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*4+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3586,7 +3589,7 @@
         
         tex_ctx.fillStyle='rgb(222,222,222)'
         tex_ctx.fillRect(128*5,256+256*4.5,128,128)
-        tex_ctx.translate(128*5+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*5+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3601,7 +3604,7 @@
         
         tex_ctx.fillStyle='rgb(222,222,222)'
         tex_ctx.fillRect(128*5,256+256*4.5,128,128)
-        tex_ctx.translate(128*5+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*5+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3616,7 +3619,7 @@
         
         tex_ctx.fillStyle='rgb(103, 174, 245)'
         tex_ctx.fillRect(128*6,256+256*4.5,128,128)
-        tex_ctx.translate(128*6+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*6+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3631,7 +3634,7 @@
         
         tex_ctx.fillStyle='rgb(255, 178, 238)'
         tex_ctx.fillRect(128*7,256+256*4.5,128,128)
-        tex_ctx.translate(128*7+128*0.5+-1,256+128*9.5+4)
+        tex_ctx.translate(128*7+128*0.5-5,256+128*9.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3646,7 +3649,7 @@
         
         tex_ctx.fillStyle='rgb(222, 144, 60)'
         tex_ctx.fillRect(128*0,256+256*5,128,128)
-        tex_ctx.translate(128*0+128*0.5+-1,256+128*10.5+4)
+        tex_ctx.translate(128*0+128*0.5-5,256+128*10.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3661,7 +3664,7 @@
         
         tex_ctx.fillStyle='rgb(118, 207, 93)'
         tex_ctx.fillRect(128*1,256+256*5,128,128)
-        tex_ctx.translate(128*1+128*0.5+-1,256+128*10.5+4)
+        tex_ctx.translate(128*1+128*0.5-5,256+128*10.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3676,7 +3679,7 @@
         
         tex_ctx.fillStyle='rgb(148, 148, 148)'
         tex_ctx.fillRect(128*2,256+256*5,128,128)
-        tex_ctx.translate(128*2+128*0.5+-1,256+128*10.5+4)
+        tex_ctx.translate(128*2+128*0.5-5,256+128*10.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3691,7 +3694,7 @@
         
         tex_ctx.fillStyle='rgb(245, 222, 108)'
         tex_ctx.fillRect(128*3,256+256*5,128,128)
-        tex_ctx.translate(128*3+128*0.5+-1,256+128*10.5+4)
+        tex_ctx.translate(128*3+128*0.5-5,256+128*10.5+4)
         tex_ctx.scale(2.3,2.3)
         tex_ctx.translate(7,5)
         tex_ctx.strokeStyle='rgb(0,0,0)'
@@ -3933,7 +3936,7 @@
         tex_ctx.translate(-15,-15)
         tex_ctx.fillStyle='rgb(200, 200, 200)'
         tex_ctx.fillRect(0,0,30,30)
-        tex_ctx.translate(-7.5,-7.5)
+        tex_ctx.translate(-7.5,-6.875)
         tex_ctx.scale(1.5,1.5)
         tex_ctx.fillStyle='rgb(66, 66, 66)'
         tex_ctx.fillRect(9,10,12,12)
@@ -3955,7 +3958,8 @@
         tex_ctx.fillStyle='rgb(235,255,50)'
         tex_ctx.translate(128*4,256+256*5.5)
         tex_ctx.fillRect(0,0,128,128)
-        tex_ctx.translate(128/2,128/2)
+        tex_ctx.translate(128/2,128/2+7.5)
+        tex_ctx.scale(0.8,0.8)
         tex_ctx.strokeStyle='white'
         tex_ctx.lineWidth=7
         tex_ctx.beginPath()
@@ -3974,7 +3978,7 @@
         tex_ctx.fillStyle='#FFE089'
         tex_ctx.translate(128*5,256+256*5.5)
         tex_ctx.fillRect(0,0,128,128)
-        tex_ctx.translate(7+128/2,128/2)
+        tex_ctx.translate(14+128/2,128/2+6)
         tex_ctx.scale(0.95,0.95)
         tex_ctx.lineWidth=7
         tex_ctx.fillStyle='#FFE089'
@@ -4012,7 +4016,7 @@
         tex_ctx.translate(128*6,256+256*5.5)
         tex_ctx.fillRect(0,0,128,128)
         tex_ctx.scale(128/30,128/30)
-        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='30' height='30'></rect><g transform='translate(4,3) scale(1,1)' fill='rgb(180,0,0)'><path d='M21.426,10.665l-1.062-0.25c1.281-2.281-0.222-3.743-1.687-4C16.039,5.953,14,7.71,11.993,7.682 c0.621-0.35,1.328-1.127,1.88-2.144c0.889-1.631,1.047-3.258,0.354-3.635c-0.606-0.331-1.666,0.41-2.516,1.695 c-0.055-0.164-0.104-0.327-0.173-0.492C10.616,0.91,8.81-0.425,7.503,0.124C6.199,0.672,5.889,2.896,6.812,5.093 c0.47,1.117,1.168,2.006,1.912,2.543C6.998,6.931,5.362,5.413,3.504,5.705C1.582,6.008,1.362,8.883,0.551,8.758l0.438,2.375 c1.812,0.03,1.875-3.032,3.688-3.25c2.526-0.305,4.315,1.04,5.906,0.315c0.227-0.103,0.387-0.17,0.467-0.221 c0.041,0,0.074,0.004,0.116,0.002c0.604,0.716,4.229-0.659,6.67-0.031c1.207,0.31,0.857,2.559,0.652,3.747L21.426,10.665z M10.621,7.537c-0.098,0.041-0.201,0.063-0.306,0.072c-0.006,0.001-0.013,0.002-0.019,0.004C9.513,7.665,8.57,6.864,8.058,5.644 c-0.586-1.395-0.389-2.808,0.44-3.156c0.829-0.348,1.977,0.499,2.563,1.895c0.034,0.081,0.056,0.16,0.084,0.241 c-0.544,1.173-0.697,2.272-0.418,2.847C10.69,7.491,10.661,7.52,10.621,7.537z M11.044,7.185c-0.175-0.375-0.068-1.092,0.294-1.85 C11.47,6.092,11.361,6.768,11.044,7.185z M11.587,7.434c0.473-0.706,0.597-1.824,0.341-3.046c0.484-0.596,1.017-0.908,1.343-0.729 c0.439,0.239,0.34,1.273-0.225,2.309C12.613,6.764,12.033,7.325,11.587,7.434z'/><rect x='6.519' y='13.446' width='2.438' height='8.531'/><rect x='4.957' y='13.446' width='1' height='8.531'/><rect x='9.519' y='13.446' width='2.875' height='8.531'/><rect x='15.957' y='13.446' width='1' height='8.531'/><rect x='12.957' y='13.446' width='2.438' height='8.531'/><rect x='4.457' y='8.977' width='13' height='4'/></g></svg>")
+        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='30' height='30'></rect><g transform='translate(4.23,4.17) scale(1,1)' fill='rgb(180,0,0)'><path d='M21.426,10.665l-1.062-0.25c1.281-2.281-0.222-3.743-1.687-4C16.039,5.953,14,7.71,11.993,7.682 c0.621-0.35,1.328-1.127,1.88-2.144c0.889-1.631,1.047-3.258,0.354-3.635c-0.606-0.331-1.666,0.41-2.516,1.695 c-0.055-0.164-0.104-0.327-0.173-0.492C10.616,0.91,8.81-0.425,7.503,0.124C6.199,0.672,5.889,2.896,6.812,5.093 c0.47,1.117,1.168,2.006,1.912,2.543C6.998,6.931,5.362,5.413,3.504,5.705C1.582,6.008,1.362,8.883,0.551,8.758l0.438,2.375 c1.812,0.03,1.875-3.032,3.688-3.25c2.526-0.305,4.315,1.04,5.906,0.315c0.227-0.103,0.387-0.17,0.467-0.221 c0.041,0,0.074,0.004,0.116,0.002c0.604,0.716,4.229-0.659,6.67-0.031c1.207,0.31,0.857,2.559,0.652,3.747L21.426,10.665z M10.621,7.537c-0.098,0.041-0.201,0.063-0.306,0.072c-0.006,0.001-0.013,0.002-0.019,0.004C9.513,7.665,8.57,6.864,8.058,5.644 c-0.586-1.395-0.389-2.808,0.44-3.156c0.829-0.348,1.977,0.499,2.563,1.895c0.034,0.081,0.056,0.16,0.084,0.241 c-0.544,1.173-0.697,2.272-0.418,2.847C10.69,7.491,10.661,7.52,10.621,7.537z M11.044,7.185c-0.175-0.375-0.068-1.092,0.294-1.85 C11.47,6.092,11.361,6.768,11.044,7.185z M11.587,7.434c0.473-0.706,0.597-1.824,0.341-3.046c0.484-0.596,1.017-0.908,1.343-0.729 c0.439,0.239,0.34,1.273-0.225,2.309C12.613,6.764,12.033,7.325,11.587,7.434z'/><rect x='6.519' y='13.446' width='2.438' height='8.531'/><rect x='4.957' y='13.446' width='1' height='8.531'/><rect x='9.519' y='13.446' width='2.875' height='8.531'/><rect x='15.957' y='13.446' width='1' height='8.531'/><rect x='12.957' y='13.446' width='2.438' height='8.531'/><rect x='4.457' y='8.977' width='13' height='4'/></g></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
     
         tex_ctx.translate(128*7,256+256*5.5)
@@ -4079,15 +4083,17 @@
         tex_ctx.translate(128*7,256+256*6)
         tex_ctx.fillStyle='rgb(0,255,0)'
         tex_ctx.fillRect(0,0,128,128)
-        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='128' height='128'></rect><g transform='translate(66,36) scale(2,2)'> <path fill='rgb(255,0,0)' stroke='rgb(0,0,0)' stroke-width='2' d='M2 -7L-12 19L7 22z'></path> <path fill='rgb(0,0,0)' stroke='rgb(255,255,255)' stroke-width='8' stroke-linecap='round' d='M-12 19L7 22'></path> <circle cx='2' cy='-7' r='6' fill='rgb(255,255,255'></circle> <path fill='rgb(255,0,0)' stroke='rgb(120, 92, 49)' stroke-width='7' d='M -3 24L -3 47'></path> </g></svg>")
+        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='128' height='128'></rect><g transform='translate(69,34) scale(1.8,1.8)'> <path fill='rgb(255,0,0)' stroke='rgb(0,0,0)' stroke-width='2' d='M2 -7L-12 19L7 22z'></path> <path fill='rgb(0,0,0)' stroke='rgb(255,255,255)' stroke-width='8' stroke-linecap='round' d='M-12 19L7 22'></path> <circle cx='2' cy='-7' r='6' fill='rgb(255,255,255'></circle> <path fill='rgb(255,0,0)' stroke='rgb(120, 92, 49)' stroke-width='7' d='M -3 24L -3 47'></path> </g></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
     
 
         // Night Bell token icon (items.nightBell.u/v point to col 4, row 15)
+        tex_ctx.fillStyle='rgb(100,200,255)'
+        tex_ctx.fillRect(128*4,128*15,128,128)
         tex_ctx.translate(128*4,128*15)
         tex_ctx.save()
-        tex_ctx.translate(115,68)
-        tex_ctx.scale(1.9,1.9)
+        tex_ctx.translate(64,64)
+        tex_ctx.scale(1.7,1.7)
         tex_ctx.lineCap='round'
         tex_ctx.lineJoin='round'
 
@@ -4210,6 +4216,7 @@
         tex_ctx.fillRect(-36,38,5,5)
         tex_ctx.restore()
         tex_ctx.setTransform(1,0,0,1,0,0)
+
     }
     
     window.textures_bees=function(tex_ctx){
