@@ -30883,6 +30883,11 @@ function BeeSwarmSimulator(DATA){
         
         out.keys={}
         out.clickedKeys={}
+        out.clearKeys=function(){
+
+            out.keys={}
+            out.clickedKeys={}
+        }
 
         function cancelDrag(){
 
@@ -31121,18 +31126,6 @@ function BeeSwarmSimulator(DATA){
         document.onkeydown=function(e){
 
             let key=e.key.toLowerCase()
-
-            // Exit pointer lock ourselves so the browser doesn't move focus
-            // away from the page and swallow the matching keyup events.
-            if(key==='escape'&&document.pointerLockElement===uiCanvas){
-
-                if(document.exitPointerLock)
-                    document.exitPointerLock()
-
-                uiCanvas.focus()
-                window.focus()
-                e.preventDefault()
-            }
 
             if(key==='escape'&&(player.itemDragging||player.beequipDragging)){
                 cancelDrag()
@@ -37442,14 +37435,8 @@ function BeeSwarmSimulator(DATA){
         
         player.pointerLocked=document.pointerLockElement===uiCanvas
 
-        // ESC exits pointer lock in the browser. Keep the page focused so the
-        // matching keyup events still reach the game.
-        if(!player.pointerLocked){
-
-            uiCanvas.focus()
-            window.focus()
-            setTimeout(function(){uiCanvas.focus();window.focus()},0)
-        }
+        if(!player.pointerLocked)
+            user.clearKeys()
         
     },false)
 
@@ -37913,6 +37900,7 @@ function BeeSwarmSimulator(DATA){
     window.addEventListener('keydown',unlockBackgroundMusic)
     window.addEventListener('blur',function(){
 
+        user.clearKeys()
         backgroundMusic.pause()
     })
     let playtimeThen=0,playtimePaused=document.hidden
@@ -37922,6 +37910,7 @@ function BeeSwarmSimulator(DATA){
 
         if(document.hidden){
 
+            user.clearKeys()
             playtimePaused=true
             backgroundMusic.pause()
         }else{
