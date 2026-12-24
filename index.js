@@ -20421,7 +20421,7 @@ function BeeSwarmSimulator(DATA){
         {name:'Giant',maxLevel:19,maxSpores:4},
         {name:'Enormous',maxLevel:23,maxSpores:4},
         {name:'Colossal',maxLevel:27,maxSpores:4},
-        {name:'Titanic',maxLevel:Infinity,maxSpores:4}
+        {name:'Titanic',maxLevel:31,maxSpores:4}
     ]
 
     function puffshroomSize(level){
@@ -20432,7 +20432,8 @@ function BeeSwarmSimulator(DATA){
                 return PUFFSHROOM_SIZES[i]
         }
 
-        return PUFFSHROOM_SIZES[PUFFSHROOM_SIZES.length-1]
+        let extra=Math.floor((level-31)/4)+1
+        return {name:'Titanic +'+extra,maxLevel:31+extra*4,maxSpores:4}
     }
 
     class Puffshroom {
@@ -20684,8 +20685,9 @@ function BeeSwarmSimulator(DATA){
             textRenderer.addSingle(MATH.doGrammar(this.type)+' ('+puffshroomSize(this.level).name+', Level '+this.level+')',this.pos,COLORS.whiteArr,-2,false,false,0,0.7)
 
             textRenderer.addSingle('Time: '+MATH.doTime(this.life),this.pos,COLORS.whiteArr,-1.25,false,false,0,0.6)
+            let lifeFrac=Math.max(0.02,Math.min(1,this.life*this.invMaxLife))
             textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,1.25,...textRenderer.decalUV['rect'],0.61*0.5,0.42*0.5,0.27*0.5,3,0.6,0)
-            textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],(-0.5+(this.life*this.invMaxLife)*0.5)/(this.life*this.invMaxLife),1.25,...textRenderer.decalUV['rect'],0.61,0.42,0.27,this.life*this.invMaxLife*3,0.6,0)
+            textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],(-0.5+lifeFrac*0.5)/lifeFrac,1.25,...textRenderer.decalUV['rect'],0.61,0.42,0.27,lifeFrac*3,0.6,0)
 
             textRenderer.addSingle(this.pollen+'/'+this.cap,this.pos,COLORS.whiteArr,-1.25,true,true,0.175)
             textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV['rect'],0,0.4,0,3,0.6,0)
