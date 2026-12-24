@@ -20682,7 +20682,7 @@ function BeeSwarmSimulator(DATA){
             
             this.pos[1]+=this.displayScale*1.75+0.25
 
-            textRenderer.addSingle(MATH.doGrammar(this.type)+' ('+puffshroomSize(this.level).name+', Level '+this.level+')',this.pos,COLORS.whiteArr,-2,false,false,0,0.7)
+            textRenderer.addSingle(MATH.doGrammar(this.type)+' (Level '+this.level+')',this.pos,COLORS.whiteArr,-2,false,false,0,0.7)
 
             textRenderer.addSingle('Time: '+MATH.doTime(this.life),this.pos,COLORS.whiteArr,-1.25,false,false,0,0.6)
             let lifeFrac=Math.max(0.02,Math.min(1,this.life*this.invMaxLife))
