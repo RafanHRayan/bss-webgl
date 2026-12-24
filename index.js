@@ -19424,7 +19424,7 @@ function BeeSwarmSimulator(DATA){
 
             if(Math.random()<perc*perc*perc*perc){
 
-                objects.mobs.push(new Puffshroom(this.field,this.x,this.z,5*60,Math.max(({paper:1,plastic:2,candy:3,redClay:4,blueClay:4,tacky:5,pesticide:6,petal:7,plenty:8}[this.type]*perc+Math.round(MATH.random(-1,1)))|0,1),'puffshroom'))
+                objects.mobs.push(new Puffshroom(this.field,this.x,this.z,PUFFSHROOM_LIFE,Math.max(({paper:1,plastic:2,candy:3,redClay:4,blueClay:4,tacky:5,pesticide:6,petal:7,plenty:8}[this.type]*perc+Math.round(MATH.random(-1,1)))|0,1),'puffshroom'))
             }
 
             switch(this.type){
@@ -20408,20 +20408,49 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
+    const PUFFSHROOM_LIFE=60
+
+    // Puffshroom size tiers. Levels have no hard cap (each spore sent to a new
+    // field adds 0-2 levels), so tiers above Very Big continue in 4-level blocks
+    // while keeping the same 4-spore ceiling to prevent runaway spreading.
+    const PUFFSHROOM_SIZES=[
+        {name:'Smallest',maxLevel:4,maxSpores:2},
+        {name:'Medium',maxLevel:8,maxSpores:2},
+        {name:'Large',maxLevel:12,maxSpores:3},
+        {name:'Very Big',maxLevel:15,maxSpores:4},
+        {name:'Giant',maxLevel:19,maxSpores:4},
+        {name:'Enormous',maxLevel:23,maxSpores:4},
+        {name:'Colossal',maxLevel:27,maxSpores:4},
+        {name:'Titanic',maxLevel:Infinity,maxSpores:4}
+    ]
+
+    function puffshroomSize(level){
+
+        for(let i=0;i<PUFFSHROOM_SIZES.length;i++){
+
+            if(level<=PUFFSHROOM_SIZES[i].maxLevel)
+                return PUFFSHROOM_SIZES[i]
+        }
+
+        return PUFFSHROOM_SIZES[PUFFSHROOM_SIZES.length-1]
+    }
+
     class Puffshroom {
         
         constructor(field,x,z,life,level,type,prevFields){
             
-            this.prevFields=prevFields||[]
+            this.prevFields=(prevFields||[]).slice()
             this.prevFields.push(field)
 
             this.type=type
             this.life=life
+            this.maxLife=life
+            this.invMaxLife=1/life
             this.field=field
             this.x=x
             this.z=z
             this.pos=[fieldInfo[this.field].x+this.x,fieldInfo[this.field].y,fieldInfo[this.field].z+this.z,Math.random()*MATH.TWO_PI]
-            this.level=level
+            this.level=Math.max(1,level)
             this.pollen=0
             this.cap=(55*(this.level*this.level*this.level*this.level-1)+1000)*(['puffshroom','rarePuffshroom','epicPuffshroom','legendaryPuffshroom',0,'mythicPuffshroom'].indexOf(type)*0.25+1)|0
 
@@ -20579,7 +20608,9 @@ function BeeSwarmSimulator(DATA){
 
             if(this.life>0){
 
-                for(let i=0,c=Math.random()*Math.random()*4+(this.level<3?1:this.level<5?0.5:0);i<c;i++){
+                let sporeCount=1+((Math.random()*Math.random()*puffshroomSize(this.level).maxSpores)|0)
+
+                for(let i=0;i<sporeCount;i++){
 
                     let _f=[],totalWeight=0
 
@@ -20626,6 +20657,7 @@ function BeeSwarmSimulator(DATA){
                         type+=3
                     }
 
+                    lvl=Math.max(1,lvl)
                     type-=lvl*0.7
                     type=types[Math.pow(Math.random(),Math.max(type,2))*types.length|0]
 
@@ -20649,11 +20681,11 @@ function BeeSwarmSimulator(DATA){
             
             this.pos[1]+=this.displayScale*1.75+0.25
 
-            textRenderer.addSingle(MATH.doGrammar(this.type)+' (Level '+this.level+')',this.pos,COLORS.whiteArr,-2,false,false,0,0.7)
+            textRenderer.addSingle(MATH.doGrammar(this.type)+' ('+puffshroomSize(this.level).name+', Level '+this.level+')',this.pos,COLORS.whiteArr,-2,false,false,0,0.7)
 
             textRenderer.addSingle('Time: '+MATH.doTime(this.life),this.pos,COLORS.whiteArr,-1.25,false,false,0,0.6)
             textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,1.25,...textRenderer.decalUV['rect'],0.61*0.5,0.42*0.5,0.27*0.5,3,0.6,0)
-            textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],(-0.5+(this.life*0.0033333333)*0.5)/(this.life*0.0033333333),1.25,...textRenderer.decalUV['rect'],0.61,0.42,0.27,this.life*0.0033333333*3,0.6,0)
+            textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],(-0.5+(this.life*this.invMaxLife)*0.5)/(this.life*this.invMaxLife),1.25,...textRenderer.decalUV['rect'],0.61,0.42,0.27,this.life*this.invMaxLife*3,0.6,0)
 
             textRenderer.addSingle(this.pollen+'/'+this.cap,this.pos,COLORS.whiteArr,-1.25,true,true,0.175)
             textRenderer.addDecalRaw(this.pos[0],this.pos[1],this.pos[2],0,0,...textRenderer.decalUV['rect'],0,0.4,0,3,0.6,0)
@@ -20683,7 +20715,7 @@ function BeeSwarmSimulator(DATA){
             
             this.type=type
             this.plife=plife
-            this.prevFields=prevFields
+            this.prevFields=(prevFields||[]).slice()
             this.field=field
             this.x=x
             this.z=z
@@ -20701,7 +20733,7 @@ function BeeSwarmSimulator(DATA){
         
         die(index){
 
-            objects.mobs.push(new Puffshroom(this.field,this.x,this.z,this.plife,this.level,this.type))
+            objects.mobs.push(new Puffshroom(this.field,this.x,this.z,this.plife,this.level,this.type,this.prevFields))
             
             objects.explosions.push(new Explosion({col:[0.6,0.5,0.1],pos:[this.endPos[0],this.endPos[1]+(((this.level-1)*0.125+1)*1.75+0.25)*0.5,this.endPos[2]],life:1,size:this.displayScale*2,speed:0.2,aftershock:0.05}))
 
@@ -37414,7 +37446,7 @@ function BeeSwarmSimulator(DATA){
 
             field=field[(Math.random()*field.length)|0]
 
-            objects.mobs.push(new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,z=MATH.random(0.25,0.75)*fieldInfo[field].length|0,5*60,1,'puffshroom'))
+            objects.mobs.push(new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,z=MATH.random(0.25,0.75)*fieldInfo[field].length|0,PUFFSHROOM_LIFE,1,'puffshroom'))
 
             player.addMessage('🍄‍🟫 A Puffshroom has spawned! 🍄‍🟫')
 
@@ -38727,7 +38759,7 @@ function BeeSwarmSimulator(DATA){
             return
         }
 
-        let puffshroom=new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,MATH.random(0.25,0.75)*fieldInfo[field].length|0,5*60,1,rarity)
+        let puffshroom=new Puffshroom(field,MATH.random(0.25,0.75)*fieldInfo[field].width|0,MATH.random(0.25,0.75)*fieldInfo[field].length|0,PUFFSHROOM_LIFE,1,rarity)
 
         objects.mobs.push(puffshroom)
 
