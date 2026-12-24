@@ -31,7 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Puffshroom changes.
   - [x] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
   - [x] Pushroom spawns should send a message log just like sprouts do.
-- [ ] Prevent WASD keys from getting stuck when the player presses ESC while moving.
+- [x] Prevent WASD keys from getting stuck when the player presses ESC while moving.
 - [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
 - [ ] Digital Bee can get drives?
 - [x] Make it so that F1, F2, etc. toggles the tabs.

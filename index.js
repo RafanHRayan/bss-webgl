@@ -31065,6 +31065,11 @@ function BeeSwarmSimulator(DATA){
                         uiCanvas.onmousedown({preventLock:true})
                         out.dragDropHandled=true
                     }
+
+                    // If the drop target rejected or could not use the item/beequip,
+                    // cancel the drag instead of leaving it latched to the cursor.
+                    if(player.itemDragging||player.beequipDragging)
+                        cancelDrag()
                 }
             }
 
