@@ -31,7 +31,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Digital Bee drives UI.
 - [ ] Improve mobile.
 - [ ] Add stuff to Bee Bear's Catalog.
-- [ ] Somehow add multiplayer.
 
 ## Dialogue Revamp
 
@@ -75,3 +74,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] All items if they have one.
 - [ ] Bee level up sound.
 - [ ] Bee hatched sound for each rarity.
+
+## Multiplayer?
+
+- [ ] Somehow add multiplayer.
+  - [ ] Using a Peer-to-Peer (P2P) connection possibly?
+  - [ ] Find out how to hide player specific tokens for all other players.
+  - [ ] Find out how to handle damaging rewards for Mondo Chicks, Rogue Vicious Bees, and Wild Windy Bees.
+  - [ ] Find out how to add more hive areas and also put player's username.
