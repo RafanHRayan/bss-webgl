@@ -5551,21 +5551,17 @@
 
     </div>
 
+    <select id='selectModeSelect' class='questFilterSelect uiBevel' style='width:300px;margin:0 auto 15px;display:block;'>
+        <option value='singleplayer'>Singleplayer</option>
+        <hr>
+        <option value='host'>Host Multiplayer</option>
+        <option value='join'>Join Multiplayer</option>
+    </select>
+
     <br><br>
 
     <div id='savedGames'></div>
 
-</div>
-
-<div id='multiplayerModeMenu' style='position:fixed;inset:0;z-index:50;background-color:rgb(255,255,255);display:none;align-items:center;justify-content:center;'>
-    <div style='width:540px;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);overflow-y:auto;background-color:rgb(250,235,170);border-radius:12px;padding:25px;box-shadow:0 12px 50px rgba(0,0,0,0.35);text-align:center;'>
-        <h1 style='margin:0 0 4px;font-size:36px;'>Mode</h1>
-        <p style='margin:0 0 18px;font-size:16px;'>Play with up to 4 players. The host's browser must stay open.</p>
-        <button id='mpSingleplayer' class='uiBevel' style='display:block;width:100%;height:52px;margin:6px 0;font-family:Average Sans,sans-serif;font-size:22px;'>Singleplayer</button>
-        <button id='mpHost' class='uiBevel' style='display:block;width:100%;height:52px;margin:6px 0;font-family:Average Sans,sans-serif;font-size:22px;'>Host Multiplayer</button>
-        <button id='mpJoin' class='uiBevel' style='display:block;width:100%;height:52px;margin:6px 0;font-family:Average Sans,sans-serif;font-size:22px;'>Join Multiplayer</button>
-        <button id='mpModeBack' style='display:block;width:100%;height:40px;margin-top:10px;background-color:rgb(220,220,220);font-family:Average Sans,sans-serif;font-size:18px;'>Back</button>
-    </div>
 </div>
 
 <div id='multiplayerHostMenu' style='position:fixed;inset:0;z-index:50;background-color:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;'>

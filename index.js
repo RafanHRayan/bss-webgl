@@ -106,19 +106,33 @@ function main(){
 
         copyThumbnail('select')
     
-        document.getElementById('multiplayerModeMenu').style.display='none'
         document.getElementById('mainMenu').style.display='none'
         document.getElementById('mainSelectMenu').style.display='block'
-    
+
+        function startSelectedMode(){
+            let mode=document.getElementById('selectModeSelect').value
+            if(mode==='singleplayer'){
+                document.getElementById('mainSelectMenu').style.display='none'
+                document.getElementById('mainMenu').style.display='none'
+                BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode})
+            } else if(mode==='host'){
+                document.getElementById('mainSelectMenu').style.display='none'
+                document.getElementById('mainMenu').style.display='none'
+                document.getElementById('multiplayerHostMenu').style.display='flex'
+            } else if(mode==='join'){
+                document.getElementById('mainSelectMenu').style.display='none'
+                document.getElementById('mainMenu').style.display='none'
+                document.getElementById('multiplayerJoinMenu').style.display='flex'
+            }
+        }
+
         document.getElementById('createNewGame').onclick=function(){
 
             selectedSaveId=Date.now()
             selectedSaveName='Untitled Save'
             selectedSaveCode=null
 
-            document.getElementById('mainSelectMenu').style.display='none'
-            document.getElementById('mainMenu').style.display='none'
-            document.getElementById('multiplayerModeMenu').style.display='flex'
+            startSelectedMode()
         }
 
         function loadImportedGame(text) {
@@ -129,9 +143,7 @@ function main(){
             selectedSaveName='Untitled Import'
             selectedSaveCode=text
 
-            document.getElementById('mainSelectMenu').style.display = 'none';
-            document.getElementById('mainMenu').style.display = 'none';
-            document.getElementById('multiplayerModeMenu').style.display='flex'
+            startSelectedMode()
         }
     
         document.getElementById('createImportedGame').onclick = async function() {
@@ -181,12 +193,10 @@ function main(){
 
     window.initSave=function(index){
     
-        document.getElementById('mainSelectMenu').style.display='none'
-        document.getElementById('mainMenu').style.display='none'
         selectedSaveId=res[index].id
         selectedSaveName=res[index].data.name
         selectedSaveCode=res[index].data.saveCode
-        document.getElementById('multiplayerModeMenu').style.display='flex'
+        startSelectedMode()
     }
     
             window.deleteSave=function(index){
@@ -289,52 +299,6 @@ function main(){
 
     document.getElementById('mainPlay').onclick=openSaveList
 
-    document.getElementById('mpSingleplayer').onclick=function(){
-
-        document.getElementById('multiplayerModeMenu').style.display='none'
-        try{
-            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode})
-        }catch(e){
-            document.getElementById('multiplayerModeMenu').style.display='flex'
-            alert('Game failed to start: '+e)
-        }
-    }
-
-    document.getElementById('mpModeBack').onclick=function(){
-
-        document.getElementById('multiplayerModeMenu').style.display='none'
-        document.getElementById('mainSelectMenu').style.display='block'
-
-    }
-
-    document.getElementById('mpHost').onclick=function(){
-
-        document.getElementById('multiplayerModeMenu').style.display='none'
-        document.getElementById('multiplayerHostMenu').style.display='flex'
-
-    }
-
-    document.getElementById('mpHostBack').onclick=function(){
-
-        document.getElementById('multiplayerHostMenu').style.display='none'
-        document.getElementById('multiplayerModeMenu').style.display='flex'
-
-    }
-
-    document.getElementById('mpJoin').onclick=function(){
-
-        document.getElementById('multiplayerModeMenu').style.display='none'
-        document.getElementById('multiplayerJoinMenu').style.display='flex'
-
-    }
-
-    document.getElementById('mpJoinBack').onclick=function(){
-
-        document.getElementById('multiplayerJoinMenu').style.display='none'
-        document.getElementById('multiplayerModeMenu').style.display='flex'
-
-    }
-
     document.getElementById('mpHostCreate').onclick=function(){
 
         let name=(document.getElementById('mpHostName').value||'').trim()||'Player'
@@ -382,7 +346,6 @@ function main(){
             sessionStorage.removeItem('bss_mp_return')
             window.setTimeout(function(){
                 document.getElementById('mainPlay').click()
-                document.getElementById('mpSingleplayer').click()
             },300)
         }
     }catch(e){}
