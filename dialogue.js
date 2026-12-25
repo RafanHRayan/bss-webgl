@@ -41,6 +41,7 @@ window.mulberry32=function(a){
 window.dialogue_blackBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -381,6 +382,7 @@ window.dialogue_blackBear=function(player,items){
 window.dialogue_blackBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -431,6 +433,7 @@ window.dialogue_blackBear_beesmas=function(player,items){
 window.dialogue_polarBear=function(player,items,NPCs){
 
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         player.addEffect('polarPower')
         
@@ -545,6 +548,7 @@ window.dialogue_polarBear=function(player,items,NPCs){
 window.dialogue_polarBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -593,6 +597,7 @@ window.dialogue_polarBear_beesmas=function(player,items){
 window.dialogue_brownBear=function(player,items,NPCs){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -726,6 +731,7 @@ window.dialogue_brownBear=function(player,items,NPCs){
 window.dialogue_brownBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -772,6 +778,7 @@ window.dialogue_brownBear_beesmas=function(player,items){
 window.dialogue_datsocool=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -837,6 +844,7 @@ window.dialogue_datsocool=function(player,items){
 window.dialogue_datsocool_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -886,6 +894,7 @@ window.dialogue_datsocool_beesmas=function(player,items){
 window.dialogue_pandaBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1098,6 +1107,7 @@ window.dialogue_pandaBear=function(player,items){
 window.dialogue_pandaBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1146,6 +1156,7 @@ window.dialogue_pandaBear_beesmas=function(player,items){
 window.dialogue_scienceBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         player.addEffect('scienceEnhancement')
         player.addMessage('Activated "Science Enhancement"')
@@ -1338,6 +1349,7 @@ window.dialogue_scienceBear=function(player,items){
 window.dialogue_scienceBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1386,6 +1398,7 @@ window.dialogue_scienceBear_beesmas=function(player,items){
 window.dialogue_spiritBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1541,6 +1554,7 @@ window.dialogue_spiritBear=function(player,items){
 window.dialogue_spiritBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1594,6 +1608,7 @@ window.dialogue_spiritBear_beesmas=function(player,items){
 window.dialogue_motherBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1791,6 +1806,7 @@ window.dialogue_motherBear=function(player,items){
 window.dialogue_motherBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1837,6 +1853,7 @@ window.dialogue_motherBear_beesmas=function(player,items){
 window.dialogue_dapperBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -1975,6 +1992,7 @@ window.dialogue_dapperBear=function(player,items){
 window.dialogue_dapperBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2023,6 +2041,7 @@ window.dialogue_dapperBear_beesmas=function(player,items){
 window.dialogue_giftedBuckoBee=function(player,items,NPCs){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2164,6 +2183,7 @@ window.dialogue_giftedBuckoBee=function(player,items,NPCs){
 window.dialogue_giftedBuckoBee_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2214,6 +2234,7 @@ window.dialogue_giftedBuckoBee_beesmas=function(player,items){
 window.dialogue_giftedRileyBee=function(player,items,NPCs){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2356,6 +2377,7 @@ window.dialogue_giftedRileyBee=function(player,items,NPCs){
 window.dialogue_giftedRileyBee_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2406,6 +2428,7 @@ window.dialogue_giftedRileyBee_beesmas=function(player,items){
 window.dialogue_stickbug=function(player,items,NPCs){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2471,6 +2494,7 @@ window.dialogue_stickbug=function(player,items,NPCs){
 window.dialogue_stickbug_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2520,6 +2544,7 @@ window.dialogue_stickbug_beesmas=function(player,items){
 window.dialogue_honeyBee=function(player,items,NPCs){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         player.addEffect('conversionBoost')
         player.addMessage('Activated "Conversion Boost"')
@@ -2607,6 +2632,7 @@ window.dialogue_honeyBee=function(player,items,NPCs){
 window.dialogue_honeyBee_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2677,6 +2703,7 @@ window.dialogue_antChallengeSign=function(player,items,NPCs){
 window.dialogue_bubbleHbeeMan_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2777,6 +2804,7 @@ window.dialogue_gummyBear=function(player,items,NPCs){
 window.dialogue_gummyBear_beesmas=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             
@@ -2827,6 +2855,7 @@ window.dialogue_gummyBear_beesmas=function(player,items){
 window.dialogue_beeBear=function(player,items){
     
     let addCommas=(s)=>{for(let i=s.length-3;i>0;i-=3){s=s.substring(0,i)+','+s.substr(i,s.length)}return s},doGrammar=(s)=>{let str=s.slice(),_s='';for(let i in str){if(str[i].toLowerCase()!==str[i]){_s=_s+' '+str[i]}else{_s=_s+str[i]}}return _s[0].toUpperCase()+_s.substring(1,_s.length)},addReward=(arr)=>{
+            player.pendingQuestRewards=arr.map(function(r){return r.slice()})
         
         for(let i in player.quests){
             

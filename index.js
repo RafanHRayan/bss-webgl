@@ -24901,6 +24901,39 @@ function BeeSwarmSimulator(DATA){
             
             return quest?out.isQuestComplete(quest):!npc.activeQuest_beesmas
         }
+        out.showQuestRewards=function(quest){
+            
+            let menu=document.getElementById('questRewardsMenu'),
+                questName=document.getElementById('questRewardsQuest'),
+                rewards=player.pendingQuestRewards||out.pendingQuestRewards
+            player.pendingQuestRewards=undefined
+            
+            if(questName)questName.innerHTML=quest&&quest.name?quest.name:''
+            
+            let html=''
+            // honey at top in its own row
+            if(rewards){
+                for(let i in rewards){
+                    if(rewards[i][0]==='honey'){
+                        html+='<div style="color:rgb(255,220,80)">+'+MATH.addCommas(rewards[i][1]+'')+' Honey</div>'
+                    }
+                }
+                for(let i in rewards){
+                    if(rewards[i][0]!=='honey'){
+                        html+='<div>+'+MATH.addCommas(rewards[i][1]+'')+' '+MATH.doGrammar(rewards[i][0])+'</div>'
+                    }
+                }
+            }
+            let list=document.getElementById('questRewardsList')
+            if(list)list.innerHTML=html
+            if(menu)menu.style.display='block'
+            
+            if(out.questRewardsTimer)clearTimeout(out.questRewardsTimer)
+            out.questRewardsTimer=setTimeout(function(){
+                if(menu)menu.style.display='none'
+                out.questRewardsTimer=undefined
+            },5000)
+        }
         
         dialogueBox.onclick=function(){
             
@@ -25014,11 +25047,13 @@ function BeeSwarmSimulator(DATA){
             } else if(typeof theStuff==='function'){
                 
                 theStuff()
+                let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
                     playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
+                if(completedQuest)out.showQuestRewards(completedQuest)
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
                 out.currentNPC=null
                 dialogueBox.style.display='none'
@@ -25040,11 +25075,13 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
+                let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
                     playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
+                if(completedQuest)out.showQuestRewards(completedQuest)
                 NPCs[out.currentNPC][diagIndex+'_savable']=NPCs[out.currentNPC][diagIndex]
                 out.currentNPC=null
                 dialogueBox.style.display='none'
