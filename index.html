@@ -5435,7 +5435,6 @@
 
     <div class='uiPage settingsPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
 
-        <div class="settingsButton uiBevel" style="display:none;margin-top:5px;font-size:23px" id="multiplayerSettingsButton">Multiplayer Settings</div>
         <div class="settingsButton uiBevel" style="margin-top:5px;font-size:23px" id="saveGame">Save Game</div>
         
         <div class="settingsButton uiBevel" style="margin-top:5px;font-size:23px" id="resetChar">Respawn</div>
@@ -5551,63 +5550,10 @@
 
     </div>
 
-    <select id='selectModeSelect' class='questFilterSelect uiBevel' style='position:absolute;top:30px;right:30px;width:260px;'>
-        <option value='singleplayer'>Singleplayer</option>
-        <hr>
-        <option value='host'>Host Multiplayer</option>
-        <option value='join'>Join Multiplayer</option>
-    </select>
-
     <br><br>
 
     <div id='savedGames'></div>
 
-</div>
-
-<div id='multiplayerHostMenu' style='position:fixed;inset:0;z-index:50;background-color:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;'>
-    <div style='width:440px;max-width:calc(100vw - 40px);background-color:rgb(250,235,170);border-radius:12px;padding:22px;text-align:center;'>
-        <h2 style='margin:0 0 8px;font-size:28px;'>Host Multiplayer</h2>
-        <p style='margin:0 0 14px;font-size:15px;'>Up to 4 players total. You will be the host.</p>
-        <label style='display:block;text-align:left;font-size:16px;'>Username<br><input id='mpHostName' maxlength='16' autocomplete='off' style='width:100%;box-sizing:border-box;font-size:18px;margin-top:4px;'></label>
-        <p style='margin:12px 0 14px;font-size:14px;'>The game starts immediately. Share your join code with friends.</p>
-        <button id='mpHostCreate' class='uiBevel' style='width:100%;height:46px;font-size:20px;'>Create Game</button>
-        <button id='mpHostBack' style='width:100%;height:38px;margin-top:8px;background-color:rgb(220,220,220);font-size:17px;'>Back</button>
-    </div>
-</div>
-
-<div id='multiplayerJoinMenu' style='position:fixed;inset:0;z-index:50;background-color:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;'>
-    <div style='width:440px;max-width:calc(100vw - 40px);background-color:rgb(250,235,170);border:4px solid rgb(180,160,0);border-radius:12px;padding:22px;text-align:center;'>
-        <h2 style='margin:0 0 8px;font-size:28px;'>Join Multiplayer</h2>
-        <p style='margin:0 0 14px;font-size:15px;'>Enter the 4-character code from the host.</p>
-        <label style='display:block;text-align:left;font-size:16px;'>Join code<br><input id='mpJoinCode' maxlength='4' placeholder='ABCD' autocomplete='off' style='width:100%;box-sizing:border-box;font-size:24px;letter-spacing:6px;text-align:center;margin-top:4px;text-transform:uppercase;'></label>
-        <label style='display:block;text-align:left;font-size:16px;margin-top:12px;'>Username<br><input id='mpJoinName' maxlength='16' autocomplete='off' style='width:100%;box-sizing:border-box;font-size:18px;margin-top:4px;'></label>
-        <button id='mpJoinGo' class='uiBevel' style='width:100%;height:46px;margin-top:14px;font-size:20px;'>Join Game</button>
-        <button id='mpJoinBack' style='width:100%;height:38px;margin-top:8px;background-color:rgb(220,220,220);font-size:17px;'>Back</button>
-    </div>
-</div>
-
-<div id='multiplayerHud' style='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:15;display:none;align-items:center;gap:10px;background-color:rgba(20,20,20,0.82);color:rgb(255,255,255);border:2px solid rgba(255,255,255,0.45);border-radius:8px;padding:8px 12px;font-size:16px;white-space:nowrap;'>
-    <span id='multiplayerHudText'>Multiplayer</span>
-    <button id='multiplayerHudSettings' class='uiBevel' style='width:auto;height:26px;font-size:13px;padding:0 10px;'>Settings</button>
-</div>
-
-<div id='multiplayerSettingsMenu' style='position:fixed;inset:0;z-index:70;background-color:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;'>
-    <div style='width:480px;max-width:calc(100vw - 30px);max-height:85vh;overflow-y:auto;background-color:rgb(250,235,170);border:4px solid rgb(180,160,0);border-radius:12px;padding:22px;position:relative;'>
-        <button id='multiplayerSettingsX' class='uiXButton uiBevel' style='position:absolute;right:14px;top:14px;'>X</button>
-        <h2 style='margin:0 30px 10px 0;font-size:26px;'>Multiplayer Settings</h2>
-        <div id='multiplayerHostSection' style='display:none;'>
-            <h3 style='margin:12px 0 5px;'>Host</h3>
-            <div style='margin-bottom:8px;font-size:15px;'><b>Join code:</b> <span id='multiplayerJoinCodeDisplay'>----</span></div>
-            <div id='multiplayerPlayersList' style='min-height:40px;font-size:15px;'></div>
-            <button id='multiplayerStopHosting' class='uiBevel' style='width:100%;height:42px;margin-top:10px;background-color:rgb(255,160,160);font-size:18px;'>Stop Hosting</button>
-        </div>
-        <h3 style='margin:16px 0 5px;'>General</h3>
-        <div id='multiplayerHideBees' class='settingsButton uiBevel settingsRow' style='width:100%;box-sizing:border-box;cursor:pointer;'>
-            <span class='settingsLabel'>Hide Other Bees</span>
-            <span class='settingsValue' id='multiplayerHideBeesValue'>Off</span>
-        </div>
-        <button id='multiplayerLeaveGame' class='uiBevel' style='width:100%;height:42px;margin-top:16px;background-color:rgb(255,215,150);font-size:18px;'>Leave Game</button>
-    </div>
 </div>
 
 <div id='howManyToFeed' style='position:fixed;width:300px;height:160px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:none'>
@@ -5932,7 +5878,6 @@
 <script src='GLSLShaders.js'></script>
 <script src='mapMesh.js'></script>
 <script src='thumbnail.js'></script>
-<script src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'></script>
 <script src='index.js'></script>
 
 <script>

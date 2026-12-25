@@ -100,50 +100,30 @@ function main(){
         ctx.drawImage(document.getElementById('thumbnailCanv'),0,0)
     }
     
-    let addedDivsToSplice=[],ableToImport,printedCode,selectedSaveId=null,selectedSaveName=null,selectedSaveCode=null
+    let addedDivsToSplice=[],ableToImport,printedCode
     
-    function openSaveList(){
-
+    document.getElementById('mainPlay').onclick=function(){
+        
         copyThumbnail('select')
     
         document.getElementById('mainMenu').style.display='none'
         document.getElementById('mainSelectMenu').style.display='block'
-
-        function startSelectedMode(){
-            let mode=document.getElementById('selectModeSelect').value
-            if(mode==='singleplayer'){
-                document.getElementById('mainSelectMenu').style.display='none'
-                document.getElementById('mainMenu').style.display='none'
-                BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode})
-            } else if(mode==='host'){
-                document.getElementById('mainSelectMenu').style.display='none'
-                document.getElementById('mainMenu').style.display='none'
-                document.getElementById('multiplayerHostMenu').style.display='flex'
-            } else if(mode==='join'){
-                document.getElementById('mainSelectMenu').style.display='none'
-                document.getElementById('mainMenu').style.display='none'
-                document.getElementById('multiplayerJoinMenu').style.display='flex'
-            }
-        }
-
+    
         document.getElementById('createNewGame').onclick=function(){
-
-            selectedSaveId=Date.now()
-            selectedSaveName='Untitled Save'
-            selectedSaveCode=null
-
-            startSelectedMode()
+    
+            document.getElementById('mainSelectMenu').style.display='none'
+            document.getElementById('mainMenu').style.display='none'
+    
+            BeeSwarmSimulator({id:Date.now(),name:'Untitled Save'})
         }
 
         function loadImportedGame(text) {
             if (!ableToImport) return;
             ableToImport = false;
 
-            selectedSaveId=Date.now()
-            selectedSaveName='Untitled Import'
-            selectedSaveCode=text
-
-            startSelectedMode()
+            document.getElementById('mainSelectMenu').style.display = 'none';
+            document.getElementById('mainMenu').style.display = 'none';
+            BeeSwarmSimulator({ id: Date.now(), saveCode: text, name: 'Untitled Import' });
         }
     
         document.getElementById('createImportedGame').onclick = async function() {
@@ -190,14 +170,14 @@ function main(){
         document.getElementById('savedGames').appendChild(div)
     
         loadFromDB().then(res=>{
-
-    window.initSave=function(index){
     
-        selectedSaveId=res[index].id
-        selectedSaveName=res[index].data.name
-        selectedSaveCode=res[index].data.saveCode
-        startSelectedMode()
-    }
+            window.initSave=function(index){
+    
+                document.getElementById('mainSelectMenu').style.display='none'
+                document.getElementById('mainMenu').style.display='none'
+                
+                BeeSwarmSimulator({id:res[index].id,name:res[index].data.name,saveCode:res[index].data.saveCode})
+            }
     
             window.deleteSave=function(index){
     
@@ -296,42 +276,7 @@ function main(){
             document.getElementById('savedGames').appendChild(div)
         })
     }
-
-    document.getElementById('mainPlay').onclick=openSaveList
-
-    document.getElementById('mpHostCreate').onclick=function(){
-
-        let name=(document.getElementById('mpHostName').value||'').trim()||'Player'
-
-        document.getElementById('multiplayerHostMenu').style.display='none'
-
-        try{
-            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
-        }catch(e){
-            alert('Game failed to start: '+e)
-        }
-    }
-
-    document.getElementById('mpJoinGo').onclick=function(){
-
-        let code=(document.getElementById('mpJoinCode').value||'').trim().toUpperCase()
-        let name=(document.getElementById('mpJoinName').value||'').trim()||'Player'
-
-        if(!/^[A-Z0-9]{4}$/.test(code)){
-
-            alert('Enter the 4-character join code.')
-            return
-        }
-
-        document.getElementById('multiplayerJoinMenu').style.display='none'
-
-        try{
-            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
-        }catch(e){
-            alert('Game failed to start: '+e)
-        }
-    }
-
+    
     document.getElementById('select_mainBack').onclick=function(){
     
         document.getElementById('mainSelectMenu').style.display='none'
@@ -340,15 +285,6 @@ function main(){
     
     //eeeeeeeeeeeee
     window.drawThumbnail(document.getElementById('thumbnailCanv'))
-
-    try{
-        if(sessionStorage.getItem('bss_mp_return')==='1'){
-            sessionStorage.removeItem('bss_mp_return')
-            window.setTimeout(function(){
-                document.getElementById('mainPlay').click()
-            },300)
-        }
-    }catch(e){}
     
 }
 
@@ -31869,8 +31805,6 @@ function BeeSwarmSimulator(DATA){
             ctx.strokeStyle='rgb(0,0,0)'
             ctx.fillStyle='rgb(255,255,255)'
             ctx.lineWidth=4
-            ctx.textAlign='center'
-            ctx.textBaseline='middle'
             
             for(let i=out.ctxData.length;i--;){
                 
@@ -38107,10 +38041,6 @@ function BeeSwarmSimulator(DATA){
 
     function loop(now){
 
-        if(!sessionActive){
-            return
-        }
-
         // Playtime uses the real frame timestamp instead of dt, which is
         // clamped, so slow frames don't make it count slower. Hidden tabs
         // pause it and the visibility handler resets the timestamp on return
@@ -38441,8 +38371,6 @@ function BeeSwarmSimulator(DATA){
             gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,player.toolMatrix)
             player.toolMesh.render()
         }
-
-        if(multiplayerConfig) mpRenderRemotePlayers()
 
         if(player.activeStickbug)
             player.activeStickbug.update()
@@ -38871,9 +38799,7 @@ function BeeSwarmSimulator(DATA){
         textRenderer.render(dt,Math.sin(TIME*20))
         
         ctx.drawImage(gl.canvas,0,0)
-
-        if(multiplayerConfig) mpUpdateLabels()
-
+        
         textRenderer.draw()
         
         player.updateUI()
@@ -38892,523 +38818,7 @@ function BeeSwarmSimulator(DATA){
         window.cancelAnimationFrame(window.parent.raf)
     }
 
-    let multiplayerConfig = DATA.multiplayer || null
-    let sessionActive = true
-    let remotePlayers = new Map()
-    let localPlayerName = multiplayerConfig ? multiplayerConfig.username : ''
-    let localPlayerSlot = -1
-    let isHost = false
-    let hideOtherBees = false
-    let mpSelfId = null
-    let mpSelfColor = null
-    let mpPeer = null
-    let mpConn = null
-    let mpPlayers = new Map()
-    let mpPeers = new Map()
-    let mpStateTimer = null
-    let mpIntentionalLeave = false
-
-    const MP_MAX_PLAYERS = 4
-    const MP_STATE_INTERVAL = 66
-    const MP_COLORS = [[220,60,60],[60,110,230],[230,190,40],[120,210,120],[200,110,220]]
-    const MP_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-
-    function mpGenerateCode(){
-        let c=''
-        for(let i=0;i<4;i++) c+=MP_CODE_CHARS[Math.floor(Math.random()*MP_CODE_CHARS.length)]
-        return c
-    }
-
-    function mpMakeUniqueName(base, names){
-        base=String(base||'').trim().replace(/\s+/g,' ').slice(0,16)||'Player'
-        if(!names.includes(base)) return base
-        let n=1
-        while(names.includes(base+n)) n++
-        return base+n
-    }
-
-    function mpCreateRemoteMesh(color){
-        let m=new Mesh(false)
-        m.setMeshFromFunction(function(box,cylinder,sphere){
-            cylinder(0,0.65,0,0.42,1.0,10,color[0]/255,color[1]/255,color[2]/255,0,0,0)
-            sphere(0,1.35,0,0.42,2,color[0]/255,color[1]/255,color[2]/255,0)
-            box(-0.43,0.95,0,0.06,0.35,0.7,[0,0,0],[0.08,0.08,0.08])
-            box(-0.43,1.15,0,0.06,0.22,0.7,[0,0,0],[0.08,0.08,0.08])
-            sphere(-0.15,1.42,0.3,0.07,1,0,0,0,0)
-            sphere(0.15,1.42,0.3,0.07,1,0,0,0,0)
-            box(-0.42,1.65,0.1,0.35,0.06,0.45,[-0.4,0,0.7],[1,1,1])
-            box(0.42,1.65,0.1,0.35,0.06,0.45,[-0.4,0,-0.7],[1,1,1])
-        })
-        m.setBuffers()
-        return m
-    }
-
-    function mpUpdateRemoteMatrix(rp){
-        quat.setAxisAngle(rp.quat,[0,1,0],rp.angle||0)
-        mat4.fromRotationTranslationScale(rp.matrix,rp.quat,rp.pos,[1,1,1])
-    }
-
-    function mpSpawnForSlot(slot){
-        return {x:8+(slot-1.5)*2.5,y:1,z:7,angle:0}
-    }
-
-    function mpGetLocalState(){
-        return {id:mpSelfId,name:localPlayerName,slot:localPlayerSlot,color:mpSelfColor,x:player.body.position.x,y:player.body.position.y,z:player.body.position.z,angle:player.playerAngle||0}
-    }
-
-    function mpGetSpawnPosition(slot){
-        let x=8+(slot-1.5)*2.5,z=7
-        let result=new CANNON.RaycastResult()
-        world.raycastClosest(new CANNON.Vec3(x,150,z),new CANNON.Vec3(x,-100,z),{collisionFilterMask:STATIC_PHYSICS_GROUP},result)
-        return [x,result.hasHit?result.hitPointWorld.y+0.55:1,z]
-    }
-
-    function mpSetupSpawn(slot){
-        localPlayerSlot=slot
-        player.getSpawnPosition=function(){
-            return mpGetSpawnPosition(slot)
-        }
-    }
-
-    function mpApplyPlayerList(list){
-        let seen=new Set()
-        for(let p of list||[]){
-            if(!p||!p.id) continue
-            seen.add(p.id)
-            let existing=mpPlayers.get(p.id)
-            if(!existing){
-                mpPlayers.set(p.id,{id:p.id,name:p.name,slot:p.slot,color:p.color,state:p})
-            } else {
-                existing.name=p.name
-                existing.slot=p.slot
-                existing.color=p.color
-                existing.state=p
-            }
-            if(p.id===mpSelfId){
-                localPlayerName=p.name
-                localPlayerSlot=p.slot
-                mpSelfColor=p.color
-                continue
-            }
-            let rp=remotePlayers.get(p.id)
-            if(!rp){
-                let mesh=mpCreateRemoteMesh(p.color||[150,150,150])
-                rp={id:p.id,name:p.name,color:p.color,mesh:mesh,pos:[p.x,p.y,p.z],angle:p.angle||0,quat:[0,1,0,0],matrix:MATH.IDENTITY_MATRIX.slice(),hidden:false}
-                remotePlayers.set(p.id,rp)
-            } else {
-                rp.name=p.name
-                rp.color=p.color
-                rp.pos=[p.x,p.y,p.z]
-                rp.angle=p.angle||0
-            }
-            mpUpdateRemoteMatrix(rp)
-        }
-        for(let id of [...remotePlayers.keys()]){
-            if(!seen.has(id)) remotePlayers.delete(id)
-        }
-        for(let id of [...mpPlayers.keys()]){
-            if(!seen.has(id)) mpPlayers.delete(id)
-        }
-        updateMpSettingsList()
-        updateMpHud()
-    }
-
-    function mpRenderRemotePlayers(){
-        if(!remotePlayers.size||hideOtherBees) return
-        gl.useProgram(dynamicGeometryProgram)
-        gl.uniformMatrix4fv(glCache.dynamic_viewMatrix,gl.FALSE,player.viewMatrix)
-        gl.uniform1f(glCache.dynamic_isNight,player.isNight)
-        for(let rp of remotePlayers.values()){
-            if(rp.hidden) continue
-            gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,rp.matrix)
-            rp.mesh.render()
-        }
-        gl.uniformMatrix4fv(glCache.dynamic_modelMatrix,gl.FALSE,MATH.IDENTITY_MATRIX)
-    }
-
-    function mpUpdateLabels(){
-        if(hideOtherBees) return
-        for(let rp of remotePlayers.values()){
-            if(rp.hidden) continue
-            textRenderer.addCTX(rp.name,[rp.pos[0],rp.pos[1]+1.95,rp.pos[2]],[255,255,255],100)
-        }
-    }
-
-    function updateMpHud(){
-        let hud=document.getElementById('multiplayerHud')
-        let text=document.getElementById('multiplayerHudText')
-        if(!sessionActive){hud.style.display='none';return}
-        hud.style.display='flex'
-        if(isHost){
-            text.textContent='Hosting — Code: '+(mpSelfId||'----')+'  ('+mpPlayers.size+'/'+MP_MAX_PLAYERS+')'
-        } else {
-            text.textContent='Multiplayer — '+mpPlayers.size+'/'+MP_MAX_PLAYERS+' players'
-        }
-    }
-
-    function updateMpSettingsList(){
-        let listEl=document.getElementById('multiplayerPlayersList')
-        if(!listEl) return
-        if(!isHost){listEl.innerHTML='';return}
-        listEl.innerHTML=''
-        let title=document.createElement('div')
-        title.textContent='Players ('+mpPlayers.size+'/'+MP_MAX_PLAYERS+')'
-        title.style.fontWeight='bold'
-        title.style.marginBottom='6px'
-        listEl.appendChild(title)
-        for(let p of mpPlayers.values()){
-            let row=document.createElement('div')
-            row.style.display='flex'
-            row.style.alignItems='center'
-            row.style.justifyContent='space-between'
-            row.style.gap='8px'
-            row.style.marginBottom='4px'
-            let name=document.createElement('span')
-            name.textContent=p.name+(p.id===mpSelfId?' (You)':'')
-            row.appendChild(name)
-            if(p.id!==mpSelfId){
-                let kick=document.createElement('button')
-                kick.textContent='Kick'
-                kick.className='uiBevel'
-                kick.style.width='auto'
-                kick.style.height='26px'
-                kick.style.fontSize='13px'
-                kick.onclick=function(){mpKick(p.id)}
-                row.appendChild(kick)
-            }
-            listEl.appendChild(row)
-        }
-    }
-
-    function mpKick(id){
-        let entry=mpPeers.get(id)
-        if(entry){
-            try{entry.conn.send({type:'kicked',message:'You were kicked by the host.'})}catch(e){}
-            try{entry.conn.close()}catch(e){}
-        }
-    }
-
-    function mpAssignPlayer(username,id){
-        if(mpPlayers.size>=MP_MAX_PLAYERS) return null
-        let slot=0
-        while([...mpPlayers.values()].some(p=>p.slot===slot)) slot++
-        let name=mpMakeUniqueName(username,[...mpPlayers.values()].map(p=>p.name))
-        let color=MP_COLORS[slot%MP_COLORS.length]
-        let spawn=mpSpawnForSlot(slot)
-        let p={id:id,name:name,slot:slot,color:color,state:{id:id,name:name,slot:slot,color:color,x:spawn.x,y:spawn.y,z:spawn.z,angle:spawn.angle}}
-        mpPlayers.set(id,p)
-        return p
-    }
-
-    function mpBuildPlayerList(){
-        if(mpPlayers.has(mpSelfId)) mpPlayers.get(mpSelfId).state=mpGetLocalState()
-        return [...mpPlayers.values()].map(p=>p.state||p)
-    }
-
-    function mpBroadcastStates(excludeId){
-        if(!mpPlayers.has(mpSelfId)) return
-        mpPlayers.get(mpSelfId).state=mpGetLocalState()
-        let list=[...mpPlayers.values()].map(p=>p.state||p)
-        mpApplyPlayerList(list)
-        let payload={type:'states',players:list}
-        for(let entry of mpPeers.values()){
-            if(entry.id===excludeId) continue
-            if(entry.conn&&entry.conn.open) entry.conn.send(payload)
-        }
-    }
-
-    function mpRemovePlayer(id){
-        mpPlayers.delete(id)
-        mpPeers.delete(id)
-        remotePlayers.delete(id)
-        updateMpSettingsList()
-        updateMpHud()
-    }
-
-    function openMultiplayerSettings(){
-        if(!sessionActive) return
-        unfocusGame()
-        updateMpSettingsList()
-        document.getElementById('multiplayerHostSection').style.display=isHost?'block':'none'
-        document.getElementById('multiplayerSettingsMenu').style.display='flex'
-    }
-
-    function closeMultiplayerSettings(){
-        document.getElementById('multiplayerSettingsMenu').style.display='none'
-    }
-
-    function leaveGame(reason,returnToSaveList){
-        if(!sessionActive) return
-        sessionActive=false
-        mpIntentionalLeave=true
-        if(mpStateTimer){clearInterval(mpStateTimer);mpStateTimer=null}
-        if(mpConn){try{mpConn.close()}catch(e){}}
-        if(mpPeer){try{mpPeer.destroy()}catch(e){}}
-        remotePlayers.clear()
-        mpPlayers.clear()
-        document.getElementById('multiplayerSettingsMenu').style.display='none'
-        document.getElementById('multiplayerHud').style.display='none'
-        if(returnToSaveList!==false){
-            try{sessionStorage.setItem('bss_mp_return','1')}catch(e){}
-            window.setTimeout(function(){location.reload()},150)
-        }
-    }
-
-    function mpSetStatus(text,showBack){
-        alert(text)
-    }
-
-    function createHostPeer(){
-        return new Promise(function(resolve,reject){
-            let attempts=0
-            function tryOnce(){
-                let code=mpGenerateCode()
-                let peer=new Peer(code)
-                let settled=false
-                peer.on('open',function(id){
-                    if(settled) return
-                    settled=true
-                    resolve({peer:peer,code:code})
-                })
-                peer.on('error',function(err){
-                    if(settled) return
-                    settled=true
-                    try{peer.destroy()}catch(e){}
-                    if(err&&err.type==='unavailable-id'){
-                        if(attempts<8){attempts++;tryOnce();return}
-                        reject(new Error('Could not find an open code.'))
-                    } else {
-                        reject(new Error(err&&err.message?err.message:'PeerJS error.'))
-                    }
-                })
-            }
-            tryOnce()
-        })
-    }
-
-    function setupHostPeer(peer){
-        peer.on('connection',function(conn){
-            if(!conn) return
-            mpPeers.set(conn.peer,{id:conn.peer,conn:conn})
-            conn.on('data',function(data){
-                if(!data) return
-                if(data.type==='hello'){
-                    if(mpPlayers.size>=MP_MAX_PLAYERS){
-                        try{conn.send({type:'error',message:'Game is full (4 players).'})}catch(e){}
-                        try{conn.close()}catch(e){}
-                        return
-                    }
-                    let p=mpAssignPlayer(data.username,data.id)
-                    if(!p){
-                        try{conn.send({type:'error',message:'Game is full (4 players).'})}catch(e){}
-                        try{conn.close()}catch(e){}
-                        return
-                    }
-                    let list=mpBuildPlayerList()
-                    try{conn.send({type:'welcome',id:data.id,slot:p.slot,name:p.name,color:p.color,players:list})}catch(e){}
-                    for(let entry of mpPeers.values()){
-                        if(entry.id===conn.peer) continue
-                        if(entry.conn&&entry.conn.open){
-                            try{entry.conn.send({type:'player-joined',player:{id:p.id,name:p.name,slot:p.slot,color:p.color}})}catch(e){}
-                        }
-                    }
-                    mpApplyPlayerList(list)
-                    mpBroadcastStates(conn.peer)
-                    updateMpSettingsList()
-                    updateMpHud()
-                } else if(data.type==='state'){
-                    let playerEntry=mpPlayers.get(data.id)
-                    if(playerEntry){
-                        playerEntry.state={id:data.id,name:data.name,slot:data.slot,color:data.color,x:data.x,y:data.y,z:data.z,angle:data.angle}
-                    }
-                } else if(data.type==='leave'){
-                    mpRemovePlayer(data.id)
-                    mpBroadcastStates()
-                }
-            })
-            conn.on('close',function(){
-                mpPeers.delete(conn.peer)
-                if(mpPlayers.has(conn.peer)){
-                    mpRemovePlayer(conn.peer)
-                    mpBroadcastStates()
-                }
-            })
-        })
-        peer.on('disconnected',function(){
-            if(!sessionActive) return
-            window.setTimeout(function(){if(sessionActive&&peer.disconnected){try{peer.reconnect()}catch(e){}}},1000)
-        })
-        peer.on('close',function(){
-            if(sessionActive) leaveGame('Host connection closed.')
-        })
-        peer.on('error',function(err){
-            if(sessionActive){
-                let msg=err&&err.message?err.message:'PeerJS error.'
-                mpSetStatus('Could not start multiplayer: '+msg,true)
-            }
-        })
-    }
-
-    function connectToHost(code,username){
-        return new Promise(function(resolve,reject){
-            let peer=new Peer()
-            let conn=null
-            let sessionReady=false
-            let settled=false
-            function finish(err,session){
-                if(settled) return
-                settled=true
-                if(err) reject(err)
-                else resolve(session)
-            }
-            peer.on('error',function(err){
-                if(!settled){try{peer.destroy()}catch(e){};finish(err)}
-            })
-            peer.on('open',function(){
-                conn=peer.connect(code,{reliable:true})
-                conn.on('open',function(){
-                    try{conn.send({type:'hello',id:peer.id,username:username})}catch(e){}
-                })
-                conn.on('data',function(data){
-                    if(!data) return
-                    if(data.type==='welcome'&&!sessionReady){
-                        sessionReady=true
-                        setupClientSession(peer,conn,data)
-                        finish(null,{peer:peer,conn:conn,welcome:data})
-                    } else if(sessionReady){
-                        mpHandleClientData(data)
-                    }
-                })
-                conn.on('close',function(){
-                    if(!sessionReady){finish(new Error('Disconnected from host.'))}
-                    else if(sessionActive&&!mpIntentionalLeave){leaveGame('The host disconnected.')}
-                })
-                conn.on('error',function(err){
-                    if(!sessionReady) finish(err)
-                })
-            })
-        })
-    }
-
-    function setupClientSession(peer,conn,welcome){
-        mpPeer=peer
-        mpConn=conn
-        mpSelfId=peer.id
-        localPlayerSlot=welcome.slot
-        localPlayerName=welcome.name
-        mpSelfColor=welcome.color
-        mpPlayers.clear()
-        mpApplyPlayerList(welcome.players||[])
-        if(!mpPlayers.has(mpSelfId)){
-            mpPlayers.set(mpSelfId,{id:mpSelfId,name:localPlayerName,slot:localPlayerSlot,color:mpSelfColor,state:mpGetLocalState()})
-        }
-        mpSetupSpawn(localPlayerSlot)
-        document.getElementById('multiplayerHud').style.display='flex'
-        updateMpHud()
-        mpStateTimer=setInterval(function(){
-            if(!sessionActive) return
-            if(mpConn&&mpConn.open){
-                try{mpConn.send({type:'state',id:mpSelfId,name:localPlayerName,slot:localPlayerSlot,color:mpSelfColor,x:player.body.position.x,y:player.body.position.y,z:player.body.position.z,angle:player.playerAngle||0})}catch(e){}
-            }
-        },MP_STATE_INTERVAL)
-        peer.on('disconnected',function(){
-            if(!sessionActive) return
-            window.setTimeout(function(){if(sessionActive&&peer.disconnected){try{peer.reconnect()}catch(e){}}},1000)
-        })
-        peer.on('close',function(){
-            if(sessionActive&&!mpIntentionalLeave){leaveGame('The host disconnected.')}
-        })
-        peer.on('error',function(err){
-            if(sessionActive){
-                let msg=err&&err.message?err.message:'PeerJS error.'
-                mpSetStatus('Could not start multiplayer: '+msg,true)
-            }
-        })
-        conn.on('data',function(data){if(data) mpHandleClientData(data)})
-        conn.on('close',function(){if(sessionActive&&!mpIntentionalLeave){leaveGame('The host disconnected.')}})
-    }
-
-    function mpHandleClientData(data){
-        if(!data) return
-        if(data.type==='states'){
-            mpApplyPlayerList(data.players||[])
-        } else if(data.type==='player-joined'){
-            if(data.player) mpApplyPlayerList([data.player])
-        } else if(data.type==='player-left'){
-            if(data.id){mpPlayers.delete(data.id);remotePlayers.delete(data.id);updateMpSettingsList();updateMpHud()}
-        } else if(data.type==='kicked'){
-            mpIntentionalLeave=true
-            leaveGame(data.message||'You were kicked by the host.')
-        } else if(data.type==='error'){
-            mpSetStatus(data.message||'Could not join the game.',true)
-        }
-    }
-
-    function initMultiplayer(config){
-        return new Promise(function(resolve,reject){
-            if(!window.Peer){
-                reject(new Error('PeerJS failed to load. Check your internet connection and reload.'))
-                return
-            }
-            multiplayerConfig=config
-            localPlayerName=config.username
-            isHost=config.mode==='host'
-            if(isHost){
-                createHostPeer().then(function(res){
-                    mpPeer=res.peer
-                    mpSelfId=res.peer.id
-                    localPlayerSlot=0
-                    mpSelfColor=MP_COLORS[0]
-                    mpPlayers.clear()
-                    mpPlayers.set(mpSelfId,{id:mpSelfId,name:localPlayerName,slot:0,color:mpSelfColor,state:mpGetLocalState()})
-                    mpSetupSpawn(0)
-                    setupHostPeer(res.peer)
-                    document.getElementById('multiplayerSettingsButton').style.display='block'
-                    document.getElementById('multiplayerJoinCodeDisplay').textContent=res.peer.id
-                    updateMpHud()
-                    updateMpSettingsList()
-                    mpStateTimer=setInterval(function(){
-                        if(!sessionActive) return
-                        mpBroadcastStates()
-                    },MP_STATE_INTERVAL)
-                    resolve()
-                }).catch(function(err){
-                    alert('Could not start multiplayer: '+(err&&err.message?err.message:err))
-                    reject(err)
-                })
-            } else {
-                connectToHost(config.code,config.username).then(function(session){
-                    mpPeer=session.peer
-                    mpConn=session.conn
-                    document.getElementById('multiplayerSettingsButton').style.display='block'
-                    resolve()
-                }).catch(function(err){
-                    mpSetStatus('Could not start multiplayer: '+(err&&err.message?err.message:err),true)
-                    reject(err)
-                })
-            }
-        })
-    }
-
-    document.getElementById('multiplayerSettingsButton').onclick=openMultiplayerSettings
-    document.getElementById('multiplayerSettingsX').onclick=closeMultiplayerSettings
-    document.getElementById('multiplayerStopHosting').onclick=function(){if(isHost) leaveGame('Host stopped.')}
-    document.getElementById('multiplayerLeaveGame').onclick=function(){leaveGame('You left the game.')}
-    document.getElementById('multiplayerHudSettings').onclick=openMultiplayerSettings
-    document.getElementById('multiplayerHideBees').onclick=function(){
-        hideOtherBees=!hideOtherBees
-        document.getElementById('multiplayerHideBeesValue').textContent=hideOtherBees?'On':'Off'
-    }
-
-    if (multiplayerConfig) {
-        initMultiplayer(multiplayerConfig).then(function(){
-            loop(performance.now())
-        }).catch(function(err){
-            alert('Could not start multiplayer: '+(err&&err.message?err.message:err))
-        })
-    } else {
-        loop(performance.now())
-    }
+    loop(performance.now())
 
     window.exposeCheats=()=>{
         window.player=player
