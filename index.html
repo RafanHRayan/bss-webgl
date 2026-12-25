@@ -346,8 +346,6 @@
     .questCardHeader,.questCardBody {
         --quest-bevel-light:var(--ui-bevel-light);
         --quest-bevel-dark:var(--ui-bevel-dark);
-        box-shadow:inset 2px 2px 0 var(--quest-bevel-light),
-                   inset -2px -2px 0 var(--quest-bevel-dark);
     }
 
     .questCardHeader {
@@ -355,17 +353,19 @@
         align-items:center;
         gap:4px;
         margin:0;
-        padding-left:8px;
-        padding-right:8px;
+        padding-left:10px;
+        padding-right:10px;
         font-size:17px;
         text-align:center;
         border-radius:8px 8px 0 0;
+        box-shadow:inset 2px 2px 0 var(--quest-bevel-light),
+                   inset -2px -2px 0 var(--quest-bevel-dark);
         cursor:grab;
         touch-action:none;
     }
 
-    /* Expanded cards have no bottom bevel on the title bar so the body's bevel
-       starts exactly at the color boundary with no divider or gap. */
+    /* Expanded cards leave out the horizontal bevel between the title bar and
+       body; the vertical bevels meet at the color boundary instead. */
     .questCard:not(.collapsed) .questCardHeader {
         box-shadow:inset 2px 2px 0 var(--quest-bevel-light),
                    inset -2px 0 0 var(--quest-bevel-dark);
@@ -376,8 +376,12 @@
     }
 
     .questCardBody {
+        box-sizing:border-box;
+        padding:0 2px 2px;
         border-radius:0 0 8px 8px;
         text-align:center;
+        box-shadow:inset 2px 0 0 var(--quest-bevel-light),
+                   inset -2px -2px 0 var(--quest-bevel-dark);
     }
 
     /* Hover dimming applies only to the title bar, matching the area that
