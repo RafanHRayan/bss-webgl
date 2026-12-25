@@ -100,7 +100,7 @@ function main(){
         ctx.drawImage(document.getElementById('thumbnailCanv'),0,0)
     }
     
-    let addedDivsToSplice=[],ableToImport,printedCode
+    let addedDivsToSplice=[],ableToImport,printedCode,selectedSaveIndex=null,selectedSaveName=null,selectedSaveCode=null
     
     function openSaveList(){
 
@@ -171,10 +171,6 @@ function main(){
         document.getElementById('savedGames').appendChild(div)
     
         loadFromDB().then(res=>{
-    
-    let selectedSaveIndex = null
-    let selectedSaveName = null
-    let selectedSaveCode = null
 
     window.initSave=function(index){
     
@@ -290,7 +286,12 @@ function main(){
 
         document.getElementById('multiplayerModeMenu').style.display='none'
         document.getElementById('multiplayerStatus').style.display='none'
-        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode})
+        try{
+            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode})
+        }catch(e){
+            document.getElementById('multiplayerModeMenu').style.display='flex'
+            alert('Game failed to start: '+e)
+        }
     }
 
     document.getElementById('mpModeBack').onclick=function(){
@@ -336,8 +337,12 @@ function main(){
         document.getElementById('multiplayerStatus').style.display='flex'
         document.getElementById('multiplayerStatusText').textContent='Creating lobby...'
 
-        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
-
+        try{
+            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
+        }catch(e){
+            document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
+            document.getElementById('multiplayerStatusBack').style.display='block'
+        }
     }
 
     document.getElementById('mpJoinGo').onclick=function(){
@@ -355,8 +360,12 @@ function main(){
         document.getElementById('multiplayerStatus').style.display='flex'
         document.getElementById('multiplayerStatusText').textContent='Connecting to host...'
 
-        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
-
+        try{
+            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
+        }catch(e){
+            document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
+            document.getElementById('multiplayerStatusBack').style.display='block'
+        }
     }
 
     document.getElementById('select_mainBack').onclick=function(){
@@ -368,17 +377,15 @@ function main(){
     //eeeeeeeeeeeee
     window.drawThumbnail(document.getElementById('thumbnailCanv'))
 
-    if(sessionStorage.getItem('bss_mp_return')==='1'){
-
-        sessionStorage.removeItem('bss_mp_return')
-
-        window.setTimeout(function(){
-
-            document.getElementById('mainPlay').click()
-            document.getElementById('mpSingleplayer').click()
-
-        },300)
-    }
+    try{
+        if(sessionStorage.getItem('bss_mp_return')==='1'){
+            sessionStorage.removeItem('bss_mp_return')
+            window.setTimeout(function(){
+                document.getElementById('mainPlay').click()
+                document.getElementById('mpSingleplayer').click()
+            },300)
+        }
+    }catch(e){}
     
 }
 
