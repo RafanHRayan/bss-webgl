@@ -323,23 +323,16 @@
         margin-top:0;
     }
 
-    /* Quest cards: the colored title bar and the body stay connected inside
-       one beveled card. The card's background always matches the title color,
-       so its bevel references the title bar the same way collapsed or
-       expanded, while the body paints its own color below the title bar. */
+    /* Quest cards: the title bar and body stay connected in one rounded card,
+       but each segment paints its own 2px bevel as inset shadows over its own
+       background. That makes the light/dark edges match the adjacent color
+       exactly, switching right where white/green turns into pale blue/red. */
     .questCardWrap {
         padding-bottom:3px;
     }
 
-    /* A real 2px bevel border sits outside the title bar's box, so filtering
-       the header on hover can never paint over it. */
     .questCard {
-        border:2px solid var(--ui-bevel-light);
-        border-right-color:var(--ui-bevel-dark);
-        border-bottom-color:var(--ui-bevel-dark);
-        outline:none;
         border-radius:8px !important;
-        box-sizing:border-box;
         overflow:hidden;
         user-select:none;
         -webkit-user-select:none;
@@ -348,6 +341,13 @@
     @keyframes questCompletedPulse {
         0%,100% { background-color:rgb(0,195,0); }
         50% { background-color:rgb(0,235,0); }
+    }
+
+    .questCardHeader,.questCardBody {
+        --quest-bevel-light:var(--ui-bevel-light);
+        --quest-bevel-dark:var(--ui-bevel-dark);
+        box-shadow:inset 2px 2px 0 var(--quest-bevel-light),
+                   inset -2px -2px 0 var(--quest-bevel-dark);
     }
 
     .questCardHeader {
@@ -364,11 +364,19 @@
         touch-action:none;
     }
 
+    /* Expanded cards have no bottom bevel on the title bar so the body's bevel
+       starts exactly at the color boundary with no divider or gap. */
+    .questCard:not(.collapsed) .questCardHeader {
+        box-shadow:inset 2px 2px 0 var(--quest-bevel-light),
+                   inset -2px 0 0 var(--quest-bevel-dark);
+    }
+
     .questCard.collapsed .questCardHeader {
         border-radius:8px;
     }
 
     .questCardBody {
+        border-radius:0 0 8px 8px;
         text-align:center;
     }
 
@@ -386,11 +394,11 @@
 
     /* Swap the bevel's light and dark edges from pointer-down on the title
        bar through the entire drag, including across list re-renders. */
-    .questCardWrap.pressed .questCard,
-    .questCardWrap.dragging .questCard {
-        border-color:var(--ui-bevel-dark);
-        border-right-color:var(--ui-bevel-light);
-        border-bottom-color:var(--ui-bevel-light);
+    .questCardWrap.pressed .questCardHeader,
+    .questCardWrap.dragging .questCardHeader,
+    .questCardWrap.dragging .questCardBody {
+        --quest-bevel-light:var(--ui-bevel-dark);
+        --quest-bevel-dark:var(--ui-bevel-light);
     }
 
     .questCardCaret {
