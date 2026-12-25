@@ -355,6 +355,13 @@
         touch-action:none;
     }
 
+    /* Dim the whole card on hover instead of filtering a child: a filter on
+       the header creates a stacking context that paints over this card's inset
+       bevel, while filtering the card itself keeps the bevel visible. */
+    .questCard:hover {
+        filter:brightness(92%);
+    }
+
     .questCard.collapsed .questCardHeader {
         border-radius:8px;
     }
