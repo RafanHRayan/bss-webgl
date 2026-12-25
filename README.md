@@ -23,23 +23,14 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [ ] Mods?
-- [x] Make gentle inclines not make the player start sliding down them.
-- [ ] Improve mobile.
-- [x] Fix Digital Bees tokens being blank and black.
-- [ ] Add stuff to Bee Bear's Catalog.
-- [x] Puffshroom changes.
-  - [x] Make it so that the puffshroom cloud that travels to new fields has a set speed, not a set time, so that they dont fly over to a field that's really far away.
-  - [x] Pushroom spawns should send a message log just like sprouts do.
-- [x] Prevent WASD keys from getting stuck when the player presses ESC while moving.
-- [x] Add sparkly effect for boosted fields (whether it's from field boosters or glitter).
-- [ ] Digital Bee can get drives?
-- [x] Make it so that F1, F2, etc. toggles the tabs.
 - [x] Hotbar fixing.
   - [x] Make hotbar spacing consistent.
   - [x] Show cooldowns visually in each box.
   - [x] Check every item's cooldown and add ones if necessary.
 - [x] Revamp UI for when generating or receiving an amulet.
+- [x] Digital Bee drives UI.
+- [ ] Improve mobile.
+- [ ] Add stuff to Bee Bear's Catalog.
 
 ## Dialogue Revamp
 

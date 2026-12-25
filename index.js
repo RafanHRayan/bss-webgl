@@ -659,6 +659,13 @@ function BeeSwarmSimulator(DATA){
             event.preventDefault()
     }
 
+    function unfocusGame(){
+
+        if(document.pointerLockElement&&document.exitPointerLock)
+            document.exitPointerLock()
+
+    }
+
     let _code=pages[0].innerHTML
 
     let _svgs=_code.split('<svg id="'),itemSVGCode={},beequipSVGCode={}
@@ -1164,7 +1171,9 @@ function BeeSwarmSimulator(DATA){
     document.getElementById('honey').style.display='none'
 
     inventoryButton.onclick=function(e){
-        
+
+        unfocusGame()
+
         if(currentPage!==0){
             
             if(currentPage!==null)
@@ -1184,6 +1193,8 @@ function BeeSwarmSimulator(DATA){
     }
 
     questButton.onclick=function(e){
+        
+        unfocusGame()
         
         if(currentPage!==1){
             
@@ -1208,6 +1219,8 @@ function BeeSwarmSimulator(DATA){
 
     badgesButton.onclick=function(e){
         
+        unfocusGame()
+        
         if(currentPage!==6){
             
             badgesNotificationBadge.style.display='none'
@@ -1231,6 +1244,8 @@ function BeeSwarmSimulator(DATA){
 
     beesButton.onclick=function(e){
         
+        unfocusGame()
+        
         if(currentPage!==2){
             
             if(currentPage!==null)
@@ -1251,6 +1266,8 @@ function BeeSwarmSimulator(DATA){
     }
 
     settingsButton.onclick=function(e){
+
+        unfocusGame()
 
         if(currentPage!==3){
             
@@ -1414,6 +1431,7 @@ function BeeSwarmSimulator(DATA){
             
         if(currentPage!==null)
         pages[currentPage].style.display='none'
+        unfocusGame()
         currentPage=4
         beequipNotificationBadge.style.display='none'
         pages[currentPage].style.display='block'
@@ -1424,6 +1442,8 @@ function BeeSwarmSimulator(DATA){
     })
 
     document.getElementById('beequipInventoryButton').onclick=function(e){
+        
+        unfocusGame()
         
         if(currentPage!==0){
             
@@ -1437,6 +1457,8 @@ function BeeSwarmSimulator(DATA){
     }
 
     catalogButton.onclick=function(e){
+        
+        unfocusGame()
         
         if(currentPage!==5){
             
@@ -8187,6 +8209,8 @@ function BeeSwarmSimulator(DATA){
     let howManyToFeed=document.getElementById('howManyToFeed'),howManyMessage=document.getElementById('howManyMessage'),feedAmount=document.getElementById('feedAmount')
 
     function feedTreat(args){
+
+        unfocusGame()
 
         let type=args.type,
             treatBond=args.treatBond,
@@ -15402,6 +15426,8 @@ function BeeSwarmSimulator(DATA){
         constructor(){
             
             player.addMessage('⚠ The Stick Bug Challege has started! ⚠',[80,40,20])
+
+            unfocusGame()
 
             stickbugMenu.style.display='block'
             this.score=0
@@ -23609,6 +23635,8 @@ function BeeSwarmSimulator(DATA){
 
         out.startRoboChallenge=function(){
 
+            unfocusGame()
+
             out.roboChallenge.cogsPerRound=12
             out.roboChallenge.beesPerRound=2
 
@@ -23772,6 +23800,8 @@ function BeeSwarmSimulator(DATA){
         }
         
         out.updateRoboUI=function(){
+
+            unfocusGame()
 
             if(out.roboChallenge.mobSpawnIntervalID!==undefined)
                 window.clearInterval(out.roboChallenge.mobSpawnIntervalID)
@@ -24296,8 +24326,10 @@ function BeeSwarmSimulator(DATA){
             textRenderer.addSingle('Round: '+out.antChallenge.round,[-15,9,-61],COLORS.whiteArr,-3,false,false,0,0)
             textRenderer.addSingle('Score: '+out.antChallenge.score,[-15,9,-61],COLORS.whiteArr,-3,false,false,0,-0.5)
         }
-        
         out.showGeneratedAmulet=function(type,amulet){
+
+            unfocusGame()
+
 
 
 
@@ -24951,6 +24983,8 @@ function BeeSwarmSimulator(DATA){
         
         out.onStartChat=function(i){
 
+            unfocusGame()
+
             out.questCompletionDialogue=false
 
             // Gummy Bear only offers his Beesmas quest to players who already
@@ -25100,6 +25134,8 @@ function BeeSwarmSimulator(DATA){
         }
         
         out.onStartShop=function(){
+
+            unfocusGame()
 
             if(shops[out.currentShop].increments)
                 shops[out.currentShop].currentIncrement=0
@@ -28001,6 +28037,8 @@ function BeeSwarmSimulator(DATA){
 
         out.updateShrineMenu=function(){
 
+            unfocusGame()
+
             shrineMenu.style.color='white'
             if(player.extraInfo.beesmasMachines&&player.extraInfo.beesmasMachines.spiritBear&&!player.extraInfo.activatedGalentine)
                 shrineMenu.style.color='rgb(255,100,100)'
@@ -28213,6 +28251,8 @@ function BeeSwarmSimulator(DATA){
         }
 
         out.updateBlenderMenu=function(){
+
+            unfocusGame()
 
             document.getElementById('blenderX').onclick=function(){
 
@@ -32654,7 +32694,7 @@ function BeeSwarmSimulator(DATA){
 
     function openNectarCondenserMenu(){
 
-
+        unfocusGame()
 
         document.getElementById('nectarCondenserMenu').style.display='block'
         document.getElementById('nectarCondenserConfirm').style.display='none'
@@ -32947,14 +32987,38 @@ function BeeSwarmSimulator(DATA){
                     html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+beeStats[i]+"</div>"
             }
 
-            if(playerStats.length){
+        if(playerStats.length){
 
-                html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Player stats</div>"
+            html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Player stats</div>"
 
-                for(let i=0;i<playerStats.length;i++)
-                    html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+playerStats[i]+"</div>"
-            }
+            for(let i=0;i<playerStats.length;i++)
+                html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• "+beeStats[i]+"</div>"
         }
+        }
+
+        html+=hiveOverviewSection('Drive Buffs')
+
+        let drives=player.extraInfo&&player.extraInfo.drives?player.extraInfo.drives:{red:0,blue:0,white:0,glitched:0}
+
+        html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Drives used</div>"
+        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Red: "+MATH.addCommas((drives.red||0).toString())+" / 50</div>"
+        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Blue: "+MATH.addCommas((drives.blue||0).toString())+" / 50</div>"
+        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• White: "+MATH.addCommas((drives.white||0).toString())+" / 50</div>"
+        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Glitched: "+MATH.addCommas((drives.glitched||0).toString())+" / 50</div>"
+
+        let attackBuff=(drives.red||0)*0.3,
+            convertBuff=(drives.blue||0)*20,
+            gatherBuff=(drives.white||0)*2.5,
+            abilityBuff=(drives.glitched||0)*0.0075,
+            speedBuff=(drives.red||0)>=50&&(drives.blue||0)>=50&&(drives.white||0)>=50&&(drives.glitched||0)>=50?10:0
+
+        html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Digital Bee buffs</div>"
+        if(attackBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Attack: +"+attackBuff.toFixed(1)+"</div>"
+        if(convertBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Convert amount: +"+MATH.addCommas(convertBuff.toFixed(0))+"</div>"
+        if(gatherBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Gather amount: +"+gatherBuff.toFixed(1)+"</div>"
+        if(abilityBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Ability rate: +"+(abilityBuff*100).toFixed(1)+"%</div>"
+        if(speedBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Speed: +"+speedBuff+"</div>"
+        if(attackBuff===0&&convertBuff===0&&gatherBuff===0&&abilityBuff===0&&speedBuff===0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>None yet. Use drives in the Robo Challenge to permanently buff your Digital Bee.</div>"
 
         container.innerHTML=html
         container.scrollTop=0
@@ -33187,6 +33251,8 @@ function BeeSwarmSimulator(DATA){
     }
 
     function openHiveOverviewMenu(){
+
+        unfocusGame()
 
         actionWarning.style.display='none'
         document.getElementById('hiveOverviewMenu').style.display='block'
