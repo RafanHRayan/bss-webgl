@@ -285,7 +285,6 @@ function main(){
     document.getElementById('mpSingleplayer').onclick=function(){
 
         document.getElementById('multiplayerModeMenu').style.display='none'
-        document.getElementById('multiplayerStatus').style.display='none'
         try{
             BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode})
         }catch(e){
@@ -334,14 +333,11 @@ function main(){
         let name=(document.getElementById('mpHostName').value||'').trim()||'Player'
 
         document.getElementById('multiplayerHostMenu').style.display='none'
-        document.getElementById('multiplayerStatus').style.display='flex'
-        document.getElementById('multiplayerStatusText').textContent='Creating lobby...'
 
         try{
             BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
         }catch(e){
-            document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
-            document.getElementById('multiplayerStatusBack').style.display='block'
+            alert('Game failed to start: '+e)
         }
     }
 
@@ -357,14 +353,11 @@ function main(){
         }
 
         document.getElementById('multiplayerJoinMenu').style.display='none'
-        document.getElementById('multiplayerStatus').style.display='flex'
-        document.getElementById('multiplayerStatusText').textContent='Connecting to host...'
 
         try{
             BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
         }catch(e){
-            document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
-            document.getElementById('multiplayerStatusBack').style.display='block'
+            alert('Game failed to start: '+e)
         }
     }
 
@@ -39185,7 +39178,6 @@ function BeeSwarmSimulator(DATA){
         mpPlayers.clear()
         document.getElementById('multiplayerSettingsMenu').style.display='none'
         document.getElementById('multiplayerHud').style.display='none'
-        document.getElementById('multiplayerStatus').style.display='none'
         if(returnToSaveList!==false){
             try{sessionStorage.setItem('bss_mp_return','1')}catch(e){}
             window.setTimeout(function(){location.reload()},150)
@@ -39193,12 +39185,7 @@ function BeeSwarmSimulator(DATA){
     }
 
     function mpSetStatus(text,showBack){
-        let status=document.getElementById('multiplayerStatus')
-        let textEl=document.getElementById('multiplayerStatusText')
-        let back=document.getElementById('multiplayerStatusBack')
-        status.style.display='flex'
-        textEl.textContent=text
-        back.style.display=showBack?'block':'none'
+        alert(text)
     }
 
     function createHostPeer(){
@@ -39397,7 +39384,6 @@ function BeeSwarmSimulator(DATA){
             localPlayerName=config.username
             isHost=config.mode==='host'
             if(isHost){
-                mpSetStatus('Creating lobby...',false)
                 createHostPeer().then(function(res){
                     mpPeer=res.peer
                     mpSelfId=res.peer.id
@@ -39409,7 +39395,7 @@ function BeeSwarmSimulator(DATA){
                     setupHostPeer(res.peer)
                     document.getElementById('multiplayerSettingsButton').style.display='block'
                     document.getElementById('multiplayerHud').style.display='flex'
-                    document.getElementById('multiplayerStatus').style.display='none'
+                    document.getElementById('multiplayerJoinCodeDisplay').textContent=res.peer.id
                     updateMpHud()
                     updateMpSettingsList()
                     mpStateTimer=setInterval(function(){
@@ -39418,11 +39404,10 @@ function BeeSwarmSimulator(DATA){
                     },MP_STATE_INTERVAL)
                     resolve()
                 }).catch(function(err){
-                    mpSetStatus('Could not start multiplayer: '+(err&&err.message?err.message:err),true)
+                    alert('Could not start multiplayer: '+(err&&err.message?err.message:err))
                     reject(err)
                 })
             } else {
-                mpSetStatus('Connecting to host...',false)
                 connectToHost(config.code,config.username).then(function(session){
                     mpPeer=session.peer
                     mpConn=session.conn
@@ -39447,16 +39432,12 @@ function BeeSwarmSimulator(DATA){
         hideOtherBees=!hideOtherBees
         document.getElementById('multiplayerHideBeesValue').textContent=hideOtherBees?'On':'Off'
     }
-    document.getElementById('multiplayerStatusBack').onclick=function(){leaveGame('')}
 
     if (multiplayerConfig) {
         initMultiplayer(multiplayerConfig).then(function(){
-            document.getElementById('multiplayerStatus').style.display='none'
             loop(performance.now())
         }).catch(function(err){
-            document.getElementById('multiplayerStatusText').textContent='Could not start multiplayer: '+(err&&err.message?err.message:err)
-            document.getElementById('multiplayerStatusBack').style.display='block'
-            document.getElementById('multiplayerStatus').style.display='flex'
+            alert('Could not start multiplayer: '+(err&&err.message?err.message:err))
         })
     } else {
         loop(performance.now())

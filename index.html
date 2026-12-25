@@ -5590,13 +5590,6 @@
     </div>
 </div>
 
-<div id='multiplayerStatus' style='position:fixed;inset:0;z-index:60;background-color:rgba(0,0,0,0.72);color:rgb(255,255,255);display:none;align-items:center;justify-content:center;text-align:center;'>
-    <div style='max-width:520px;padding:25px;'>
-        <div id='multiplayerStatusText' style='font-size:24px;margin-bottom:18px;line-height:1.35;'>Connecting...</div>
-        <button id='multiplayerStatusBack' style='width:220px;height:44px;font-size:18px;background-color:rgb(220,220,220);color:black;'>Back</button>
-    </div>
-</div>
-
 <div id='multiplayerHud' style='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:15;display:none;align-items:center;gap:10px;background-color:rgba(20,20,20,0.82);color:rgb(255,255,255);border:2px solid rgba(255,255,255,0.45);border-radius:8px;padding:8px 12px;font-size:16px;white-space:nowrap;'>
     <span id='multiplayerHudText'>Multiplayer</span>
     <button id='multiplayerHudSettings' class='uiBevel' style='width:auto;height:26px;font-size:13px;padding:0 10px;'>Settings</button>
@@ -5608,6 +5601,7 @@
         <h2 style='margin:0 30px 10px 0;font-size:26px;'>Multiplayer Settings</h2>
         <div id='multiplayerHostSection' style='display:none;'>
             <h3 style='margin:12px 0 5px;'>Host</h3>
+            <div style='margin-bottom:8px;font-size:15px;'><b>Join code:</b> <span id='multiplayerJoinCodeDisplay'>----</span></div>
             <div id='multiplayerPlayersList' style='min-height:40px;font-size:15px;'></div>
             <button id='multiplayerStopHosting' class='uiBevel' style='width:100%;height:42px;margin-top:10px;background-color:rgb(255,160,160);font-size:18px;'>Stop Hosting</button>
         </div>
