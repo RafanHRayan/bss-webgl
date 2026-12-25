@@ -671,6 +671,247 @@ function BeeSwarmSimulator(DATA){
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
     let roboQuestMenu=document.getElementById('roboQuestMenu')
 
+    // Quest list state and interactions. Collapsed state lives on each quest
+    // object and dragging reorders player.quests directly, so both are saved.
+    let lastQuestListHTML=null,questDrag=null
+
+    function renderQuestList(force){
+
+        if(!force&&(currentPage!==1||!STATS_TICK)) return
+
+        let questList=pages[1]
+
+        if(isBeesmas){
+
+            if(!document.getElementById('questFilterHeader')){
+
+                pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 6px'><select id='questFilterSelect' class='questFilterSelect uiBevel'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList'></div>"
+                lastQuestListHTML=null
+
+                let questFilterSelect=document.getElementById('questFilterSelect')
+                questFilterSelect.value=questFilter
+                questFilterSelect.onkeydown=preventSelectTypeAhead
+                questFilterSelect.onchange=function(){
+                    questFilter=questFilterSelect.value
+                    renderQuestList(true)
+                }
+            }
+
+            questList=document.getElementById('questList')
+        }
+
+        let questListHTML='',visibleQuestCount=0
+
+        for(let i in player.quests){
+
+            let quest=player.quests[i],
+                festiveColor=quest.isBeesmasQuest||quest.NPC==='beeBear',
+                npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC),
+                bodyHTML=(function(){
+
+                    let s='',isCompleted=true
+
+                    for(let j in quest.req){
+
+                        if((player.stats[quest.req[j][0]]-quest.req[j][2])/quest.req[j][1]>=1)
+                            quest.req[j][3]=true
+                        else
+                            isCompleted=false
+
+                        let req=quest.req[j],
+                            amountDone=MATH.constrain(player.stats[req[0]]-req[2],0,req[1]),
+                            reqCompleted=(player.stats[req[0]]-req[2])/req[1]>=1,
+                            isNectarTime=/^(hours|minutes)Of.*Nectar$/.test(req[0]),
+                            progressText=reqCompleted?'Complete':isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
+                            c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1].toString())+' '+(req[1]>1&&MATH.doStatGrammar(req[0])==='Defeat'?MATH.doPlural(MATH.doGrammar(req[0])):MATH.doGrammar(req[0]))+'<br>('+progressText
+
+                        s+="<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
+                    }
+
+                    quest.completed=isCompleted
+                    if(NPCs[quest.NPC])
+                        NPCs[quest.NPC]['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isCompleted
+
+                    return quest.collapsed?'':s+'<p style="font-size:2px"><br></p>'
+                })()
+
+            let questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${quest.completed?'':`background-color:${festiveColor?"rgb(255,0,0)":"#96C3DE"};`}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;${festiveColor?"background-color:rgb(35,225,70)":"background-color:rgb(240,240,240)"}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${bodyHTML}</div></div>`
+
+            if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
+                questListHTML+=questCard
+                visibleQuestCount++
+            }
+        }
+
+        if(!visibleQuestCount)
+            questListHTML="<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>"+(player.quests.length&&questFilter!=='all'?'(No quests match this filter)':'(You have no quests)')+"</div>"
+
+        if(force||questListHTML!==lastQuestListHTML){
+            lastQuestListHTML=questListHTML
+            questList.innerHTML=questListHTML
+            if(questDrag&&questDrag.active)
+                markQuestDragCard()
+        }
+    }
+
+    function getQuestDragTarget(e){
+
+        let header=e.target&&typeof e.target.closest==='function'&&e.target.closest('.questCardHeader')
+        if(!header||!pages[1].contains(header)) return false
+
+        let wrap=header.closest('.questCardWrap'),
+            index=Number(wrap&&wrap.dataset.questIndex)
+
+        if(!Number.isInteger(index)||!player.quests[index]) return false
+
+        return {header:header,wrap:wrap,index:index,quest:player.quests[index]}
+    }
+
+    function markQuestDragCard(){
+
+        let index=player.quests.indexOf(questDrag.quest),
+            wrap=pages[1].querySelector(".questCardWrap[data-quest-index='"+index+"']")
+
+        if(wrap) wrap.classList.add('dragging')
+    }
+
+    function createQuestDragGhost(e,header,wrap){
+
+        let card=wrap.querySelector('.questCard'),
+            bounds=header.getBoundingClientRect(),
+            ghost=document.createElement('div')
+
+        ghost.className='questDragGhost'
+        ghost.style.width=bounds.width+'px'
+        ghost.style.backgroundColor=getComputedStyle(card).backgroundColor
+        ghost.innerHTML=header.outerHTML
+        document.body.appendChild(ghost)
+
+        questDrag.ghost=ghost
+        questDrag.offsetX=e.clientX-bounds.left
+        questDrag.offsetY=e.clientY-bounds.top
+
+        wrap.classList.add('dragging')
+        document.body.style.cursor='grabbing'
+    }
+
+    function updateQuestDragOrder(e){
+
+        let questList=document.getElementById('questList')||pages[1],
+            bounds=questList.getBoundingClientRect()
+
+        if(e.clientX<bounds.left-20||e.clientX>bounds.right+20||e.clientY<bounds.top-20||e.clientY>bounds.bottom+20)
+            return
+
+        if(e.clientY<bounds.top+20) questList.scrollTop-=8
+        else if(e.clientY>bounds.bottom-20) questList.scrollTop+=8
+
+        for(let wrap of questList.querySelectorAll('.questCardWrap')){
+
+            if(wrap.classList.contains('dragging')) continue
+
+            let r=wrap.getBoundingClientRect()
+            if(e.clientY<r.top||e.clientY>r.bottom) continue
+
+            let targetQuest=player.quests[Number(wrap.dataset.questIndex)]
+            if(!targetQuest||targetQuest===questDrag.quest) return
+
+            let insertBefore=e.clientY<r.top+r.height/2,
+                from=player.quests.indexOf(questDrag.quest),
+                to=player.quests.indexOf(targetQuest)+(insertBefore?0:1)
+
+            if(from<to) to--
+            if(to===from) return
+
+            player.quests.splice(from,1)
+            player.quests.splice(to,0,questDrag.quest)
+            renderQuestList(true)
+            return
+        }
+    }
+
+    pages[1].addEventListener('pointerdown',function(e){
+
+        if(currentPage!==1||e.button!==0||player.itemDragging||player.beequipDragging) return
+
+        let target=getQuestDragTarget(e)
+        if(!target) return
+
+        questDrag={
+            quest:target.quest,header:target.header,wrap:target.wrap,
+            startX:e.clientX,startY:e.clientY,pointerId:e.pointerId,
+            active:false,ghost:null,offsetX:0,offsetY:0
+        }
+    })
+
+    document.addEventListener('pointermove',function(e){
+
+        if(!questDrag||e.pointerId!==questDrag.pointerId) return
+
+        let dx=e.clientX-questDrag.startX,dy=e.clientY-questDrag.startY
+
+        if(!questDrag.active){
+
+            if(dx*dx+dy*dy<25) return
+
+            if(currentPage!==1){
+                questDrag=null
+                return
+            }
+
+            // The list can be re-rendered between pointerdown and the drag
+            // starting, so re-find the card by quest instead of using a stale
+            // DOM reference.
+            let index=player.quests.indexOf(questDrag.quest),
+                wrap=pages[1].querySelector(".questCardWrap[data-quest-index='"+index+"']"),
+                header=wrap&&wrap.querySelector('.questCardHeader')
+
+            if(!wrap||!header){
+                questDrag=null
+                return
+            }
+
+            questDrag.wrap=wrap
+            questDrag.header=header
+            questDrag.active=true
+            createQuestDragGhost(e,header,wrap)
+        }
+
+        questDrag.ghost.style.left=(e.clientX-questDrag.offsetX)+'px'
+        questDrag.ghost.style.top=(e.clientY-questDrag.offsetY)+'px'
+        updateQuestDragOrder(e)
+    })
+
+    function endQuestDrag(e,cancelled){
+
+        if(!questDrag||e.pointerId!==questDrag.pointerId) return
+
+        let drag=questDrag
+        questDrag=null
+        if(drag.ghost) drag.ghost.remove()
+        if(drag.wrap) drag.wrap.classList.remove('dragging')
+        if(drag.active) document.body.style.cursor=''
+
+        if(!drag.active&&!cancelled&&currentPage===1&&player.quests.includes(drag.quest)){
+            drag.quest.collapsed=!drag.quest.collapsed
+            renderQuestList(true)
+        }else if(drag.active&&currentPage===1)
+            renderQuestList(true)
+    }
+
+    document.addEventListener('pointerup',function(e){ endQuestDrag(e,false) })
+    document.addEventListener('pointercancel',function(e){ endQuestDrag(e,true) })
+
+    window.addEventListener('blur',function(){
+
+        if(!questDrag) return
+
+        if(questDrag.ghost) questDrag.ghost.remove()
+        if(questDrag.wrap) questDrag.wrap.classList.remove('dragging')
+        if(questDrag.active) document.body.style.cursor=''
+        questDrag=null
+    })
+
     function isTextFieldFocused(event){
 
         let target=event&&event.target
@@ -27742,77 +27983,8 @@ function BeeSwarmSimulator(DATA){
             }else
                 itemBeingDraggedIcon.style.display='none'
             
-            if(currentPage===1&&STATS_TICK){
-                
-                let questList=pages[1]
-                
-                if(isBeesmas){
-                    
-                    if(!document.getElementById('questFilterHeader')){
-                        
-                        pages[1].innerHTML="<div id='questFilterHeader' style='padding:3px 3px 6px'><select id='questFilterSelect' class='questFilterSelect uiBevel'><option value='all'>All Quests</option><hr><option value='regular'>Regular Only</option><option value='beesmas'>Beesmas Only</option></select></div><div id='questList'></div>"
-                        
-                        let questFilterSelect=document.getElementById('questFilterSelect')
-                        questFilterSelect.value=questFilter
-                        questFilterSelect.onkeydown=preventSelectTypeAhead
-                        questFilterSelect.onchange=function(){
-                            questFilter=questFilterSelect.value
-                        }
-                    }
-                    
-                    questList=document.getElementById('questList')
-                }
-                
-                let questListHTML='',visibleQuestCount=0
-                
-                for(let i in out.quests){
-                    
-                    let festiveColor=out.quests[i].isBeesmasQuest||out.quests[i].NPC==='beeBear'
-                    let npcName=out.quests[i].NPC==='stickbug'?'Stick Bug':MATH.doGrammar(out.quests[i].NPC)
-                    let questCard=`<div style='padding-bottom:3px'><div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"#96C3DE")};font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":"background-color:rgb(240,240,240)"}'>${out.quests[i].name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${(function(){
-                        
-                        let s='',isCompleted=true
-                        
-                        for(let j in out.quests[i].req){
-                            
-                            if((out.stats[out.quests[i].req[j][0]]-out.quests[i].req[j][2])/out.quests[i].req[j][1]>=1){
-                                
-                                out.quests[i].req[j][3]=true
-                                
-                            } else {
-                                
-                                isCompleted=false
-                            }
-
-                            let req=out.quests[i].req[j],
-                                amountDone=MATH.constrain(out.stats[req[0]]-req[2],0,req[1]),
-                                reqCompleted=(out.stats[req[0]]-req[2])/req[1]>=1,
-                                isNectarTime=/^(hours|minutes)Of.*Nectar$/.test(req[0]),
-                                progressText=reqCompleted?'Complete':isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
-                                c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1].toString())+' '+(req[1]>1&&MATH.doStatGrammar(req[0])==='Defeat'?MATH.doPlural(MATH.doGrammar(req[0])):MATH.doGrammar(req[0]))+'<br>('+progressText
-
-                            s+="<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
-                            
-                        }
-                        
-                        out.quests[i].completed=isCompleted
-                        NPCs[out.quests[i].NPC]['activeQuest'+(out.quests[i].isBeesmasQuest?'_beesmas':'')]=!isCompleted
-                        
-                        return s+'<p style="font-size:2px"><br></p>'
-                        
-                    })()}</div></div>`
-                    
-                    if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
-                        questListHTML+=questCard
-                        visibleQuestCount++
-                    }
-                }
-                
-                if(!visibleQuestCount)
-                    questListHTML="<div style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>"+(out.quests.length&&questFilter!=='all'?'(No quests match this filter)':'(You have no quests)')+"</div>"
-                
-                questList.innerHTML=questListHTML
-            }
+            if(currentPage===1&&STATS_TICK)
+                renderQuestList()
             
             if(currentPage===3&&TIME-player.statsStringLastUpdate>0.2){
 
