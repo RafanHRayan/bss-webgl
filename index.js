@@ -3011,7 +3011,7 @@ function BeeSwarmSimulator(DATA){
                             
                     window.setTimeout(function(){
 
-                        let p=[stockingX+i*2,7,8.5]
+                        let p=[stockingX+i*2,3.5,9.5]
 
                         if(i===0&&Math.random()<0.25){
 
