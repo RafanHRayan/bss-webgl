@@ -32996,29 +32996,32 @@ function BeeSwarmSimulator(DATA){
         }
         }
 
-        html+=hiveOverviewSection('Drive Buffs')
+        if(type==='digital'){
 
-        let drives=player.extraInfo&&player.extraInfo.drives?player.extraInfo.drives:{red:0,blue:0,white:0,glitched:0}
+            html+=hiveOverviewSection('Drive Buffs')
 
-        html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Drives used</div>"
-        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Red: "+MATH.addCommas((drives.red||0).toString())+" / 50</div>"
-        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Blue: "+MATH.addCommas((drives.blue||0).toString())+" / 50</div>"
-        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• White: "+MATH.addCommas((drives.white||0).toString())+" / 50</div>"
-        html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Glitched: "+MATH.addCommas((drives.glitched||0).toString())+" / 50</div>"
+            let drives=player.extraInfo&&player.extraInfo.drives?player.extraInfo.drives:{red:0,blue:0,white:0,glitched:0}
 
-        let attackBuff=(drives.red||0)*0.3,
-            convertBuff=(drives.blue||0)*20,
-            gatherBuff=(drives.white||0)*2.5,
-            abilityBuff=(drives.glitched||0)*0.0075,
-            speedBuff=(drives.red||0)>=50&&(drives.blue||0)>=50&&(drives.white||0)>=50&&(drives.glitched||0)>=50?10:0
+            html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Drives used</div>"
+            html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Red: "+MATH.addCommas((drives.red||0).toString())+" / 50</div>"
+            html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Blue: "+MATH.addCommas((drives.blue||0).toString())+" / 50</div>"
+            html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• White: "+MATH.addCommas((drives.white||0).toString())+" / 50</div>"
+            html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Glitched: "+MATH.addCommas((drives.glitched||0).toString())+" / 50</div>"
 
-        html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Digital Bee buffs</div>"
-        if(attackBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Attack: +"+attackBuff.toFixed(1)+"</div>"
-        if(convertBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Convert amount: +"+MATH.addCommas(convertBuff.toFixed(0))+"</div>"
-        if(gatherBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Gather amount: +"+gatherBuff.toFixed(1)+"</div>"
-        if(abilityBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Ability rate: +"+(abilityBuff*100).toFixed(1)+"%</div>"
-        if(speedBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Speed: +"+speedBuff+"</div>"
-        if(attackBuff===0&&convertBuff===0&&gatherBuff===0&&abilityBuff===0&&speedBuff===0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>None yet. Use drives in the Robo Challenge to permanently buff your Digital Bee.</div>"
+            let attackBuff=(drives.red||0)*0.3,
+                convertBuff=(drives.blue||0)*20,
+                gatherBuff=(drives.white||0)*2.5,
+                abilityBuff=(drives.glitched||0)*0.0075,
+                speedBuff=(drives.red||0)>=50&&(drives.blue||0)>=50&&(drives.white||0)>=50&&(drives.glitched||0)>=50?10:0
+
+            html+="<div style='font-size:13px;margin-top:6px;color:rgb(170,195,255)'>Digital Bee buffs</div>"
+            if(attackBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Attack: +"+attackBuff.toFixed(1)+"</div>"
+            if(convertBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Convert amount: +"+MATH.addCommas(convertBuff.toFixed(0))+"</div>"
+            if(gatherBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Gather amount: +"+gatherBuff.toFixed(1)+"</div>"
+            if(abilityBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Ability rate: +"+(abilityBuff*100).toFixed(1)+"%</div>"
+            if(speedBuff>0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>• Speed: +"+speedBuff+"</div>"
+            if(attackBuff===0&&convertBuff===0&&gatherBuff===0&&abilityBuff===0&&speedBuff===0) html+="<div style='font-size:13px;margin-top:2px;word-break:break-word'>None yet. Use drives in the Robo Challenge to permanently buff your Digital Bee.</div>"
+        }
 
         container.innerHTML=html
         container.scrollTop=0
