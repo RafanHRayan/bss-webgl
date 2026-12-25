@@ -3111,7 +3111,7 @@ function BeeSwarmSimulator(DATA){
 
                 loots=loots.substring(0,loots.length-1).split(',')
 
-                let pp=[-27,34,132]
+                let pp=[-27,37,128]
 
                 for(let i=0,inc=MATH.TWO_PI/loots.length;i<MATH.TWO_PI;i+=inc){
                     
