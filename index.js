@@ -172,13 +172,19 @@ function main(){
     
         loadFromDB().then(res=>{
     
-            window.initSave=function(index){
+    let selectedSaveIndex = null
+    let selectedSaveName = null
+    let selectedSaveCode = null
+
+    window.initSave=function(index){
     
-                document.getElementById('mainSelectMenu').style.display='none'
-                document.getElementById('mainMenu').style.display='none'
-                
-                BeeSwarmSimulator({id:res[index].id,name:res[index].data.name,saveCode:res[index].data.saveCode})
-            }
+        document.getElementById('mainSelectMenu').style.display='none'
+        document.getElementById('mainMenu').style.display='none'
+        selectedSaveIndex=index
+        selectedSaveName=res[index].data.name
+        selectedSaveCode=res[index].data.saveCode
+        document.getElementById('multiplayerModeMenu').style.display='flex'
+    }
     
             window.deleteSave=function(index){
     
@@ -278,21 +284,19 @@ function main(){
         })
     }
 
-    document.getElementById('mainPlay').onclick=function(){
+    document.getElementById('mainPlay').onclick=openSaveList
 
-        copyThumbnail('select')
+    document.getElementById('mpSingleplayer').onclick=function(){
 
-        document.getElementById('mainMenu').style.display='none'
-        document.getElementById('multiplayerModeMenu').style.display='flex'
-
+        document.getElementById('multiplayerModeMenu').style.display='none'
+        document.getElementById('multiplayerStatus').style.display='none'
+        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode})
     }
-
-    document.getElementById('mpSingleplayer').onclick=openSaveList
 
     document.getElementById('mpModeBack').onclick=function(){
 
         document.getElementById('multiplayerModeMenu').style.display='none'
-        document.getElementById('mainMenu').style.display='block'
+        document.getElementById('mainSelectMenu').style.display='block'
 
     }
 
@@ -332,7 +336,7 @@ function main(){
         document.getElementById('multiplayerStatus').style.display='flex'
         document.getElementById('multiplayerStatusText').textContent='Creating lobby...'
 
-        BeeSwarmSimulator({id:Date.now(),name:'Untitled Save',multiplayer:{mode:'host',username:name}})
+        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
 
     }
 
@@ -351,7 +355,7 @@ function main(){
         document.getElementById('multiplayerStatus').style.display='flex'
         document.getElementById('multiplayerStatusText').textContent='Connecting to host...'
 
-        BeeSwarmSimulator({id:Date.now(),name:'Untitled Save',multiplayer:{mode:'join',code:code,username:name}})
+        BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
 
     }
 
