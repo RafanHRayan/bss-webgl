@@ -29,7 +29,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Check every item's cooldown and add ones if necessary.
 - [x] Revamp UI for when generating or receiving an amulet.
 - [x] Digital Bee drives UI.
-- [ ] Improve mobile.
+- [x] Improve mobile.
 - [ ] Add stuff to Bee Bear's Catalog.
 
 ## Dialogue Revamp
