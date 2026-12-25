@@ -24858,6 +24858,11 @@ function BeeSwarmSimulator(DATA){
             }
             
             let quest={name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest,completed:false,completionStateInitialized:true}
+            if(beesmasQuest){
+                
+                if(!player.extraInfo.beesmasQuestDefs) player.extraInfo.beesmasQuestDefs={}
+                player.extraInfo.beesmasQuestDefs[NPC]={name:name,req:req.map(function(r){return r.slice(0,3)})}
+            }
             out.quests=[quest,...out.quests]
             questNotifications.add(quest)
             if(currentPage!==1)
@@ -24883,6 +24888,36 @@ function BeeSwarmSimulator(DATA){
             })
         }
         
+        // If an NPC's Beesmas dialogue has progressed past accepting its quest
+        // but hasn't reached the reward step yet, the quest should be in the
+        // quest list. Recreate it from the saved definition (or the dialogue
+        // itself for older saves) so it stays visible and announces when ready.
+        out.restoreMissingBeesmasQuests=function(){
+            
+            if(!isBeesmas) return
+            
+            for(let i in beesmasQuestInfo){
+                
+                let info=beesmasQuestInfo[i],npc=NPCs[i]
+                if(!npc||out.getBeesmasQuest(i)) continue
+                
+                let index=npc.dialogueIndex_beesmas_savable||npc.dialogueIndex_beesmas||0
+                if(index<=info.questStep||info.rewardStep>=0&&index>info.rewardStep) continue
+                
+                let saved=player.extraInfo.beesmasQuestDefs&&player.extraInfo.beesmasQuestDefs[i],
+                    def=saved||info.def
+                if(!def) continue
+                
+                let req=def.req.map(function(r){
+                    
+                    let baseline=saved&&r.length>2?r[2]:(r[0]==='beeTypes'||r[0].indexOf('beesToLevel')>-1?0:out.stats[r[0]])
+                    return [r[0],r[1],baseline]
+                })
+                
+                out.quests=[{name:def.name,req:req,NPC:i,isBeesmasQuest:true,completed:false,completionStateInitialized:true},...out.quests]
+            }
+        }
+        
         // Before a Beesmas quest is accepted, the NPC offers its intro dialogue.
         // While one is active, the turn-in dialogue is only offered once all its
         // requirements are met, so a completed quest stays in the quest list
@@ -24899,7 +24934,12 @@ function BeeSwarmSimulator(DATA){
             
             let quest=out.getBeesmasQuest(i)
             
-            return quest?out.isQuestComplete(quest):!npc.activeQuest_beesmas
+            if(quest) return out.isQuestComplete(quest)
+            
+            let info=beesmasQuestInfo[i]
+            if(info&&npc.dialogueIndex_beesmas>info.rewardStep) return false
+            
+            return !npc.activeQuest_beesmas
         }
         out.showQuestRewards=function(quest){
             
@@ -27577,6 +27617,8 @@ function BeeSwarmSimulator(DATA){
             out.roundHoney()
             let shouldPlayReadyQuestDing=false
 
+            out.restoreMissingBeesmasQuests()
+
             for(let i in out.quests){
 
                 let quest=out.quests[i],isComplete=true,newlyCompleted=false
@@ -29801,6 +29843,44 @@ function BeeSwarmSimulator(DATA){
         NPCs[i].viewMatrix=computeSceneViewMatrix(...NPCs[i].viewMatrix)
         NPCs[i].dialogueIndex_savable=0
         NPCs[i].dialogueIndex_beesmas_savable=0
+    }
+
+    // Map each Beesmas dialogue's accept-quest and turn-in-reward steps, plus
+    // the quest definition itself. Used to keep the quest list in sync with
+    // dialogue progress (including saves from before regular quest turn-ins
+    // stopped deleting Beesmas quests).
+    let beesmasQuestInfo={}
+    for(let i in NPCs){
+        
+        let dialogue=NPCs[i].dialogue_beesmas
+        if(!dialogue) continue
+        
+        let questStep=-1,rewardStep=-1
+        for(let j=0;j<dialogue.length;j++){
+            
+            if(typeof dialogue[j]!=='function') continue
+            
+            let src=dialogue[j].toString()
+            if(questStep<0&&src.indexOf('.addQuest(')>-1) questStep=j
+            else if(questStep>=0&&rewardStep<0&&src.indexOf('addReward(')>-1) rewardStep=j
+        }
+        
+        if(questStep<0) continue
+        
+        let def=null
+        try{
+            
+            new Function('player','('+dialogue[questStep].toString()+')()')({
+                
+                addQuest:function(name,req,NPCName){
+                    
+                    def={name:name,req:req,NPCName:NPCName}
+                }
+            })
+        }catch(e){}
+        
+        if(def&&def.NPCName.replace('*','')===i)
+            beesmasQuestInfo[i]={questStep:questStep,rewardStep:rewardStep,def:def}
     }
 
     let shops={
@@ -37501,6 +37581,10 @@ function BeeSwarmSimulator(DATA){
             NPCs[i].activeQuest=activeQuests[i]
             NPCs[i].activeQuest_beesmas=activeQuests_beesmas[i]
         }
+
+        // Restore any Beesmas quest whose dialogue shows it was accepted but
+        // which was removed from an older save's quest list before turn-in.
+        player.restoreMissingBeesmasQuests()
 
         for(let i in save.degration){
 

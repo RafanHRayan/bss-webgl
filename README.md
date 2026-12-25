@@ -30,11 +30,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Revamp UI for when generating or receiving an amulet.
 - [x] Digital Bee drives UI.
 - [x] Improve mobile.
-- [ ] Add stuff to Bee Bear's Catalog.
 - [x] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
-- [x] Try adding the quest modal again.
-- [x] Two-color regular quests.
-- [ ] Try to overhaul camera again?
+- [ ] Add stuff to Bee Bear's Catalog.
 
 ## Dialogue Revamp
 
