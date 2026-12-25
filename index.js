@@ -308,6 +308,60 @@ function BeeSwarmSimulator(DATA){
     window.isMobile=navigator.maxTouchPoints>0
 
     let joystickMovement=[0,0],jumpingButton,jumpingOnce,touchPress
+    let joyLeft=0,joyTop=0,midX=0,midY=0,joyRad=1,joyDead=0,joyRadSq=1,joyInvRad=1
+    let mobileListeners=false
+
+    function onJumpStart(e){
+        jumpingButton=1
+        jumpingOnce=TIME
+        e.preventDefault()
+        e.stopPropagation()
+    }
+    function onJumpEnd(){
+        jumpingButton=0
+    }
+    function onJoyMove(e){
+        
+        let touch=e.targetTouches[0]
+        
+        let x=touch.clientX-joyLeft,y=touch.clientY-joyTop
+        
+        x-=midX
+        y-=midY
+        
+        let m=x*x+y*y
+        let dx=0,dz=0
+        
+        if(m>joyDead*joyDead){
+            if(m>joyRadSq){
+                m=joyRad/Math.sqrt(m)
+                x*=m
+                y*=m
+            }
+            dx=x*joyInvRad
+            dz=y*joyInvRad
+        }
+        
+        joystickMovement[0]=dx
+        joystickMovement[1]=dz
+        
+        joystick.style.left=(x+midX)+'px'
+        joystick.style.top=(y+midY)+'px'
+        
+        e.preventDefault()
+        e.stopPropagation()
+    }
+    function onJoyEnd(e){
+        
+        joystick.style.left='50%'
+        joystick.style.top='50%'
+
+        joystickMovement[0]=0
+        joystickMovement[1]=0
+        
+        e.preventDefault()
+        e.stopPropagation()
+    }
 
     function initMobileControls(){
         
@@ -317,71 +371,47 @@ function BeeSwarmSimulator(DATA){
             return
         }
 
-        jumpButton.addEventListener('touchstart',(e)=>{
-            jumpingButton=1
-            jumpingOnce=TIME
+        if(!mobileListeners){
             
-            e.preventDefault()
-        })
-        jumpButton.addEventListener('touchend',()=>jumpingButton=0)
-
-        joystickContainer.style.display='block'
-        jumpButton.style.display='block'
-
-        let rad=Math.min(width,height)*0.33
-        joystickContainer.style.right=(width-rad)+'px'
-        joystickContainer.style.top=(height-rad)+'px'
-        
-        jumpButton.style.left=(width-rad)+'px'
-        jumpButton.style.top=(height-rad)+'px'
-
-        let bb=joystickContainer.getBoundingClientRect(),
-            midX=bb.width*0.5,midY=bb.height*0.5
-        
-        rad=joystickOutline.getBoundingClientRect().width*0.5
-        let radrad=rad*rad,invrad=1/rad
-        
-        let onTouchOrMove=(e)=>{
-                
-            let touch=e.targetTouches[0]
+            jumpButton.addEventListener('touchstart',onJumpStart,{passive:false})
+            jumpButton.addEventListener('touchend',onJumpEnd)
             
-            let x=touch.clientX-bb.x,y=touch.clientY-bb.y
+            joystickContainer.addEventListener('touchstart',onJoyMove,{passive:false})
+            joystickContainer.addEventListener('touchmove',onJoyMove,{passive:false})
+            joystickContainer.addEventListener('touchend',onJoyEnd,{passive:false})
             
-            x-=midX
-            y-=midY
-            
-            let m=x*x+y*y
-            
-            if(m>radrad&&m){
-                m=rad/Math.sqrt(m)
-                x*=m
-                y*=m
-            }
-            
-            joystickMovement[0]=x*invrad
-            joystickMovement[1]=y*invrad
-            
-            x+=midX
-            y+=midY
-            
-            joystick.style.left=x+'px'
-            joystick.style.top=y+'px'
-            
-            e.preventDefault()
+            mobileListeners=true
         }
-        
-        joystickContainer.addEventListener('touchstart',onTouchOrMove)
-        joystickContainer.addEventListener('touchmove',onTouchOrMove)
-        
-        joystickContainer.addEventListener('touchend',(e)=>{
-            
-            joystick.style.left='50%'
-            joystick.style.top='50%'
 
-            joystickMovement[0]=0
-            joystickMovement[1]=0
-            
-        })
+        jumpButton.style.display='block'
+        joystickContainer.style.display='block'
+
+        let joy=Math.min(width,height)*0.42
+        
+        joystickContainer.style.width=joy+'px'
+        joystickContainer.style.height=joy+'px'
+        joystickContainer.style.left='14px'
+        joystickContainer.style.bottom='14px'
+        joystickContainer.style.right=''
+        joystickContainer.style.top=''
+
+        jumpButton.style.width=joy+'px'
+        jumpButton.style.height=joy+'px'
+        jumpButton.style.right='14px'
+        jumpButton.style.bottom='14px'
+        jumpButton.style.left=''
+        jumpButton.style.top=''
+
+        let bb=joystickContainer.getBoundingClientRect()
+        joyLeft=bb.left
+        joyTop=bb.top
+        midX=bb.width*0.5
+        midY=bb.height*0.5
+        
+        joyRad=joystickOutline.getBoundingClientRect().width*0.5
+        joyDead=joyRad*0.28
+        joyRadSq=joyRad*joyRad
+        joyInvRad=1/joyRad
     }
 
     initMobileControls()
