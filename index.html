@@ -346,9 +346,11 @@
     }
 
     .questCardHeader {
-        position:relative;
-        padding-left:14px;
-        padding-right:6px;
+        display:flex;
+        align-items:center;
+        gap:4px;
+        padding-left:8px;
+        padding-right:8px;
         cursor:grab;
         touch-action:none;
     }
@@ -362,14 +364,20 @@
     }
 
     .questCardCaret {
-        position:absolute;
-        left:4px;
-        top:50%;
-        transform:translateY(-50%);
+        flex:0 0 auto;
         font-size:13px;
         line-height:1;
         color:rgb(0,0,0,0.65);
         pointer-events:none;
+    }
+
+    /* Keep the title in its own flex track so long names wrap instead of
+       ever spreading into the caret's space. */
+    .questCardTitle {
+        flex:1 1 auto;
+        min-width:0;
+        text-align:center;
+        overflow-wrap:anywhere;
     }
 
     .questCardWrap.dragging .questCard {

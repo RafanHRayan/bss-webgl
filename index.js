@@ -725,7 +725,7 @@ function BeeSwarmSimulator(DATA){
                             progressText=reqCompleted?'Complete':isNectarTime?MATH.doTime(amountDone*(req[0].indexOf('hoursOf')===0?3600:60)):MATH.addCommas(Math.floor(amountDone).toString()),
                             c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1].toString())+' '+(req[1]>1&&MATH.doStatGrammar(req[0])==='Defeat'?MATH.doPlural(MATH.doGrammar(req[0])):MATH.doGrammar(req[0]))+'<br>('+progressText
 
-                        s+="<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
+                        s+="<div style='border-radius:6px;overflow:hidden;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;right:"+(100-Math.min((amountDone/req[1])*100,100))+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;right:0px;bottom:0px'>"+c+")</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
                     }
 
                     quest.completed=isCompleted
@@ -735,7 +735,7 @@ function BeeSwarmSimulator(DATA){
                     return quest.collapsed?'':s+'<p style="font-size:2px"><br></p>'
                 })()
 
-            let questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${quest.completed?'':`background-color:${festiveColor?"rgb(255,0,0)":"#96C3DE"};`}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;${festiveColor?"background-color:rgb(35,225,70)":"background-color:rgb(240,240,240)"}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${bodyHTML}</div></div>`
+            let questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${quest.completed?'':`background-color:${festiveColor?"rgb(255,0,0)":"#96C3DE"};`}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;${festiveColor?"background-color:rgb(35,225,70)":"background-color:rgb(240,240,240)"}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
 
             if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                 questListHTML+=questCard
@@ -24985,7 +24985,7 @@ function BeeSwarmSimulator(DATA){
                     +"<div class='badgeCardHeader'><span class='badgeCardTitle'>"+info.name+"</span><span class='badgeRankChip uiBevel' style='background-color:rgb("+color.join(',')+");color:"+textColor+"'>"+rankName+"</span></div>"
                     +"<div class='badgeCardBonus'>Badge Bonus: "+MATH.doGrammar(info.stat)+"</div>"
                     +"<div class='badgeTierRow'>"+tiers+"</div>"
-                    +"<div style='border-radius:3px;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+barText+"</div><u style='color:rgb(0,0,0,0)'>"+barText+"</u></div>"
+                    +"<div style='border-radius:6px;overflow:hidden;width:calc(100% - 10px);margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:5px;position:relative;'><div style='position:absolute;left:0px;top:0px;right:"+(100-percent)+"%;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;right:0px;bottom:0px'>"+barText+"</div><u style='color:rgb(0,0,0,0)'>"+barText+"</u></div>"
                     +"<p style='font-size:2px;margin:0'><br></p></div></div>"
             }
             return s
@@ -28344,7 +28344,7 @@ function BeeSwarmSimulator(DATA){
 
                     let req=out.roboChallenge.quest[i],c=MATH.doStatGrammar(req[0])+' '+MATH.addCommas(req[1]+'')+' '+MATH.doGrammar(req[0])
 
-                    roboQuestSeparator.innerHTML+="<div style='border-radius:3px;width:183px;margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:10px;position:relative;'><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:"+(183-Math.min(((out.stats[req[0]]-req[2])/req[1])*183,183))+"px;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;border-radius:2px;right:0px;bottom:0px'>"+c+"</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
+                    roboQuestSeparator.innerHTML+="<div style='border-radius:6px;overflow:hidden;width:183px;margin-top:0px;margin-bottom:5px;background-color:rgb(255,80,80);color:black;font-family:Average Sans;font-size:13px;margin-left:10px;position:relative;'><div style='position:absolute;left:0px;top:0px;right:"+(183-Math.min(((out.stats[req[0]]-req[2])/req[1])*183,183))+"px;bottom:0px;background-color:rgb(0,250,0);'></div><div style='position:absolute;left:0px;top:0px;right:0px;bottom:0px'>"+c+"</div><u style='color:rgb(0,0,0,0)'>"+c+"</u></div>"
                     
                     if(out.stats[req[0]]-req[2]<req[1]){
 
