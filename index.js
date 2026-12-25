@@ -2959,7 +2959,7 @@ function BeeSwarmSimulator(DATA){
             {name:'honeyWreath',npc:'blackBear',cooldown:15*60,bounds:{minX:33.69,maxX:36.69,minY:1,maxY:6,minZ:-7.28,maxZ:-4.28},func:function(){
 
                 playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
-                let wreathAngle=-75*MATH.TO_RAD,wreathOffset=2.5,each=(player.extraInfo.beesmasMachines.honeyBee?2:1)*2*Math.ceil(25+(player.pollen*player.honeyPerPollen/8)),p=[37+Math.sin(wreathAngle)*wreathOffset,4.5,-6+Math.cos(wreathAngle)*wreathOffset]
+                let wreathAngle=-75*MATH.TO_RAD,wreathOffset=2.5,each=(player.extraInfo.beesmasMachines.honeyBee?2:1)*2*Math.ceil(25+(player.pollen*player.honeyPerPollen/8)),p=[37+Math.sin(wreathAngle)*wreathOffset,3.5,-6+Math.cos(wreathAngle)*wreathOffset]
 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
                     
@@ -3127,7 +3127,7 @@ function BeeSwarmSimulator(DATA){
             {name:'samovar',npc:'dapperBear',cooldown:3*60*60,bounds:{minX:-86-2,maxX:-86+2,minY:20,maxY:27,minZ:118.5-2,maxZ:118.5+2},func:function(){
 
                 playEffectSound('Samovar',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
-                let hs=Math.min(player.stats.withTheSamovar+8,30),each=(hs/8)|0,add=(hs/8)-each,p=[-86,21,118],secs=Math.min(5+player.stats.withTheSamovar*5,240)*60
+                let hs=Math.min(player.stats.withTheSamovar+8,30),each=(hs/8)|0,add=(hs/8)-each,p=[-86,21.5,118],secs=Math.min(5+player.stats.withTheSamovar*5,240)*60
                 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
                     
