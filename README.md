@@ -31,6 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Digital Bee drives UI.
 - [ ] Improve mobile.
 - [ ] Add stuff to Bee Bear's Catalog.
+- [ ] Somehow add multiplayer.
 
 ## Dialogue Revamp
 
