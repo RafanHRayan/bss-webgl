@@ -355,12 +355,17 @@
         touch-action:none;
     }
 
-    .questCardHeader:hover {
-        filter:brightness(92%);
-    }
-
     .questCard.collapsed .questCardHeader {
         border-radius:8px;
+    }
+
+    /* Pressing a quest inverts the inset bevel, swapping its light and dark
+       edges just like .uiBevel:active on other buttons. The .dragging state
+       keeps the bevel swapped for the entire drag, even after re-renders or
+       when the pointer moves off the card. */
+    .questCard.uiBevel:active,
+    .questCardWrap.dragging .questCard.uiBevel {
+        outline-style:inset;
     }
 
     .questCardCaret {
