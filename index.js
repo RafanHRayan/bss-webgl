@@ -3111,7 +3111,7 @@ function BeeSwarmSimulator(DATA){
 
                 loots=loots.substring(0,loots.length-1).split(',')
 
-                let pp=[player.body.position.x,player.body.position.y,player.body.position.z]
+                let pp=[-27,34,132]
 
                 for(let i=0,inc=MATH.TWO_PI/loots.length;i<MATH.TWO_PI;i+=inc){
                     
@@ -26892,7 +26892,7 @@ function BeeSwarmSimulator(DATA){
                 case 'precise':passive=['Sniper',"This bee uses slower, long ranged attacks. Its attack's accuracy is calculated as if the bee's lvl is 1(2 if gifted) higher and can never be below 5%. It deals x1.5(x2 if gifted) damage per hit."]
                 break
 
-                case 'buoyant':passive=['Balloon Enthusiast',"As Dat's favorite bee, this bee gains the advantage of *favoritism*. With *favoritism*, it emits a shiny golden glowing effect. It also recieves x1.5 bond and is x1.15 more likely to become gifted when fed its favorite treat.<br><br>When converting from balloons, this bee gains x3(x4 if gifted, buffed due to *favoritism*) convert rate. Additionally, this bee's base attack scales up to x3 with Balloon Blessing."]
+                case 'buoyant':passive=['Balloon Enthusiast',"As Datsocool's favorite bee, this bee gains the advantage of *favoritism*. With *favoritism*, it emits a shiny golden glowing effect. It also recieves x1.5 bond and is x1.15 more likely to become gifted when fed its favorite treat.<br><br>When converting from balloons, this bee gains x3(x4 if gifted, buffed due to *favoritism*) convert rate. Additionally, this bee's base attack scales up to x3 with Balloon Blessing."]
                 break
             }
 
@@ -31102,7 +31102,7 @@ function BeeSwarmSimulator(DATA){
         },
         {
             realName:'candyCaneReindeer',
-            descrb:'A peppermint candy cane with plastic googly-eyes and antlers made of pipe-cleaners.<br><br>From: Dat<br><br>x1.15 mark duration<br>x1.25 mountain top field capacity<br>x1.15 pollen from tools',
+            descrb:'A peppermint candy cane with plastic googly-eyes and antlers made of pipe-cleaners.<br><br>From: Datsocool<br><br>x1.15 mark duration<br>x1.25 mountain top field capacity<br>x1.15 pollen from tools',
             applyStats:function(stats,player){
                 stats.markDuration*=1.15
                 stats.MountainTopFieldCapacity*=1.25

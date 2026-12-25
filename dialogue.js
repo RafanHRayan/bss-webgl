@@ -877,7 +877,7 @@ window.dialogue_datsocool_beesmas=function(player,items){
         "Here is it. Not every exciting. It obviously doesn't compare to a sophisticated set on a big lid...it's a wall.FOCUSON[-27,39,124,3.1416,0]",
         "All you need to do is gather supplies so I can create a masterpiece by completing my Beesmas quest.",
         "GOGOGO!!!FOCUSON",
-        function(){player.addQuest("Dat's Wall Art",[['pollenFromMountainTopField',50000000],['minutesOfNectar',30],['tokensFromSprouts',25],['tokensFromPlanters',25],['snowflakeTokens',25],['puffshrooms',25],['whirligig',15],['fallingBeesmasLights',15],['fieldDice',1]],'datsocool*');},
+        function(){player.addQuest("Datsocool's Wall Art",[['pollenFromMountainTopField',50000000],['minutesOfNectar',30],['tokensFromSprouts',25],['tokensFromPlanters',25],['snowflakeTokens',25],['puffshrooms',25],['whirligig',15],['fallingBeesmasLights',15],['fieldDice',1]],'datsocool*');},
         "slay!!!!!",
         "Let's have a look!FOCUSON[-27,39,124,3.1416,0]",
         "TADAAAAAAAA!!COMPLETEMACHINE",
