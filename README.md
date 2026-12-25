@@ -54,19 +54,19 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 ## Audios
 
 - [ ] All the beesmas stuff.
-    - [ ] Honey Wreath
-    - [ ] Gingerbread House
+    - [x] Honey Wreath
+    - [x] Gingerbread House (no sounds)
     - [x] Beesmas Feast
     - [x] Beesmas Lights
     - [x] Stockings
-    - [ ] Does Snow Bear have sounds?
+    - [x] Snow Bear (no sounds)
     - [x] Samovar
-    - [ ] Snow Machine
-    - [ ] Honeyday Candles
+    - [x] Snow Machine (no sounds)
+    - [x] Honeyday Candles
     - [ ] B.B.M.'s Naughty List
     - [ ] Gummy Beacon
-    - [ ] Wall Art
-    - [ ] Galentine Shrine
+    - [x] Wall Art
+    - [x] Galentine Shrine
 - [x] Sprout sounds.
 - [x] Bubble pop sound.
 - [x] Coconut impact sound.

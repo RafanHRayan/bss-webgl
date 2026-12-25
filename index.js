@@ -24929,7 +24929,10 @@ function BeeSwarmSimulator(DATA){
                     theStuff=theStuff.replace('COMPLETEMACHINE','')
                     
                     player.extraInfo.beesmasMachines[out.currentNPC]=true
-                    
+
+                    if(['blackBear','datsocool','giftedRileyBee','spiritBear'].includes(out.currentNPC))
+                        playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
+
                     if(out.currentNPC==='datsocool'||out.currentNPC==='honeyBee'){
                         out.updateHive()
                     }else{
@@ -32459,7 +32462,7 @@ function BeeSwarmSimulator(DATA){
     const effectSoundFiles={
         token:['BabyLove','BeamStorm','Bomb','BombSync','Collect','FestiveBlessing','FestiveGift','Fetch','FlameFuel','Focus','FrogSummon','FuzzBomb','Glitch','GummyBarage','GummyBlob','Haste','Honey','Impale','Inferno','InflateBalloons','Inspire','MapCorruption','Mark','Melody','MindHack','PollenBoost','PollenHaze','Precision','Pulse','PuppyLove','Rage','RainCloud','Scratch','Snowflake','SurpriseParty','TabbyLove','TargetPractice','TokenSpawn','Triangulate'],
         other:['Badge','Bubble','Cannon','Coconut','Ding','Dispenser','Honeystorm','MythicMeteorShower','QuestClaimed','QuestCompleted','Slingshot','Spike','Sprinkler','ViciousBeeDefeated','ViciousBeeSummoned'],
-        'other/beesmas':['Feast','GiftBox','Samovar'],
+        'other/beesmas':['Feast','GiftBox','Samovar','Choir'],
         'other/beesmas/lights':['Lights1','Lights2','Lights3'],
         'other/sprout':['SproutGrow1','SproutGrow2','SproutGrow3','SproutGrow4','SproutPop'],
     }
