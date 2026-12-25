@@ -2680,7 +2680,8 @@ function BeeSwarmSimulator(DATA){
         
         let bm=[
             {name:'honeyWreath',npc:'blackBear',cooldown:15*60,bounds:{minX:33.69,maxX:36.69,minY:1,maxY:6,minZ:-7.28,maxZ:-4.28},func:function(){
-                
+
+                playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 let wreathAngle=-75*MATH.TO_RAD,wreathOffset=2.5,each=(player.extraInfo.beesmasMachines.honeyBee?2:1)*2*Math.ceil(25+(player.pollen*player.honeyPerPollen/8)),p=[37+Math.sin(wreathAngle)*wreathOffset,player.body.position.y+0.5,-6+Math.cos(wreathAngle)*wreathOffset]
 
                 for(let i=0;i<MATH.TWO_PI;i+=MATH.TWO_PI/8){
@@ -2779,6 +2780,7 @@ function BeeSwarmSimulator(DATA){
             },unfin:'The Snow Machine is missing some integral parts...'},
             {name:'honeydayCandles',npc:'giftedRileyBee',cooldown:4*60*60,bounds:{minX:57-0.5,maxX:60+0.5,minY:6.5,maxY:11.5,minZ:7.5,maxZ:10.5},func:function(){
 
+                playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 for(let i=0;i<3;i++){
                     let type=Math.random()>0.5?'fire':Math.random()<0.75?'demon':'spicy'
                     objects.tempBees.push(new TempBee([60,10.5,9+(i-1)*1.5],type,10,60*30,false))
@@ -2792,7 +2794,8 @@ function BeeSwarmSimulator(DATA){
 
             },unfin:'The red bees are having trouble lighting the candles...'},
             {name:'theWallArt',npc:'datsocool',cooldown:6*60*60,bounds:{minX:-27-4,maxX:-27+4,minY:35,maxY:42,minZ:132-4,maxZ:132},func:function(){
-                
+
+                playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 objects.tempBees.push(new TempBee([-27-4,44,132],'baby',1,60*30,false))
                 objects.tempBees.push(new TempBee([-27+4,44,132],'bumble',20,60*30,false))
                 let sel=MATH.selectFromArray(['lion','music','cobalt','crimson','festive','tabby'],1)[0]
@@ -28160,7 +28163,8 @@ function BeeSwarmSimulator(DATA){
                     out.stats[windShrineDonations[out.shrineIndex].item+'ToTheWindShrine']+=document.getElementById('shrineAmount').value
 
                     if(windShrineDonations[out.shrineIndex].item==='strawberry'&&player.extraInfo.beesmasMachines&&player.extraInfo.beesmasMachines.spiritBear){
-                        
+
+                        playEffectSound('Choir',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                         let c=[255,100,100]
                         out.addMessage('❤ Happy Galentines Day! ❤',c)
                         out.addMessage('+1 Present (from Galentine Shrine)',c,'Galentine Shrine')
