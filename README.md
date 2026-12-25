@@ -32,6 +32,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Improve mobile.
 - [ ] Add stuff to Bee Bear's Catalog.
 - [x] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
+- [ ] Try adding the quest modal again.
 
 ## Dialogue Revamp
 

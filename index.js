@@ -38539,7 +38539,7 @@ function BeeSwarmSimulator(DATA){
                 NPCs[i].mesh.render()
         }
         
-        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||out.canDoBeesmasDialogue(minNPC)||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
+        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||player.canDoBeesmasDialogue(minNPC)||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
             
             textRenderer.addExclaim(...NPCs[minNPC].exclaimPos,0,0,...textRenderer.decalUV.exclaim,1,1,1,5,4,Math.PI)
         }
