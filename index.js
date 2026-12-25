@@ -100,7 +100,7 @@ function main(){
         ctx.drawImage(document.getElementById('thumbnailCanv'),0,0)
     }
     
-    let addedDivsToSplice=[],ableToImport,printedCode,selectedSaveIndex=null,selectedSaveName=null,selectedSaveCode=null
+    let addedDivsToSplice=[],ableToImport,printedCode,selectedSaveId=null,selectedSaveName=null,selectedSaveCode=null
     
     function openSaveList(){
 
@@ -176,7 +176,7 @@ function main(){
     
         document.getElementById('mainSelectMenu').style.display='none'
         document.getElementById('mainMenu').style.display='none'
-        selectedSaveIndex=index
+        selectedSaveId=res[index].id
         selectedSaveName=res[index].data.name
         selectedSaveCode=res[index].data.saveCode
         document.getElementById('multiplayerModeMenu').style.display='flex'
@@ -287,7 +287,7 @@ function main(){
         document.getElementById('multiplayerModeMenu').style.display='none'
         document.getElementById('multiplayerStatus').style.display='none'
         try{
-            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode})
+            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode})
         }catch(e){
             document.getElementById('multiplayerModeMenu').style.display='flex'
             alert('Game failed to start: '+e)
@@ -338,7 +338,7 @@ function main(){
         document.getElementById('multiplayerStatusText').textContent='Creating lobby...'
 
         try{
-            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
+            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'host',username:name}})
         }catch(e){
             document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
             document.getElementById('multiplayerStatusBack').style.display='block'
@@ -361,7 +361,7 @@ function main(){
         document.getElementById('multiplayerStatusText').textContent='Connecting to host...'
 
         try{
-            BeeSwarmSimulator({id:Date.now(),name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
+            BeeSwarmSimulator({id:selectedSaveId,name:selectedSaveName,saveCode:selectedSaveCode,multiplayer:{mode:'join',code:code,username:name}})
         }catch(e){
             document.getElementById('multiplayerStatusText').textContent='Game failed to start: '+e
             document.getElementById('multiplayerStatusBack').style.display='block'
