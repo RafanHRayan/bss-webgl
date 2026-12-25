@@ -33,7 +33,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add stuff to Bee Bear's Catalog.
 - [x] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
 - [x] Try adding the quest modal again.
-- [ ] Two-color regular quests.
+- [x] Two-color regular quests.
+- [ ] Try to overhaul camera again?
 
 ## Dialogue Revamp
 
