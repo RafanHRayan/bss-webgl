@@ -436,7 +436,7 @@ window.dialogue_polarBear=function(player,items,NPCs){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='polarBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='polarBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -596,7 +596,7 @@ window.dialogue_brownBear=function(player,items,NPCs){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='brownBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='brownBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -775,7 +775,7 @@ window.dialogue_datsocool=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='datsocool') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='datsocool'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -889,7 +889,7 @@ window.dialogue_pandaBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='pandaBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='pandaBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -1152,7 +1152,7 @@ window.dialogue_scienceBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='scienceBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='scienceBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -1389,7 +1389,7 @@ window.dialogue_spiritBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='spiritBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='spiritBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -1597,7 +1597,7 @@ window.dialogue_motherBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='motherBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='motherBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -1840,7 +1840,7 @@ window.dialogue_dapperBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='dapperBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='dapperBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -2026,7 +2026,7 @@ window.dialogue_giftedBuckoBee=function(player,items,NPCs){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='giftedBuckoBee') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='giftedBuckoBee'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -2217,7 +2217,7 @@ window.dialogue_giftedRileyBee=function(player,items,NPCs){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='giftedRileyBee') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='giftedRileyBee'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -2409,7 +2409,7 @@ window.dialogue_stickbug=function(player,items,NPCs){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='stickbug') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='stickbug'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -2526,7 +2526,7 @@ window.dialogue_honeyBee=function(player,items,NPCs){
 
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='honeyBee') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='honeyBee'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         
@@ -2830,7 +2830,7 @@ window.dialogue_beeBear=function(player,items){
         
         for(let i in player.quests){
             
-            if(player.quests[i].NPC==='beeBear') player.quests.splice(i,1)
+            if(player.quests[i].NPC==='beeBear'&&!player.quests[i].isBeesmasQuest) player.quests.splice(i,1)
             
         }
         

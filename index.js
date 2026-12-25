@@ -24867,6 +24867,41 @@ function BeeSwarmSimulator(DATA){
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
         }
         
+        out.getBeesmasQuest=function(npc){
+            
+            return out.quests.find(function(quest){
+                
+                return quest.NPC===npc&&quest.isBeesmasQuest
+            })
+        }
+        
+        out.isQuestComplete=function(quest){
+            
+            return !!quest&&quest.req.every(function(req){
+                
+                return (out.stats[req[0]]-req[2])/req[1]>=1
+            })
+        }
+        
+        // Before a Beesmas quest is accepted, the NPC offers its intro dialogue.
+        // While one is active, the turn-in dialogue is only offered once all its
+        // requirements are met, so a completed quest stays in the quest list
+        // until the player actually turns it in.
+        out.canDoBeesmasDialogue=function(i){
+            
+            let npc=NPCs[i]
+            
+            if(!isBeesmas||!npc||!npc.dialogue_beesmas||npc.dialogue_beesmas[npc.dialogueIndex_beesmas]===undefined)
+                return false
+            
+            if(i==='gummyBear'&&!player.ownsGummyItem())
+                return false
+            
+            let quest=out.getBeesmasQuest(i)
+            
+            return quest?out.isQuestComplete(quest):!npc.activeQuest_beesmas
+        }
+        
         dialogueBox.onclick=function(){
             
             if(player.immediateDiaEsc){
@@ -25035,7 +25070,7 @@ function BeeSwarmSimulator(DATA){
             
             if(items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear')&&(!NPCs[i].needsTranslator||NPCs[i].translatored)){
                 
-                let aval=!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||isBeesmas&&!NPCs[i].activeQuest_beesmas&&NPCs[i].dialogue_beesmas[NPCs[i].dialogueIndex_beesmas]!==undefined||NPCs[i].repeatable&&!NPCs[i].activeQuest,
+                let aval=!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||out.canDoBeesmasDialogue(i)||NPCs[i].repeatable&&!NPCs[i].activeQuest,
 
                     catchmeoutsidehowboutdat=['Leave...',function(){player.presentChat=0;player.presentIndex=0;out.currentNPC=null;dialogueBox.style.display='none';out.viewMatrixToChange=undefined;out.easeAmount=0;player.immediateDiaEsc=1}],
 
@@ -27750,7 +27785,7 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i in NPCs){
                         
-                        if(triggers[i+'_NPC'].colliding&&((!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||isBeesmas&&!NPCs[i].activeQuest_beesmas&&NPCs[i].dialogue_beesmas[NPCs[i].dialogueIndex_beesmas]!==undefined||NPCs[i].repeatable&&!NPCs[i].activeQuest)&&i!=='roboBear'||i==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||i==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear'))&&(i==='stickbug'&&!player.activeStickbug||i!=='stickbug')){
+                        if(triggers[i+'_NPC'].colliding&&((!NPCs[i].activeQuest&&NPCs[i].dialogue[NPCs[i].dialogueIndex]!==undefined||out.canDoBeesmasDialogue(i)||NPCs[i].repeatable&&!NPCs[i].activeQuest)&&i!=='roboBear'||i==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||i==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[i].present&&!player.extraInfo.unlockedOrnaments[NPCs[i].ornamentID]&&(i==='roboBear'&&!player.roboChallenge||i!=='roboBear'))&&(i==='stickbug'&&!player.activeStickbug||i!=='stickbug')){
                             
                             actionWarning.style.display='block'
                             actionName.innerHTML=(i!=='antChallengeSign'?'Talk To ':'Look at ')+MATH.doGrammar(i)
@@ -27761,7 +27796,7 @@ function BeeSwarmSimulator(DATA){
                             if(user.clickedKeys.e||actionEButtonTapped){
                                 
                                 actionEButtonTapped=0
-                                out.beesmasDiag=i!=='roboBear'?(isBeesmas&&!NPCs[i].activeQuest_beesmas&&NPCs[i].dialogue_beesmas[NPCs[i].dialogueIndex_beesmas]!==undefined?'_beesmas':''):''
+                                out.beesmasDiag=i!=='roboBear'?(out.canDoBeesmasDialogue(i)?'_beesmas':''):''
                                 player.onStartChat(i)
                             }
                         }
@@ -38504,7 +38539,7 @@ function BeeSwarmSimulator(DATA){
                 NPCs[i].mesh.render()
         }
         
-        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||isBeesmas&&!NPCs[minNPC].activeQuest_beesmas&&NPCs[minNPC].dialogue_beesmas[NPCs[minNPC].dialogueIndex_beesmas]!==undefined||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
+        if(((!NPCs[minNPC].activeQuest&&NPCs[minNPC].dialogue[NPCs[minNPC].dialogueIndex]!==undefined||out.canDoBeesmasDialogue(minNPC)||NPCs[minNPC].repeatable&&!NPCs[minNPC].activeQuest)&&minNPC!=='roboBear'||minNPC==='roboBear'&&player.roboChallenge&&player.roboChallenge.questCompleted||minNPC==='roboBear'&&!player.roboChallenge||items.present.amount&&NPCs[minNPC].present&&!player.extraInfo.unlockedOrnaments[NPCs[minNPC].ornamentID]&&(minNPC==='roboBear'&&!player.roboChallenge||minNPC!=='roboBear'))&&(minNPC==='stickbug'&&!player.activeStickbug||minNPC!=='stickbug')){
             
             textRenderer.addExclaim(...NPCs[minNPC].exclaimPos,0,0,...textRenderer.decalUV.exclaim,1,1,1,5,4,Math.PI)
         }

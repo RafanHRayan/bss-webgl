@@ -31,7 +31,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Digital Bee drives UI.
 - [x] Improve mobile.
 - [ ] Add stuff to Bee Bear's Catalog.
-- [ ] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
+- [x] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
 
 ## Dialogue Revamp
 
