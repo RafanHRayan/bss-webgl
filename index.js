@@ -2758,13 +2758,13 @@ function BeeSwarmSimulator(DATA){
                 loots+='nightBell,'.repeat(1)
                 loots=loots.substring(0,loots.length-1).split(',')
 
-                let pp=[player.body.position.x,player.body.position.y,player.body.position.z]
+                let stockingX=-55.4875
 
                 for(let i=-1;i<=1;i++){
                             
                     window.setTimeout(function(){
 
-                        let p=[pp[0]+i*2.5,pp[1],pp[2]+2.5]
+                        let p=[stockingX+i*2,7,8.5]
 
                         if(i===0&&Math.random()<0.25){
 
@@ -27654,7 +27654,8 @@ function BeeSwarmSimulator(DATA){
                 for(let i in out.quests){
                     
                     let festiveColor=out.quests[i].isBeesmasQuest||out.quests[i].NPC==='beeBear'
-                    let questCard=`<div style='padding-bottom:3px'><div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}</p>${(function(){
+                    let npcName=out.quests[i].NPC==='stickbug'?'Stick Bug':MATH.doGrammar(out.quests[i].NPC)
+                    let questCard=`<div style='padding-bottom:3px'><div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}<br><span style='font-size:10px'>(${npcName})</span></p>${(function(){
                         
                         let s='',isCompleted=true
                         
