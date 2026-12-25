@@ -77,7 +77,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## Multiplayer?
 
-- [ ] Using a Peer-to-Peer (P2P) connection possibly?
+- [ ] Using a Peer-to-Peer (P2P) connection, so one player will host the game, and others will connect.
 - [ ] Upon pressing play, a small UI will immediately show up asking if they want to play "Singleplayer", "Host Multiplayer", or "Join Multiplayer".
   - [ ] Clicking Singleplayer will start the game in singleplayer like it already does right now.
   - [ ] Clicking Host will put up a UI with the join code and ask the user to choose how many players (max 4). It will also ask for the user to enter a username.
@@ -97,9 +97,15 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Player-specific tokens (player's bee's ability tokens, player's planter tokens, tokens spawned from machines, etc.) will be hidden for all other players.
 - [ ] In-game timers for playtime badge, cooldowns, blender, etc. are separate for all players.
 - [ ] Handle damaging rewards for Mondo Chicks, Rogue Vicious Bees, and Wild Windy Bees.
-  - [ ] Only players who deal at least 1 damage to one of these global bosses will see tokens, otherwise they won't.
+  - [ ] Only players who deal at least 1 damage to one of these global mobs will see tokens and/or get rewards, otherwise they won't.
   - [ ] Same is done for puffshrooms and sprouts.
+  - [ ] Any other mob is considered a local mob (yes; even King Beetles, Coconut Crabs, and Stump Snail) and tokens/rewards will never drop for other players.
 - [ ] Growth of planters from other players can be increased by a player.
 - [ ] Other player's mobs can be damaged, but a different player's mob won't attack them nor damage them. The player also won't see rewards from other player's mobs.
 - [ ] Players dont have collision with each other, but still should with the map individually.
 - [ ] Players can view other player's hive by standing on the gray pad and pressing 'e', just like they would on their own hive.
+- [ ] Every stat, item, badge, etc. for EVERY player is COMPLETELY SEPARATE.
+  - [ ] This also includes purchases at shops, quests, etc.
+- [ ] Other players will have small, white, black border stroke text above them stating their username.
+  - [ ] Joining a game with a username that is identical to another's will append a 1, or increment if there already is a number at the end. This is to prevent confusion.
+    - [ ] The increment will be to a lower if the other player has a name that skips a number (ex: "CoolPlayer1" if there is a player already called "CoolPlayer123").
