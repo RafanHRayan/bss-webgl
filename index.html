@@ -330,7 +330,15 @@
         padding-bottom:3px;
     }
 
+    /* A real 2px bevel border (same colors as .uiBevel buttons) sits outside
+       the title bar's box, so filtering the header on hover can never paint
+       over it the way the old inset outline did. */
     .questCard {
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        outline:none;
+        box-sizing:border-box;
         user-select:none;
         -webkit-user-select:none;
     }
@@ -355,10 +363,9 @@
         touch-action:none;
     }
 
-    /* Dim the whole card on hover instead of filtering a child: a filter on
-       the header creates a stacking context that paints over this card's inset
-       bevel, while filtering the card itself keeps the bevel visible. */
-    .questCard:hover {
+    /* Hover dimming applies only to the title bar, matching the area that
+       collapses and drags the quest. */
+    .questCardHeader:hover {
         filter:brightness(92%);
     }
 
@@ -366,13 +373,19 @@
         border-radius:8px;
     }
 
-    /* Pressing a quest inverts the inset bevel, swapping its light and dark
-       edges just like .uiBevel:active on other buttons. The .dragging state
-       keeps the bevel swapped for the entire drag, even after re-renders or
-       when the pointer moves off the card. */
-    .questCard.uiBevel:active,
-    .questCardWrap.dragging .questCard.uiBevel {
-        outline-style:inset;
+    /* A collapsed completed quest pulses green across the whole card, so the
+       header must be transparent rather than showing a grey/green band. */
+    .questCard.collapsed.completed .questCardHeader {
+        background-color:transparent !important;
+    }
+
+    /* Swap the bevel's light and dark edges from pointer-down on the title
+       bar through the entire drag, including across list re-renders. */
+    .questCardWrap.pressed .questCard,
+    .questCardWrap.dragging .questCard {
+        border-color:var(--ui-bevel-dark);
+        border-right-color:var(--ui-bevel-light);
+        border-bottom-color:var(--ui-bevel-light);
     }
 
     .questCardCaret {

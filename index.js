@@ -735,7 +735,9 @@ function BeeSwarmSimulator(DATA){
                     return quest.collapsed?'':s+'<p style="font-size:2px"><br></p>'
                 })()
 
-            let questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard uiBevel${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${quest.completed?'':`background-color:${festiveColor?"rgb(255,0,0)":"#96C3DE"};`}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;${festiveColor?"background-color:rgb(35,225,70)":"background-color:rgb(240,240,240)"}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
+            let headerBg=festiveColor?"rgb(35,225,70)":"rgb(240,240,240)",
+                cardBg=quest.completed?'':`background-color:${quest.collapsed?headerBg:(festiveColor?"rgb(255,0,0)":"#96C3DE")};`,
+                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${cardBg}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;background-color:${headerBg}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
 
             if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                 questListHTML+=questCard
@@ -749,7 +751,7 @@ function BeeSwarmSimulator(DATA){
         if(force||questListHTML!==lastQuestListHTML){
             lastQuestListHTML=questListHTML
             questList.innerHTML=questListHTML
-            if(questDrag&&questDrag.active)
+            if(questDrag)
                 markQuestDragCard()
         }
     }
@@ -772,18 +774,26 @@ function BeeSwarmSimulator(DATA){
         let index=player.quests.indexOf(questDrag.quest),
             wrap=pages[1].querySelector(".questCardWrap[data-quest-index='"+index+"']")
 
-        if(wrap) wrap.classList.add('dragging')
+        if(wrap){
+            wrap.classList.add('pressed')
+            if(questDrag.active)
+                wrap.classList.add('dragging')
+        }
     }
 
     function createQuestDragGhost(e,header,wrap){
 
         let card=wrap.querySelector('.questCard'),
             bounds=header.getBoundingClientRect(),
+            headerBg=getComputedStyle(header).backgroundColor,
+            ghostBg=headerBg==='rgba(0, 0, 0, 0)'||headerBg==='transparent'?getComputedStyle(card).backgroundColor:headerBg,
             ghost=document.createElement('div')
 
         ghost.className='questDragGhost'
         ghost.style.width=bounds.width+'px'
-        ghost.style.backgroundColor=getComputedStyle(card).backgroundColor
+        // Match the title band, never the card's body background, so a
+        // collapsed quest drags as just its title color.
+        ghost.style.backgroundColor=ghostBg
         ghost.innerHTML=header.outerHTML
         document.body.appendChild(ghost)
 
@@ -842,6 +852,7 @@ function BeeSwarmSimulator(DATA){
             startX:e.clientX,startY:e.clientY,pointerId:e.pointerId,
             active:false,ghost:null,offsetX:0,offsetY:0
         }
+        target.wrap.classList.add('pressed')
     })
 
     document.addEventListener('pointermove',function(e){
@@ -889,7 +900,7 @@ function BeeSwarmSimulator(DATA){
         let drag=questDrag
         questDrag=null
         if(drag.ghost) drag.ghost.remove()
-        if(drag.wrap) drag.wrap.classList.remove('dragging')
+        if(drag.wrap) drag.wrap.classList.remove('pressed','dragging')
         if(drag.active) document.body.style.cursor=''
 
         if(!drag.active&&!cancelled&&currentPage===1&&player.quests.includes(drag.quest)){
@@ -907,7 +918,7 @@ function BeeSwarmSimulator(DATA){
         if(!questDrag) return
 
         if(questDrag.ghost) questDrag.ghost.remove()
-        if(questDrag.wrap) questDrag.wrap.classList.remove('dragging')
+        if(questDrag.wrap) questDrag.wrap.classList.remove('pressed','dragging')
         if(questDrag.active) document.body.style.cursor=''
         questDrag=null
     })
