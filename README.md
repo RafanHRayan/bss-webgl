@@ -77,8 +77,29 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## Multiplayer?
 
-- [ ] Somehow add multiplayer.
-  - [ ] Using a Peer-to-Peer (P2P) connection possibly?
-  - [ ] Find out how to hide player specific tokens for all other players.
-  - [ ] Find out how to handle damaging rewards for Mondo Chicks, Rogue Vicious Bees, and Wild Windy Bees.
-  - [ ] Find out how to add more hive areas and also put player's username.
+- [ ] Using a Peer-to-Peer (P2P) connection possibly?
+- [ ] Upon pressing play, a small UI will immediately show up asking if they want to play "Singleplayer", "Host Multiplayer", or "Join Multiplayer".
+  - [ ] Clicking Singleplayer will start the game in singleplayer like it already does right now.
+  - [ ] Clicking Host will put up a UI with the join code and ask the user to choose how many players (max 4). It will also ask for the user to enter a username.
+  - [ ] Clicking Join will ask the player to enter a code and username and then load the player into that hosted multiplayer game.
+- [ ] The number of players that can join will correspond to the number of hives in the map.
+  - [ ] Find out how to add more hive areas and also put player's username up top above the player's hive (directly above the hive slots).
+  - [ ] The hives will fill with bees upon the respective player connecting.
+- [ ] In the settings, a new button will appear named "Multiplayer Settings".
+  - [ ] This button is all the way at the top, above "Save Game" button.
+  - [ ] The button opens a menu that can obviously be closed out of with a red "X" button identical to the one in other in-game UIs.
+  - [ ] The following options are available in the menu...
+    - [ ] Host Section (appears above the general section, but is only present if that player is the host)
+      - [ ] A "Stop Hosting" button that closes the hosted game and kicks all players (including the host) back to the save list menu in the main screen.
+      - [ ] A list of all players with an option to kick any of them.
+    - [ ] General Section
+      - [ ] A "Hide Other Bees" button that hides all bees but that player's.
+- [ ] Player-specific tokens (player's bee's ability tokens, player's planter tokens, tokens spawned from machines, etc.) will be hidden for all other players.
+- [ ] In-game timers for playtime badge, cooldowns, blender, etc. are separate for all players.
+- [ ] Handle damaging rewards for Mondo Chicks, Rogue Vicious Bees, and Wild Windy Bees.
+  - [ ] Only players who deal at least 1 damage to one of these global bosses will see tokens, otherwise they won't.
+  - [ ] Same is done for puffshrooms and sprouts.
+- [ ] Growth of planters from other players can be increased by a player.
+- [ ] Other player's mobs can be damaged, but a different player's mob won't attack them nor damage them. The player also won't see rewards from other player's mobs.
+- [ ] Players dont have collision with each other, but still should with the map individually.
+- [ ] Players can view other player's hive by standing on the gray pad and pressing 'e', just like they would on their own hive.
