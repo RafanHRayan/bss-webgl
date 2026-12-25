@@ -109,3 +109,12 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Other players will have small, white, black border stroke text above them stating their username.
   - [ ] Joining a game with a username that is identical to another's will append a 1, or increment if there already is a number at the end. This is to prevent confusion.
     - [ ] The increment will be to a lower if the other player has a name that skips a number (ex: "CoolPlayer1" if there is a player already called "CoolPlayer123").
+- [ ] For sounds, split them into global and local.
+  - [ ] Local sounds include machines activated like dispensers, blender, music (non-sfx), all tokens that player collects (when other players collect tokens, sound won't play for other players), and other player-specific things.
+    - [ ] Also includes quest receive, complete, and turn in sounds.
+  - [ ] Global sounds include sounds that all players can interact with, like sprouts growing; vicious bee spawn, attack, etc.; and a mythic meteor shower starting.
+    - [ ] This also includes every player's vicious bee's "Impale" spikes and a Rogue Vicious Bee's spikes.
+  - [ ] The already existing proximity requirement for sound effects to play still applies for all sounds.
+- [ ] For message logs, ones that indicate a player summoned something are shown to all players (ex: "{player} has summoned a Honey Storm" and "{player} has earned {badge}" (note that the associated yellow badge message log that rewards the player tickets is not shown for all players, but the announcement is)).
+  - [ ] I obviously haven't copied the message logs exactly, but you understand the general idea.
+  - [ ] This also applies to player's finding a Vicious Bee or Windy Bee, summoning Honey or Snow Storm or Mythic Meteor Storm, and Mondo Chick spawning.
