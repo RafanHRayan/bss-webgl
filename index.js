@@ -736,7 +736,7 @@ function BeeSwarmSimulator(DATA){
                 })()
 
             let headerBg=festiveColor?"rgb(35,225,70)":"rgb(240,240,240)",
-                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='background-color:${headerBg}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
+                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='background-color:${headerBg}'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='background-color:${headerBg}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
 
             if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                 questListHTML+=questCard
@@ -787,8 +787,8 @@ function BeeSwarmSimulator(DATA){
 
         ghost.className='questDragGhost'
         ghost.style.width=bounds.width+'px'
-        // The title bar carries its own bevel and background in both states,
-        // so cloning it drags as just the title bar.
+        // Drag only the title color, never the card's body background.
+        ghost.style.backgroundColor=getComputedStyle(header).backgroundColor
         ghost.innerHTML=header.outerHTML
         document.body.appendChild(ghost)
 
