@@ -732,12 +732,11 @@ function BeeSwarmSimulator(DATA){
                     if(NPCs[quest.NPC])
                         NPCs[quest.NPC]['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isCompleted
 
-                    return quest.collapsed?'':s+'<p style="font-size:2px"><br></p>'
+                    return quest.collapsed?'':"<div class='questCardBody' style='"+(quest.completed?'':'background-color:'+(festiveColor?'rgb(255,0,0)':'#96C3DE'))+"'>"+s+'<p style="font-size:2px"><br></p></div>'
                 })()
 
             let headerBg=festiveColor?"rgb(35,225,70)":"rgb(240,240,240)",
-                cardBg=quest.completed?'':`background-color:${quest.collapsed?headerBg:(festiveColor?"rgb(255,0,0)":"#96C3DE")};`,
-                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard uiCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='${cardBg}font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='margin-bottom:${quest.collapsed?0:5}px;background-color:${headerBg}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
+                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='background-color:${headerBg}'><span class='questCardCaret'>${quest.collapsed?'▸':'▾'}</span><span class='questCardTitle'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></span></p>${bodyHTML}</div></div>`
 
             if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                 questListHTML+=questCard
@@ -783,17 +782,13 @@ function BeeSwarmSimulator(DATA){
 
     function createQuestDragGhost(e,header,wrap){
 
-        let card=wrap.querySelector('.questCard'),
-            bounds=header.getBoundingClientRect(),
-            headerBg=getComputedStyle(header).backgroundColor,
-            ghostBg=headerBg==='rgba(0, 0, 0, 0)'||headerBg==='transparent'?getComputedStyle(card).backgroundColor:headerBg,
+        let bounds=header.getBoundingClientRect(),
             ghost=document.createElement('div')
 
         ghost.className='questDragGhost'
         ghost.style.width=bounds.width+'px'
-        // Match the title band, never the card's body background, so a
-        // collapsed quest drags as just its title color.
-        ghost.style.backgroundColor=ghostBg
+        // The title bar carries its own bevel and background in both states,
+        // so cloning it drags as just the title bar.
         ghost.innerHTML=header.outerHTML
         document.body.appendChild(ghost)
 
