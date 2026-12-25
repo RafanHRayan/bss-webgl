@@ -111,20 +111,27 @@ function main(){
         document.getElementById('mainSelectMenu').style.display='block'
     
         document.getElementById('createNewGame').onclick=function(){
-    
+
+            selectedSaveId=Date.now()
+            selectedSaveName='Untitled Save'
+            selectedSaveCode=null
+
             document.getElementById('mainSelectMenu').style.display='none'
             document.getElementById('mainMenu').style.display='none'
-    
-            BeeSwarmSimulator({id:Date.now(),name:'Untitled Save'})
+            document.getElementById('multiplayerModeMenu').style.display='flex'
         }
 
         function loadImportedGame(text) {
             if (!ableToImport) return;
             ableToImport = false;
 
+            selectedSaveId=Date.now()
+            selectedSaveName='Untitled Import'
+            selectedSaveCode=text
+
             document.getElementById('mainSelectMenu').style.display = 'none';
             document.getElementById('mainMenu').style.display = 'none';
-            BeeSwarmSimulator({ id: Date.now(), saveCode: text, name: 'Untitled Import' });
+            document.getElementById('multiplayerModeMenu').style.display='flex'
         }
     
         document.getElementById('createImportedGame').onclick = async function() {
@@ -39394,7 +39401,6 @@ function BeeSwarmSimulator(DATA){
                     mpSetupSpawn(0)
                     setupHostPeer(res.peer)
                     document.getElementById('multiplayerSettingsButton').style.display='block'
-                    document.getElementById('multiplayerHud').style.display='flex'
                     document.getElementById('multiplayerJoinCodeDisplay').textContent=res.peer.id
                     updateMpHud()
                     updateMpSettingsList()
@@ -39412,8 +39418,6 @@ function BeeSwarmSimulator(DATA){
                     mpPeer=session.peer
                     mpConn=session.conn
                     document.getElementById('multiplayerSettingsButton').style.display='block'
-                    document.getElementById('multiplayerHud').style.display='flex'
-                    document.getElementById('multiplayerStatus').style.display='none'
                     resolve()
                 }).catch(function(err){
                     mpSetStatus('Could not start multiplayer: '+(err&&err.message?err.message:err),true)
