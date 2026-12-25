@@ -377,7 +377,7 @@
 
     .questCardBody {
         box-sizing:border-box;
-        padding:0 2px 2px;
+        padding:5px 2px 2px;
         border-radius:0 0 8px 8px;
         text-align:center;
         box-shadow:inset 2px 0 0 var(--quest-bevel-light),
@@ -405,16 +405,21 @@
         --quest-bevel-dark:var(--ui-bevel-light);
     }
 
-    /* Same double-chevron icon as .settingsSelect and .questFilterSelect. */
+    /* One arrow from the dropdown chevron style: points down when expanded,
+       rotated 90deg to point left when collapsed. */
     .questCardCaret {
         flex:0 0 14px;
         width:14px;
         height:14px;
-        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4-4%204%204'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M4%2010l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M4%206l4%204%204-4'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");
         background-repeat:no-repeat;
         background-position:center;
         background-size:14px 14px;
         pointer-events:none;
+    }
+
+    .questCard.collapsed .questCardCaret {
+        transform:rotate(90deg);
     }
 
     /* Keep the title in its own flex track so long names wrap instead of
