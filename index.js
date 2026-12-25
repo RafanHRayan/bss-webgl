@@ -27655,7 +27655,7 @@ function BeeSwarmSimulator(DATA){
                     
                     let festiveColor=out.quests[i].isBeesmasQuest||out.quests[i].NPC==='beeBear'
                     let npcName=out.quests[i].NPC==='stickbug'?'Stick Bug':MATH.doGrammar(out.quests[i].NPC)
-                    let questCard=`<div style='padding-bottom:3px'><div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0'>(${npcName})</span></p>${(function(){
+                    let questCard=`<div style='padding-bottom:3px'><div class='uiCard' style='background-color:${out.quests[i].completed?"rgb(0,"+(Math.sin(TIME*5)*20+215)+",0)":(festiveColor?"rgb(255,0,0)":"rgb(240,240,240)")};font-size:17px;text-align:center;margin-top:0;border-radius:3px;margin-bottom:0'><p style='margin-bottom:5px;${festiveColor?"background-color:rgb(35,225,70)":""}'>${out.quests[i].name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${(function(){
                         
                         let s='',isCompleted=true
                         
