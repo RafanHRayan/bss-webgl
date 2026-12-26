@@ -281,22 +281,18 @@
 
     /* Full-width sharp-cornered heading band across the top of the case. */
     .beequipCaseHeader {
-        --ui-bevel-light:rgba(190,255,222,0.85);
-        --ui-bevel-dark:rgba(20,110,70,0.75);
         position:relative;
         width:calc(100% + 6px);
-        height:30px;
+        height:36px;
         box-sizing:border-box;
-        border:2px solid var(--ui-bevel-light);
-        border-right-color:var(--ui-bevel-dark);
-        border-bottom-color:var(--ui-bevel-dark);
+        border:0;
         border-radius:0;
         background-color:var(--beequip-green);
         display:flex;
         align-items:center;
         justify-content:center;
         font-family:Average Sans, sans-serif;
-        font-size:19px;
+        font-size:22px;
         color:rgb(0,0,0);
         margin:-3px -3px 5px;
         cursor:default;
@@ -306,8 +302,9 @@
         --ui-bevel-light:rgba(255,255,255,0.45);
         --ui-bevel-dark:rgba(0,0,0,0.45);
         position:absolute;
-        right:2px;
-        top:2px;
+        right:4px;
+        top:50%;
+        transform:translateY(-50%);
         margin:0;
     }
 
@@ -465,7 +462,6 @@
     .beesPage > div,
     .beesPage > canvas,
     .catalogPage > div,
-    .beequipDetailHeader,
     .beequipDetailText,
     .beequipWaxSlot {
         outline:2px outset rgba(140,140,140,0.5);
@@ -738,10 +734,12 @@
         display:grid;
         grid-template-columns:70px 1fr;
         gap:5px;
-        width:200px;
+        width:calc(100% + 6px);
         min-height:70px;
         background-color:var(--beequip-green);
-        border-radius:5px;
+        border:0;
+        border-radius:0;
+        margin:0 -3px 5px;
         overflow:hidden;
     }
 
@@ -774,8 +772,8 @@
 
     .beequipDetailClose {
         position:absolute;
-        right:0;
-        top:0;
+        right:4px;
+        top:6px;
         z-index:1;
     }
 
@@ -1244,12 +1242,6 @@
         border-bottom-color:var(--ui-bevel-light);
     }
 
-    /* The beequip case heading is display-only: never invert its bevel. */
-    .beequipPage .beequipCaseHeader.uiBevel:active {
-        border-color:var(--ui-bevel-light);
-        border-right-color:var(--ui-bevel-dark);
-        border-bottom-color:var(--ui-bevel-dark);
-    }
 
     .badgesPage .badgeRankChip.uiBevel:active,
     .badgesPage .badgeTier.uiBevel:active {

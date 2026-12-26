@@ -49,6 +49,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
 - [ ] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
+- [ ] Fix festive gifts spawning two tokens in one spot.
+- [ ] Fix auto buttons in hotbar misaligning.
 
 ## Dialogue Revamp
 
