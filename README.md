@@ -24,16 +24,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 ## General
 
 - [x] Collapsible and drag-to-reorder quest list.
-- [x] Add stuff to Bee Bear's Catalog.
-- [x] Add Festive Planters to the game.
+- [ ] Fix up Festive Planters.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
-- [x] Fix red "!" alert logic.
-  - [x] For quests.
-  - [x] For beequips.
-    - [x] Change Beequips button in inventory menu.
 - [ ] Extend Beesmas to halfway through February.
-- [ ] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
+- [x] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
 - [ ] Beesmas machines being completed and ornaments being placed during dialogue should have a sound.
 - [ ] "Jelly until" confirmations and overhaul.
   - [ ] Feed bitterberries until mutation.
@@ -49,6 +44,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
 - [x] Fix auto buttons in hotbar misaligning.
+- [ ] Fix up Quest Rewards Modal.
+  - [ ] Make it expand with amount of rewards.
+  - [ ] Use icons instead of text.
 
 ## Dialogue Revamp
 
@@ -81,7 +79,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [x] Samovar
     - [x] Snow Machine (no sounds)
     - [x] Honeyday Candles
-    - [ ] B.B.M.'s Naughty List
+    - [x] B.B.M.'s Naughty List
     - [ ] Gummy Beacon
     - [x] Wall Art
     - [x] Galentine Shrine
@@ -90,5 +88,5 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Coconut impact sound.
 - [ ] Mondo Chick noises.
 - [ ] All items if they have one.
-- [ ] Bee level up sound.
-- [ ] Bee hatched sound for each rarity.
+- [x] Bee level up sound.
+- [x] Bee hatched sound for each rarity.

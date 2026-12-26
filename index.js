@@ -3350,6 +3350,7 @@ function BeeSwarmSimulator(DATA){
             },unfin:'An empty plate... where\'s the Beesmas Feast, Polar Bear?'},
             {name:'naughtyList',npc:'bubbleHbeeMan',cooldown:6*60*60,bounds:{minX:-25-2,maxX:-25+2,minY:48,maxY:54,minZ:132-2,maxZ:132+2},func:function(){
                 
+                playEffectSound('Naughty',[player.body.position.x,player.body.position.y,player.body.position.z],'other/beesmas')
                 player.addMessage('You\'ve been NAUGHTY!!',[0,0,0])
                 player.addEffect('beesmasRepentance')
 
@@ -8655,7 +8656,11 @@ function BeeSwarmSimulator(DATA){
             player.updateInventory()
             
             let addedBond=amount*treatBond*player.bondFromTreats|0
-            
+
+            let r=[0,10,50,250,750,1500,3000,6000,12500,25000,50000,100000,200000,400000,800000,1600000,3200000,6400000,12800000,25600000],oldLevel=1
+            for(let i in r) if(slot.bond>=r[i]) oldLevel=i+1
+            if(oldLevel>20) oldLevel=20
+
             if(args.hasFavorites&&beeInfo[slot.bee.type].favoriteTreat===type||args.alwaysGiftedable){
 
                 if(!args.alwaysGiftedable){
@@ -8671,6 +8676,11 @@ function BeeSwarmSimulator(DATA){
             }
             
             slot.bond+=addedBond
+
+            let newLevel=1
+            for(let i in r) if(slot.bond>=r[i]) newLevel=i+1
+            if(newLevel>20) newLevel=20
+            if(newLevel>oldLevel) playEffectSound('BeeLevelUp',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
 
             if(args.func)
                 args.func(slot,amount)
@@ -10152,6 +10162,8 @@ function BeeSwarmSimulator(DATA){
                             
                             slot.bee.mutation=slot.mutation={stat:stat,num:num,oper:oper}
                             
+                            playEffectSound('Mutation',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
+                            
                             player.addMessage('☢️ '+MATH.doGrammar(slot.bee.type)+' bee got '+oper.replace('*','x')+num+' '+MATH.doGrammar(stat.replace('max','')).toLowerCase()+'! ☢️',[50,225,90])
                         }
                     }
@@ -10260,6 +10272,8 @@ function BeeSwarmSimulator(DATA){
                         num=Number(num.toFixed(2))
                         
                         slot.bee.mutation=slot.mutation={stat:stat,num:num,oper:oper}
+                        
+                        playEffectSound('Mutation',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
                         
                         player.addMessage('☢️ '+MATH.doGrammar(slot.bee.type)+' bee got '+oper.replace('*','x')+num+' '+MATH.doGrammar(stat.replace('max','')).toLowerCase()+'! ☢️',[50,225,90])
                     }
@@ -10802,6 +10816,12 @@ function BeeSwarmSimulator(DATA){
                 player.stats.royalJelly+=(250000-max)
                 player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
 
+                let rjType=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,rjGifted=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,rjMutation=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation
+                if(beeInfo[rjType].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(beeInfo[rjType].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(rjGifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(rjMutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+
                 player.updateInventory()
                 player.updateHive()
             }
@@ -10862,6 +10882,12 @@ function BeeSwarmSimulator(DATA){
 
                 player.stats.starJelly+=(250000-max)
                 player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
+
+                let sjType=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,sjGifted=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,sjMutation=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation
+                if(beeInfo[sjType].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(beeInfo[sjType].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(sjGifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(sjMutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
 
                 player.updateInventory()
                 player.updateHive()
@@ -11152,6 +11178,11 @@ function BeeSwarmSimulator(DATA){
                 if(!isEvent) items[id].amount--
 
                 player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation,item:id}
+
+                if(beeInfo[i].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(beeInfo[i].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(slot.gifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(slot.mutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
 
                 player.updateHive()
             }
@@ -16810,6 +16841,7 @@ function BeeSwarmSimulator(DATA){
 
                                 this.cm=MATH.constrain(this.cm,0,1)
                                 this._cm*=-1
+                                playEffectSound('Snip',[this.pos[0],this.pos[1],this.pos[2]],'other')
 
                                 if(player.body.position.x>this.pos[0]-2.25&&player.body.position.x<this.pos[0]+2.25&&player.body.position.y>this.pos[1]-1&&(player.body.position.y<this.pos[1]+3||player.body.position.y<this.pos[1]+4&&Math.abs(player.body.velocity.y)<0.01)){
 
@@ -25311,7 +25343,7 @@ function BeeSwarmSimulator(DATA){
             }
             out.quests=[quest,...out.quests]
             updateNotificationBadges()
-            playEffectSound('QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+            playEffectSound(beesmasQuest?'FestiveGifts':'QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
         }
@@ -25533,7 +25565,7 @@ function BeeSwarmSimulator(DATA){
                 theStuff()
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -25561,7 +25593,7 @@ function BeeSwarmSimulator(DATA){
                 
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound('QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -33040,7 +33072,7 @@ function BeeSwarmSimulator(DATA){
     const effectSoundLoads=new Map()
     const effectSoundLoadFailed=new Set()
     const effectSoundFiles={
-        token:['BabyLove','BeamStorm','Bomb','BombSync','Collect','FestiveBlessing','FestiveGift','Fetch','FlameFuel','Focus','FrogSummon','FuzzBomb','Glitch','GummyBarage','GummyBlob','Haste','Honey','Impale','Inferno','InflateBalloons','Inspire','MapCorruption','Mark','Melody','MindHack','PollenBoost','PollenHaze','Precision','Pulse','PuppyLove','Rage','RainCloud','Scratch','Snowflake','SurpriseParty','TabbyLove','TargetPractice','TokenSpawn','Triangulate'],
+        token:['BabyLove','BeamStorm','Bomb','BombSync','BeesmasCheer','Collect','FestiveBlessing','FestiveGifts','Fetch','FlameFuel','Focus','FrogSummon','FuzzBomb','Glitch','GummyBarage','GummyBlob','Haste','Honey','Impale','Inferno','InflateBalloons','Inspire','MapCorruption','Mark','Melody','MindHack','PollenBoost','PollenHaze','Precision','Pulse','PuppyLove','Rage','RainCloud','Scratch','Snowflake','SurpriseParty','TabbyLove','TargetPractice','TokenSpawn','Triangulate'],
         other:['Badge','Bubble','Cannon','Coconut','Ding','Dispenser','Honeystorm','MythicMeteorShower','QuestClaimed','QuestCompleted','Slingshot','Spike','Sprinkler','ViciousBeeDefeated','ViciousBeeSummoned'],
         'other/beesmas':['Feast','GiftBox','Samovar','Choir'],
         'other/beesmas/lights':['Lights1','Lights2','Lights3'],
@@ -39450,13 +39482,26 @@ function BeeSwarmSimulator(DATA){
 
     loop(performance.now())
 
-    window.exposeCheats=()=>{
+        window.exposeCheats=()=>{
         window.player=player
         window.items=items
         window.effects=effects
         window.flowers=flowers
         window.NPCs=NPCs
         window.objects=objects
+
+        window.spawnFestiveGiftsToken=()=>{
+
+            const p=player.body.position
+            const pos=[p[0]+6,p[1],p[2]]
+
+            objects.tokens.push(new Token(effects.festiveGifts.tokenLife,pos,'festiveGifts',{
+                pos:pos,
+                bee:{level:1,gifted:false}
+            }))
+
+            console.log('Spawned Festive Gifts token at',pos,'- walk to it and collect it to test the icon and gift ring.')
+        }
     }
 
     player.spawnPuffshroom=function(field,rarity){
