@@ -37895,6 +37895,13 @@ function BeeSwarmSimulator(DATA){
                 initBeesmasSaveData()
             }
             updateBeesmasTree()
+
+            if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
+
+                player.addEffect('honeydayBuff')
+                player.addMessage('"Honeyday Buff" Activated',[0,180,0])
+                player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
+            }
         }else
             clearBeesmasSaveData()
 
@@ -37912,6 +37919,13 @@ function BeeSwarmSimulator(DATA){
         if(isBeesmas){
             initBeesmasSaveData()
             updateBeesmasTree()
+
+            if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
+
+                player.addEffect('honeydayBuff')
+                player.addMessage('"Honeyday Buff" Activated',[0,180,0])
+                player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
+            }
         }
 
         items.basicEgg.amount=1
