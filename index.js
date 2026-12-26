@@ -11013,17 +11013,20 @@ function BeeSwarmSimulator(DATA){
         return "<image data-bee-icon='"+type+"' x='"+BEE_EGG_ICON_X+"' y='"+BEE_EGG_ICON_Y+"' width='"+BEE_EGG_ICON_SIZE+"' height='"+BEE_EGG_ICON_SIZE+"'></image>"
     }
 
-    function getBeeEggFace(type){
+    function getBeeEggFace(type,cornerRadius){
 
-        if(beeEggIconCache[type])
-            return beeEggIconCache[type]
+        let r=cornerRadius===undefined?18:cornerRadius,
+            cacheKey=type+'_'+r
+
+        if(beeEggIconCache[cacheKey])
+            return beeEggIconCache[cacheKey]
 
         let info=beeInfo[type]
 
         if(!beeCanvas||!info)
             return ''
 
-        let size=64,r=18,c=document.createElement('canvas')
+        let size=64,c=document.createElement('canvas')
 
         c.width=size
         c.height=size
@@ -11044,7 +11047,7 @@ function BeeSwarmSimulator(DATA){
         ctx.clip()
         ctx.drawImage(beeCanvas,info.u*2048,info.v*2048,128,128,0,0,size,size)
 
-        return beeEggIconCache[type]=c.toDataURL()
+        return beeEggIconCache[cacheKey]=c.toDataURL()
     }
 
     function refreshBeeEggIcons(){
@@ -26746,7 +26749,7 @@ function BeeSwarmSimulator(DATA){
 
                 let onlyForIcons=onlyForNames.map(type=>{
 
-                    let face=getBeeEggFace(type)
+                    let face=getBeeEggFace(type,7)
 
                     return face?"<img class='beequipOnlyForBee' src='"+face+"' title='"+MATH.doGrammar(type)+" Bee'>":''
                 }).join('')
