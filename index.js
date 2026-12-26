@@ -1693,15 +1693,14 @@ function BeeSwarmSimulator(DATA){
         }
     }
 
-    // The inventory and beequip menus are merged: each one has a button that
-    // switches to the other. The beequip page is only reachable from the
-    // inventory's Beequips switch (its old top bar button is now Badges).
+    // The beequip case is opened from the inventory's Beequips button (or its
+    // case icon). It has no Inventory switch button; its X closes the menu.
     // The inventory page's innerHTML is rebuilt during setup (event bee eggs
     // are appended), which replaces the button element, so this click has to
     // be caught by delegation on the page instead of on the button itself.
     pages[0].addEventListener('click',function(e){
         
-        let button=e.target&&e.target.closest?e.target.closest('#inventoryBeequipsButton'):false
+        let button=e.target&&e.target.closest?e.target.closest('.beequipButtonRow'):false
         
         if(!button||currentPage===4)
             return
@@ -1718,19 +1717,85 @@ function BeeSwarmSimulator(DATA){
         player.updateBeequipPage()
     })
 
-    document.getElementById('beequipInventoryButton').onclick=function(e){
+    let beequipSlotModal=document.getElementById('beequipSlotModal'),
+        beequipSlotsCount=document.getElementById('beequipSlotsCount'),
+        beequipSlotModalText=document.getElementById('beequipSlotModalText')
+
+    window.getBeequipSlotCost=function(){
+        
+        return 50*(player.extraInfo.beequipSlots-5)
+    }
+
+    window.closeBeequipSlotModal=function(){
+        
+        beequipSlotModal.style.display='none'
+    }
+
+    window.openBeequipSlotModal=function(){
         
         unfocusGame()
+        let rect=pages[4].getBoundingClientRect()
+
+        beequipSlotModalText.textContent='Do you want to spend '+window.getBeequipSlotCost()+' tickets for 1 extra Beequip slot?'
+        beequipSlotModal.style.left=(rect.left+rect.width/2)+'px'
+        beequipSlotModal.style.top=(rect.top+rect.height/2)+'px'
+        beequipSlotModal.style.display='block'
+    }
+
+    window.buyBeequipSlot=function(){
         
-        if(currentPage!==0){
+        let cost=window.getBeequipSlotCost()
+
+        if(items.ticket.amount<cost){
             
-            if(currentPage!==null)
-            pages[currentPage].style.display='none'
-            currentPage=0
-            pages[currentPage].style.display='block'
-            player.itemDragging=false
-            player.beequipDragging=false
+            player.addMessage("Can't Afford",COLORS.redArr)
+            
+        } else {
+            
+            items.ticket.amount-=cost
+            player.extraInfo.beequipSlots++
+            player.updateInventory()
+            player.addMessage('Purchased 1 Beequip slot!',[87,243,168])
+            player.updateBeequipPage()
         }
+
+        window.closeBeequipSlotModal()
+    }
+
+    document.getElementById('beequipCaseX').onclick=function(e){
+        
+        e.stopPropagation()
+        unfocusGame()
+        window.closeBeequipSlotModal()
+        pages[4].style.display='none'
+        currentPage=null
+        player.itemDragging=false
+        player.beequipDragging=false
+        player.beequipLookingAt=false
+    }
+
+    document.getElementById('beequipSlotsLabel').onclick=function(e){
+        
+        e.stopPropagation()
+
+        if(currentPage===4)
+            window.openBeequipSlotModal()
+    }
+
+    pages[4].addEventListener('click',function(e){
+        
+        if(beequipSlotModal.style.display!=='none'&&!(e.target&&e.target.closest&&e.target.closest('#beequipSlotsLabel')))
+            window.closeBeequipSlotModal()
+    })
+
+    document.getElementById('beequipSlotYes').onclick=function(){
+        
+        window.buyBeequipSlot()
+    }
+
+    document.getElementById('beequipSlotNo').onclick=function(){
+        
+        window.closeBeequipSlotModal()
     }
 
     catalogButton.onclick=function(e){
@@ -23546,7 +23611,7 @@ function BeeSwarmSimulator(DATA){
 
         out.restrictionInfo={}
         
-        out.extraInfo={beequipIds:0,enablePollenText:true,audioSetting:'On',drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
+        out.extraInfo={beequipIds:0,beequipSlots:6,enablePollenText:true,audioSetting:'On',drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
         
         out.startStickbugChallenge=()=>new Stickbug()
 
@@ -26522,6 +26587,9 @@ function BeeSwarmSimulator(DATA){
             
             out.beequipPageHTML=''
             let c='',_d='',stats='',waxesCode=[]
+            let slotsCountEl=document.getElementById('beequipSlotsCount')
+            if(slotsCountEl)
+                slotsCountEl.textContent=out.currentGear.beequips.length+'/'+out.extraInfo.beequipSlots
             
             if(out.beequipLookingAt===false){
                 
@@ -26531,7 +26599,12 @@ function BeeSwarmSimulator(DATA){
                     
                     let beequip=out.currentGear.beequips[i],
                         beequipCard=beequips[beequip.type].svgCode,
-                        textIndex=0
+                        textIndex=0,
+                        isEquipped=beequip.bee&&out.hive[beequip.bee[1]]&&out.hive[beequip.bee[1]][beequip.bee[0]]&&out.hive[beequip.bee[1]][beequip.bee[0]].type
+
+                    beequipCard=beequipCard
+                        .replace(/<rect\b(?=[^>]*\bwidth=['"]200['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,"<rect width='200' height='70' fill='#57F3A8'></rect><rect x='70' y='24' width='130' height='46' fill='#6EA98C' fill-opacity='0.35'></rect><line x1='70' y1='24' x2='200' y2='24' stroke='rgba(0,0,0,0.12)' stroke-width='1'></line>")
+                        .replace(/<rect\b(?=[^>]*\bwidth=['"]70['"])(?=[^>]*\bheight=['"]70['"])[^>]*><\/rect>/,"<rect width='70' height='70' fill='#6EA98C'></rect>")
 
                     beequipCard=beequipCard.replace(/<text\b[^>]*>/g,function(tag){
 
@@ -26546,6 +26619,9 @@ function BeeSwarmSimulator(DATA){
                             .replace(/\btext-anchor=(['"])[^'"]*\1/,"text-anchor='"+(isTitle?'middle':'left')+"'")
                             .replace(/font-size\s*:\s*[^;]+/,'font-size:'+(isTitle?15:10)+'px')
                     })
+
+                    if(isEquipped)
+                        beequipCard=beequipCard.replace('</svg>',"<text x='35' y='65' style='font-family:Average Sans;font-size:12px;' fill='rgb(0,0,0)' text-anchor='middle'>Equipped</text></svg>")
 
                     out.beequipPageHTML+=beequipCard.replaceAll('#ID',beequip.id)
                     
@@ -28038,6 +28114,9 @@ function BeeSwarmSimulator(DATA){
             }else
                 itemBeingDraggedIcon.style.display='none'
             
+            if(currentPage!==4&&beequipSlotModal.style.display!=='none')
+                beequipSlotModal.style.display='none'
+
             if(currentPage===1&&STATS_TICK)
                 renderQuestList()
             
@@ -28048,6 +28127,9 @@ function BeeSwarmSimulator(DATA){
             }else if(currentPage===4){
                 
                 let beequipPageContent=document.getElementById('beequipPageContent')
+
+                if(beequipSlotsCount.textContent!==player.currentGear.beequips.length+'/'+player.extraInfo.beequipSlots)
+                    beequipSlotsCount.textContent=player.currentGear.beequips.length+'/'+player.extraInfo.beequipSlots
 
                 if(_lastBeequipPageHTML!==player.beequipPageHTML){
 
@@ -33982,7 +34064,7 @@ function BeeSwarmSimulator(DATA){
                 if(this.isBeequipToken){
 
                     player.generateBeequip(this.beequipType)
-                    player.addMessage('+1 '+MATH.doGrammar(this.beequipType)+' Beequip (from '+this.from+')',[30,70,255],this.sourceKey)
+                    player.addMessage('+1 '+MATH.doGrammar(this.beequipType)+' Beequip (from '+this.from+')',[87,243,168],this.sourceKey)
                     return
                 }
                 
@@ -34053,7 +34135,7 @@ function BeeSwarmSimulator(DATA){
             canvas.width=128
             canvas.height=128
             let canvasContext=canvas.getContext('2d')
-            canvasContext.fillStyle='rgb(255,170,60)'
+            canvasContext.fillStyle='#57F3A8'
             canvasContext.fillRect(0,0,128,128)
 
             this.texture=gl.createTexture()
@@ -37752,6 +37834,8 @@ function BeeSwarmSimulator(DATA){
         player.extraInfo=save.extraInfo||player.extraInfo
         if(['On','Music Only','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
             player.extraInfo.audioSetting='On'
+        if(!player.extraInfo.beequipSlots||player.extraInfo.beequipSlots<6)
+            player.extraInfo.beequipSlots=6
         player.honeyTrackingPaused=true
         player.honey=save.honey||0
         player.honeyTrackingPaused=false

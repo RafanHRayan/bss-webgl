@@ -249,6 +249,178 @@
         filter:brightness(85%);
     }
 
+    /* Beequip theme: #57F3A8 accents over #6EA98C panels. Redefining the bevel
+       variables locally lets the shared .uiBevel :active swap tint each control. */
+    :root {
+        --beequip-green:#57F3A8;
+        --beequip-muted:#6EA98C;
+    }
+
+    .beequipButtonRow {
+        display:flex;
+        align-items:center;
+        gap:5px;
+        margin-bottom:5px;
+    }
+
+    .beequipCaseIcon {
+        width:22px;
+        height:22px;
+        flex:none;
+        cursor:pointer;
+    }
+
+    #inventoryBeequipsButton {
+        --ui-bevel-light:rgba(190,255,222,0.85);
+        --ui-bevel-dark:rgba(20,110,70,0.75);
+        flex:none;
+        width:100px;
+        height:18px;
+        padding:0;
+        margin-bottom:0;
+        font-size:11px;
+        line-height:14px;
+        background-color:var(--beequip-green);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    #inventoryBeequipsButton:hover {
+        background-color:#32D98D;
+        filter:brightness(90%);
+    }
+
+    #inventoryBeequipsButton:active {
+        background-color:#24BC76;
+    }
+
+    .beequipCaseHeader {
+        --ui-bevel-light:rgba(190,255,222,0.85);
+        --ui-bevel-dark:rgba(20,110,70,0.75);
+        position:relative;
+        width:100%;
+        height:30px;
+        box-sizing:border-box;
+        background-color:var(--beequip-green);
+        border-radius:8px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family:Average Sans, sans-serif;
+        font-size:19px;
+        color:rgb(0,0,0);
+        margin-bottom:5px;
+        cursor:pointer;
+        transition:filter 0.2s ease,background-color 0.15s ease;
+    }
+
+    .beequipCaseHeader:hover {
+        filter:brightness(90%);
+    }
+
+    .beequipCaseHeader:active {
+        background-color:#32D98D;
+    }
+
+    .beequipCaseHeader .uiXButton {
+        --ui-bevel-light:rgba(255,255,255,0.45);
+        --ui-bevel-dark:rgba(0,0,0,0.45);
+        position:absolute;
+        right:2px;
+        top:2px;
+        margin:0;
+    }
+
+    .beequipSlotsLabel {
+        --ui-bevel-light:rgba(190,255,222,0.7);
+        --ui-bevel-dark:rgba(20,110,70,0.7);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        width:100%;
+        box-sizing:border-box;
+        padding:2px 6px;
+        margin-bottom:5px;
+        background-color:var(--beequip-muted);
+        border-radius:8px;
+        font-size:14px;
+        color:rgb(0,0,0);
+        cursor:pointer;
+        transition:filter 0.2s ease,background-color 0.15s ease;
+    }
+
+    .beequipSlotsLabel:hover {
+        filter:brightness(90%);
+    }
+
+    .beequipSlotsLabel:active {
+        background-color:var(--beequip-green);
+    }
+
+    #beequipPageContent > svg {
+        transition:filter 0.15s ease;
+    }
+
+    #beequipPageContent > svg:hover {
+        filter:brightness(90%);
+    }
+
+    #beequipPageContent > svg:active {
+        filter:brightness(80%);
+    }
+
+    #beequipSlotModal {
+        --ui-bevel-light:rgba(190,255,222,0.85);
+        --ui-bevel-dark:rgba(20,110,70,0.75);
+        width:180px;
+        max-width:calc(100vw - 20px);
+        box-sizing:border-box;
+        padding:8px;
+        background-color:var(--beequip-green);
+        border-radius:8px;
+        font-size:12px;
+        line-height:1.3;
+        text-align:center;
+        color:rgb(0,0,0);
+    }
+
+    #beequipSlotModalText {
+        margin-bottom:8px;
+    }
+
+    #beequipSlotModalButtons {
+        display:flex;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .beequipSlotModalButton {
+        width:60px;
+        height:24px;
+        font-size:13px;
+        line-height:18px;
+        cursor:pointer;
+        color:rgb(0,0,0);
+        transition:filter 0.2s ease,background-color 0.15s ease;
+    }
+
+    #beequipSlotYes {
+        background-color:rgb(50,210,50);
+    }
+
+    #beequipSlotYes:hover {
+        background-color:rgb(30,170,30);
+    }
+
+    #beequipSlotNo {
+        background-color:rgb(255,0,0);
+    }
+
+    #beequipSlotNo:hover {
+        background-color:rgb(200,0,0);
+    }
+
     .settingsField {
         background-color:rgb(170,170,170);
         border:2px solid var(--ui-bevel-light);
@@ -3385,7 +3557,30 @@
         
     <div class='uiPage inventoryPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;'>
 
-        <div class='menuSwitchButton uiBevel' id='inventoryBeequipsButton'>Beequips</div>
+        <div class='beequipButtonRow'>
+            <svg class='beequipCaseIcon' viewBox='0 0 48 48'>
+                <path d='M14 22 L9 13' fill='none' stroke='#363636' stroke-width='8' stroke-linecap='round'></path>
+                <path d='M34 22 L39 13' fill='none' stroke='#363636' stroke-width='8' stroke-linecap='round'></path>
+                <path d='M14 22 L9 13' fill='none' stroke='#E6963C' stroke-width='4.5' stroke-linecap='round'></path>
+                <path d='M34 22 L39 13' fill='none' stroke='#E6963C' stroke-width='4.5' stroke-linecap='round'></path>
+                <circle cx='7.5' cy='11' r='4.5' fill='#363636'></circle>
+                <circle cx='40.5' cy='11' r='4.5' fill='#363636'></circle>
+                <circle cx='7.5' cy='11' r='3' fill='#5AAA8C'></circle>
+                <circle cx='40.5' cy='11' r='3' fill='#5AAA8C'></circle>
+                <path d='M17 20 L17 13 Q17 9.5 20.5 9.5 L27.5 9.5 Q31 9.5 31 13 L31 20' fill='none' stroke='#363636' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'></path>
+                <path d='M17 20 L17 13 Q17 9.5 20.5 9.5 L27.5 9.5 Q31 9.5 31 13 L31 20' fill='none' stroke='#5AAA8C' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'></path>
+                <path d='M10 20 Q24 17 38 20 L39.5 37 Q39 42 34 42.5 L14 42.5 Q9.5 41.5 9 37 Z' fill='#E1D15C' stroke='#363636' stroke-width='2.5' stroke-linejoin='round'></path>
+                <path d='M10 25 Q24 23 38 25 M10 30 Q24 28 38 30 M10 35 Q24 33 38 35' fill='none' stroke='#C9B84A' stroke-width='1.3'></path>
+                <path d='M36 20 L38.5 20.5 L39.5 37 Q39 41 35 42' fill='none' stroke='#C9B84A' stroke-width='1.5'></path>
+                <path d='M37 30 L40 31 L39.5 36 L37 35 Z' fill='#E8E8E8' stroke='#363636' stroke-width='1'></path>
+                <rect x='16' y='25' width='3.5' height='9' rx='1.8' fill='#5AAA8C' stroke='#363636' stroke-width='1.2'></rect>
+                <rect x='28.5' y='25' width='3.5' height='9' rx='1.8' fill='#5AAA8C' stroke='#363636' stroke-width='1.2'></rect>
+                <path d='M19 35 L24 39 L29 35' fill='none' stroke='#363636' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'></path>
+                <path d='M19 35 L24 39 L29 35' fill='none' stroke='#5AAA8C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'></path>
+                <path d='M17.7 19.5 L17.7 22.5 M16.2 21 L19.2 21 M30.3 19.5 L30.3 22.5 M28.8 21 L31.8 21' fill='none' stroke='#5AAA8C' stroke-width='1.4' stroke-linecap='round'></path>
+            </svg>
+            <div class='menuSwitchButton uiBevel' id='inventoryBeequipsButton'>Beequips</div>
+        </div>
         
         <div id='noItemsMessage' style='text-align:center;font-size:17px;color:rgb(0,0,0,0.5)'><br>(You have no items)</div>
 
@@ -5640,12 +5835,22 @@
 
     </div>
 
-    <div class='uiPage beequipPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(195,195,195,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
+    <div class='uiPage beequipPage' style='pointer-events:auto;position:relative;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(110,169,140,0.9);margin-top:5px;display:none;padding:3px;font-size:13px;'>
 
-        <div class='menuSwitchButton uiBevel' id='beequipInventoryButton'>Inventory</div>
+        <div class='beequipCaseHeader uiBevel' id='beequipCaseHeader'>Beequip Case<button type='button' class='uiXButton uiBevel' id='beequipCaseX'>X</button></div>
+
+        <div class='beequipSlotsLabel uiBevel' id='beequipSlotsLabel'><span>Slots Used</span><span id='beequipSlotsCount'>0/6</span></div>
 
         <div id='beequipPageContent'></div>
 
+    </div>
+
+    <div id='beequipSlotModal' class='uiBevel' style='display:none;position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%)'>
+        <div id='beequipSlotModalText'></div>
+        <div id='beequipSlotModalButtons'>
+            <button type='button' class='beequipSlotModalButton uiBevel' id='beequipSlotYes'>Yes</button>
+            <button type='button' class='beequipSlotModalButton uiBevel' id='beequipSlotNo'>No</button>
+        </div>
     </div>
 
     <div class='uiPage catalogPage' style='pointer-events:auto;margin:0px;z-index:-2;overflow-y:auto;overflow-x:hidden;width:205px;height:455px;background-color:rgba(0,255,0,0.5);margin-top:5px;display:none;padding:3px;padding-top:0px;font-size:13px;'></div>
