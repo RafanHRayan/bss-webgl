@@ -27,7 +27,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add stuff to Bee Bear's Catalog.
 - [x] Add Festive Planters to the game.
 - [ ] Add more stuff to Bee Bear's Catalog.
-- [ ] Add hive skins and stickers?
 - [ ] Add beequips.
 
 ## Dialogue Revamp
