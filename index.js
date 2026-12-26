@@ -2915,7 +2915,7 @@ function BeeSwarmSimulator(DATA){
             {pos:[51,20.5,66],rot:-0.5,name:'Tropical',stuff:[['loadedDice',5],['causticWax',2],['roboPass',1],['pineapple',500],['gingerbreadBear',10],['coconut',75],['refreshingVial',1],['whiteBalloon',5],['tropicalDrink',20]]},
             {pos:[-39,25.5,80],rot:-0.5,name:'Mythic',stuff:[['redExtract',5],['mythicEgg',1],['blueExtract',5],['snowflake',50],['purplePotion',4],['motivatingVial',2]]},
             {pos:[-27,37.375,136],rot:0,name:'Festive',stuff:[['redBalloon',4],['gingerbreadBear',6],['festiveBean',2],['redDrive',5],['ticket',250],['roboPass',1],['snowflake',50]]},
-            {pos:[-10,47.5,71],rot:0,name:'Mondo',stuff:[['starTreat',1],['mythicEgg',5],['blackBalloon',3],['glitchedDrive',10],['superSmoothie',10],['giftedMythicEgg',1],['gingerbreadBear',10],['festiveBean',5],['turpentine',1],['pinkBalloon',5]]},
+            {pos:[-10,47.5,71],rot:0,name:'Mondo',stuff:[['starTreat',1],['mythicEgg',5],['blackBalloon',3],['glitchedDrive',10],['superSmoothie',10],['giftedMythicEgg',1],['gingerbreadBear',10],['festiveBean',5],['turpentine',1],['pinkBalloon',5],['honeydayBuff',1]]},
         ]
         
         for(let i=3;i<gifts.length;i++){
@@ -8273,6 +8273,29 @@ function BeeSwarmSimulator(DATA){
             getMessage:(amount)=>{
                 
                 return 'Beesmas Repentance\nx1.05 capacity\nx1.05 blue pollen\nx1.05 bee attack\nx1.05 blue flower field capacity\nx1.05 bamboo field capacity\nx1.05 pine tree forest capacity\n1.05 stump field capacity\n+5 movement collection\nx1.1 mark duration\nx1.1 flame life'
+            }
+        },
+
+        honeydayBuff:{
+
+            u:0,v:0,
+            svg:document.getElementById('honeydayBuff'),
+            cooldown:document.getElementById('honeydayBuff_cooldown'),
+            amount:document.getElementById('honeydayBuff_amount'),
+            maxCooldown:2*60*60,
+            maxAmount:1,
+            tokenLife:12,
+
+            update:(amount,player)=>{
+
+                player.pollenFromTools*=2
+                player.pollenFromBees*=2
+                player.convertRate*=2
+            },
+
+            getMessage:(amount)=>{
+
+                return 'Honeyday Buff\nx2 pollen\nx2 convert rate'
             }
         },
 
@@ -33750,7 +33773,7 @@ function BeeSwarmSimulator(DATA){
         if(type==='festiveGifts')
             return [1,0,0]
 
-        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='festiveCheer')
+        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='festiveCheer'||type==='honeydayBuff')
             return [0,1,0]
 
         let isMoonlitSource=['fireflies','sparkles','moon sprout'].indexOf(String(source||'').toLowerCase())>-1
