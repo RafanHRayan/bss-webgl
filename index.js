@@ -25289,7 +25289,7 @@ function BeeSwarmSimulator(DATA){
         out.defaultStats={}
         
         out.quests=[]
-        out.notifiedReadyQuests=new WeakSet()
+        let notifiedReadyQuests=new WeakSet()
         out.beesmasDiag=''
         
         out.addQuest=function(name,req,NPCName){
@@ -28116,9 +28116,9 @@ function BeeSwarmSimulator(DATA){
                 if(questNPC)
                     questNPC['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isComplete
 
-                if(isComplete&&!out.notifiedReadyQuests.has(quest)){
+                if(isComplete&&!notifiedReadyQuests.has(quest)){
 
-                    out.notifiedReadyQuests.add(quest)
+                    notifiedReadyQuests.add(quest)
                     if(currentPage!==1) quest.alert=true
                     let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
                     out.addMessage('Your quest is ready for '+npcName+'!')
@@ -28128,7 +28128,7 @@ function BeeSwarmSimulator(DATA){
 
                 }else if(!isComplete){
 
-                    out.notifiedReadyQuests.delete(quest)
+                    notifiedReadyQuests.delete(quest)
                 }
             }
 
@@ -38041,12 +38041,6 @@ function BeeSwarmSimulator(DATA){
             NPCs[i].activeQuest=activeQuests[i]
             NPCs[i].activeQuest_beesmas=activeQuests_beesmas[i]
         }
-
-        // Quests that were already complete in the save have been announced;
-        // avoid re-firing their ready message and red "!" on every load.
-        for(let i in player.quests)
-            if(player.isQuestComplete(player.quests[i]))
-                player.notifiedReadyQuests.add(player.quests[i])
 
         // Restore any Beesmas quest whose dialogue shows it was accepted but
         // which was removed from an older save's quest list before turn-in.
