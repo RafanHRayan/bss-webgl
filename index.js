@@ -26684,11 +26684,12 @@ function BeeSwarmSimulator(DATA){
                     
                     for(let i in s){
                         
-                        let toAdd=s[i].replace('*','x')
+                        let toAdd=s[i].replace('*','x'),
+                            negative=Number(toAdd.substr(1,toAdd.indexOf(' ')))<1
                         
-                        toAdd=toAdd.substr(0,toAdd.indexOf(' ')+1)+MATH.doGrammar(toAdd.substring(toAdd.indexOf(' ')+1,toAdd.indexOf('(')))+'<b style="color:rgb(20,160,20);margin-left:5px">'+toAdd.substring(toAdd.indexOf('('),toAdd.length)+'</b>'
+                        toAdd=toAdd.substr(0,toAdd.indexOf(' ')+1)+MATH.doGrammar(toAdd.substring(toAdd.indexOf(' ')+1,toAdd.indexOf('(')))+'<b>'+toAdd.substring(toAdd.indexOf('('),toAdd.length)+'</b>'
                         
-                        stats+="<p style='color:"+(Number(toAdd.substr(1,toAdd.indexOf(' ')))<1?'rgb(200,0,0)':'rgb(20,160,20)')+";font-size:10px;margin:2px 0'>"+toAdd+"</p>"
+                        stats+="<p class='beequipStat"+(negative?' negative':'')+"'>"+toAdd+"</p>"
                     }
                 }
                 
@@ -26696,7 +26697,7 @@ function BeeSwarmSimulator(DATA){
                 
                 if(out.currentGear.beequips[out.beequipLookingAt].stats.player.length){
                     
-                    stats+="<br><p style='color:rgb(227, 194, 7);font-size:10px;margin:2px 0'>[Hive Bonus]</p>"
+                    stats+="<p class='beequipStat hiveBonus'>[Hive Bonus]</p>"
                     
                     s.sort()
                     
@@ -26706,7 +26707,7 @@ function BeeSwarmSimulator(DATA){
                         
                         toAdd=toAdd.substr(0,toAdd.indexOf(' ')+1)+MATH.doGrammar(toAdd.substring(toAdd.indexOf(' ')+1,toAdd.indexOf('(')))+toAdd.substring(toAdd.indexOf('('),toAdd.length)
                         
-                        stats+="<p style='color:rgb(227, 194, 7);font-size:10px;margin:2px 0'>"+toAdd+"</p>"
+                        stats+="<p class='beequipStat hiveBonus'>"+toAdd+"</p>"
                         
                     }
                 }
@@ -26761,8 +26762,8 @@ function BeeSwarmSimulator(DATA){
                     +"<div class='beequipDetailFact'>Color: "+MATH.doGrammar(beequipInfo.color)+"</div>"
                     +"<div class='beequipDetailFact'>Potential: "+beequip.potential+"</div>"
                     +"</div></div>"
-                    +"<div class='beequipOnlyFor uiBevel'><span class='beequipOnlyForLabel'>Only For:</span>"+onlyForIcons+"</div>"
-                    +"<div class='beequipDetailStats'><div class='beequipDetailStatsInner'>"+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?'<p>+Ability: '+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div></div>"
+                    +"<div class='beequipOnlyFor'><span class='beequipOnlyForLabel'>Only For:</span>"+onlyForIcons+"</div>"
+                    +"<div class='beequipDetailStats'><div class='beequipDetailStatsInner'>"+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?"<p class='beequipStat'>+Ability: "+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div></div>"
                     +"<div class='beequipWaxesSection'><div class='beequipWaxesLabel'>Waxes Used: "+beequip.waxes.length+"/5</div><div class='beequipWaxes'>"+waxesCode.map(code=>"<div class='beequipWaxSlot'>"+code+"</div>").join('')+"</div></div>"
                     +"<div class='beequipDetailActions'><button type='button' class='beequipActionButton beequipEquipButton uiBevel' onmousedown='window.selectBeequip(event)'>Equip"+(isEquipped?'ped':'')+"</button><button type='button' class='beequipActionButton beequipDeleteButton uiBevel' onmousedown='window.deleteBeequip()'>Delete</button></div>"
                     +"</div>"
@@ -31749,11 +31750,8 @@ function BeeSwarmSimulator(DATA){
                 abilityUI.style.display=v
                 honeyAndPollenAmount.style.display=v
                 document.getElementById('UIBar').style.display=v
-                let ss=document.getElementsByClassName('hotbarSlot'),au=document.getElementsByClassName('autoHotbarButton')
-                for(let i=0;i<6;i++){
-                    ss[i].style.display=v
-                    au[i].style.display=v
-                }
+                // Clearing the inline display restores the flex layout from CSS.
+                document.getElementById('hotbarSlots').style.display=v==='none'?'none':''
             }
 
             if(!out.keys[key])

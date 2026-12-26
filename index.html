@@ -788,9 +788,20 @@
         z-index:1;
     }
 
-    .beequipOnlyFor {
+    .beequipOnlyFor,
+    .beequipDetailStats,
+    .beequipWaxesSection,
+    .beequipDetailActions {
         --ui-bevel-light:rgba(190,255,222,0.85);
         --ui-bevel-dark:rgba(20,110,70,0.75);
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:8px;
+        background-color:var(--beequip-green);
+    }
+
+    .beequipOnlyFor {
         display:flex;
         flex-wrap:wrap;
         align-items:center;
@@ -799,11 +810,6 @@
         box-sizing:border-box;
         padding:4px 6px;
         margin-bottom:5px;
-        border:2px solid var(--ui-bevel-light);
-        border-right-color:var(--ui-bevel-dark);
-        border-bottom-color:var(--ui-bevel-dark);
-        border-radius:8px;
-        background-color:var(--beequip-green);
         font-size:12px;
         color:rgb(0,0,0);
     }
@@ -829,8 +835,6 @@
         box-sizing:border-box;
         padding:5px;
         margin-bottom:5px;
-        border-radius:8px;
-        background-color:var(--beequip-green);
     }
 
     .beequipDetailStatsInner {
@@ -849,6 +853,28 @@
     .beequipDetailStatsInner p {
         margin:0 !important;
         font-size:11px !important;
+    }
+
+    .beequipStat {
+        color:rgb(205,255,195);
+        -webkit-text-stroke:1px rgb(20,220,60);
+        paint-order:stroke fill;
+    }
+
+    .beequipStat b {
+        color:inherit;
+        -webkit-text-stroke:inherit;
+        margin-left:5px;
+    }
+
+    .beequipStat.negative {
+        color:rgb(255,195,195);
+        -webkit-text-stroke:1px rgb(255,60,60);
+    }
+
+    .beequipStat.hiveBonus {
+        color:rgb(255,240,165);
+        -webkit-text-stroke:1px rgb(255,200,20);
     }
 
     .beequipWaxesLabel {
@@ -911,6 +937,8 @@
         display:flex;
         justify-content:center;
         gap:8px;
+        box-sizing:border-box;
+        padding:5px;
         margin-top:5px;
     }
 
@@ -1203,24 +1231,27 @@
         -webkit-text-stroke:0;
     }
 
-    /* Hotbar: fixed pixel sizes and a constant gap, centered with flex.
-       Nothing here depends on the window size, so slots never scale or
-       spread apart differently between browsers. */
-    #hotbarSlots,#autoHotbarButtonsRow{
+    /* Hotbar: each slot and its auto button share one column, so showing or
+       hiding individual auto buttons can never shift the row or misalign a
+       button from the slot above it. Fixed pixel sizes and a constant gap
+       keep the layout identical across browsers. */
+    #hotbarSlots{
         position:fixed;
         left:50%;
+        bottom:15px;
         transform:translateX(-50%);
         display:flex;
         gap:5px;
         pointer-events:none;
     }
 
-    #hotbarSlots{
-        bottom:35px;
-    }
-
-    #autoHotbarButtonsRow{
-        bottom:15px;
+    .hotbarSlotColumn{
+        position:relative;
+        flex:0 0 auto;
+        /* Reserve the auto button's 14px height plus the 6px gap so slots stay
+           in place even when no auto button is visible. */
+        padding-bottom:20px;
+        pointer-events:none;
     }
 
     .hotbarSlot{
@@ -1235,8 +1266,11 @@
     }
 
     .autoHotbarButton{
-        position:relative;
-        flex:0 0 auto;
+        position:absolute;
+        left:50%;
+        bottom:0;
+        transform:translateX(-50%);
+        display:none;
         width:58px;
         height:13px;
         z-index:-1;
@@ -6278,20 +6312,30 @@
 </div>
 
 <div id='hotbarSlots'>
+<div class='hotbarSlotColumn'>
 <div class='hotbarSlot' data-key='1'></div>
-<div class='hotbarSlot' data-key='2'></div>
-<div class='hotbarSlot' data-key='3'></div>
-<div class='hotbarSlot' data-key='4'></div>
-<div class='hotbarSlot' data-key='5'></div>
-<div class='hotbarSlot' data-key='6'></div>
+<div class='autoHotbarButton'></div>
 </div>
-<div id='autoHotbarButtonsRow'>
+<div class='hotbarSlotColumn'>
+<div class='hotbarSlot' data-key='2'></div>
 <div class='autoHotbarButton'></div>
+</div>
+<div class='hotbarSlotColumn'>
+<div class='hotbarSlot' data-key='3'></div>
 <div class='autoHotbarButton'></div>
+</div>
+<div class='hotbarSlotColumn'>
+<div class='hotbarSlot' data-key='4'></div>
 <div class='autoHotbarButton'></div>
+</div>
+<div class='hotbarSlotColumn'>
+<div class='hotbarSlot' data-key='5'></div>
 <div class='autoHotbarButton'></div>
+</div>
+<div class='hotbarSlotColumn'>
+<div class='hotbarSlot' data-key='6'></div>
 <div class='autoHotbarButton'></div>
-<div class='autoHotbarButton'></div>
+</div>
 </div>
 
 <div id='amuletUI' style='position:fixed;left:50%;top:50%;width:250px;height:350px;z-index:2;transform:translate(-50%,-50%) scale(1.25,1.25);background-color:rgb(22,54,196);border-radius:4px;color:rgb(255,255,255);display:none'>
