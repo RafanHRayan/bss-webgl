@@ -28,6 +28,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add Festive Planters to the game.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
+- [ ] Fix red "!" alert logic.
+  - [ ] For quests.
+  - [ ] For beequips.
 
 ## Dialogue Revamp
 
