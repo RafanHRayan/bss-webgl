@@ -722,6 +722,14 @@
         background-color:rgb(50,210,50);
     }
 
+    .beequipEquipButton {
+        background-color:rgb(230,170,60);
+    }
+
+    .beequipEquipButton:hover {
+        background-color:rgb(200,140,40);
+    }
+
     .beequipDetail {
         width:200px;
         color:black;
@@ -733,41 +741,44 @@
         position:relative;
         display:grid;
         grid-template-columns:70px 1fr;
+        align-items:start;
         gap:5px;
         width:calc(100% + 6px);
-        min-height:70px;
+        min-height:78px;
+        box-sizing:border-box;
+        padding:4px;
         background-color:var(--beequip-green);
         border:0;
         border-radius:0;
-        margin:0 -3px 5px;
+        margin:-3px -3px 5px;
         overflow:hidden;
     }
 
     .beequipDetailIcon {
         width:70px;
         height:70px;
-        background-color:var(--beequip-green);
-    }
-
-    .beequipDetailSummary {
-        min-width:0;
-        padding:3px 3px 0 0;
-        text-align:center;
-        line-height:1.2;
-        overflow-wrap:anywhere;
-        word-break:break-word;
-    }
-
-    .beequipDetailName {
-        font-size:15px;
-        line-height:1.05;
-        overflow-wrap:anywhere;
+        box-sizing:border-box;
+        border-radius:6px;
+        background-color:var(--beequip-muted);
     }
 
     .beequipDetailFacts {
-        margin-top:4px;
-        font-size:10px;
-        overflow-wrap:anywhere;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        min-width:0;
+        margin:0;
+    }
+
+    .beequipDetailFact {
+        background-color:var(--beequip-muted);
+        border-radius:5px;
+        padding:2px 6px;
+        font-size:12px;
+        line-height:1.35;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
     }
 
     .beequipDetailClose {
@@ -777,31 +788,114 @@
         z-index:1;
     }
 
+    .beequipOnlyFor {
+        --ui-bevel-light:rgba(190,255,222,0.85);
+        --ui-bevel-dark:rgba(20,110,70,0.75);
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:4px;
+        width:100%;
+        box-sizing:border-box;
+        padding:4px 6px;
+        margin-bottom:5px;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:8px;
+        background-color:var(--beequip-green);
+        font-size:12px;
+        color:rgb(0,0,0);
+    }
+
+    .beequipOnlyForLabel {
+        font-size:13px;
+        margin-right:2px;
+    }
+
+    .beequipOnlyForBee {
+        width:26px;
+        height:26px;
+        box-sizing:border-box;
+        border:1px solid rgba(0,0,0,0.45);
+        border-radius:4px;
+        background-color:var(--beequip-muted);
+        object-fit:cover;
+    }
+
+    .beequipDetailStats,
+    .beequipWaxesSection {
+        width:100%;
+        box-sizing:border-box;
+        padding:5px;
+        margin-bottom:5px;
+        border-radius:8px;
+        background-color:var(--beequip-green);
+    }
+
+    .beequipDetailStatsInner {
+        background-color:var(--beequip-muted);
+        border-radius:6px;
+        padding:5px 6px;
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+        font-size:11px;
+        line-height:1.35;
+        overflow-wrap:anywhere;
+        word-break:break-word;
+    }
+
+    .beequipDetailStatsInner p {
+        margin:0 !important;
+        font-size:11px !important;
+    }
+
+    .beequipWaxesLabel {
+        font-size:12px;
+        text-align:left;
+        margin-bottom:4px;
+    }
+
     .beequipWaxes {
         display:flex;
         justify-content:space-between;
-        margin-top:5px;
+        gap:4px;
+        margin-top:0;
     }
 
     .beequipWaxSlot {
         position:relative;
-        width:30px;
-        height:30px;
+        width:34px;
+        height:34px;
+        box-sizing:border-box;
         border-radius:5px;
-        background-color:var(--beequip-green);
+        background-color:var(--beequip-muted);
     }
 
-    .beequipDetailText {
-        width:200px;
-        box-sizing:border-box;
-        margin-top:5px;
-        padding:4px;
-        border-radius:5px;
-        background-color:var(--beequip-green);
-        font-size:10px;
-        line-height:1.2;
-        overflow-wrap:anywhere;
-        word-break:break-word;
+    .beequipWaxIcon {
+        position:absolute;
+        inset:0;
+        overflow:hidden;
+    }
+
+    .beequipWaxIcon svg {
+        transform-origin:top left;
+    }
+
+    .beequipWaxMark {
+        position:absolute;
+        right:-3px;
+        bottom:-5px;
+        font-size:18px;
+        font-weight:bold;
+        line-height:1;
+        color:rgb(40,220,60);
+        text-shadow:0 0 2px rgb(0,0,0,0.6);
+    }
+
+    .beequipWaxMark.bad {
+        color:rgb(255,40,40);
     }
 
     .beesPage {

@@ -26714,7 +26714,7 @@ function BeeSwarmSimulator(DATA){
                     
                     let w=out.currentGear.beequips[out.beequipLookingAt].waxes[i]
 
-                    waxesCode.push(w?itemSVGCode[w.substring(1)].replace('SCALE','translate(-24px,-22px) scale(0.5,0.5)')+"<div style='font-size:10px;margin-top:-55px;margin-left:10px'>"+(Number(w[0])?'✔️':'❌')+"</div>":'')
+                    waxesCode.push(w?"<div class='beequipWaxIcon'>"+itemSVGCode[w.substring(1)].replace('SCALE','scale(0.485,0.485)')+"</div><span class='beequipWaxMark "+(Number(w[0])?'good':'bad')+"'>"+(Number(w[0])?'✔':'✕')+"</span>":'')
                 }
                 
                 out.beequipPageHTML+="<div onmousedown='window.selectBeequip()' style='position:absolute;left:5px;margin-top:108px;background-color:rgb(240, 196, 0);border:2px solid black;border-radius:4px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='45' y='16' style='color:black;font-family:Average Sans, sans-serif;font-size:17px' text-anchor='middle'>Equip"+(out.currentGear.beequips[out.beequipLookingAt].bee&&out.hive[out.currentGear.beequips[out.beequipLookingAt].bee[1]][out.currentGear.beequips[out.beequipLookingAt].bee[0]].type?'ped':'')+"</text></svg></div><div onmousedown='window.deleteBeequip()' style='position:absolute;margin-top:108px;background-color:rgb(240, 0, 0);border:2px solid black;border-radius:4px;left:105px;text-align:center;width:90px;height:20px;cursor:pointer;'><svg style='margin:0px;width:100px;height:20px'><text x='20' y='16' style='color:black;font-family:Average Sans, sans-serif;font-size:17px'>Delete</text></svg></div><svg style='position:absolute;border-radius:10px;background-color:rgb(240,240,240);width:75px;height:75px;margin-top:28px'>"+c+"<div class='uiXButton uiBevel' onmousedown='window.exitBeequipLooking()' style='position:absolute'>X</div><div style='position:absolute;background-color:rgb(240,240,240);border-radius:10px;text-align:center;font-size:19px;font-family:Average Sans;margin-left:28px;width:172px;padding-bottom:2px;'>"+MATH.doGrammar(out.currentGear.beequips[out.beequipLookingAt].type.replaceAll('candycane','candyCane'))+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:29px;border-radius:10px;font-size:13px;padding-top:0px;font-family:Average Sans;width:113px;padding-left:7px;padding-top:3px;padding-bottom:3px;'>Level: "+beequips[out.currentGear.beequips[out.beequipLookingAt].type].level+"</div><div style='position:absolute;background-color:rgb(240,240,240);margin-left:80px;margin-top:55px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:Average Sans;width:113px;'>Color: "+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].color)+"</div><div style='position:fixed;background-color:rgb(240,240,240);margin-left:80px;margin-top:81px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:13px;font-family:Average Sans;width:113px;'>Potential: "+out.currentGear.beequips[out.beequipLookingAt].potential+"</div><div style='postition:fixed;left:0px;top:107px;height:25px'></div><div style='background-color:rgb(240,240,240);margin-left:2px;margin-top:112px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[0]+"</div><div style='background-color:rgb(240,240,240);margin-left:42px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[1]+"</div><div style='background-color:rgb(240,240,240);margin-left:82px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[2]+"</div><div style='background-color:rgb(240,240,240);margin-left:122px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[3]+"</div><div style='background-color:rgb(240,240,240);margin-left:162px;margin-top:-36px;border-radius:9px;padding-left:7px;padding-top:3px;padding-bottom:3px;width:30px;height:30px;'>"+waxesCode[4]+"</div><div style='background-color:rgb(240,240,240);margin-left:0px;margin-top:5px;border-radius:10px;padding-left:7px;padding-top:3px;padding-bottom:3px;font-size:12px;font-family:Average Sans;width:193px;'>"+_d+beequips[out.currentGear.beequips[out.beequipLookingAt].type].reqStr+stats.replaceAll('(+0)','')+(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility?'<br><p style="font-size:15px">+Ability: '+MATH.doGrammar(beequips[out.currentGear.beequips[out.beequipLookingAt].type].extraAbility.split('_')[1])+'</p>':'')+"</div>"
@@ -26724,10 +26724,43 @@ function BeeSwarmSimulator(DATA){
 
                 let beequip=out.currentGear.beequips[out.beequipLookingAt],
                     beequipInfo=beequips[beequip.type],
-                    beequipName=MATH.doGrammar(beequip.type.replaceAll('candycane','candyCane')),
-                    isEquipped=beequip.bee&&out.hive[beequip.bee[1]][beequip.bee[0]].type
+                    isEquipped=beequip.bee&&out.hive[beequip.bee[1]][beequip.bee[0]].type,
+                    onlyForNames=[],
+                    reqOnlyFor=beequipInfo.reqStr.match(/Only For:\s*([^<]*)/i)
 
-                out.beequipPageHTML="<div class='beequipDetail'><div class='beequipDetailHeader'><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailSummary'><div class='beequipDetailName'>"+beequipName+"</div><div class='beequipDetailFacts'>Level: "+beequipInfo.level+"<br>Color: "+MATH.doGrammar(beequipInfo.color)+"<br>Potential: "+beequip.potential+"</div></div><button type='button' class='beequipDetailClose uiXButton uiBevel' onmousedown='window.exitBeequipLooking()'>X</button></div><div class='beequipWaxes'>"+waxesCode.map(code=>"<div class='beequipWaxSlot'>"+code+"</div>").join('')+"</div><div class='beequipDetailText'>"+_d+beequipInfo.reqStr+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?'<p>+Ability: '+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div><div class='beequipDetailActions'><button type='button' class='beequipActionButton beequipEquipButton uiBevel' onmousedown='window.selectBeequip(event)'>Equip"+(isEquipped?'ped':'')+"</button><button type='button' class='beequipActionButton beequipDeleteButton uiBevel' onmousedown='window.deleteBeequip()'>Delete</button></div></div>"
+                if(reqOnlyFor){
+
+                    let listText=reqOnlyFor[1].toLowerCase()
+
+                    for(let i in beeInfo)
+                        if(beeInfo[i].color&&new RegExp('\\b'+i+'\\b').test(listText))
+                            onlyForNames.push(i)
+
+                    if(!onlyForNames.length&&listText.indexOf('gifted')>-1)
+                        onlyForNames=beesTabOrder.filter(i=>beeInfo[i].color)
+                }
+
+                if(!onlyForNames.length)
+                    onlyForNames=beesTabOrder.filter(i=>beequipInfo.color==='any'?beeInfo[i].color:beeInfo[i].color===beequipInfo.color)
+
+                let onlyForIcons=onlyForNames.map(type=>{
+
+                    let face=getBeeEggFace(type)
+
+                    return face?"<img class='beequipOnlyForBee' src='"+face+"' title='"+MATH.doGrammar(type)+" Bee'>":''
+                }).join('')
+
+                out.beequipPageHTML="<div class='beequipDetail'>"
+                    +"<div class='beequipDetailHeader'><button type='button' class='beequipDetailClose uiXButton uiBevel' onmousedown='window.exitBeequipLooking()'>X</button><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailFacts'>"
+                    +"<div class='beequipDetailFact'>Level: "+beequipInfo.level+"</div>"
+                    +"<div class='beequipDetailFact'>Color: "+MATH.doGrammar(beequipInfo.color)+"</div>"
+                    +"<div class='beequipDetailFact'>Potential: "+beequip.potential+"</div>"
+                    +"</div></div>"
+                    +"<div class='beequipOnlyFor uiBevel'><span class='beequipOnlyForLabel'>Only For:</span>"+onlyForIcons+"</div>"
+                    +"<div class='beequipDetailStats'><div class='beequipDetailStatsInner'>"+stats.replaceAll('(+0)','')+(beequipInfo.extraAbility?'<p>+Ability: '+MATH.doGrammar(beequipInfo.extraAbility.split('_')[1])+'</p>':'')+"</div></div>"
+                    +"<div class='beequipWaxesSection'><div class='beequipWaxesLabel'>Waxes Used: "+beequip.waxes.length+"/5</div><div class='beequipWaxes'>"+waxesCode.map(code=>"<div class='beequipWaxSlot'>"+code+"</div>").join('')+"</div></div>"
+                    +"<div class='beequipDetailActions'><button type='button' class='beequipActionButton beequipEquipButton uiBevel' onmousedown='window.selectBeequip(event)'>Equip"+(isEquipped?'ped':'')+"</button><button type='button' class='beequipActionButton beequipDeleteButton uiBevel' onmousedown='window.deleteBeequip()'>Delete</button></div>"
+                    +"</div>"
             }
         }
 
