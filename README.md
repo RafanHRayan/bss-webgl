@@ -23,16 +23,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Hotbar fixing.
-  - [x] Make hotbar spacing consistent.
-  - [x] Show cooldowns visually in each box.
-  - [x] Check every item's cooldown and add ones if necessary.
-- [x] Revamp UI for when generating or receiving an amulet.
-- [x] Digital Bee drives UI.
-- [x] Improve mobile.
-- [x] Fix a bug where Beesmas quests disappear the moment all their requirements are complete.
 - [x] Collapsible and drag-to-reorder quest list.
-- [ ] Add stuff to Bee Bear's Catalog.
+- [x] Add stuff to Bee Bear's Catalog.
+- [x] Add Festive Planters to the game.
+- [ ] Add more stuff to Bee Bear's Catalog.
 
 ## Dialogue Revamp
 

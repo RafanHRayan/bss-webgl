@@ -9637,6 +9637,40 @@ function BeeSwarmSimulator(DATA){
             }
         },
 
+        festivePlanter:{
+            
+            amount:0,u:0,v:0,value:Infinity,
+            use:function(){
+                
+                if(objects.planters.length>=3){
+
+                    player.addMessage('You can only have 3 planters at once!',COLORS.redArr)
+                    return
+                }
+
+                if(player.fieldIn){
+                    
+                    for(let i in objects.planters){
+                        if(player.fieldIn===objects.planters[i].field){
+                            player.addMessage('You can only have 1 planter in a field!',COLORS.redArr)
+                            return
+                        }
+                    }
+                    if(player.fieldIn==='AntField'){
+                        player.addMessage('STOP TRYING TO PLACE PLANTERS HERE',COLORS.redArr)
+                        return
+                    }
+
+                    items.festivePlanter.amount--
+                    objects.planters.push(new Planter('festive'))
+                    
+                } else {
+                    
+                    player.addMessage('You must be in a field to place a planter!',COLORS.redArr)
+                }
+            }
+        },
+
         gumdrops:{
             
             amount:0,u:128/2048,v:128*7/2048,cooldown:3,autoUse:true,value:5,
@@ -19600,9 +19634,9 @@ function BeeSwarmSimulator(DATA){
         constructor(type,field=player.fieldIn,x=player.flowerIn.x,z=player.flowerIn.z,growth=0,glis){
             
             this.growth=growth
-            this.maxGrowth={paper:10*60,plastic:17*60,candy:25*60,redClay:32*60,blueClay:32*60,tacky:39*60,pesticide:45*60,petal:51*60,plenty:60*60}[type]
+            this.maxGrowth={paper:10*60,plastic:17*60,candy:25*60,redClay:32*60,blueClay:32*60,tacky:39*60,pesticide:45*60,petal:51*60,plenty:60*60,festive:40*60}[type]
             this.invGrowth=1/this.maxGrowth
-            this.height={paper:1.5,plastic:1.175,candy:1.175,redClay:1.175,blueClay:1.175,tacky:1.175,pesticide:1.5,petal:1.175,plenty:2.4}[type]
+            this.height={paper:1.5,plastic:1.175,candy:1.175,redClay:1.175,blueClay:1.175,tacky:1.175,pesticide:1.5,petal:1.175,plenty:2.4,festive:1.175}[type]
             this.type=type
             this.field=field
             this.x=x
@@ -19732,7 +19766,7 @@ function BeeSwarmSimulator(DATA){
 
             if(Math.random()<perc*perc*perc*perc){
 
-                objects.mobs.push(new Puffshroom(this.field,this.x,this.z,PUFFSHROOM_LIFE,Math.max(({paper:1,plastic:2,candy:3,redClay:4,blueClay:4,tacky:5,pesticide:6,petal:7,plenty:8}[this.type]*perc+Math.round(MATH.random(-1,1)))|0,1),'puffshroom'))
+                objects.mobs.push(new Puffshroom(this.field,this.x,this.z,PUFFSHROOM_LIFE,Math.max(({paper:1,plastic:2,candy:3,redClay:4,blueClay:4,tacky:5,pesticide:6,petal:7,plenty:8,festive:8}[this.type]*perc+Math.round(MATH.random(-1,1)))|0,1),'puffshroom'))
             }
 
             switch(this.type){
@@ -19790,6 +19824,12 @@ function BeeSwarmSimulator(DATA){
                     nectarBonus={comforting:1.5,invigorating:1.5,satisfying:1.5,motivating:1.5,refreshing:1.5}
 
                 break
+
+                case 'festive':
+
+                    nectarBonus={comforting:1.75,invigorating:1.75,satisfying:1.75,motivating:1.75,refreshing:1.75}
+
+                break
             }
 
             let seconds=this.maxGrowth*perc*perc*2.5*nectarBonus[fieldInfo[this.field].nectarType.replace('Nectar','')]*player.nectarMultiplier
@@ -19804,7 +19844,7 @@ function BeeSwarmSimulator(DATA){
             let gram=MATH.doGrammar(fieldInfo[this.field].nectarType)
             player.addMessage('+'+MATH.doTime(seconds)+' of '+gram[0].toUpperCase()+gram.slice(1))
             
-            let amountOfTokens=Math.ceil({paper:9,plastic:13,candy:16,redClay:19,blueClay:19,tacky:22,pesticide:25,petal:27,plenty:30}[this.type]*perc*perc*(1-(fieldInfo[this.field].degration*0.666))),dropTable=[],dropRates={}
+            let amountOfTokens=Math.ceil({paper:9,plastic:13,candy:16,redClay:19,blueClay:19,tacky:22,pesticide:25,petal:27,plenty:30,festive:72}[this.type]*perc*perc*(1-(fieldInfo[this.field].degration*0.666))),dropTable=[],dropRates={}
 
             for(let i in items){
 
@@ -20004,6 +20044,27 @@ function BeeSwarmSimulator(DATA){
                 dropTable.splice(dropTable.indexOf('pineapple'),1)
             }
 
+            if(this.type==='festive'){
+
+                dropRates.present*=50
+                dropRates.gingerbreadBear*=40
+                dropRates.festiveBean*=30
+                dropRates.jellyBeans*=25
+                dropRates.softWax*=20
+                dropRates.redExtract*=15
+                dropRates.blueExtract*=15
+                dropRates.royalJelly*=10
+                dropRates.starJelly*=8
+                dropRates.magicBean*=10
+                dropRates.gumdrops*=15
+                dropRates.glue*=12
+                dropRates.honeysuckle*=8
+                dropTable.push('present')
+                dropTable.push('gingerbreadBear')
+                dropTable.push('festiveBean')
+
+            }
+
             dropRates.strawberry*=fieldInfo[this.field].generalColorComp.r*3.5
             dropRates.redExtract*=fieldInfo[this.field].generalColorComp.r*2
             dropRates.pineapple*=fieldInfo[this.field].generalColorComp.w+0.2
@@ -20071,7 +20132,7 @@ function BeeSwarmSimulator(DATA){
 
                 window.setTimeout(function(){
 
-                    objects.tokens.push(new LootToken(45,[DIS.pos[0]+f[0],DIS.pos[1]+0.5,DIS.pos[2]+f[1]],it,MATH.random(1,(({paper:5,plastic:6,candy:7,redClay:8,blueClay:8,tacky:9,pesticide:9.5,petal:13,plenty:15}[DIS.type]*(perc*0.5+0.5))/items[it].value)+1)|0,true,'Planter',['tokensFromPlanters'],DIS))
+                     objects.tokens.push(new LootToken(45,[DIS.pos[0]+f[0],DIS.pos[1]+0.5,DIS.pos[2]+f[1]],it,MATH.random(1,(({paper:5,plastic:6,candy:7,redClay:8,blueClay:8,tacky:9,pesticide:9.5,petal:13,plenty:15,festive:10}[DIS.type]*(perc*0.5+0.5))/items[it].value)+1)|0,true,'Planter',['tokensFromPlanters'],DIS))
 
                 },225*i)
                 
@@ -20099,7 +20160,7 @@ function BeeSwarmSimulator(DATA){
             
             textRenderer.addDecalRaw(this.pos[0],this.pos[1]+this.height+this.displaySize+0.5,this.pos[2],(-0.5+(this.growth*this.invGrowth)*0.5)/(this.growth*this.invGrowth),0,...textRenderer.decalUV['rect'],0.1,0.85,0.1,this.growth*this.invGrowth*2.25,0.35,0)
 
-            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2}[this.type]*this.growth*this.invGrowth+0.3
+            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2,festive:1.4}[this.type]*this.growth*this.invGrowth+0.3
 
             meshes.explosions.instanceData.push(this.pos[0],this.pos[1]+this.height+this.displaySize*0.5,this.pos[2],0.54*fieldInfo[this.field].degration*player.isNight,MATH.lerp(0.8,0.46,fieldInfo[this.field].degration)*player.isNight,0,1,this.displaySize,1.03)
 
@@ -26560,6 +26621,48 @@ function BeeSwarmSimulator(DATA){
                     svgs:[['present',-3,11,0.75,0.75]],
                     topDesc:17,
                 },{
+                    name:'Arts & Crafts Bundle',
+                    items:[['glue',1],['glitter',1],['redExtract',1],['blueExtract',1],['softWax',3],['stinger',5]],
+                    cost:[40,2],
+                    svgs:[['glue',14,11,0.75,0.75]],
+                    topDesc:25,fntSize:9
+                },{
+                    name:'Booster Bundle',
+                    items:[['fieldDice',3],['smoothDice',2],['loadedDice',1],['purplePotion',1],['redExtract',10],['blueExtract',10],['microConverter',5]],
+                    cost:[111,33],
+                    svgs:[['loadedDice',1,12,0.75,0.75]],
+                    topDesc:25,fntSize:10
+                },{
+                    name:'Buoyant Bundle',
+                    items:[['pinkBalloon',4],['redBalloon',3],['whiteBalloon',2],['blackBalloon',1]],
+                    cost:[333,0],
+                    svgs:[['blackBalloon',-4,20,0.6,0.6]],
+                    topDesc:25,fntSize:10
+                },{
+                    name:'Robotic Bundle',
+                    items:[['roboPass',10],['stinger',100],['jellyBeans',25],['microConverter',25],['glitchedDrive',1]],
+                    cost:[2500,50],
+                    svgs:[['roboPass',0,11,0.75,0.75]],
+                    topDesc:25,fntSize:10
+                },{
+                    name:'Blessed Bean Bundle',
+                    items:[['festiveBean',10],['magicBean',25],['jellyBeans',50]],
+                    cost:[50000,0],
+                    svgs:[['festiveBean',4,12,0.8,0.8]],
+                    topDesc:30,fntSize:10
+                },{
+                    name:'Merry Mythic Bundle',
+                    items:[['giftedMythicEgg',1],['turpentine',1],['festivePlanter',10],['refreshingVial',5],['comfortingVial',5],['invigoratingVial',5],['satisfyingVial',5],['motivatingVial',5]],
+                    cost:[25000,250],
+                    svgs:[['giftedMythicEgg',8,12,0.8,0.8]],
+                    topDesc:30,fntSize:9
+                },{
+                    name:'Radioactive Bundle',
+                    items:[['atomicTreat',1],['causticWax',1],['neonberry',6],['bitterberry',66]],
+                    cost:[123,0],
+                    svgs:[['atomicTreat',3,11,0.7,0.7],['neonberry',14,19,0.55,0.55]],
+                    topDesc:25,fntSize:10
+                },{
                     name:'Royal Jelly',
                     items:[['royalJelly',1]],
                     cost:[10],
@@ -26601,86 +26704,6 @@ function BeeSwarmSimulator(DATA){
                     cost:[500,100],
                     svgs:[['mythicEgg',0,11,0.75,0.75]],
                     topDesc:28,
-                },{
-                    name:'Arts & Crafts Bundle',
-                    items:[['glue',1],['glitter',1],['redExtract',1],['blueExtract',1],['softWax',3],['stinger',5]],
-                    cost:[40,2],
-                    svgs:[['glue',14,11,0.75,0.75],['glitter',-4,19,0.55,0.55]],
-                    topDesc:25,fntSize:9
-                },{
-                    name:'Radioactive Bundle',
-                    items:[['atomicTreat',1],['causticWax',1],['neonberry',4],['bitterberry',92]],
-                    cost:[0,8],
-                    svgs:[['atomicTreat',3,11,0.7,0.7],['neonberry',14,19,0.55,0.55]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Quick Convert Bundle',
-                    items:[['honeysuckle',50],['whirligig',20],['enzymes',5],['microConverter',5]],
-                    cost:[123],
-                    svgs:[['honeysuckle',5,10,0.9,0.9]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Booster Bundle',
-                    items:[['microConverter',5],['jellyBeans',4],['glitter',3],['loadedDice',2],['superSmoothie',1]],
-                    cost:[250,5],
-                    svgs:[['loadedDice',1,12,0.75,0.75],['jellyBeans',14,21,0.5,0.5],['microConverter',130,-56,0.6,0.6]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Mix Dice Bundle',
-                    items:[['fieldDice',16],['smoothDice',6],['loadedDice',3],['blackBalloon',1]],
-                    cost:[319],
-                    svgs:[['smoothDice',5,14,0.7,0.7]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Shot-Feel Bundle',
-                    items:[['stinger',60],['coconut',23],['hardWax',5]],
-                    cost:[336,10],
-                    svgs:[['stinger',5,11,0.8,0.8]],
-                    topDesc:35,fntSize:10
-                },{
-                    name:'Nectar Bundle',
-                    items:[['refreshingVial',2],['comfortingVial',2],['invigoratingVial',2],['satisfyingVial',2],['motivatingVial',2]],
-                    cost:[0,25],
-                    svgs:[['invigoratingVial',1,12,0.75,0.75],['satisfyingVial',14,21,0.5,0.5],['comfortingVial',130,-56,0.6,0.6]],
-                    desc:'Two vials of every type of nectar!',
-                    topDesc:32,fntSize:10
-                },{
-                    name:'Buoyant Bundle',
-                    items:[['pinkBalloon',10],['redBalloon',7],['whiteBalloon',5],['blackBalloon',3]],
-                    cost:[500,15],
-                    svgs:[['blackBalloon',-4,20,0.6,0.6],['whiteBalloon',14,18,0.5,0.5],['pinkBalloon',145,-65,0.7,0.7]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Sparky Bundle',
-                    items:[['glitter',20],['redExtract',30],['blueExtract',30],['oil',30],['purplePotion',3]],
-                    cost:[1000,25],
-                    svgs:[['glitter',5,12,0.8,0.8],['blueExtract',-1,21,0.5,0.5],['redExtract',130,-56,0.6,0.6]],
-                    topDesc:25,fntSize:9
-                },{
-                    name:'Waxy Bundle',
-                    items:[['softWax',25],['hardWax',15],['swirledWax',7],['cuasticWax',5]],
-                    cost:[3333,33],
-                    svgs:[['swirledWax',6,12,0.75,0.75]],
-                    topDesc:25,fntSize:10
-                },{
-                    name:'30 Super Smoothies',
-                    items:[['superSmoothie',30]],
-                    cost:[0,300],
-                    svgs:[['superSmoothie',-4,12,0.75,0.75]],
-                    desc:'30 Super Smoothies! Grants many boosts for 20 minutes!',
-                    topDesc:25,fntSize:10
-                },{
-                    name:'Beanstalk Bundle',
-                    items:[['festiveBean',10],['magicBean',25],['jellyBeans',50]],
-                    cost:[25000],
-                    svgs:[['festiveBean',4,12,0.8,0.8]],
-                    topDesc:30,fntSize:10
-                },{
-                    name:'Merry Mythic Bundle',
-                    items:[['giftedMythicEgg',1],['purplePotion',10],['festiveBean',3],['mythicEgg',3],['turpentine',1]],
-                    cost:[25000,250],
-                    svgs:[['giftedMythicEgg',8,12,0.8,0.8]],
-                    topDesc:30,fntSize:9
                 }
             ]
 
@@ -26708,18 +26731,20 @@ function BeeSwarmSimulator(DATA){
                 if(out.currentCatalogConfirm===i){
                     
                     let _=document.createElement('div')
-                    _.style="position:absolute;left:50%;top:10px;width:195px;height:60px;text-align:center;font-size:15px;color:white;transform:translate(-50%,0px)"
+                    _.style="position:absolute;left:50%;top:8px;width:195px;height:40px;text-align:center;font-size:12px;color:white;transform:translate(-50%,0px)"
                     _.className='textStrokeWhite'
                     _.innerHTML='Do you want to purchase "'+bundle.name+'"?'
                     div.appendChild(_)
-                    
-                    let no=document.createElement('div')
-                    no.style="position:absolute;background-color:rgb(255,255,255,0.5);border-radius:8px;left:25%;top:60px;width:40px;height:25px;text-align:center;font-size:17px;color:black;transform:translate(-50%,0px);cursor:pointer"
+
+                    let no=document.createElement('button')
+                    no.className='uiBevel'
+                    no.style="position:absolute;background-color:rgb(255,255,255,0.5);border-radius:6px;left:25%;top:50px;width:50px;height:28px;text-align:center;font-size:12px;color:black;transform:translate(-50%,0px);cursor:pointer"
                     no.innerHTML='No'
                     div.appendChild(no)
 
-                    let yes=document.createElement('div')
-                    yes.style="position:absolute;background-color:rgb(100,255,100);border-radius:8px;left:75%;top:60px;width:40px;height:25px;text-align:center;font-size:17px;color:black;transform:translate(-50%,0px);cursor:pointer"
+                    let yes=document.createElement('button')
+                    yes.className='uiBevel'
+                    yes.style="position:absolute;background-color:rgb(100,255,100);border-radius:6px;left:75%;top:50px;width:50px;height:28px;text-align:center;font-size:12px;color:black;transform:translate(-50%,0px);cursor:pointer"
                     yes.innerHTML='Yes'
                     div.appendChild(yes)
 
@@ -26745,6 +26770,7 @@ function BeeSwarmSimulator(DATA){
                             items[it[0]].amount+=it[1]
                             player.addMessage('+'+MATH.addCommas(it[1])+' '+(it[1]>1?MATH.doPlural(MATH.doGrammar(it[0])):MATH.doGrammar(it[0])))
                         }
+                        player.addMessage('Purchased '+bundle.name+'!',[255,230,0])
                         out.updateInventory()
                         out.currentCatalogConfirm=undefined
                         out.updateCatalogPage()
@@ -26768,7 +26794,7 @@ function BeeSwarmSimulator(DATA){
                 div.innerHTML+=itemsvgs
 
                 let costDiv=document.createElement('div')
-                costDiv.style="display:flex;align-items:baseline;background:rgb(0,0,0,0.1);border-radius:4px;position:absolute;left:50%;bottom:4px;width:150px;height:14px;font-size:10px;color:white;padding:4px;transform:translate(-50%,0px)"
+                costDiv.style="display:flex;align-items:center;justify-content:center;background:rgb(0,0,0,0.1);border-radius:4px;position:absolute;left:50%;bottom:4px;width:190px;height:24px;box-sizing:border-box;font-size:10px;color:white;padding:3px;transform:translate(-50%,0px)"
                 costDiv.className='textStrokeWhite'
                 costDiv.innerHTML='<span>Cost:</span>'
                 let costFntSizes=[10,12.5,12,11.5,11,10],costFnt
@@ -26778,7 +26804,7 @@ function BeeSwarmSimulator(DATA){
                     // The icon wrapper is a fixed 18x18 box. The 70x70 icon is
                     // centered in it (its center is at 35,35), so the icon and
                     // the xN text line up with the Cost: text.
-                    costDiv.innerHTML+='<span style="display:inline-flex;align-items:baseline;margin-left:'+(isFirst?12:10)+'px"><span style="position:relative;width:18px;height:18px;align-self:center;flex:none">'+icon.replace('SCALE','translate(-26px,-26px) scale('+scale+')')+'</span><b style="font-size:'+costFnt+'px;margin-left:1px'+(canAfford?'':';color:rgb(150,0,0)')+'">x'+MATH.addCommas(amount)+'</b></span>'
+                    costDiv.innerHTML+='<span style="display:inline-flex;align-items:center;margin-left:'+(isFirst?12:10)+'px"><span style="position:relative;width:18px;height:18px;align-self:center;flex:none">'+icon.replace('SCALE','translate(-26px,-26px) scale('+scale+')')+'</span><b style="font-size:'+costFnt+'px;margin-left:1px'+(canAfford?'':';color:rgb(150,0,0)')+'">x'+MATH.addCommas(amount)+'</b></span>'
                 }
 
                 if(bundle.cost[0])
@@ -36498,6 +36524,32 @@ function BeeSwarmSimulator(DATA){
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
 
     meshes.plentyPlanter.indexAmount=index.length
+
+    meshes.festivePlanter={}
+    meshes.festivePlanter.vertBuffer=gl.createBuffer()
+    meshes.festivePlanter.indexBuffer=gl.createBuffer()
+    verts=[]
+    index=[]
+
+    b(0,0,0,1.1,3,1.1,1,0.1,0.1)
+    b(0,0,0,1,3.05,1,0.35*1,0.1*0.35,0.1*0.35)
+    b(0.275,0.7,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,45)
+    b(-0.275,0.7,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,-45)
+    b(0.275,0.3,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,45)
+    b(-0.275,0.3,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,-45)
+    c(0,1.5,0,0.35,0.1,10,0.8,0.8,0,-90,0,0,0.35,true,true,true)
+    c(0,1.52,0,0.3,0.1,10,1,0.8,0,-90,0,0,0.3,true,true,true)
+    b(-0.35,1.5,0,0.1,0.1,1.1,0,0.5,0,0,0,0)
+    b(0.35,1.5,0,0.1,0.1,1.1,0,0.5,0,0,0,0)
+    b(0,1.5,-0.35,1.1,0.1,0.1,0,0.5,0,0,0,0)
+    b(0,1.5,0.35,1.1,0.1,0.1,0,0.5,0,0,0,0)
+
+    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanter.vertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.festivePlanter.indexBuffer)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
+
+    meshes.festivePlanter.indexAmount=index.length
 
     meshes.spike={}
     meshes.spike.vertBuffer=gl.createBuffer()
