@@ -666,7 +666,34 @@ function BeeSwarmSimulator(DATA){
     let settingsButton=document.getElementById('settingsButton')
     let pages=document.getElementsByClassName('uiPage')
     let currentPage=null,questFilter='all'
-    let questNotifications=new Set()
+
+    // Red "!" alerts are driven by flags stored on each quest/beequip so they
+    // survive saving and loading. Opening the quest menu or beequip case clears
+    // the corresponding flags; merely switching tabs does not.
+    function updateNotificationBadges(){
+
+        let hasQuestAlert=false
+        if(player){
+            for(let i in player.quests){
+                if(player.quests[i].alert){hasQuestAlert=true;break}
+            }
+        }
+        questCompletionBadge.style.display=hasQuestAlert&&currentPage!==1?'inline':'none'
+
+        let hasBeequipAlert=false
+        if(player&&player.currentGear){
+            for(let i in player.currentGear.beequips){
+                if(player.currentGear.beequips[i].unseen){hasBeequipAlert=true;break}
+            }
+        }
+        let showBeequipAlert=hasBeequipAlert&&currentPage!==4
+        beequipNotificationBadge.style.display=showBeequipAlert?'inline':'none'
+        // The inventory page's innerHTML is rebuilt during setup, so look up
+        // the Beequips button badge dynamically instead of caching it.
+        let inventoryBeequipsButtonBadge=document.getElementById('inventoryBeequipsButtonBadge')
+        if(inventoryBeequipsButtonBadge)
+            inventoryBeequipsButtonBadge.style.display=showBeequipAlert?'inline':'none'
+    }
     let hotbarSlots=document.getElementsByClassName('hotbarSlot')
     let autoHotbarButtons=document.getElementsByClassName('autoHotbarButton')
     let roboQuestMenu=document.getElementById('roboQuestMenu')
@@ -1474,9 +1501,10 @@ function BeeSwarmSimulator(DATA){
         unfocusGame()
         
         if(currentPage!==1){
-            
-            questNotifications.clear()
-            questCompletionBadge.style.display='none'
+
+            for(let i in player.quests)
+                delete player.quests[i].alert
+            updateNotificationBadges()
 
             if(currentPage!==null)
             pages[currentPage].style.display='none'
@@ -1709,7 +1737,9 @@ function BeeSwarmSimulator(DATA){
         pages[currentPage].style.display='none'
         unfocusGame()
         currentPage=4
-        beequipNotificationBadge.style.display='none'
+        for(let i in player.currentGear.beequips)
+            delete player.currentGear.beequips[i].unseen
+        updateNotificationBadges()
         pages[currentPage].style.display='block'
         player.itemDragging=false
         player.beequipDragging=false
@@ -25259,7 +25289,7 @@ function BeeSwarmSimulator(DATA){
         out.defaultStats={}
         
         out.quests=[]
-        let notifiedReadyQuests=new WeakSet()
+        out.notifiedReadyQuests=new WeakSet()
         out.beesmasDiag=''
         
         out.addQuest=function(name,req,NPCName){
@@ -25273,15 +25303,14 @@ function BeeSwarmSimulator(DATA){
             }
             
             let quest={name:name,req:req,NPC:NPC,isBeesmasQuest:beesmasQuest,completed:false,completionStateInitialized:true}
+            if(currentPage!==1) quest.alert=true
             if(beesmasQuest){
                 
                 if(!player.extraInfo.beesmasQuestDefs) player.extraInfo.beesmasQuestDefs={}
                 player.extraInfo.beesmasQuestDefs[NPC]={name:name,req:req.map(function(r){return r.slice(0,3)})}
             }
             out.quests=[quest,...out.quests]
-            questNotifications.add(quest)
-            if(currentPage!==1)
-                questCompletionBadge.style.display='inline'
+            updateNotificationBadges()
             playEffectSound('QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
@@ -26592,11 +26621,11 @@ function BeeSwarmSimulator(DATA){
             
             let p=beequips[type].potentials[(Math.random()*beequips[type].potentials.length)|0],st=beequips[type].generateStats(p)
 
-            out.currentGear.beequips.push({type:type,bee:null,stats:st,id:out.extraInfo.beequipIds++,potential:p,waxes:[]})
-            
-            if(currentPage!==4)
-                beequipNotificationBadge.style.display='inline'
+            let beequip={type:type,bee:null,stats:st,id:out.extraInfo.beequipIds++,potential:p,waxes:[]}
+            if(currentPage!==4) beequip.unseen=true
+            out.currentGear.beequips.push(beequip)
 
+            updateNotificationBadges()
             out.updateBeequipPage()
         }
         
@@ -28087,10 +28116,10 @@ function BeeSwarmSimulator(DATA){
                 if(questNPC)
                     questNPC['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isComplete
 
-                if(isComplete&&!notifiedReadyQuests.has(quest)){
+                if(isComplete&&!out.notifiedReadyQuests.has(quest)){
 
-                    notifiedReadyQuests.add(quest)
-                    questNotifications.add(quest)
+                    out.notifiedReadyQuests.add(quest)
+                    if(currentPage!==1) quest.alert=true
                     let npcName=quest.NPC==='stickbug'?'Stick Bug':MATH.doGrammar(quest.NPC)
                     out.addMessage('Your quest is ready for '+npcName+'!')
 
@@ -28099,16 +28128,11 @@ function BeeSwarmSimulator(DATA){
 
                 }else if(!isComplete){
 
-                    notifiedReadyQuests.delete(quest)
+                    out.notifiedReadyQuests.delete(quest)
                 }
             }
 
-            for(let quest of questNotifications){
-                if(!out.quests.includes(quest))
-                    questNotifications.delete(quest)
-            }
-
-            questCompletionBadge.style.display=questNotifications.size&&currentPage!==1?'inline':'none'
+            updateNotificationBadges()
 
             if(shouldPlayReadyQuestDing)
                 playEffectSound('Ding',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
@@ -38017,6 +38041,12 @@ function BeeSwarmSimulator(DATA){
             NPCs[i].activeQuest=activeQuests[i]
             NPCs[i].activeQuest_beesmas=activeQuests_beesmas[i]
         }
+
+        // Quests that were already complete in the save have been announced;
+        // avoid re-firing their ready message and red "!" on every load.
+        for(let i in player.quests)
+            if(player.isQuestComplete(player.quests[i]))
+                player.notifiedReadyQuests.add(player.quests[i])
 
         // Restore any Beesmas quest whose dialogue shows it was accepted but
         // which was removed from an older save's quest list before turn-in.

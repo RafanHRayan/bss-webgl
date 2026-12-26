@@ -28,9 +28,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Add Festive Planters to the game.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
-- [ ] Fix red "!" alert logic.
-  - [ ] For quests.
-  - [ ] For beequips.
+- [x] Fix red "!" alert logic.
+  - [x] For quests.
+  - [x] For beequips.
     - [x] Change Beequips button in inventory menu.
 - [ ] Extend Beesmas to halfway through February.
 - [ ] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
