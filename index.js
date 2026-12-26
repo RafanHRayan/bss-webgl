@@ -19756,7 +19756,7 @@ function BeeSwarmSimulator(DATA){
             triggers['harvest_'+this.type+'_planter'].minY=100000
             triggers['harvest_'+this.type+'_planter'].maxY=100000
 
-            if(this.type!=='paper'){
+            if(this.type!=='paper'&&this.type!=='festive'){
 
                 items[this.type+'Planter'].amount++
                 player.updateInventory()
@@ -36541,15 +36541,15 @@ function BeeSwarmSimulator(DATA){
     // Vertical ribbon (front-to-back) - green
     c(0,0,0,0.12,2.05,10,0,0.5,0,90,0,0,0.12,true,true,true)
     // Horizontal ribbon (left-to-right) - green
-    c(0,0,0,0.12,2.05,10,0,0.5,0,0,0,90,0.12,true,true,true)
+    c(0,0,0,0.12,2.05,10,0,0.5,0,90,0,0,0.12,true,true,true)
 
     // Bow center on top
     b(0,1.1,0,0.2,0.1,0.2,1,0.8,0)
     // Bow loops - four cylinders crossing at center
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,0,45,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,0,-45,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,90,45,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,90,-45,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,45,0,0,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,-45,0,0,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,45,0,90,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,-45,0,90,0.14,true,true,true)
 
     // Gold bow knot
     b(0,1.1,0,0.09,0.09,0.09,1,0.8,0)
