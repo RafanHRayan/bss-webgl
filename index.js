@@ -1723,7 +1723,7 @@ function BeeSwarmSimulator(DATA){
 
     window.getBeequipSlotCost=function(){
         
-        return 50*(player.extraInfo.beequipSlots-5)
+        return 2*(player.extraInfo.beequipSlots-5)
     }
 
     window.closeBeequipSlotModal=function(){
@@ -1767,8 +1767,12 @@ function BeeSwarmSimulator(DATA){
         e.stopPropagation()
         unfocusGame()
         window.closeBeequipSlotModal()
-        pages[4].style.display='none'
-        currentPage=null
+
+        if(currentPage!==null)
+            pages[currentPage].style.display='none'
+        currentPage=0
+        pages[0].style.display='block'
+        player.updateInventory()
         player.itemDragging=false
         player.beequipDragging=false
         player.beequipLookingAt=false
@@ -1797,6 +1801,18 @@ function BeeSwarmSimulator(DATA){
         
         window.closeBeequipSlotModal()
     }
+
+    // #abilityUI has pointer-events:none, so the modal re-enables them for
+    // itself and keeps its clicks from reaching the game canvas or the menu.
+    beequipSlotModal.addEventListener('mousedown',function(e){
+        
+        e.stopPropagation()
+    })
+
+    beequipSlotModal.addEventListener('click',function(e){
+        
+        e.stopPropagation()
+    })
 
     catalogButton.onclick=function(e){
         
@@ -26590,6 +26606,14 @@ function BeeSwarmSimulator(DATA){
             let slotsCountEl=document.getElementById('beequipSlotsCount')
             if(slotsCountEl)
                 slotsCountEl.textContent=out.currentGear.beequips.length+'/'+out.extraInfo.beequipSlots
+
+            let headerEl=document.getElementById('beequipCaseHeader'),
+                slotsLabelEl=document.getElementById('beequipSlotsLabel'),
+                showCaseHeader=out.beequipLookingAt===false
+            if(headerEl)
+                headerEl.style.display=showCaseHeader?'flex':'none'
+            if(slotsLabelEl)
+                slotsLabelEl.style.display=showCaseHeader?'flex':'none'
             
             if(out.beequipLookingAt===false){
                 
