@@ -32,9 +32,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] For quests.
   - [ ] For beequips.
     - [x] Change Beequips button in inventory menu.
-  - [ ] For badges.
-    - [ ] Make it so badges need to be claimed in order to have the effects take place.
-- [ ] Extend Beesmas to halfway theough February.
+- [ ] Extend Beesmas to halfway through February.
 - [ ] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
 - [ ] Beesmas machines being completed and ornaments being placed during dialogue should have a sound.
 - [ ] "Jelly until" confirmations and overhaul.
