@@ -36531,18 +36531,57 @@ function BeeSwarmSimulator(DATA){
     verts=[]
     index=[]
 
-    b(0,0,0,1.1,3,1.1,1,0.1,0.1)
-    b(0,0,0,1,3.05,1,0.35*1,0.1*0.35,0.1*0.35)
-    b(0.275,0.7,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,45)
-    b(-0.275,0.7,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,-45)
-    b(0.275,0.3,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,45)
-    b(-0.275,0.3,0,0.85,0.1,1.11,1*0.6,0.7*0.6,0.3*0.6,0.001,0,-45)
-    c(0,1.5,0,0.35,0.1,10,0.8,0.8,0,-90,0,0,0.35,true,true,true)
-    c(0,1.52,0,0.3,0.1,10,1,0.8,0,-90,0,0,0.3,true,true,true)
-    b(-0.35,1.5,0,0.1,0.1,1.1,0,0.5,0,0,0,0)
-    b(0.35,1.5,0,0.1,0.1,1.1,0,0.5,0,0,0,0)
-    b(0,1.5,-0.35,1.1,0.1,0.1,0,0.5,0,0,0,0)
-    b(0,1.5,0.35,1.1,0.1,0.1,0,0.5,0,0,0,0)
+    // Main gift box body - red
+    b(0,0,0,1.0,2.0,1.0,1,0.1,0.1)
+    // Top rim - darker red
+    b(0,1.0,0,1.05,0.2,1.05,0.8,0.1,0.1)
+    // Bottom base - darker red
+    b(0,-0.05,0,1.05,0.15,1.05,0.8,0.1,0.1)
+
+    // Vertical ribbon (front-to-back) - green
+    c(0,0,0,0.12,2.05,10,0,0.5,0,90,0,0,0.12,true,true,true)
+    // Horizontal ribbon (left-to-right) - green
+    c(0,0,0,0.12,2.05,10,0,0.5,0,0,0,90,0.12,true,true,true)
+
+    // Bow center on top
+    b(0,1.1,0,0.2,0.1,0.2,1,0.8,0)
+    // Bow loops - four cylinders crossing at center
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,0,45,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,0,-45,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,90,45,0.14,true,true,true)
+    c(0,1.1,0,0.14,0.55,8,1,0.85,0,0,90,-45,0.14,true,true,true)
+
+    // Gold bow knot
+    b(0,1.1,0,0.09,0.09,0.09,1,0.8,0)
+
+    // Small green sprout from top center
+    c(0,1.25,0,0.05,0.25,6,0,0.7,0,0,0,0,0.05,true,true,true)
+
+    // Baubles around the rim - alternating red and blue
+    let _ico = MATH.icosphere(1)
+    let baubleVOffset = verts.length / 6
+    let baubleCount = _ico.verts.length / 3
+    let baublePositions = [
+        [0.45, 1.08, 0.45], [-0.45, 1.08, 0.45], [0.45, 1.08, -0.45], [-0.45, 1.08, -0.45],
+        [0.45, 1.08, 0], [-0.45, 1.08, 0], [0, 1.08, 0.45], [0, 1.08, -0.45]
+    ]
+    for (let bi = 0; bi < baublePositions.length; bi++) {
+        let [bx, by, bz] = baublePositions[bi]
+        let isRed = bi % 2 === 0
+        for (let i = 0; i < _ico.verts.length; i += 3) {
+            verts.push(
+                _ico.verts[i] * 0.06 + bx,
+                _ico.verts[i + 1] * 0.06 + by,
+                _ico.verts[i + 2] * 0.06 + bz,
+                isRed ? 1 : 0,
+                isRed ? 0.1 : 0,
+                isRed ? 0.1 : 1
+            )
+        }
+        for (let ii = 0; ii < _ico.index.length; ii++) {
+            index.push(_ico.index[ii] + baubleVOffset + bi * baubleCount)
+        }
+    }
 
     gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanter.vertBuffer)
     gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
