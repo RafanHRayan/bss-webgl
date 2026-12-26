@@ -26724,6 +26724,7 @@ function BeeSwarmSimulator(DATA){
 
                 let beequip=out.currentGear.beequips[out.beequipLookingAt],
                     beequipInfo=beequips[beequip.type],
+                    beequipName=MATH.doGrammar(beequip.type.replaceAll('candycane','candyCane')),
                     isEquipped=beequip.bee&&out.hive[beequip.bee[1]][beequip.bee[0]].type,
                     onlyForNames=[],
                     reqOnlyFor=beequipInfo.reqStr.match(/Only For:\s*([^<]*)/i)
@@ -26751,7 +26752,8 @@ function BeeSwarmSimulator(DATA){
                 }).join('')
 
                 out.beequipPageHTML="<div class='beequipDetail'>"
-                    +"<div class='beequipDetailHeader'><button type='button' class='beequipDetailClose uiXButton uiBevel' onmousedown='window.exitBeequipLooking()'>X</button><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailFacts'>"
+                    +"<div class='beequipCaseHeader uiBevel'>"+beequipName+"<button type='button' class='uiXButton uiBevel' onmousedown='window.exitBeequipLooking()'>X</button></div>"
+                    +"<div class='beequipDetailHeader'><svg class='beequipDetailIcon'>"+c+"<div class='beequipDetailFacts'>"
                     +"<div class='beequipDetailFact'>Level: "+beequipInfo.level+"</div>"
                     +"<div class='beequipDetailFact'>Color: "+MATH.doGrammar(beequipInfo.color)+"</div>"
                     +"<div class='beequipDetailFact'>Potential: "+beequip.potential+"</div>"
