@@ -31,6 +31,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix red "!" alert logic.
   - [ ] For quests.
   - [ ] For beequips.
+  - [ ] For badges.
+    - [ ] Make it so badges need to be claimed in order to have the effects take place.
 
 ## Dialogue Revamp
 
