@@ -31,8 +31,24 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix red "!" alert logic.
   - [ ] For quests.
   - [ ] For beequips.
+    - [ ] Change Beequips button in inventory menu.
   - [ ] For badges.
     - [ ] Make it so badges need to be claimed in order to have the effects take place.
+- [ ] Extend Beesmas to halfway theough February.
+- [ ] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
+- [ ] Beesmas machines being completed and ornaments being placed during dialogue should have a sound.
+- [ ] "Jelly until" confirmations and overhaul.
+  - [ ] Feed bitterberries until mutation.
+- [ ] Empty hive slots in the world should not have borders.
+- [ ] Change Beesmas-related token and effect icons like for Festive Gifts?
+- [ ] Overhaul Bees menu.
+  - [ ] See amount of each bee type in hive.
+  - [ ] Update bee "compendium" to be have backgrounds the color of the bee.
+  - [ ] See which gifted types have been discovered.
+- [ ] Fix quest container borders (give images).
+- [ ] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
+- [ ] Stinger Shop and extra Vicious Bee gifted bonus?
+- [ ] Do 20 Bee Gate machines have an extended interaction box?
 
 ## Dialogue Revamp
 
