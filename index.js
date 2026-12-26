@@ -36558,7 +36558,7 @@ function BeeSwarmSimulator(DATA){
     c(0,1.25,0,0.05,0.25,6,0,0.7,0,0,0,0,0.05,true,true,true)
 
     // Baubles around the rim - alternating red and blue
-    let _ico = MATH.icosphere(1)
+    _ico = MATH.icosphere(1)
     let baubleVOffset = verts.length / 6
     let baubleCount = _ico.verts.length / 3
     let baublePositions = [
