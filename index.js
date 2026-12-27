@@ -25772,6 +25772,27 @@ function BeeSwarmSimulator(DATA){
             }
         }
         
+        // Regenerates a repeatable NPC's dialogue. Polar Bear's dialogue has
+        // separate intro, quest offer, and turn-in portions, so he resumes at
+        // the right portion instead of replaying everything on each talk.
+        out.refreshRepeatableDialogue=function(i){
+            
+            NPCs[i].dialogue=[...window['dialogue_'+i](out,items,NPCs)(NPCs[i].portionsDone)]
+            
+            if(i==='polarBear'){
+                
+                let introEnd=NPCs[i].dialogue.findIndex(function(line){return typeof line==='function'})+1,
+                    questEnd=NPCs[i].dialogue.findIndex(function(line,j){return j>=introEnd&&typeof line==='function'})+1,
+                    quest=out.quests.find(function(quest){return quest.NPC==='polarBear'&&!quest.isBeesmasQuest})
+                
+                NPCs[i].dialogueIndex=!NPCs[i].dialogueIndex_savable?0:quest&&out.isQuestComplete(quest)?questEnd:introEnd
+                
+            } else {
+                
+                NPCs[i].dialogueIndex=NPCs[i].dialogueIndex%NPCs[i].portionLength
+            }
+        }
+        
         out.onStartChat=function(i){
 
             unfocusGame()
@@ -25812,11 +25833,7 @@ function BeeSwarmSimulator(DATA){
                         NPCs[i].dialogueIndex=0
                         NPCs[i].dialogue=ROBO_BEAR_DIALOGUE.slice()
                     }
-                    if(NPCs[i].repeatable){
-
-                        NPCs[i].dialogueIndex=NPCs[i].dialogueIndex%NPCs[i].portionLength
-                        NPCs[i].dialogue=[...window['dialogue_'+i](out,items,NPCs)(NPCs[i].portionsDone)]
-                    }
+                    if(NPCs[i].repeatable) out.refreshRepeatableDialogue(i)
                 }],catchmeoutsidehowboutdat]:[catchmeoutsidehowboutdat])],...NPCs[i].present()]
 
                 player.presentChat=chat
@@ -25841,8 +25858,7 @@ function BeeSwarmSimulator(DATA){
 
             if(NPCs[i].needsTranslator&&!NPCs[i].translatored){
 
-                NPCs[i].dialogueIndex=NPCs[i].dialogueIndex%NPCs[i].portionLength
-                NPCs[i].dialogue=[...window['dialogue_'+i](out,items,NPCs)(NPCs[i].portionsDone)]
+                out.refreshRepeatableDialogue(i)
                 diag='dialogue'
                 diagIndex='dialogueIndex'
 
@@ -25850,8 +25866,7 @@ function BeeSwarmSimulator(DATA){
                 
                 if(NPCs[i].repeatable){
 
-                    NPCs[i].dialogueIndex=NPCs[i].dialogueIndex%NPCs[i].portionLength
-                    NPCs[i].dialogue=[...window['dialogue_'+i](out,items,NPCs)(NPCs[i].portionsDone)]
+                    out.refreshRepeatableDialogue(i)
 
                 } else {
 
@@ -30018,7 +30033,6 @@ function BeeSwarmSimulator(DATA){
         
         polarBear:{
             
-            portionLength:10,
             portionsDone:0,
             seed:(Math.random()*100000*(Math.random()<0.5?-1:1))|0,
             repeatable:true,
@@ -38069,6 +38083,7 @@ function BeeSwarmSimulator(DATA){
                 save.NPCs[i].seed=NPCs[i].seed
                 save.NPCs[i].translatored=NPCs[i].translatored
                 save.NPCs[i].portionsDone=NPCs[i].portionsDone
+                if(i==='polarBear') save.NPCs[i].pendingReward=NPCs[i].pendingReward
             }
         }
 
@@ -38311,6 +38326,7 @@ function BeeSwarmSimulator(DATA){
             NPCs[i].seed=save.NPCs[i].seed
             NPCs[i].portionsDone=save.NPCs[i].portionsDone
             NPCs[i].translatored=save.NPCs[i].translatored
+            if(i==='polarBear') NPCs[i].pendingReward=save.NPCs[i].pendingReward
 
             NPCs[i].activeQuest=activeQuests[i]
             NPCs[i].activeQuest_beesmas=activeQuests_beesmas[i]

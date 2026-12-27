@@ -121,7 +121,7 @@ window.dialogue_blackBear=function(player,items){
         "If you collect me pollen from a variety of flower fields, I'll give you my <b>Silver Egg</b>!",
         function(){player.addQuest('Variety Fetcher',[['bluePollen',1000],['redPollen',1000],['whitePollen',1000]],'blackBear');},
         "Impressive!",
-        "With your dedication, I trust the bee that hatches from this [Silver Egg] will go on to become a fine honey maker.",
+        "With your dedication, I trust the bee that hatches from this <b>Silver Egg</b> will go on to become a fine honey maker.",
         "Here you go!",
         function(){addReward([['honey',1150],['silverEgg',1],['gumdrops',3]])},
 
@@ -388,28 +388,48 @@ window.dialogue_blackBear=function(player,items){
 
         // Pause
 
-        "Just 4 quests left!",
+        "A little of this, a little of that, that's the only way for me. Variety isn't only delicious, it's also smart!",
+        "By collecting from each of the different flower fields, you can earn a variety of badges. Each badge has its own badge in the Badge Menu, as I'm sure you've noticed by now.",
+        "It's important to obtain many badges to maximize your honeymaking stats! For that reason, you should try to spend time in each and every field.",
         function(){player.addQuest('Smorgasbord',[['pollenFromRoseField',40000000],['pollenFromPineTreeForest',40000000],['pollenFromPineapplePatch',40000000],['pollenFromBambooField',40000000],['pollenFromStrawberryField',40000000],['pollenFromSunflowerField',40000000]],'blackBear');},
-        "Excellent!",
+        "Now that's what I call a smorgasboard of pollen! Great job!",
+        "3 more quests and the <b>Mythic Egg</b> is yours!",
+        "Come talk to me again when you're ready for another quest.",
         function(){addReward([['honey',100000000],['royalJelly',5],['pineapple',75],['tropicalDrink',3]])},
 
-        "These are the last 3 quests, so prepare for them, cuz they won't be easy :)",
+        "Have you met Spirit Bear? She's the oldest bear I know. She's also the sleepiest bear, and the richest bear...",
+        "And definitely the most talkative. She just won't stop talking! But she knows a thing or two about honey for sure. Especially honey from White pollen.",
+        "Anyway, here's your next quest.",
         function(){player.addQuest('All-Whitey Then',[['whitePollen',250000000],['pollenFromPumpkinPatch',100000000],['pollenFromSpiderField',75000000],['pollenFromDandelionField',30000000]],'blackBear');},
-        "How did you manage do to that??? I made sure to make them impossible!!!",
-        "Welp here are your rewards:",
+        "Nice job! When it comes to collecting White pollen, your swarm does quite all-white!",
+        "2 more quests and the <b>Mythic Egg</b> is yours!",
+        "Come talk to me again when you're ready for another quest.",
         function(){addReward([['honey',300000000],['oil',3],['glue',3],['treat',25],['jellyBeans',3]])},
 
-        "This is the second to last quest you'll have to deal with!",
-        "Try collecting pollen while being attacked!",
+        "Take a look at your swarm now. It sure looks strong! You've come a long way...",
+        "Remember when you hive was just a bunch of Basic and Rare Bees? Look at how much they've leveled, too! Stuff like the Werewolf is no match for you anymore.",
+        "But no matter how tough you get, there always seems to be someone tougher. To truly be a top honeymaker, you've got to keep fighting your way to the top!",
+        "Here's your next quest.",
         function(){player.addQuest('Boss Battles',[['pollenFromStumpField',75000000],['pollenFromCoconutField',50000000],['pollenFromAntField',20000000]],'blackBear');},
-        "Woah! You're so close to the Mythic Egg!",
-        "Here is some stuffs to help with the quest!",
+        "Oh good, you're done! Those fields are way too intense for me. I couldn't even watch!",
+        "A hive as strong as yours is perfectly suited for a Mythic Bee.",
+        "Just 1 last quest and the <b>Mythic Egg</b> is all yours!",
+        "Come talk to me again when you're ready for it.",
         function(){addReward([['honey',200000000],['stinger',3],['glue',2],['royalJelly',2],['glitter',1],['treat',250]])},
 
-        "This is it...the final quest. Complete this big task and you'll earn the rare and mysterious Mythic Egg!",
+        "There are all sorts of myths, but they all have something in common.",
+        "Each one starts as a story so great and fantastic, that it lasts for eons and eons!",
+        "With your talent as a beekeeper, your story is sure to go down as a great myth as well! Bears all over will rave about your bees and your honey for ages to come!",
+        "Let's prove it right now, with my most challenging quest yet.",
+        "After this final test, you'll be ready to hatch a Mythic Bee!",
+        "Good luck...",
         function(){player.addQuest('Myth in the Making',[['redPollen',1000000000],['bluePollen',1000000000],['pollenFromSunflowerField',50000000],['pollenFromDandelionField',50000000],['pollenFromMushroomField',50000000],['pollenFromBlueFlowerField',50000000],['pollenFromCloverField',50000000],['pollenFromStrawberryField',50000000],['pollenFromSpiderField',50000000],['pollenFromBambooField',50000000],['pollenFromPineapplePatch',50000000],['pollenFromRoseField',50000000],['pollenFromPineTreeForest',50000000],['pollenFromCactusField',50000000],['pollenFromPumpkinPatch',50000000],['pollenFromMountainTopField',50000000],['pollenFromCoconutField',50000000],['pollenFromPepperPatch',50000000]],'blackBear');},
-        "WOW! YOU DID IT!",
-        "Here's the ultimate Mythic Egg!",
+        "You've done it again! You truly are a legend! Your swarm is the pride of the mountain. At least in my mind!",
+        "I can't think of anyone else who more deserves this: My <b>Mythic Egg</b>! Let's see what Mythic Bee destiny has in store for you.",
+        "You've completed the last of my main quests. They seemed to go by so fast!",
+        "But from here on out, I'll still give you random quests to keep you busy.",
+        "Maybe some day I'll find something even rarer to give you...",
+        "Until then, keep making honey! Talk later!",
         function(){addReward([['honey',1000000000],['mythicEgg',1],['royalJelly',5],['glitter',1],['glue',1],['treat',1000],['redExtract',1],['blueExtract',1],['enzymes',1],['oil',1]])},
 
         "You have completed my final quest!",
@@ -500,22 +520,41 @@ window.dialogue_polarBear=function(player,items,NPCs){
         
         player.updateInventory()
         NPCs.polarBear.portionsDone++
+        NPCs.polarBear.pendingReward=undefined
     }
 
     return function(diff){
 
         let rand=mulberry32(NPCs.polarBear.seed+diff)
 
-        let rew=[['honey',100000+((rand()*12-2)|0)*10000],['treat',10+(rand()*4|0)*5]]
+        let rew=NPCs.polarBear.pendingReward||[['honey',100000+((rand()*12-2)|0)*10000],['treat',10+(rand()*4|0)*5]]
         
-        if(rand()<0.5) rew.push(['ticket',1])
-        if(rand()<0.2) rew.push([['glitter','magicBean','oil','enzymes','glue'][(rand()*5)|0],1])
+        if(!NPCs.polarBear.pendingReward){
+            
+            if(rand()<0.5) rew.push(['ticket',1])
+            if(rand()<0.2) rew.push([['glitter','magicBean','oil','enzymes','glue'][(rand()*5)|0],1])
+        }
 
         return [
-            "Hey there! You hungry? If you collect the ingredients, I'll cook us up something good.",
-            "So good it'll permanently increase the maximum energy of your bees by 5%! I'll even throw in some honey for dessert!",
-            "Now, if you'll excuse me, I'm going back to coding. I don't do this in the real game, but I heard polar bears are nerds at coding.",
+
+            // Intro
+            "Whoa! Haven't seen you before.",
+            "I'm Polar Bear. I don't get many visitors this high up the mountain...",
+            "Would you mind helping me out? You see, I love to cook. But it's hard for me to collect ingredients...",
+            "I can't go down there, though. It's just too hot!",
+            "If you get the ingredients, I'll share my dishes with you and your bees. My food's so good it gives you Polar Power!",
+            "Polar Power permanently increases the energy of your bees by 5%. More energy lets them work longer before they need to return to the hive to sleep.",
+            "I'll even throw in some honey for dessert! Sounds like a win-win to me! What do you say?",
+            "Come talk to me again whenever you're ready to start cooking.",
+            function(){},
+
+            // Quest offer
+            "Hey there! You hungry?",
+            "If you collect the ingredients, I'll cook us up something good.",
+            "Here's what I'll need...",
             function(){
+
+                NPCs.polarBear.pendingReward=rew
 
                 switch((player.discoveredBees.length>24&&rand()<0.5?rand()*8:rand()*7+1)|0){
 
@@ -573,9 +612,13 @@ window.dialogue_polarBear=function(player,items,NPCs){
 
                 }
             },
+
+            // Quest turn-in
             "That's all the ingredients I need! Ok, let me whip something up...",
-            "...(chop)...(chop)... ...(sizzle)...",
-            "A dash of honey... ...(stir)...",
+            "<em>*chop* *chop*</em>",
+            "<em>*sizzle*</em>",
+            "A dash of honey...",
+            "<em>*stir*</em>",
             "All done! Enjoy!",
             "Well, I'm always ready to eat. I'll be waiting when you're ready for more cooking!",
             function(){addReward(rew)}

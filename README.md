@@ -50,8 +50,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 - [ ] Overhaul dialogue.
   - [ ] Black Bear (in progress)
+    - [ ] Give Black Bear repeatable quests.
   - [ ] Mother Bear
-  - [ ] Brown and Polar Bear
+  - [ ] Brown Bear
+  - [ ] Polar Bear (in progress)
   - [ ] Panda Bear
   - [ ] Science Bear
   - [ ] Dat
