@@ -25,13 +25,16 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 - [x] Collapsible and drag-to-reorder quest list.
 - [x] Fix up Festive Planters.
+- [x] Extend Beesmas to halfway through February.
+- [x] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
+- [x] Fix up Quest Rewards Modal.
+  - [x] Make it expand with amount of rewards.
+  - [x] Use icons instead of text.
+- [x] Feed bitterberries until mutation.
 - [ ] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
-- [x] Extend Beesmas to halfway through February.
-- [x] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
 - [ ] "Jelly until" confirmations and overhaul.
-  - [x] Feed bitterberries until mutation.
 - [ ] Empty hive slots in the world should not have borders.
 - [ ] Overhaul Bees menu.
   - [ ] See amount of each bee type in hive.
@@ -42,9 +45,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
-- [x] Fix up Quest Rewards Modal.
-  - [x] Make it expand with amount of rewards.
-  - [x] Use icons instead of text.
 
 ## Dialogue Revamp
 
