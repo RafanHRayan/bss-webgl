@@ -33964,11 +33964,7 @@ function BeeSwarmSimulator(DATA){
                 inner.style.overflow='hidden'
                 inner.style.pointerEvents='none'
 
-                if(empty){
-
-                    inner.innerHTML="<div style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgb(60,85,170);font-size:16px'>•</div>"
-
-                } else {
+                if(!empty){
 
                     let face=getHiveOverviewFace(slot.type,slot.gifted)
 
