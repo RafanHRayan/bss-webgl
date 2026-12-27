@@ -25529,7 +25529,7 @@ function BeeSwarmSimulator(DATA){
                 let box=src.cloneNode(true)
                 box.removeAttribute('id')
                 box.setAttribute('viewBox','0 0 30 30')
-                box.style.cssText='width:52px;height:52px;display:block;flex:0 0 52px;border:2px solid rgb(0,0,0);box-sizing:border-box;border-radius:3px'
+                box.style.cssText='width:38px;height:38px;display:block;flex:0 0 38px;border:2px solid rgb(0,0,0);box-sizing:border-box;border-radius:2px'
                 
                 for(let el of Array.from(box.querySelectorAll('[id]'))){
                     
@@ -25569,7 +25569,7 @@ function BeeSwarmSimulator(DATA){
                         
                         let label=document.createElement('div'),text='x'+MATH.addCommas(honey+'')
                         label.textContent=text
-                        label.style.fontSize=fitCountSize(text,32,10,(menu?menu.clientWidth:390)-112)
+                        label.style.fontSize=fitCountSize(text,22,9,(menu?menu.clientWidth:200)-68)
                         row.appendChild(label)
                         list.appendChild(row)
                     }
@@ -25585,11 +25585,11 @@ function BeeSwarmSimulator(DATA){
                             
                             let fallback=document.createElement('div')
                             fallback.textContent=MATH.doGrammar(others[i][0])
-                            fallback.style.cssText='width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center'
+                            fallback.style.cssText='width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center'
                             tile.appendChild(fallback)
                         }
                         
-                        tile.appendChild(makeCount(others[i][1],16,54))
+                        tile.appendChild(makeCount(others[i][1],12,38))
                         grid.appendChild(tile)
                     }
                 }

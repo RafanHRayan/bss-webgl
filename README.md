@@ -24,7 +24,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 ## General
 
 - [x] Collapsible and drag-to-reorder quest list.
-- [ ] Fix up Festive Planters.
+- [x] Fix up Festive Planters.
 - [ ] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
