@@ -25,9 +25,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 - [x] Collapsible and drag-to-reorder quest list.
 - [ ] Fix up Festive Planters.
+- [ ] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
-- [ ] Extend Beesmas to halfway through February.
+- [x] Extend Beesmas to halfway through February.
 - [x] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
 - [ ] Beesmas machines being completed and ornaments being placed during dialogue should have a sound.
 - [ ] "Jelly until" confirmations and overhaul.

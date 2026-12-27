@@ -444,7 +444,7 @@ function BeeSwarmSimulator(DATA){
     let beesmasNow=new Date(),
         beesmasStartYear=beesmasNow.getMonth()>=10?beesmasNow.getFullYear():beesmasNow.getFullYear()-1,
         beesmasStart=new Date(beesmasStartYear,10,17),
-        beesmasEnd=new Date(beesmasStartYear+1,1,1)
+        beesmasEnd=new Date(beesmasStartYear+1,1,15)
 
     window.isBeesmas=beesmasNow>=beesmasStart&&beesmasNow<beesmasEnd
     
@@ -8280,14 +8280,15 @@ function BeeSwarmSimulator(DATA){
             }
         },
 
-        festiveCheer:{
+        beesmasCheer:{
             
             u:128*6/2048,v:128*13/2048,
-            svg:document.getElementById('festiveCheer'),
-            cooldown:document.getElementById('festiveCheer_cooldown'),
-            amount:document.getElementById('festiveCheer_amount'),
+            svg:document.getElementById('beesmasCheer'),
+            cooldown:document.getElementById('beesmasCheer_cooldown'),
+            amount:document.getElementById('beesmasCheer_amount'),
             maxCooldown:10,
             maxAmount:1,
+            tokenLife:8,
             
             update:(amount,player)=>{
                 
@@ -8413,17 +8414,26 @@ function BeeSwarmSimulator(DATA){
 
         festiveGifts:{
             
-            desc:"Creates a ring of 7(+1 per 4 lvls) gifts and grants Beesmas Cheer. Beesmas Cheer applies +100% instant conversion and x1.5 convert rate for 10s. Gifts given can include<br><br>• Common Gifts: honey, red boost tokens, treats, fruits, royal jelly, gumdrops.<br><br>• Rare Gifts: tickets, extracts, micro-converters, and magic beans.<br><br>• If the bee is gifted, these additional gifts maybe rewarded: glitter, oil, enzymes, field dice, and star jelly.",
+            desc:"Creates a ring of 7(+1 per 4 lvls) gifts, with a 50% chance to also spawn a Festive Blessing token and, if the bee is gifted, a 25% chance to spawn a Beesmas Cheer token. Festive Blessing applies +100% instant conversion, x1.25 convert rate, x1.25 pollen, and x1.1 bee speed for 10s. Beesmas Cheer applies +100% instant conversion and x1.5 convert rate for 10s. Gifts given can include<br><br>• Common Gifts: honey, red boost tokens, treats, fruits, royal jelly, gumdrops.<br><br>• Rare Gifts: tickets, extracts, micro-converters, and magic beans.<br><br>• If the bee is gifted, these additional gifts maybe rewarded: glitter, oil, enzymes, field dice, and star jelly.",
             trialCooldown:100,trialRate:0.05,
             u:128*6/2048,v:128*13/2048,
             tokenLife:8,
             
             func:function(params){
                 
-                player.addEffect('festiveCheer')
                 player.addMessage('🎁 Festive Bee created some gifts! 🎁',COLORS.redArr)
 
-                let amountOfTokens=(7+params.bee.level*0.25)|0,radius=amountOfTokens*0.2+1.75
+                let totalTokens=(7+params.bee.level*0.25)|0,
+                    radius=totalTokens*0.2+1.75,
+                    specialTokens=[]
+
+                if(Math.random()<0.5)
+                    specialTokens.push('festiveBlessing')
+
+                if(params.bee.gifted&&Math.random()<0.25)
+                    specialTokens.push('beesmasCheer')
+
+                let amountOfTokens=Math.max(1,totalTokens-specialTokens.length)
 
                 let dropTable=['redBoost','redBoost','redBoost','treat','treat','strawberry','blueberry','sunflowerSeed','pineapple','honey','honey','gumdrops','royalJelly']
 
@@ -8449,6 +8459,14 @@ function BeeSwarmSimulator(DATA){
                     x=p[0]
                     y=p[1]
                     z=p[2]
+                }
+
+                for(let i=0;i<specialTokens.length;i++){
+
+                    let a=Math.random()*MATH.TWO_PI,
+                        type=specialTokens[i]
+
+                    objects.tokens.push(new Token(effects[type].tokenLife,[x+Math.cos(a)*radius,y,z+Math.sin(a)*radius],type))
                 }
         
                 for(let i=0,inc=MATH.TWO_PI/amountOfTokens;i<MATH.TWO_PI;i+=inc){
@@ -25365,7 +25383,7 @@ function BeeSwarmSimulator(DATA){
             }
             out.quests=[quest,...out.quests]
             updateNotificationBadges()
-            playEffectSound(beesmasQuest?'FestiveGifts':'QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],'other')
+            playEffectSound(beesmasQuest?'FestiveGifts':'QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],beesmasQuest?'token':'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
         }
@@ -25587,7 +25605,7 @@ function BeeSwarmSimulator(DATA){
                 theStuff()
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],completedQuest&&completedQuest.isBeesmasQuest?'token':'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -25615,7 +25633,7 @@ function BeeSwarmSimulator(DATA){
                 
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],completedQuest&&completedQuest.isBeesmasQuest?'token':'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -26961,7 +26979,7 @@ function BeeSwarmSimulator(DATA){
                 return hash
             }
 
-            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:Average Sans">'+(isBeesmas?'Beesmas ends in':'Beesmas is in')+'<br>'+MATH.doTime_withDays(secondsUntil(isBeesmas?1:17,isBeesmas?2:11))+'<div>'
+            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:Average Sans">'+(isBeesmas?'Beesmas ends in':'Beesmas is in')+'<br>'+MATH.doTime_withDays(secondsUntil(isBeesmas?15:17,isBeesmas?2:11))+'<div>'
 
             for(let i in bundles){
 
@@ -33975,7 +33993,9 @@ function BeeSwarmSimulator(DATA){
             rainCloud:'RainCloud',
             tornado:'RainCloud',
             festiveNymphBlessing:'FestiveBlessing',
-            festiveGifts:'FestiveGift',
+            festiveBlessing:'FestiveBlessing',
+            festiveGifts:'FestiveGifts',
+            beesmasCheer:'BeesmasCheer',
             fetch:'Fetch',
             glitch:'Glitch',
             impale:'Impale',
@@ -33997,7 +34017,7 @@ function BeeSwarmSimulator(DATA){
         if(type==='festiveGifts')
             return [1,0,0]
 
-        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='festiveCheer'||type==='honeydayBuff')
+        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='beesmasCheer'||type==='honeydayBuff')
             return [0,1,0]
 
         let isMoonlitSource=['fireflies','sparkles','moon sprout'].indexOf(String(source||'').toLowerCase())>-1
