@@ -8632,13 +8632,30 @@ function BeeSwarmSimulator(DATA){
 
             slot=player.hive[player.hiveIndex[1]][player.hiveIndex[0]],
             pluralTreatName=MATH.doPlural(MATH.doGrammar(type).toLowerCase()),
-            chanceOfGiftedRoll=args.giftedChance||(slot.bee.type==='buoyant'?1.15:1)/5000
+            chanceOfGiftedRoll=args.giftedChance||(slot.bee.type==='buoyant'?1.15:1)/5000,
+            isBitterberry=type==='bitterberry',
+            untilBtn=document.getElementById('feedUntilGifted'),
+            feedAllBtn=document.getElementById('feedAllTreat')
 
-        document.getElementById('feedUntilGifted').style.display=(args.hasFavorites&&beeInfo[slot.bee.type].favoriteTreat===type||args.alwaysGiftedable)&&!slot.gifted?'block':'none'
+        if(isBitterberry){
+            untilBtn.textContent='⚠️ Until Mutation'
+            untilBtn.style.display='block'
+        } else {
+            untilBtn.textContent='⚠️ Until Gifted'
+            untilBtn.style.display=(args.hasFavorites&&beeInfo[slot.bee.type].favoriteTreat===type||args.alwaysGiftedable)&&!slot.gifted?'block':'none'
+        }
 
         howManyToFeed.style.display='block'
         feedAmount.value=1
         howManyMessage.innerHTML='How many '+pluralTreatName+' will you feed to '+MATH.doGrammar(slot.bee.type)+' Bee?'
+
+        feedAllBtn.textContent='Feed All ('+items[type].amount+')'
+        feedAllBtn.style.fontSize='15px'
+        let feedAllSize=15
+        while(feedAllSize>8&&feedAllBtn.scrollWidth>feedAllBtn.clientWidth){
+            feedAllSize-=0.5
+            feedAllBtn.style.fontSize=feedAllSize+'px'
+        }
 
         howManyToFeed.onmousemove=feedAmount.oninput=function(){
             let a=feedAmount.value
@@ -8646,6 +8663,8 @@ function BeeSwarmSimulator(DATA){
         }
 
         document.getElementById('cancelFeeding').onclick=()=>howManyToFeed.style.display='none'
+
+        feedAllBtn.onclick=()=>feed(items[type].amount)
 
         function feed(amount){
             howManyToFeed.style.display='none'
@@ -8698,6 +8717,21 @@ function BeeSwarmSimulator(DATA){
 
         document.getElementById('feedUntilGifted').onclick=function(){
             
+            if(isBitterberry){
+                
+                let mutationChance=1/(slot.radioactive>0?15:50),
+                    am=MATH.simulateProbabilityTries(mutationChance)
+                
+                if(am<=items[type].amount){
+                    player.addMessage('After '+MATH.abvNumber(am+'')+' '+pluralTreatName+'...',COLORS.honey)
+                    feed(am)
+                } else {
+                    player.addMessage('The '+pluralTreatName+' failed to make the bee mutate :(',COLORS.redArr)
+                    feed(items[type].amount)
+                }
+                return
+            }
+            
             let am=MATH.simulateProbabilityTries(chanceOfGiftedRoll)
             
             if(am<=items[type].amount){
@@ -8711,7 +8745,7 @@ function BeeSwarmSimulator(DATA){
             } else {
                 
                 player.addMessage('The '+pluralTreatName+' failed to make the bee gifted :(',COLORS.redArr)
-                feed(items.blueberry.amount)
+                feed(items[type].amount)
             }
         }
     }

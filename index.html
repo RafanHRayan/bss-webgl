@@ -1065,41 +1065,107 @@
         cursor:pointer;
     }
     
-    #feedThisAmount{
-        
-        margin-top:50px;
-        margin-left:5px;
-        transition-duration:0s;
-        border-radius:6px;
+    /* Treat feeding dialog */
+    #howManyToFeed{
         position:fixed;
-        background-color:rgb(0,200,0);
-        border:none;
+        z-index:1;
+        left:50%;
+        top:50%;
+        transform:translate(-50%,-50%);
+        display:none;
+        width:300px;
+        max-width:calc(100vw - 20px);
+        box-sizing:border-box;
+        padding:12px;
+        background-color:rgb(30,70,255);
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:10px;
+        color:rgb(255,255,255);
+    }
+
+    #howManyMessage{
+        width:100%;
+        padding:0 8px;
+        box-sizing:border-box;
         color:rgb(255,255,255);
         font-size:17px;
-        font-family:Average Sans;
+        line-height:1.25;
+        text-align:center;
     }
-    
-    #feedUntilGifted{
-        
-        margin-top:100px;
-        margin-left:160px;
-        transition-duration:0s;
+
+    #howManyToFeed .feedRow{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        margin-top:8px;
+    }
+
+    #howManyToFeed button{
+        flex:none;
+        width:auto;
+        height:28px;
+        box-sizing:border-box;
+        padding:0 6px;
         border-radius:6px;
-        position:fixed;
-        background-color:rgb(255,200,0);
-        border:none;
         color:rgb(255,255,255);
-        font-size:16.5px;
-        width:135px;
+        font-size:15px;
         font-family:Average Sans;
+        white-space:nowrap;
     }
-    
-    #feedThisAmount:hover{
-        
+
+    #feedThisAmount,#cancelFeeding{
+        width:64px;
+        padding:0;
+    }
+
+    #feedThisAmount,#feedAllTreat{
+        background-color:rgb(0,200,0);
+    }
+
+    #feedThisAmount:hover,#feedAllTreat:hover{
         background-color:rgb(0,170,0);
     }
-    
-    #feedAmount,#blenderCraftAmount,#shrineAmount{
+
+    #cancelFeeding{
+        background-color:rgb(255,30,30);
+    }
+
+    #cancelFeeding:hover{
+        background-color:rgb(200,0,0);
+    }
+
+    #feedAllTreat{
+        flex:1 1 auto;
+        min-width:0;
+        overflow:hidden;
+    }
+
+    #feedUntilGifted{
+        background-color:rgb(255,200,0);
+    }
+
+    #feedUntilGifted:hover{
+        background-color:rgb(220,165,0);
+    }
+
+    #howManyToFeed #feedAmount{
+        flex:1 1 auto;
+        min-width:0;
+        height:30px;
+        box-sizing:border-box;
+        margin:0;
+        padding:0 10px;
+        border-radius:6px;
+        background-color:rgb(0,30,205);
+        border:none;
+        color:rgb(255,255,255);
+        font-size:15px;
+        font-family:Average Sans;
+    }
+
+    #blenderCraftAmount,#shrineAmount{
         
         margin-top:50px;
         margin-left:75px;
@@ -1109,32 +1175,12 @@
         background-color:rgb(0,30,205);
         border:none;
         color:rgb(255,255,255);
-        font-size:17px;
+        font-size:15px;
         font-family:Average Sans;
         height:19px;
         width:200px;
         padding:5px;
         padding-left:10px;
-    }
-    
-    #cancelFeeding{
-        
-        margin-top:100px;
-        margin-left:5px;
-        transition-duration:0s;
-        border-radius:6px;
-        position:fixed;
-        background-color:rgb(255,30,30);
-        border:none;
-        color:rgb(255,255,255);
-        font-size:17px;
-        width:70px;
-        font-family:Average Sans;
-    }
-    
-    #cancelFeeding:hover{
-        
-        background-color:rgb(200,0,0);
     }
     
     #actionHoverDarken:hover{
@@ -6048,14 +6094,19 @@
 
 </div>
 
-<div id='howManyToFeed' style='position:fixed;width:300px;height:160px;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:none'>
+<div id='howManyToFeed'>
     
-    <div id='howManyMessage' style='position:fixed;margin-left:0px;margin-top:0px;width:300px;height:160px;background-color:rgb(30,70,255);border-radius:10px;color:rgb(255,255,255);font-size:17px;text-align:center'></div>
+    <div id='howManyMessage'></div>
     
-    <button id='feedThisAmount' class='uiBevel'>Feed:</button>
-    <input id='feedAmount' value='1' type='number' min='1'>
-    <button id='cancelFeeding' class='uiBevel'>Cancel</button>
-    <button id='feedUntilGifted' class='uiBevel'>⚠️ Until Gifted</button>
+    <div class='feedRow'>
+        <button id='feedThisAmount' class='uiBevel'>Feed:</button>
+        <input id='feedAmount' value='1' type='number' min='1'>
+    </div>
+    <div class='feedRow'>
+        <button id='cancelFeeding' class='uiBevel'>Cancel</button>
+        <button id='feedAllTreat' class='uiBevel'>Feed All</button>
+        <button id='feedUntilGifted' class='uiBevel'>⚠️ Until Gifted</button>
+    </div>
     
 </div>
 
