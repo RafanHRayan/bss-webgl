@@ -512,9 +512,14 @@
         50% { background-color:rgb(0,235,0); }
     }
 
+    /* Opaque bevel colors derived from each segment's own background keep the
+       corner where the light and dark edges meet crisp instead of letting two
+       translucent shadows compound into a darker overlap. */
     .questCardHeader,.questCardBody {
-        --quest-bevel-light:var(--ui-bevel-light);
-        --quest-bevel-dark:var(--ui-bevel-dark);
+        --quest-edge-light:color-mix(in srgb, var(--quest-bg, rgb(240,240,240)) 60%, white);
+        --quest-edge-dark:color-mix(in srgb, var(--quest-bg, rgb(240,240,240)) 55%, black);
+        --quest-bevel-light:var(--quest-edge-light);
+        --quest-bevel-dark:var(--quest-edge-dark);
     }
 
     .questCardHeader {
@@ -560,6 +565,8 @@
 
     .questCard.completed .questCardBody,
     .questCard.collapsed.completed .questCardHeader {
+        --quest-edge-light:color-mix(in srgb, rgb(0,215,0) 60%, white);
+        --quest-edge-dark:color-mix(in srgb, rgb(0,215,0) 55%, black);
         background-color:rgb(0,215,0);
         animation:questCompletedPulse 1.26s ease-in-out infinite;
     }
@@ -569,8 +576,8 @@
     .questCardWrap.pressed .questCardHeader,
     .questCardWrap.dragging .questCardHeader,
     .questCardWrap.dragging .questCardBody {
-        --quest-bevel-light:var(--ui-bevel-dark);
-        --quest-bevel-dark:var(--ui-bevel-light);
+        --quest-bevel-light:var(--quest-edge-dark);
+        --quest-bevel-dark:var(--quest-edge-light);
     }
 
 

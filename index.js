@@ -759,11 +759,12 @@ function BeeSwarmSimulator(DATA){
                     if(NPCs[quest.NPC])
                         NPCs[quest.NPC]['activeQuest'+(quest.isBeesmasQuest?'_beesmas':'')]=!isCompleted
 
-                    return quest.collapsed?'':"<div class='questCardBody' style='"+(quest.completed?'':'background-color:'+(festiveColor?'rgb(255,0,0)':'#96C3DE'))+"'>"+s+'<p style="font-size:2px"><br></p></div>'
+                    let bodyBg=festiveColor?'rgb(255,0,0)':'#96C3DE'
+                    return quest.collapsed?'':"<div class='questCardBody' style='--quest-bg:"+bodyBg+';'+(quest.completed?'':'background-color:'+bodyBg)+"'>"+s+'<p style="font-size:2px"><br></p></div>'
                 })()
 
             let headerBg=festiveColor?"rgb(35,225,70)":"rgb(240,240,240)",
-                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='background-color:${headerBg}'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='background-color:${headerBg}'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${bodyHTML}</div></div>`
+                questCard=`<div class='questCardWrap' data-quest-index='${i}'><div class='questCard${quest.collapsed?' collapsed':''}${quest.completed?' completed':''}' style='background-color:${headerBg}'><p class='questCardHeader' title='Click to collapse or expand, drag to reorder' style='--quest-bg:${headerBg};background-color:${headerBg}'>${quest.name}<br><span style='font-size:10px;line-height:1;display:block;padding:0;margin:0;padding-bottom:2px'>(${npcName})</span></p>${bodyHTML}</div></div>`
 
             if(questFilter==='all'||questFilter==='regular'&&!festiveColor||questFilter==='beesmas'&&festiveColor){
                 questListHTML+=questCard
