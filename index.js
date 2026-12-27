@@ -8642,7 +8642,7 @@ function BeeSwarmSimulator(DATA){
             untilBtn.style.display='block'
         } else {
             untilBtn.textContent='⚠️ Until Gifted'
-            untilBtn.style.display=(args.hasFavorites&&beeInfo[slot.bee.type].favoriteTreat===type||args.alwaysGiftedable)&&!slot.gifted?'block':'none'
+            untilBtn.style.display=!slot.gifted?'block':'none'
         }
 
         howManyToFeed.style.display='block'
