@@ -1336,12 +1336,20 @@
         z-index:-1;
         border-radius:10px;
         padding-top:1px;
+        /* Bright red (OFF) and bright green (ON) share one alpha so the button
+           is equally, slightly transparent on load and after every toggle. */
+        --auto-button-alpha:0.7;
+        background-color:rgba(255,0,0,var(--auto-button-alpha));
         font-family:Average Sans, sans-serif;
         font-size:8px;
         text-align:center;
         overflow:hidden;
         white-space:nowrap;
         pointer-events:auto;
+    }
+
+    .autoHotbarButton.autoEnabled{
+        background-color:rgba(0,255,0,var(--auto-button-alpha));
     }
 
     /* Stack count on a hotbar icon: always white with a black outline. */
@@ -5947,9 +5955,7 @@
             <text x='75' y='50' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>minutes, giving rich</text>
             <text x='75' y='59' style='font-family:Average Sans;font-size:9px;' fill='rgb(0,0,0)' text-anchor='left'>rewards and nectar boosts.</text>
             <g data-centered='1'>
-            <rect x='1' y='1' width='68' height='68' rx='6' fill='rgb(14,59,44)'></rect>
-            <path fill='rgb(18,24,20)' stroke='rgb(18,24,20)' stroke-width='3' stroke-linejoin='round' d='M 12 30 C 9 22 16 17 21 19 C 23 13 30 12 35 17 C 40 12 47 13 49 19 C 54 17 61 22 58 30 L 51 61 Q 35 66 19 61 Z'></path>
-            <g stroke='rgb(18,24,20)' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'>
+            <g stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'>
                 <path fill='rgb(190,28,28)' d='M 14 33 L 35 36 L 35 62 L 21 59 Z'></path>
                 <path fill='rgb(155,20,20)' d='M 35 36 L 56 33 L 49 59 L 35 62 Z'></path>
                 <path fill='rgb(108,14,14)' d='M 13 30 L 35 26 L 57 30 L 55 36 L 35 33 L 15 36 Z'></path>
@@ -5957,19 +5963,19 @@
                 <path fill='rgb(46,166,58)' stroke='none' d='M 16 26 C 17 21 22 20 24 22 C 26 17 31 16 35 19 C 39 16 44 17 46 22 C 49 20 53 21 54 26 C 48 23 42 25 35 23 C 28 25 22 23 16 26 Z'></path>
             </g>
             <g transform='rotate(-8 35 20)'>
-                <path d='M 35 23 C 29 17 30 9 35 3 C 40 9 41 17 35 23 Z' fill='rgb(152,210,78)' stroke='rgb(18,24,20)' stroke-width='2' stroke-linejoin='round'></path>
+                <path d='M 35 23 C 29 17 30 9 35 3 C 40 9 41 17 35 23 Z' fill='rgb(152,210,78)' stroke='black' stroke-width='1.5' stroke-linejoin='round'></path>
                 <path d='M 35 4 C 31 10 31 17 35 23 Z' fill='rgb(108,170,52)' stroke='none'></path>
                 <path d='M 35 6 L 35 20' stroke='rgb(75,135,38)' stroke-width='1'></path>
             </g>
             <g fill='none' stroke-linecap='round'>
-                <path d='M 15 33 C 14 20 26 19 26 33' stroke='rgb(18,24,20)' stroke-width='5.5'></path>
-                <path d='M 15 33 C 14 20 26 19 26 33' stroke='rgb(242,204,86)' stroke-width='3'></path>
-                <path d='M 27 33 C 27 18 43 18 43 33' stroke='rgb(18,24,20)' stroke-width='5.5'></path>
-                <path d='M 27 33 C 27 18 43 18 43 33' stroke='rgb(238,198,80)' stroke-width='3'></path>
-                <path d='M 44 33 C 44 19 56 20 55 33' stroke='rgb(18,24,20)' stroke-width='5.5'></path>
-                <path d='M 44 33 C 44 19 56 20 55 33' stroke='rgb(242,204,86)' stroke-width='3'></path>
+                <path d='M 15 33 C 14 20 26 19 26 33' stroke='black' stroke-width='5'></path>
+                <path d='M 15 33 C 14 20 26 19 26 33' stroke='rgb(242,204,86)' stroke-width='2.8'></path>
+                <path d='M 27 33 C 27 18 43 18 43 33' stroke='black' stroke-width='5'></path>
+                <path d='M 27 33 C 27 18 43 18 43 33' stroke='rgb(238,198,80)' stroke-width='2.8'></path>
+                <path d='M 44 33 C 44 19 56 20 55 33' stroke='black' stroke-width='5'></path>
+                <path d='M 44 33 C 44 19 56 20 55 33' stroke='rgb(242,204,86)' stroke-width='2.8'></path>
             </g>
-            <g stroke='rgb(18,24,20)' stroke-width='2' stroke-linejoin='round'>
+            <g stroke='black' stroke-width='1.5' stroke-linejoin='round'>
                 <path fill='rgb(240,202,82)' d='M 19 36 L 27 36 L 29 59 L 24 53 L 19 60 Z'></path>
                 <path fill='rgb(240,202,82)' d='M 43 36 L 51 36 L 51 60 L 46 53 L 41 59 Z'></path>
                 <path fill='rgb(245,210,95)' d='M 20 36 C 12 30 11 40 20 40 Z'></path>
@@ -5979,7 +5985,7 @@
                 <circle cx='23' cy='37.5' r='2.7' fill='rgb(230,185,60)'></circle>
                 <circle cx='47' cy='37.5' r='2.7' fill='rgb(230,185,60)'></circle>
             </g>
-            <g stroke='rgb(18,24,20)' stroke-width='1.1'>
+            <g stroke='black' stroke-width='1'>
                 <circle cx='15' cy='26' r='1.9' fill='rgb(255,190,30)'></circle>
                 <circle cx='21' cy='22' r='1.9' fill='rgb(235,50,45)'></circle>
                 <circle cx='29' cy='23' r='1.9' fill='rgb(45,140,245)'></circle>

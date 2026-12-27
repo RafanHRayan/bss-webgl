@@ -1310,7 +1310,7 @@ function BeeSwarmSimulator(DATA){
                 
                 autoHotbarButtons[i].style.display=items[player.itemDragging].autoUse?'block':'none'
                 autoHotbarButtons[i].autoEnabled=false
-                autoHotbarButtons[i].style.backgroundColor='rgb(255,0,0,0.85)'
+                autoHotbarButtons[i].classList.remove('autoEnabled')
                 autoHotbarButtons[i].innerHTML='AUTO: OFF'
 
                 window.clearInterval(autoHotbarButtons[i].interval)
@@ -1318,7 +1318,7 @@ function BeeSwarmSimulator(DATA){
                 autoHotbarButtons[i].onmousedown=function(){
                     
                     autoHotbarButtons[i].autoEnabled=!autoHotbarButtons[i].autoEnabled
-                    autoHotbarButtons[i].style.backgroundColor=autoHotbarButtons[i].autoEnabled?'rgb(0,255,0,0.7)':'rgb(255,0,0,0.7)'
+                    autoHotbarButtons[i].classList.toggle('autoEnabled',autoHotbarButtons[i].autoEnabled)
                     autoHotbarButtons[i].innerHTML='AUTO: '+(autoHotbarButtons[i].autoEnabled?'ON':'OFF')
                     
                     if(autoHotbarButtons[i].autoEnabled){
@@ -1361,6 +1361,7 @@ function BeeSwarmSimulator(DATA){
                         hotbarSlots[j].itemType=false
                         autoHotbarButtons[j].style.display='none'
                         autoHotbarButtons[j].autoEnabled=false
+                        autoHotbarButtons[j].classList.remove('autoEnabled')
                         window.clearInterval(autoHotbarButtons[j].interval)
                     }
                 }
@@ -1374,6 +1375,7 @@ function BeeSwarmSimulator(DATA){
                 hotbarSlots[i].itemType=false
                 autoHotbarButtons[i].style.display='none'
                 autoHotbarButtons[i].autoEnabled=false
+                autoHotbarButtons[i].classList.remove('autoEnabled')
                 player.itemDragging=false
 
                 window.clearInterval(autoHotbarButtons[i].interval)
@@ -20391,23 +20393,9 @@ function BeeSwarmSimulator(DATA){
             
             textRenderer.addDecalRaw(this.pos[0],this.pos[1]+this.height+this.displaySize+0.5,this.pos[2],(-0.5+(this.growth*this.invGrowth)*0.5)/(this.growth*this.invGrowth),0,...textRenderer.decalUV['rect'],0.1,0.85,0.1,this.growth*this.invGrowth*2.25,0.35,0)
 
-            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2,festive:4.6}[this.type]*this.growth*this.invGrowth+0.3
+            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2,festive:1.4}[this.type]*this.growth*this.invGrowth+0.3
 
-            if(this.type==='festive'){
-                
-                let budScale=(0.05+2.15*this.growth*this.invGrowth)*MATH.lerp(1,0.72,fieldInfo[this.field].degration)
-                
-                gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanterGrowth.vertBuffer)
-                gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.festivePlanterGrowth.indexBuffer)
-                gl.vertexAttribPointer(glCache.mob_vertPos,3,gl.FLOAT,gl.FLASE,24,0)
-                gl.vertexAttribPointer(glCache.mob_vertColor,3,gl.FLOAT,gl.FLASE,24,12)
-                gl.uniform4fv(glCache.mob_instanceInfo1,[this.pos[0],this.pos[1]+1.2+budScale,this.pos[2],0])
-                gl.uniform2f(glCache.mob_instanceInfo2,budScale,1)
-                gl.drawElements(gl.TRIANGLES,meshes.festivePlanterGrowth.indexAmount,gl.UNSIGNED_SHORT,0)
-            } else {
-                
-                meshes.explosions.instanceData.push(this.pos[0],this.pos[1]+this.height+this.displaySize*0.5,this.pos[2],0.54*fieldInfo[this.field].degration*player.isNight,MATH.lerp(0.8,0.46,fieldInfo[this.field].degration)*player.isNight,0,1,this.displaySize,1.03)
-            }
+            meshes.explosions.instanceData.push(this.pos[0],this.pos[1]+this.height+this.displaySize*0.5,this.pos[2],0.54*fieldInfo[this.field].degration*player.isNight,MATH.lerp(0.8,0.46,fieldInfo[this.field].degration)*player.isNight,0,1,this.displaySize,1.03)
 
             gl.bindBuffer(gl.ARRAY_BUFFER,meshes[this.type+'Planter'].vertBuffer)
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes[this.type+'Planter'].indexBuffer)
@@ -25419,7 +25407,10 @@ function BeeSwarmSimulator(DATA){
             }
             out.quests=[quest,...out.quests]
             updateNotificationBadges()
-            playEffectSound(beesmasQuest?'FestiveGifts':'QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],beesmasQuest?'token':'other')
+            // Bee Bear's quests are Beesmas quests even though they don't use
+            // the '*' NPC suffix, so they get the Beesmas sounds too.
+            let isBeesmasSound=beesmasQuest||NPC==='beeBear'
+            playEffectSound(isBeesmasSound?'FestiveGifts':'QuestClaimed',[out.body.position.x,out.body.position.y,out.body.position.z],isBeesmasSound?'token':'other')
             
             NPCs[NPC]['activeQuest'+(beesmasQuest?'_beesmas':'')]=true
         }
@@ -25739,7 +25730,8 @@ function BeeSwarmSimulator(DATA){
                 theStuff()
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],completedQuest&&completedQuest.isBeesmasQuest?'token':'other')
+                    let isBeesmasSound=completedQuest&&(completedQuest.isBeesmasQuest||completedQuest.NPC==='beeBear')
+                    playEffectSound(isBeesmasSound?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],isBeesmasSound?'token':'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -25767,7 +25759,8 @@ function BeeSwarmSimulator(DATA){
                 
                 let completedQuest=out.questCompletionDialogue
                 if(out.questCompletionDialogue){
-                    playEffectSound(completedQuest&&completedQuest.isBeesmasQuest?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],completedQuest&&completedQuest.isBeesmasQuest?'token':'other')
+                    let isBeesmasSound=completedQuest&&(completedQuest.isBeesmasQuest||completedQuest.NPC==='beeBear')
+                    playEffectSound(isBeesmasSound?'BeesmasCheer':'QuestCompleted',[player.body.position.x,player.body.position.y,player.body.position.z],isBeesmasSound?'token':'other')
                     out.questCompletionDialogue.completionDialoguePlayed=true
                     out.questCompletionDialogue=false
                 }
@@ -37063,46 +37056,6 @@ function BeeSwarmSimulator(DATA){
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
 
     meshes.festivePlanter.indexAmount=index.length
-
-    // Fully grown festive bud: a large green ridged bulb with a pointed tip
-    meshes.festivePlanterGrowth={}
-    meshes.festivePlanterGrowth.vertBuffer=gl.createBuffer()
-    meshes.festivePlanterGrowth.indexBuffer=gl.createBuffer()
-    verts=[]
-    index=[]
-    
-    let budSegs=30,budRings=16
-    for(let j=0;j<=budRings;j++){
-        
-        let v=j/budRings,theta=v*Math.PI,
-            y=-Math.cos(theta)*1.02+Math.pow(v,6)*0.20,baseR=Math.sin(theta)
-        
-        for(let i=0;i<=budSegs;i++){
-            
-            let phi=i/budSegs*MATH.TWO_PI,
-                ridge=1+0.065*Math.cos(phi*5)*Math.sin(theta),
-                r=baseR*ridge*(1-0.08*Math.max(0,y)),
-                light=(0.60+0.28*(0.5+0.5*Math.cos(phi-0.5))*Math.sin(theta)+0.16*v)*
-                    (0.87+0.13*(0.5+0.5*Math.cos(phi*5)))
-            verts.push(Math.cos(phi)*r,y,Math.sin(phi)*r,0.15*light,0.76*light,0.15*light)
-        }
-    }
-    
-    for(let j=0;j<budRings;j++){
-        
-        for(let i=0;i<budSegs;i++){
-            
-            let a=j*(budSegs+1)+i,c_=a+budSegs+1
-            index.push(a,c_,a+1,a+1,c_,c_+1,a,a+1,c_,a+1,c_+1,c_)
-        }
-    }
-    
-    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanterGrowth.vertBuffer)
-    gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.festivePlanterGrowth.indexBuffer)
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
-
-    meshes.festivePlanterGrowth.indexAmount=index.length
 
     meshes.spike={}
     meshes.spike.vertBuffer=gl.createBuffer()
