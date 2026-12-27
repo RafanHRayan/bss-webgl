@@ -8675,6 +8675,27 @@ function BeeSwarmSimulator(DATA){
             feedAllBtn.style.fontSize=feedAllSize+'px'
         }
 
+        // Line the input's right edge up with the last button of the button row,
+        // then fit the dialog to that width so both sides keep even padding.
+        howManyToFeed.style.width=''
+        feedAmount.style.width=''
+        feedAllBtn.style.flex=''
+
+        let bottomRow=howManyToFeed.querySelectorAll('.feedRow')[1],
+            rowGap=parseFloat(getComputedStyle(bottomRow).gap)||0,
+            dialogStyle=getComputedStyle(howManyToFeed),
+            horizontalChrome=parseFloat(dialogStyle.paddingLeft)+parseFloat(dialogStyle.paddingRight)+parseFloat(dialogStyle.borderLeftWidth)+parseFloat(dialogStyle.borderRightWidth),
+            bottomButtons=[...bottomRow.children].filter(function(el){return getComputedStyle(el).display!=='none'}),
+            bottomWidth=bottomButtons.reduce(function(total,el){return total+el.offsetWidth},0)+rowGap*(bottomButtons.length-1),
+            feedLabelWidth=document.getElementById('feedThisAmount').offsetWidth,
+            contentWidth=Math.max(bottomWidth,260)
+
+        // When the gift/mutation button is hidden, let "Feed All" fill the
+        // remaining width so the right edge and padding still line up.
+        feedAllBtn.style.flex=contentWidth>bottomWidth?'1 1 auto':''
+        feedAmount.style.width=Math.max(60,contentWidth-feedLabelWidth-rowGap)+'px'
+        howManyToFeed.style.width=Math.ceil(contentWidth+horizontalChrome)+'px'
+
         howManyToFeed.onmousemove=feedAmount.oninput=function(){
             let a=feedAmount.value
             feedAmount.value=MATH.constrain(a,1,items[type].amount)

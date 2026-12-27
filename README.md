@@ -34,7 +34,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] "Jelly until" confirmations and overhaul.
   - [x] Feed bitterberries until mutation.
 - [ ] Empty hive slots in the world should not have borders.
-- [ ] Change Beesmas-related token and effect icons like for Festive Gifts?
 - [ ] Overhaul Bees menu.
   - [ ] See amount of each bee type in hive.
   - [ ] Update bee "compendium" to be have backgrounds the color of the bee.
