@@ -20391,9 +20391,23 @@ function BeeSwarmSimulator(DATA){
             
             textRenderer.addDecalRaw(this.pos[0],this.pos[1]+this.height+this.displaySize+0.5,this.pos[2],(-0.5+(this.growth*this.invGrowth)*0.5)/(this.growth*this.invGrowth),0,...textRenderer.decalUV['rect'],0.1,0.85,0.1,this.growth*this.invGrowth*2.25,0.35,0)
 
-            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2,festive:1.4}[this.type]*this.growth*this.invGrowth+0.3
+            this.displaySize={paper:1,plastic:1.25,candy:1.3,redClay:1.35,blueClay:1.35,tacky:1.4,pesticide:1.5,petal:1.75,plenty:2,festive:4.6}[this.type]*this.growth*this.invGrowth+0.3
 
-            meshes.explosions.instanceData.push(this.pos[0],this.pos[1]+this.height+this.displaySize*0.5,this.pos[2],0.54*fieldInfo[this.field].degration*player.isNight,MATH.lerp(0.8,0.46,fieldInfo[this.field].degration)*player.isNight,0,1,this.displaySize,1.03)
+            if(this.type==='festive'){
+                
+                let budScale=(0.05+2.15*this.growth*this.invGrowth)*MATH.lerp(1,0.72,fieldInfo[this.field].degration)
+                
+                gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanterGrowth.vertBuffer)
+                gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.festivePlanterGrowth.indexBuffer)
+                gl.vertexAttribPointer(glCache.mob_vertPos,3,gl.FLOAT,gl.FLASE,24,0)
+                gl.vertexAttribPointer(glCache.mob_vertColor,3,gl.FLOAT,gl.FLASE,24,12)
+                gl.uniform4fv(glCache.mob_instanceInfo1,[this.pos[0],this.pos[1]+1.2+budScale,this.pos[2],0])
+                gl.uniform2f(glCache.mob_instanceInfo2,budScale,1)
+                gl.drawElements(gl.TRIANGLES,meshes.festivePlanterGrowth.indexAmount,gl.UNSIGNED_SHORT,0)
+            } else {
+                
+                meshes.explosions.instanceData.push(this.pos[0],this.pos[1]+this.height+this.displaySize*0.5,this.pos[2],0.54*fieldInfo[this.field].degration*player.isNight,MATH.lerp(0.8,0.46,fieldInfo[this.field].degration)*player.isNight,0,1,this.displaySize,1.03)
+            }
 
             gl.bindBuffer(gl.ARRAY_BUFFER,meshes[this.type+'Planter'].vertBuffer)
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes[this.type+'Planter'].indexBuffer)
@@ -25479,32 +25493,130 @@ function BeeSwarmSimulator(DATA){
             
             return !npc.activeQuest_beesmas
         }
-        out.showQuestRewards=function(quest){
+        out.showQuestRewards=function(quest,activatedEffects){
             
             let menu=document.getElementById('questRewardsMenu'),
                 questName=document.getElementById('questRewardsQuest'),
-                rewards=player.pendingQuestRewards||out.pendingQuestRewards
+                rewards=player.pendingQuestRewards||out.pendingQuestRewards,
+                grantedEffects=activatedEffects||player.pendingQuestEffects||out.pendingQuestEffects||out.questEffectsSinceChat
             player.pendingQuestRewards=undefined
+            player.pendingQuestEffects=undefined
+            out.pendingQuestEffects=undefined
+            out.questEffectsSinceChat=undefined
             
             if(questName)questName.innerHTML=quest&&quest.name?quest.name:''
-            
-            let html=''
-            // honey at top in its own row
-            if(rewards){
-                for(let i in rewards){
-                    if(rewards[i][0]==='honey'){
-                        html+='<div style="color:rgb(255,220,80)">+'+MATH.addCommas(rewards[i][1]+'')+' Honey</div>'
-                    }
-                }
-                for(let i in rewards){
-                    if(rewards[i][0]!=='honey'){
-                        html+='<div>+'+MATH.addCommas(rewards[i][1]+'')+' '+MATH.doGrammar(rewards[i][0])+'</div>'
-                    }
-                }
-            }
-            let list=document.getElementById('questRewardsList')
-            if(list)list.innerHTML=html
             if(menu)menu.style.display='block'
+            
+            let fitCountSize=(text,maxSize,minSize,maxWidth)=>{
+                
+                let size=maxSize
+                while(size>minSize&&measureTextWidth(text,size+'px Average Sans')>maxWidth)size-=0.5
+                return size+'px'
+            }
+            
+            let makeCount=(amount,maxSize,maxWidth)=>{
+                
+                let el=document.createElement('div'),text='x'+MATH.addCommas(amount+'')
+                el.className='questRewardCount'
+                el.textContent=text
+                el.style.fontSize=fitCountSize(text,maxSize,9,maxWidth)
+                return el
+            }
+            
+            let iconNode=(key)=>{
+                
+                if(!itemSVGCode[key])return null
+                let holder=document.createElement('div')
+                holder.innerHTML=itemSVGCode[key].replace('transform:SCALE','')
+                return holder.firstChild
+            }
+            
+            let effectNode=(type)=>{
+                
+                let src=effects[type]&&effects[type].svg
+                if(!src)return null
+                let box=src.cloneNode(true)
+                box.removeAttribute('id')
+                box.setAttribute('viewBox','0 0 30 30')
+                box.style.cssText='width:52px;height:52px;display:block;flex:0 0 52px;border:2px solid rgb(0,0,0);box-sizing:border-box;border-radius:3px'
+                
+                for(let el of Array.from(box.querySelectorAll('[id]'))){
+                    
+                    if(/_cooldown$/.test(el.id)||/_amount$/.test(el.id))el.remove()
+                    else el.removeAttribute('id')
+                }
+                
+                return box
+            }
+            
+            let list=document.getElementById('questRewardsList')
+            if(list){
+                
+                list.innerHTML=''
+                
+                let grid=document.createElement('div')
+                grid.className='questRewardGrid'
+                
+                if(rewards){
+                    
+                    let honey=0,others=[]
+                    
+                    for(let i in rewards){
+                        
+                        if(rewards[i][0]==='honey')honey+=rewards[i][1]
+                        else others.push(rewards[i])
+                    }
+                    
+                    // Honey always gets its own dedicated row
+                    if(honey>0){
+                        
+                        let row=document.createElement('div')
+                        row.className='questRewardHoneyRow'
+                        
+                        let honeyIcon=iconNode('honey')
+                        if(honeyIcon)row.appendChild(honeyIcon)
+                        
+                        let label=document.createElement('div'),text='x'+MATH.addCommas(honey+'')
+                        label.textContent=text
+                        label.style.fontSize=fitCountSize(text,32,10,(menu?menu.clientWidth:390)-112)
+                        row.appendChild(label)
+                        list.appendChild(row)
+                    }
+                    
+                    for(let i in others){
+                        
+                        let tile=document.createElement('div')
+                        tile.className='questRewardTile'
+                        
+                        let icon=iconNode(others[i][0])
+                        if(icon)tile.appendChild(icon)
+                        else{
+                            
+                            let fallback=document.createElement('div')
+                            fallback.textContent=MATH.doGrammar(others[i][0])
+                            fallback.style.cssText='width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center'
+                            tile.appendChild(fallback)
+                        }
+                        
+                        tile.appendChild(makeCount(others[i][1],16,54))
+                        grid.appendChild(tile)
+                    }
+                }
+                
+                if(grantedEffects){
+                    
+                    let seen={}
+                    for(let i of grantedEffects){
+                        
+                        if(seen[i])continue
+                        seen[i]=true
+                        let box=effectNode(i)
+                        if(box)grid.appendChild(box)
+                    }
+                }
+                
+                if(grid.childNodes.length)list.appendChild(grid)
+            }
             
             if(out.questRewardsTimer)clearTimeout(out.questRewardsTimer)
             out.questRewardsTimer=setTimeout(function(){
@@ -25672,6 +25784,19 @@ function BeeSwarmSimulator(DATA){
             unfocusGame()
 
             out.questCompletionDialogue=false
+            out.questEffectsSinceChat=undefined
+
+            if(!out.questEffectCaptureInstalled){
+                
+                out.questEffectCaptureInstalled=true
+                let origAddEffect=player.addEffect
+                player.addEffect=function(){
+                    
+                    if(out.questEffectsSinceChat&&effects[arguments[0]]&&out.questEffectsSinceChat.indexOf(arguments[0])<0)
+                        out.questEffectsSinceChat.push(arguments[0])
+                    return origAddEffect.apply(this,arguments)
+                }
+            }
 
             // Gummy Bear only offers his Beesmas quest to players who already
             // own one of his lair's gummy items.
@@ -25767,8 +25892,10 @@ function BeeSwarmSimulator(DATA){
 
             if(completionQuest&&!completionQuest.completionDialoguePlayed&&completionQuest.req.every(function(req){
                 return (out.stats[req[0]]-req[2])/req[1]>=1
-            }))
+            })){
                 out.questCompletionDialogue=completionQuest
+                out.questEffectsSinceChat=[]
+            }
             
             player.itemDragging=false
             player.beequipDragging=false
@@ -36820,56 +36947,114 @@ function BeeSwarmSimulator(DATA){
     verts=[]
     index=[]
 
-    // Main gift box body - red
-    b(0,0,0,1.0,2.0,1.0,1,0.1,0.1)
-    // Top rim - darker red
-    b(0,1.0,0,1.05,0.2,1.05,0.8,0.1,0.1)
-    // Bottom base - darker red
-    b(0,-0.05,0,1.05,0.15,1.05,0.8,0.1,0.1)
-
-    // Vertical ribbon (front-to-back) - green
-    c(0,0,0,0.12,2.05,10,0,0.5,0,90,0,0,0.12,true,true,true)
-    // Horizontal ribbon (left-to-right) - green
-    c(0,0,0,0.12,2.05,10,0,0.5,0,90,0,0,0.12,true,true,true)
-
-    // Bow center on top
-    b(0,1.1,0,0.2,0.1,0.2,1,0.8,0)
-    // Bow loops - four cylinders crossing at center
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,45,0,0,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,-45,0,0,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,45,0,90,0.14,true,true,true)
-    c(0,1.1,0,0.14,0.55,8,1,0.85,0,-45,0,90,0.14,true,true,true)
-
-    // Gold bow knot
-    b(0,1.1,0,0.09,0.09,0.09,1,0.8,0)
-
-    // Small green sprout from top center
-    c(0,1.25,0,0.05,0.25,6,0,0.7,0,0,0,0,0.05,true,true,true)
-
-    // Baubles around the rim - alternating red and blue
-    _ico = MATH.icosphere(1)
-    let baubleVOffset = verts.length / 6
-    let baubleCount = _ico.verts.length / 3
-    let baublePositions = [
-        [0.45, 1.08, 0.45], [-0.45, 1.08, 0.45], [0.45, 1.08, -0.45], [-0.45, 1.08, -0.45],
-        [0.45, 1.08, 0], [-0.45, 1.08, 0], [0, 1.08, 0.45], [0, 1.08, -0.45]
-    ]
-    for (let bi = 0; bi < baublePositions.length; bi++) {
-        let [bx, by, bz] = baublePositions[bi]
-        let isRed = bi % 2 === 0
-        for (let i = 0; i < _ico.verts.length; i += 3) {
+    let festiveQuad=(a,b_,c_,d,col1,col2)=>{
+        
+        let vl=verts.length/6,col2_=col2||col1,pts=[a,b_,c_,d]
+        
+        for(let i=0;i<4;i++){
+            
+            let col=i<2?col1:col2_
+            verts.push(pts[i][0],pts[i][1],pts[i][2],col[0],col[1],col[2])
+        }
+        
+        index.push(vl,vl+1,vl+2,vl,vl+2,vl+3,vl,vl+2,vl+1,vl,vl+3,vl+2)
+    }
+    
+    let festiveTri=(a,b_,c_,col)=>{
+        
+        let vl=verts.length/6
+        
+        for(let p of [a,b_,c_])verts.push(p[0],p[1],p[2],col[0],col[1],col[2])
+        
+        index.push(vl,vl+1,vl+2,vl,vl+2,vl+1)
+    }
+    
+    let festiveIco=(x,y,z,sx,sy,sz,lowCol,highCol,detail=1)=>{
+        
+        let ico=MATH.icosphere(detail),vOff=verts.length/6
+        
+        for(let i=0;i<ico.verts.length;i+=3){
+            
+            let t=Math.max(0,Math.min(1,ico.verts[i+1]*0.5+0.5))
             verts.push(
-                _ico.verts[i] * 0.06 + bx,
-                _ico.verts[i + 1] * 0.06 + by,
-                _ico.verts[i + 2] * 0.06 + bz,
-                isRed ? 1 : 0,
-                isRed ? 0.1 : 0,
-                isRed ? 0.1 : 1
+                ico.verts[i]*sx+x,ico.verts[i+1]*sy+y,ico.verts[i+2]*sz+z,
+                MATH.lerp(lowCol[0],highCol[0],t),
+                MATH.lerp(lowCol[1],highCol[1],t),
+                MATH.lerp(lowCol[2],highCol[2],t)
             )
         }
-        for (let ii = 0; ii < _ico.index.length; ii++) {
-            index.push(_ico.index[ii] + baubleVOffset + bi * baubleCount)
+        
+        for(let i=0;i<ico.index.length;i++)index.push(ico.index[i]+vOff)
+    }
+
+    // Tapered red gift pot with darker red bottom and top collar
+    c(0,0.1,0,1.0,1.5,10,0.74,0.10,0.10,-90,0,0,0.68,true,true,true)
+    c(0,-0.62,0,0.70,0.14,10,0.46,0.04,0.04,-90,0,0,0.68,true,true,true)
+    c(0,0.84,0,1.03,0.16,10,0.44,0.04,0.04,-90,0,0,1.01,true,true,true)
+
+    let festiveGold=[0.96,0.79,0.31],festiveGoldDark=[0.78,0.58,0.18],festiveGreenLow=[0.05,0.32,0.06],festiveGreenHigh=[0.24,0.72,0.17]
+
+    // Dark green crown base and scalloped holly garland lobes
+    c(0,1.04,0,1.05,0.22,12,0.09,0.40,0.08,-90,0,0,1.02,true,true,true)
+
+    for(let i=0;i<8;i++){
+        
+        let a=i*MATH.TWO_PI/8
+        festiveIco(Math.sin(a)*0.82,1.13,Math.cos(a)*0.82,0.43,0.33,0.43,festiveGreenLow,festiveGreenHigh,1)
+    }
+
+    for(let ri=0;ri<8;ri++){
+        
+        // Gold ribbon arches looping over each green crown lobe
+        let a=ri*MATH.TWO_PI/8,sa=Math.sin(a),ca=Math.cos(a),tx=ca,tz=-sa
+        let pt=(rad,y,t)=>[sa*rad+tx*t,y,ca*rad+tz*t]
+        
+        for(let si=0,segs=8;si<segs;si++){
+            
+            let t1=-0.2*Math.PI+1.4*Math.PI*si/segs,t2=-0.2*Math.PI+1.4*Math.PI*(si+1)/segs,
+                r1=0.82+0.35*Math.cos(t1),y1=1.07+0.33*Math.sin(t1),
+                r2=0.82+0.35*Math.cos(t2),y2=1.07+0.33*Math.sin(t2),
+                shade=0.9+0.1*Math.sin((t1+t2)*0.5)
+            festiveQuad(pt(r1,y1,-0.075),pt(r1,y1,0.075),pt(r2,y2,0.075),pt(r2,y2,-0.075),
+                [festiveGold[0]*shade,festiveGold[1]*shade,festiveGold[2]*shade],
+                [festiveGoldDark[0]*shade,festiveGoldDark[1]*shade,festiveGoldDark[2]*shade])
         }
+        
+        // Gold ribbon bands draping down the pot between the lobes, with V-cut tails and bows
+        let aR=a+MATH.PI/8,sr=Math.sin(aR),cr=Math.cos(aR),trX=cr,trZ=-sr
+        let rpt=(rad,y,t)=>[sr*rad+trX*t,y,cr*rad+trZ*t]
+        let A=rpt(1.045,0.92,-0.15),B=rpt(1.045,0.92,0.15),
+            C=rpt(0.715,-0.56,0.13),D=rpt(0.715,-0.35,0),E=rpt(0.715,-0.56,-0.13)
+        
+        festiveTri(A,B,C,festiveGold)
+        festiveTri(A,C,D,festiveGold)
+        festiveTri(A,D,E,festiveGoldDark)
+        
+        festiveIco(sr*1.08+trX*(-0.13),0.91,cr*1.08+trZ*(-0.13),0.14,0.11,0.10,festiveGoldDark,festiveGold,1)
+        festiveIco(sr*1.08+trX*0.13,0.91,cr*1.08+trZ*0.13,0.14,0.11,0.10,festiveGoldDark,festiveGold,1)
+        festiveIco(sr*1.11,0.91,cr*1.11,0.075,0.075,0.075,festiveGoldDark,festiveGold,1)
+    }
+
+    // Colorful ornaments across the garland
+    let festiveBaubleCols=[[0.95,0.16,0.16],[0.16,0.55,1],[1,0.70,0.12]]
+    for(let i=0;i<16;i++){
+        
+        let a=i*MATH.TWO_PI/16+0.12,rad=i%2?1.04:0.84,y=1.27+0.05*Math.sin(i*2.1),
+            col=festiveBaubleCols[i%3]
+        festiveIco(Math.sin(a)*rad,y,Math.cos(a)*rad,0.075,0.075,0.075,
+            [col[0]*0.65,col[1]*0.65,col[2]*0.65],col,1)
+    }
+
+    // Small green sprout at the center of the crown (grows into the full bud as it matures)
+    festiveIco(0,1.42,0,0.16,0.29,0.16,[0.28,0.62,0.16],[0.72,0.92,0.40],1)
+    c(0,1.70,0,0.01,0.18,6,0.72,0.92,0.40,-90,0,0,0.12,true,true,true)
+
+    // White sparkles on the red gift wrap
+    for(let i=0;i<18;i++){
+        
+        let a=(i*2.39996)%MATH.TWO_PI,y=-0.45+(i*0.37)%1*1.1,
+            rad=0.68+(0.85-y)/1.5*(1.0-0.68)+0.015
+        festiveIco(Math.sin(a)*rad,y,Math.cos(a)*rad,0.022,0.022,0.022,[0.7,0.7,0.7],[1,1,1],0)
     }
 
     gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanter.vertBuffer)
@@ -36878,6 +37063,46 @@ function BeeSwarmSimulator(DATA){
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
 
     meshes.festivePlanter.indexAmount=index.length
+
+    // Fully grown festive bud: a large green ridged bulb with a pointed tip
+    meshes.festivePlanterGrowth={}
+    meshes.festivePlanterGrowth.vertBuffer=gl.createBuffer()
+    meshes.festivePlanterGrowth.indexBuffer=gl.createBuffer()
+    verts=[]
+    index=[]
+    
+    let budSegs=30,budRings=16
+    for(let j=0;j<=budRings;j++){
+        
+        let v=j/budRings,theta=v*Math.PI,
+            y=-Math.cos(theta)*1.02+Math.pow(v,6)*0.20,baseR=Math.sin(theta)
+        
+        for(let i=0;i<=budSegs;i++){
+            
+            let phi=i/budSegs*MATH.TWO_PI,
+                ridge=1+0.065*Math.cos(phi*5)*Math.sin(theta),
+                r=baseR*ridge*(1-0.08*Math.max(0,y)),
+                light=(0.60+0.28*(0.5+0.5*Math.cos(phi-0.5))*Math.sin(theta)+0.16*v)*
+                    (0.87+0.13*(0.5+0.5*Math.cos(phi*5)))
+            verts.push(Math.cos(phi)*r,y,Math.sin(phi)*r,0.15*light,0.76*light,0.15*light)
+        }
+    }
+    
+    for(let j=0;j<budRings;j++){
+        
+        for(let i=0;i<budSegs;i++){
+            
+            let a=j*(budSegs+1)+i,c_=a+budSegs+1
+            index.push(a,c_,a+1,a+1,c_,c_+1,a,a+1,c_,a+1,c_+1,c_)
+        }
+    }
+    
+    gl.bindBuffer(gl.ARRAY_BUFFER,meshes.festivePlanterGrowth.vertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(verts),gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,meshes.festivePlanterGrowth.indexBuffer)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,Uint16Array.from(index),gl.STATIC_DRAW)
+
+    meshes.festivePlanterGrowth.indexAmount=index.length
 
     meshes.spike={}
     meshes.spike.vertBuffer=gl.createBuffer()
