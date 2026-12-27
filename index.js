@@ -8672,6 +8672,7 @@ function BeeSwarmSimulator(DATA){
                 if(am<=amount){
                     slot.gifted=true
                     player.addMessage('⭐ The '+pluralTreatName+' made the bee gifted! ⭐',COLORS.honey)
+                    playEffectSound('GiftedBee',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
                 }
             }
             
@@ -8704,6 +8705,7 @@ function BeeSwarmSimulator(DATA){
                 slot.gifted=true
                 player.addMessage('After '+MATH.abvNumber(am+'')+' '+pluralTreatName+'...',COLORS.honey)
                 player.addMessage('⭐ The '+pluralTreatName+' made the bee gifted! ⭐',COLORS.honey)
+                playEffectSound('GiftedBee',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
                 feed(am)
                 
             } else {
@@ -10235,6 +10237,7 @@ function BeeSwarmSimulator(DATA){
                         if(slot.gifted)return
                         slot.gifted=true
                         player.addMessage('⭐ The Star Treat made the bee gifted! ⭐',COLORS.honey)
+                        playEffectSound('GiftedBee',[slot.bee.pos[0],slot.bee.pos[1]+1,slot.bee.pos[2]],'other')
                     }
                 })
             }
@@ -10817,10 +10820,6 @@ function BeeSwarmSimulator(DATA){
                 player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
 
                 let rjType=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,rjGifted=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,rjMutation=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation
-                if(beeInfo[rjType].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(beeInfo[rjType].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(rjGifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(rjMutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
 
                 player.updateInventory()
                 player.updateHive()
@@ -10882,12 +10881,6 @@ function BeeSwarmSimulator(DATA){
 
                 player.stats.starJelly+=(250000-max)
                 player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You got a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
-
-                let sjType=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,sjGifted=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,sjMutation=player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation
-                if(beeInfo[sjType].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(beeInfo[sjType].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(sjGifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(sjMutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
 
                 player.updateInventory()
                 player.updateHive()
@@ -11178,11 +11171,6 @@ function BeeSwarmSimulator(DATA){
                 if(!isEvent) items[id].amount--
 
                 player.beePopup={type:i,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation,item:id}
-
-                if(beeInfo[i].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(beeInfo[i].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(slot.gifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
-                if(slot.mutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
 
                 player.updateHive()
             }
@@ -27407,6 +27395,11 @@ function BeeSwarmSimulator(DATA){
                 beeHatchPopupElement.style.display='flex'
                 drawBeeHatchBee(popup.type)
 
+                if(beeInfo[popup.type].rarity==='legendary')playEffectSound('LegendaryBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(beeInfo[popup.type].rarity==='mythic')playEffectSound('MythicBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(popup.gifted)playEffectSound('GiftedBee',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+                if(popup.mutation)playEffectSound('Mutation',[player.body.position.x,player.body.position.y,player.body.position.z],'other')
+
                 let useAnother=document.getElementById('beeHatchUseAnother'),
                     popupItem=popup.item&&items[popup.item],
                     canUseMore=popupItem&&popupItem.amount>0&&(!popupItem.canUseOnSlot||popupItem.canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]]))
@@ -33648,7 +33641,6 @@ function BeeSwarmSimulator(DATA){
             rarityAmounts={common:0,rare:0,epic:0,legendary:0,mythic:0,event:0},eventTypes=0
 
         for(let i in beeInfo)
-            if(beeInfo[i].rarity==='event') eventTypes++
 
         for(let y=0;y<player.hive.length;y++){
 

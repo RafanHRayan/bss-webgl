@@ -39,11 +39,10 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Update bee "compendium" to be have backgrounds the color of the bee.
   - [ ] See which gifted types have been discovered.
 - [ ] Fix quest container borders (give images).
-- [ ] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
+- [ ] Make collection of Honeyday Buff token say 'Activated xN "Honeyday Buff"' instead.
 - [ ] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
-- [x] Fix auto buttons in hotbar misaligning.
 - [ ] Fix up Quest Rewards Modal.
   - [ ] Make it expand with amount of rewards.
   - [ ] Use icons instead of text.
