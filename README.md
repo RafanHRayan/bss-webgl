@@ -42,9 +42,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
-- [ ] Fix up Quest Rewards Modal.
-  - [ ] Make it expand with amount of rewards.
-  - [ ] Use icons instead of text.
+- [x] Fix up Quest Rewards Modal.
+  - [x] Make it expand with amount of rewards.
+  - [x] Use icons instead of text.
 
 ## Dialogue Revamp
 
@@ -80,7 +80,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [x] B.B.M.'s Naughty List
     - [ ] Gummy Beacon
     - [x] Wall Art
-    - [x] Galentine Shrine
+    - [ ] Galentine Shrine (no sound; remove the sound)
 - [x] Sprout sounds.
 - [x] Bubble pop sound.
 - [x] Coconut impact sound.
