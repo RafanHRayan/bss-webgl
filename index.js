@@ -10854,8 +10854,13 @@ function BeeSwarmSimulator(DATA){
 
                 if(!types.length){
 
-                    player.addMessage('You have already discovered every gifted bee type!',COLORS.redArr)
-                    return
+                    // Nothing new to discover: hatch a completely random gifted bee instead,
+                    // still obeying the 1-of-each-event-bee limit.
+                    for(let i in beeInfo){
+
+                        if(!hiveHasEventBee(i,slot))
+                            types.push(i)
+                    }
                 }
                 
                 let type=types[(Math.random()*types.length)|0]

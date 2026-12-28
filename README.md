@@ -32,7 +32,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Use icons instead of text.
 - [x] Feed bitterberries until mutation.
 - [x] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
-- [x] Night music isn't playing?????
+- [x] Night music isn't playing?
 - [x] Weird bug in counters for View Hive UI.
 - [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated?
 - [ ] Add more stuff to Bee Bear's Catalog.
