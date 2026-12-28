@@ -613,7 +613,6 @@ window.dialogue_polarBear=function(player,items,NPCs){
                 }
             },
 
-            // Quest turn-in
             "That's all the ingredients I need! Ok, let me whip something up...",
             "<em>*chop* *chop*</em>",
             "<em>*sizzle*</em>",
@@ -625,7 +624,7 @@ window.dialogue_polarBear=function(player,items,NPCs){
         ]
     }
 
-    return 
+    return
 }
 
 // Polar Bear (Beesmas)

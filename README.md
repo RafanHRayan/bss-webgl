@@ -32,6 +32,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Use icons instead of text.
 - [x] Feed bitterberries until mutation.
 - [ ] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
+- [ ] Fix up what the error messages say for Beesmas machines.
+- [ ] Night music isn't playing?????
+- [ ] Weird bug in counters for View Hive UI
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
 - [ ] "Jelly until" confirmations and overhaul.
