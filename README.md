@@ -45,6 +45,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] See amount of each bee type in hive.
   - [ ] Update bee "compendium" to be have backgrounds the color of the bee.
   - [ ] See which gifted types have been discovered.
+- [ ] Overhaul shop menus.
 - [ ] Fix quest container borders (give images).
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
@@ -56,9 +57,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
     - [ ] Give Black Bear repeatable quests.
   - [ ] Mother Bear
   - [ ] Brown Bear
-  - [ ] Polar Bear (in progress)
   - [ ] Panda Bear
   - [ ] Science Bear
+  - [x] Polar Bear
   - [ ] Dat
     - [x] Replace "Fake Onnet" on the Beesmas Tree to "Dat".
   - [ ] Gifted Bucko Bee

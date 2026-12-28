@@ -657,22 +657,26 @@ window.dialogue_polarBear_beesmas=function(player,items){
     }
 
     return [
-        "It's that time of the year again!! Yay!!!!!",
-        "In an attempt to *not* die to starvation, I've created a scrumptious meal that'll impress even Bordan Hamsey.",
-        "Nearby, you'll see...an empty plate. Very exciting.FOCUSON[2.4,25.5,68,3.8,-0.5]",
-        "Help me prepare my ingredients to assemble the Beesmas feast, and I'll let you and your bees have a little nibble!",
-        "To work!",
+        "The big day is almost here. And everyone's looking forward to a great big feast! I know I am.",
+        "But none of us will be eating anything... Because I forgot to get the ingredients.FOCUSON[2.4,25.5,68,3.8,-0.5]",
+        "Do you know how crazy the supermarkets get around this time of year?",
+        "That's why I need you and your bees to gather stuff from the land for us. The old fashioned, all organic way.FOCUSON",
+        "While you do that, I'll start prepping my knives and heating up the oven. Here's everything we'll need for this recipe...",
         function(){player.addQuest("Polar Bear's Beesmas Feast",[['whitePollen',1000000],['pollenFromPumpkinPatch',500000],['pollenFromStrawberryField',250000],['treatTokens',15],['honeysuckle',5]],'polarBear*');},
-        "Great!",
-        "*chop chop squish squish*FOCUSON[2.4,25.5,68,3.8,-0.5]",
-        "Look! It's now actually food!COMPLETEMACHINE",
-        "I think I really cooked with this one.",
-        "Come to my little icy home for a taste every 90 minutes. The feast will give you some treats and help your bees bond, increasing based on your Polar Power.FOCUSON",
-        "Now, have some more items!",
+        "Oh, there you are! The oven's been waiting.",
+        "Let's see now...FOCUSON[2.4,25.5,68,3.8,-0.5]",
+        "<em>*chop* *chop* *sizzle*</em>",
+        "Hmm, needs a little honey... <em>*dash* *dash* *stir*</em>",
+        "No! Too much honey! <em>*splash* *splash* *chop*</em>",
+        "You can't rush culinary perfection. <em>*stir* *stir*</em>",
+        "<em>*chop* *stir*</em>",
+        "<em>*ding!*</em>",
+        "Here we have it! A big ol' turkey and treat dinner made special for the Honeydays.COMPLETEMACHINE",
+        "Now that the Beesmas Feast is ready, you may sample it once every 90 minutes. It will grant Bond to all your bees, and make them very happy!FOCUSON",
+        "In addition, it'll give you a variety of treats, including <em>Bitterberries</em>! If you want larger servings, you'll need more Polar Power from completing my quests.",
+        "The more Polar Power you have, the better your rewards from Beesmas Feast will be!",
+        "Thanks for saving the day! And a special thanks for humoring my eccentric cousin Bee Bear. Merry Beesmas!",
         function(){addReward([['honey',1500000],['honeysuckle',10],['ticket',5],['bitterberry',5],['gingerbreadBear',3],['hardWax',1]])},
-
-        "I'm always standing here! Continue doing my quests for even more Polar Power!",
-        "Have a great Beesmas! Happy holidays!!! <3"
     ]
 }
 
