@@ -25804,9 +25804,6 @@ function BeeSwarmSimulator(DATA){
             }
         }
         
-        // Regenerates a repeatable NPC's dialogue. Polar Bear's dialogue has
-        // separate intro, quest offer, and turn-in portions, so he resumes at
-        // the right portion instead of replaying everything on each talk.
         out.refreshRepeatableDialogue=function(i){
             
             NPCs[i].dialogue=[...window['dialogue_'+i](out,items,NPCs)(NPCs[i].portionsDone)]
@@ -25844,13 +25841,9 @@ function BeeSwarmSimulator(DATA){
                 }
             }
 
-            // Gummy Bear only offers his Beesmas quest to players who already
-            // own one of his lair's gummy items.
             if(i==='gummyBear'&&out.beesmasDiag==='_beesmas'&&!player.ownsGummyItem())
                 out.beesmasDiag=''
 
-            // Talking to Robo Bear during a challenge restarts its music,
-            // since it stops each time a round's requirements are completed.
             if(i==='roboBear'&&player.roboChallenge)
                 setRoboChallengeMusic(true)
             

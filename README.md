@@ -70,6 +70,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
       - [ ] Abbreviate his name with "B.B.M." instead, too.
     - [ ] Find a way to replace his model with something more accurate.
   - [ ] Gummy Bear
+  - [ ] Bee Bear
 
 ## Audios
 
