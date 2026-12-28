@@ -60,8 +60,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Panda Bear
   - [ ] Science Bear
   - [x] Polar Bear
-  - [ ] Dat
-    - [x] Replace "Fake Onnet" on the Beesmas Tree to "Dat".
+  - [ ] Datsocool
+    - [x] Replace "Fake Onnet" on the Beesmas Tree to "Datsocool".
   - [ ] Gifted Bucko Bee
   - [ ] Gifted Riley Bee
   - [ ] Spirit Bear (i'm cooked for this)
