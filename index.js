@@ -26044,9 +26044,9 @@ function BeeSwarmSimulator(DATA){
                         cost[i]=cost[i](shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased)
                     }
                     
-                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)'),text='x'+(c[0].length<4?MATH.addCommas(c[0]):MATH.abvNumber(c[0]))
+                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)')
 
-                    itemCostSVG.innerHTML+="<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:15px'>"+text+"</text><text x='3' y='20' fill='"+col+"' style='font-size:15px'>"+text+"</text></svg></div></div>"
+                    itemCostSVG.innerHTML+=getShopCostHTML(i,c,getShopBaseCost(shops[out.currentShop].items[shops[out.currentShop].currentIndex],i,shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased),col)
                 }
             }
             
@@ -26095,9 +26095,9 @@ function BeeSwarmSimulator(DATA){
                         cost[i]=cost[i](shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased,incre)
                     }
 
-                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)'),text='x'+(c[0].length<4?MATH.addCommas(c[0]):MATH.abvNumber(c[0]))
+                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)')
 
-                    itemCostSVG.innerHTML+="<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:15px'>"+text+"</text><text x='3' y='20' fill='"+col+"' style='font-size:15px'>"+text+"</text></svg></div></div>"
+                    itemCostSVG.innerHTML+=getShopCostHTML(i,c,getShopBaseCost(shops[out.currentShop].items[shops[out.currentShop].currentIndex],i,shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased,incre),col)
                 }
             
             }
@@ -26147,9 +26147,9 @@ function BeeSwarmSimulator(DATA){
                         cost[i]=cost[i](shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased,incre)
                     }
                     
-                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)'),text='x'+(c[0].length<4?MATH.addCommas(c[0]):MATH.abvNumber(c[0]))
+                    let c=cost[i].split(' '),col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)')
 
-                    itemCostSVG.innerHTML+="<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:15px'>"+text+"</text><text x='3' y='20' fill='"+col+"' style='font-size:15px'>"+text+"</text></svg></div></div>"
+                    itemCostSVG.innerHTML+=getShopCostHTML(i,c,getShopBaseCost(shops[out.currentShop].items[shops[out.currentShop].currentIndex],i,shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased,incre),col)
                 }
                 
             }
@@ -26224,9 +26224,9 @@ function BeeSwarmSimulator(DATA){
                         c=shops[out.currentShop].items[shops[out.currentShop].currentIndex].cost[i](shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased+incre,incre).split(' ')
                     }
 
-                    let col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)'),text='x'+(c[0].length<4?MATH.addCommas(c[0]):MATH.abvNumber(c[0]))
+                    let col=(c[1]==='honey'&&player.honey<Number(c[0])||c[1]!=='honey'&&items[c[1]].amount<Number(c[0])?'rgb(255,0,0)':'rgb(255,255,255)')
 
-                    itemCostSVG.innerHTML+="<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:15px'>"+text+"</text><text x='3' y='20' fill='"+col+"' style='font-size:15px'>"+text+"</text></svg></div></div>"
+                    itemCostSVG.innerHTML+=getShopCostHTML(i,c,getShopBaseCost(shops[out.currentShop].items[shops[out.currentShop].currentIndex],i,shops[out.currentShop].items[shops[out.currentShop].currentIndex].amountPurchased+incre,incre),col)
                 }
 
                 let purchaseSucceeded=true
@@ -30620,6 +30620,23 @@ function BeeSwarmSimulator(DATA){
         return discount
     }
 
+    function getShopBaseCost(item,i,amountPurchased,incre=1){
+
+        if(!item.baseCost||typeof item.baseCost[i]!=='function') return null
+
+        return item.baseCost[i](amountPurchased,incre).split(' ')
+    }
+
+    function getShopCostHTML(i,c,base,col){
+
+        let text='x'+(c[0].length<4?MATH.addCommas(c[0]):MATH.abvNumber(c[0])),
+            oldText=base&&Number(base[0])>Number(c[0])?'<tspan text-decoration="line-through" fill="rgb(190,190,190)">x'+(base[0].length<4?MATH.addCommas(base[0]):MATH.abvNumber(base[0]))+'</tspan> ':'',
+            styledText=oldText+text,
+            fontSize=oldText?'13px':'15px'
+
+        return "<div style='position:absolute;top:"+i*70*0.7+"px'>"+itemSVGCode[c[1]].replace('SCALE','scale(0.7,0.7);margin-top:-10px;margin-bottom:0px;margin-left:-10px')+"<div style='position:absolute;top:15px;left:50px;font-size:16px;'><svg style='position:absolute;'><text x='3' y='20' stroke='black' stroke-width='3' style='font-size:"+fontSize+"'>"+styledText+"</text><text x='3' y='20' fill='"+col+"' style='font-size:"+fontSize+"'>"+styledText+"</text></svg></div></div>"
+    }
+
     let shops={
 
         robo:{
@@ -31357,6 +31374,7 @@ function BeeSwarmSimulator(DATA){
                 slot:'item',
                 viewMatrix:[-25.4+1.8,8.5,-36-4,Math.PI+0.33,0.02],
                 cost:[(n,i=1)=>Math.max(1,(5-getGiftedStingerCostDiscount())*i)+' ticket'],
+                baseCost:[(n,i=1)=>(5*i)+' ticket'],
                 desc:'Can be used to temporarily increase bee attack by x1.5 for 45s!'
             }],
             currentIndex:0,message:'Explore Stinger Shop',currentIncrement:0,increments:[1,10,10e1]
