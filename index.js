@@ -431,25 +431,21 @@ function BeeSwarmSimulator(DATA){
     })
 
     
-    function secondsUntil(day,month){
-        let now_=new Date()
-        let currentYear=now_.getFullYear()
-
-        let targetDate=new Date(currentYear,month-1,day)
-
-        if (now_>targetDate)
-            targetDate=new Date(currentYear+1,month-1,day)
-
-        let diffInSeconds=Math.floor((targetDate-now_)*0.001)
-
-        return diffInSeconds
-    }
     let beesmasNow=new Date(),
         beesmasStartYear=beesmasNow.getMonth()>=10?beesmasNow.getFullYear():beesmasNow.getFullYear()-1,
         beesmasStart=new Date(beesmasStartYear,10,17),
         beesmasEnd=new Date(beesmasStartYear+1,1,15)
 
     window.isBeesmas=beesmasNow>=beesmasStart&&beesmasNow<beesmasEnd
+
+    function secondsUntilDate(targetDate){
+        let now_=new Date()
+
+        if(now_>=targetDate)
+            targetDate=new Date(targetDate.getFullYear()+1,targetDate.getMonth(),targetDate.getDate())
+
+        return Math.max(0,Math.floor((targetDate-now_)*0.001))
+    }
     
 
     document.onpaste=undefined
@@ -27206,7 +27202,7 @@ function BeeSwarmSimulator(DATA){
                 return hash
             }
 
-            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:Average Sans">'+(isBeesmas?'Beesmas ends in':'Beesmas is in')+'<br>'+MATH.doTime_withDays(secondsUntil(isBeesmas?15:17,isBeesmas?2:11))+'<div>'
+            pages[5].innerHTML='<div style="margin-top:3px;width:200;text-align:center;font-size:15px;color:rgb(255,220,0);background-color:rgb(50,50,50);border-radius:5px;padding:3px;font-family:Average Sans">'+(isBeesmas?'Beesmas ends in':'Beesmas is in')+'<br>'+MATH.doTime_withDays(secondsUntilDate(isBeesmas?beesmasEnd:beesmasStart))+'<div>'
 
             for(let i in bundles){
 
