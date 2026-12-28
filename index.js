@@ -8285,7 +8285,7 @@ function BeeSwarmSimulator(DATA){
 
         beesmasCheer:{
             
-            u:128*6/2048,v:128*13/2048,
+            u:128*6/2048,v:128*15/2048,
             svg:document.getElementById('beesmasCheer'),
             cooldown:document.getElementById('beesmasCheer_cooldown'),
             amount:document.getElementById('beesmasCheer_amount'),

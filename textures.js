@@ -1,4 +1,73 @@
 (function(){
+    
+    // Shared artwork for Festive Gifts, Festive Blessing, and Beesmas Cheer.
+    // The HUD effect SVGs and the token atlas both render from these strings so
+    // a token and its matching buff icon always look identical.
+    const FESTIVE_RED='rgb(233,51,36)',FESTIVE_GREEN='rgb(117,251,76)'
+    
+    function beeBearIconArt(){return `<g transform='rotate(-10 15 15)'>
+        <path d='M2 12L10.5 10.5L10.5 18L3 19Z' fill='rgb(49,59,65)' stroke='rgb(25,32,38)' stroke-width='0.5'/>
+        <path d='M19.5 9L27 6.5L27 14L20 16Z' fill='rgb(49,59,65)' stroke='rgb(25,32,38)' stroke-width='0.5'/>
+        <path d='M10.8 21.5L14.2 21.5L13.8 27.6L10.4 27.4Z' fill='rgb(205,204,206)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <path d='M15.2 21.5L18.8 21.5L19.6 28.4L16 28.4Z' fill='rgb(232,231,232)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <path d='M15.2 21.5L16.3 21.5L17 28.4L16 28.4Z' fill='rgb(0,0,0,0.12)'/>
+        <path d='M10.2 14L19.8 13.2L19.5 22L10.5 22Z' fill='rgb(23,32,38)' stroke='rgb(15,20,24)' stroke-width='0.5'/>
+        <path d='M10.3 16.8L19.7 16L19.6 18.8L10.4 19.6Z' fill='rgb(212,194,81)'/>
+        <path d='M17.8 13.4L19.8 13.2L19.5 22L17.5 22Z' fill='rgb(0,0,0,0.18)'/>
+        <path d='M10.4 14.6L11.3 17.6L6.2 23.2L3.1 20.6L7.6 15.8Z' fill='rgb(238,237,238)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <path d='M6.2 23.2L3.1 20.6L4.5 19.1L7.3 21.5Z' fill='rgb(0,0,0,0.16)'/>
+        <path d='M19.6 14L20.8 16.8L26.6 19.6L25.1 22.6L18.6 19.2Z' fill='rgb(238,237,238)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <path d='M25.1 22.6L26.6 19.6L24.8 18.8L23.4 21.7Z' fill='rgb(0,0,0,0.14)'/>
+        <circle cx='9.2' cy='5.2' r='2.5' fill='rgb(225,224,225)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <circle cx='20.8' cy='4.8' r='2.5' fill='rgb(225,224,225)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <rect x='7.2' y='3.8' width='15.6' height='11.4' rx='1.3' fill='rgb(230,229,230)' stroke='rgb(70,70,70)' stroke-width='0.5'/>
+        <path d='M7.4 12.4L22.6 12.4L22.6 14.2Q22.6 15 21.7 15L8.3 15Q7.4 15 7.4 14.2Z' fill='rgb(0,0,0,0.07)'/>
+        <ellipse cx='10.4' cy='11.4' rx='2' ry='1.4' fill='rgb(205,150,165,0.55)'/>
+        <ellipse cx='19.6' cy='11.4' rx='2' ry='1.4' fill='rgb(205,150,165,0.55)'/>
+        <g transform='rotate(-8 12.4 8.8)'><ellipse cx='12.4' cy='8.8' rx='0.8' ry='1.35' fill='rgb(18,18,18)'/></g>
+        <g transform='rotate(8 17.6 8.8)'><ellipse cx='17.6' cy='8.8' rx='0.8' ry='1.35' fill='rgb(18,18,18)'/></g>
+        <ellipse cx='15' cy='11.4' rx='1.45' ry='1' fill='rgb(105,40,36)' stroke='rgb(65,22,20)' stroke-width='0.35'/>
+        <ellipse cx='14.6' cy='11' rx='0.45' ry='0.25' fill='rgb(255,255,255,0.35)'/>
+    </g>`}
+    
+    function bhbMIconArt(){return `<g>
+        <path d='M10.6 22L14.4 22L14.4 28.2L10.6 28.2Z' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M15.6 22L19.4 22L19.4 28.2L15.6 28.2Z' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M10.2 14L19.8 14L19.8 22.2L10.2 22.2Z' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M8.4 14.8L10.6 14.8L10 22L7.6 22Z' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M7.6 22L10 22L9.8 20.7L7.8 20.7Z' fill='rgb(255,255,255,0.08)'/>
+        <path d='M19.4 14.8L21.6 14.8L22.4 22L20 22Z' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M20 22L22.4 22L22.2 20.7L20.2 20.7Z' fill='rgb(255,255,255,0.08)'/>
+        <circle cx='9.2' cy='5' r='2.5' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <circle cx='20.8' cy='5' r='2.5' fill='rgb(30,31,34)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <rect x='7.2' y='3.8' width='15.6' height='11.4' rx='1.3' fill='rgb(185,169,129)' stroke='rgb(12,12,14)' stroke-width='0.5'/>
+        <path d='M7.4 12.4L22.6 12.4L22.6 14.2Q22.6 15 21.7 15L8.3 15Q7.4 15 7.4 14.2Z' fill='rgb(0,0,0,0.08)'/>
+        <ellipse cx='12.4' cy='8.6' rx='0.65' ry='1.3' fill='rgb(0,0,0)'/>
+        <ellipse cx='17.6' cy='8.6' rx='0.65' ry='1.3' fill='rgb(0,0,0)'/>
+        <circle cx='15' cy='11.1' r='1' fill='rgb(0,0,0)'/>
+        <path d='M12.2 13.1Q15.7 13.7 18.4 11.5' fill='rgb(0,0,0,0)' stroke='rgb(0,0,0)' stroke-width='0.75' stroke-linecap='round'/>
+    </g>`}
+    
+    function drawIconTile(tex_ctx,x,y,bg,art){
+        
+        tex_ctx.save()
+        tex_ctx.translate(x,y)
+        tex_ctx.scale(128/30,128/30)
+        canvg(tex_ctx.canvas,`<svg><rect x='0' y='0' width='30' height='30' fill='${bg}'></rect>${art}</svg>`)
+        tex_ctx.restore()
+        tex_ctx.setTransform(1,0,0,1,0,0)
+    }
+    
+    function setEffectIcon(id,bg,art){
+        
+        let el=document.getElementById(id)
+        if(!el) return
+        el.innerHTML=`<rect width='30' height='30' fill='${bg}'></rect>`+
+            `<rect id='${id}_cooldown' width='30' height='0' style='fill:rgb(0,0,0);' opacity='0.45'></rect>`+
+            art+
+            `<text id='${id}_amount' x='29' y='29' style='font-family:Average Sans;font-size:11px;' text-anchor='end'></text>`
+    }
+    
     window.textures_default=function(){
     
         let data=new Uint8Array(512*512<<2),smoothstep=(a,b,t)=>(b-a)*t*t*(3-(t+t))+a,hash2=(x,y)=>{
@@ -4013,16 +4082,16 @@
         tex_ctx.fill()
         tex_ctx.setTransform(1,0,0,1,0,0)
         
-        tex_ctx.translate(128*6,256+256*5.5)
-        tex_ctx.fillRect(0,0,128,128)
-        tex_ctx.scale(128/30,128/30)
-        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='30' height='30'></rect><g transform='translate(4.23,4.17) scale(1,1)' fill='rgb(180,0,0)'><path d='M21.426,10.665l-1.062-0.25c1.281-2.281-0.222-3.743-1.687-4C16.039,5.953,14,7.71,11.993,7.682 c0.621-0.35,1.328-1.127,1.88-2.144c0.889-1.631,1.047-3.258,0.354-3.635c-0.606-0.331-1.666,0.41-2.516,1.695 c-0.055-0.164-0.104-0.327-0.173-0.492C10.616,0.91,8.81-0.425,7.503,0.124C6.199,0.672,5.889,2.896,6.812,5.093 c0.47,1.117,1.168,2.006,1.912,2.543C6.998,6.931,5.362,5.413,3.504,5.705C1.582,6.008,1.362,8.883,0.551,8.758l0.438,2.375 c1.812,0.03,1.875-3.032,3.688-3.25c2.526-0.305,4.315,1.04,5.906,0.315c0.227-0.103,0.387-0.17,0.467-0.221 c0.041,0,0.074,0.004,0.116,0.002c0.604,0.716,4.229-0.659,6.67-0.031c1.207,0.31,0.857,2.559,0.652,3.747L21.426,10.665z M10.621,7.537c-0.098,0.041-0.201,0.063-0.306,0.072c-0.006,0.001-0.013,0.002-0.019,0.004C9.513,7.665,8.57,6.864,8.058,5.644 c-0.586-1.395-0.389-2.808,0.44-3.156c0.829-0.348,1.977,0.499,2.563,1.895c0.034,0.081,0.056,0.16,0.084,0.241 c-0.544,1.173-0.697,2.272-0.418,2.847C10.69,7.491,10.661,7.52,10.621,7.537z M11.044,7.185c-0.175-0.375-0.068-1.092,0.294-1.85 C11.47,6.092,11.361,6.768,11.044,7.185z M11.587,7.434c0.473-0.706,0.597-1.824,0.341-3.046c0.484-0.596,1.017-0.908,1.343-0.729 c0.439,0.239,0.34,1.273-0.225,2.309C12.613,6.764,12.033,7.325,11.587,7.434z'/><rect x='6.519' y='13.446' width='2.438' height='8.531'/><rect x='4.957' y='13.446' width='1' height='8.531'/><rect x='9.519' y='13.446' width='2.875' height='8.531'/><rect x='15.957' y='13.446' width='1' height='8.531'/><rect x='12.957' y='13.446' width='2.438' height='8.531'/><rect x='4.457' y='8.977' width='13' height='4'/></g></svg>")
-        tex_ctx.setTransform(1,0,0,1,0,0)
-    
-        tex_ctx.translate(128*7,256+256*5.5)
-        tex_ctx.fillRect(0,0,128,128)
-        canvg(tex_ctx.canvas,"<svg><rect fill='rgb(0,255,0)' x='0' y='0' width='128' height='128'></rect><g transform='translate(65,48) scale(2.5,2.5)'><path fill='rgb(255,0,0)' stroke='rgb(0,0,0)' stroke-width='1.5' d='M0 -13L15 -5L16 18L0 26L-16 18L-16 -5z'></path> <path fill='rgb(255,210,50)' d='M -7 -8L-3 -11L 11 -3L 12 19L 8 21L 7 0'></path> <path fill='rgb(255,210,50)' d='M 7 -8L3 -11L-11 -3L-12 19L-8 21L-7 0'></path> <path fill='rgb(0,0,0,0.2)' d='M15 -5L16 18L0 26L0 1'></path> <path fill='rgb(0,0,0,0.4)' d='M-15 -5L-16 18L0 26L0 1'></path> <g transform='translate(0,-8) scale(0.8,0.4)'> <g transform='rotate(0)'> <path stroke='rgb(255,230,20)' stroke-width='6' stroke-linecap='round' d='M0 3L0 10M0 -2L0 -10'></path> <path stroke='rgb(255,255,200)' stroke-width='2' stroke-linecap='round' d='M0 2L0 10M0 -3L0 -10'></path> </g> <g transform='rotate(45)'> <path stroke='rgb(255,230,20)' stroke-width='6' stroke-linecap='round' d='M0 3L0 10M0 -2L0 -10'></path> <path stroke='rgb(255,255,200)' stroke-width='2' stroke-linecap='round' d='M0 2L0 10M0 -3L0 -10'></path> </g> <g transform='rotate(90)'> <path stroke='rgb(255,230,20)' stroke-width='6' stroke-linecap='round' d='M0 3L0 10M0 -2L0 -10'></path> <path stroke='rgb(255,255,200)' stroke-width='2' stroke-linecap='round' d='M0 2L0 10M0 -3L0 -10'></path> </g> <g transform='rotate(135)'> <path stroke='rgb(255,230,20)' stroke-width='6' stroke-linecap='round' d='M0 3L0 10M0 -2L0 -10'></path> <path stroke='rgb(255,255,200)' stroke-width='2' stroke-linecap='round' d='M0 2L0 10M0 -3L0 -10'></path> </g> </g> </g></svg>")
-        tex_ctx.setTransform(1,0,0,1,0,0)
+        // Festive Gifts (Festive Bee ability token) and Festive Blessing (buff):
+        // Bee Bear on bright red and bright green, respectively.
+        drawIconTile(tex_ctx,128*6,256+256*5.5,FESTIVE_RED,beeBearIconArt())
+        drawIconTile(tex_ctx,128*7,256+256*5.5,FESTIVE_GREEN,beeBearIconArt())
+        
+        // Beesmas Cheer: BHbM on bright green (same background as Festive Blessing).
+        drawIconTile(tex_ctx,128*6,128*15,FESTIVE_GREEN,bhbMIconArt())
+        
+        setEffectIcon('festiveBlessing',FESTIVE_GREEN,beeBearIconArt())
+        setEffectIcon('beesmasCheer',FESTIVE_GREEN,bhbMIconArt())
     
         tex_ctx.fillStyle='rgb(100,200,255)'
         tex_ctx.fillRect(128*0,256+256*6,128,128)
