@@ -38,7 +38,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
 - [ ] "Jelly until" confirmations and overhaul.
-- [ ] Empty hive slots in the world should not have borders.
+- [x] Empty hive slots in the world should not have borders.
 - [ ] Overhaul Bees menu.
   - [ ] See amount of each bee type in hive.
   - [ ] Update bee "compendium" to be have backgrounds the color of the bee.

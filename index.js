@@ -302,7 +302,10 @@ function BeeSwarmSimulator(DATA){
     let HIVE_COLS=5,HIVE_ROWS=10,HIVE_MAX_SLOTS=HIVE_COLS*HIVE_ROWS,HIVE_STARTING_SLOTS=25,
         HIVE_SLOT_X_SPACING=0.62,HIVE_SLOT_Y_SPACING=0.71,
         HIVE_LAYOUT_OFFSET_X=0.36,HIVE_LAYOUT_OFFSET_Y=0.2275,
-        HIVE_SLOT_BORDER_WIDTH=0.05,HIVE_SLOT_DEPTH=0.3
+        HIVE_SLOT_BORDER_WIDTH=0.05,HIVE_SLOT_DEPTH=0.3,
+        // Slot faces sit recessed inside their border walls instead of flush
+        // with the front edge of the honeycomb.
+        HIVE_SLOT_IMAGE_RECESS=0.22
 
     //eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
     window.isMobile=navigator.maxTouchPoints>0
@@ -26497,6 +26500,14 @@ function BeeSwarmSimulator(DATA){
             ]
         }
 
+        // Recessed position of the hexagon image and its decals, behind the
+        // front edge of the slot's border.
+        out.hiveSlotImagePos=function(x,y){
+            let pos=out.hiveSlotPos(x,y)
+            pos[2]-=HIVE_SLOT_IMAGE_RECESS
+            return pos
+        }
+
         out.hiveSlotCount=function(){
             let amount=0
             for(let y in out.hive) amount+=out.hive[y].length
@@ -28038,16 +28049,16 @@ function BeeSwarmSimulator(DATA){
                         
                         out.hive[y][x].level=l
 
-                        let slotPos=out.hiveSlotPos(x,y)
+                        let slotPos=out.hiveSlotPos(x,y),imagePos=out.hiveSlotImagePos(x,y)
                         
-                        hiveSlot(slotPos[0],slotPos[1],slotPos[2],0.35,0.35,out.hive[y][x].type,out.hive[y][x].gifted)
+                        hiveSlot(imagePos[0],imagePos[1],imagePos[2],0.35,0.35,out.hive[y][x].type,out.hive[y][x].gifted)
                         
                         if(out.hive[y][x].type!==null){
                             
                             if(out.hive[y][x].gifted)
-                                // Thin outline centered on the slot edge, just
-                                // in front of the border (z+0.002).
-                                giftedRing(slotPos[0],slotPos[1],slotPos[2]+0.003,0.35,0.35,)
+                                // Thin yellow outline just inside the border
+                                // opening, hugging the recessed bee face.
+                                giftedRing(imagePos[0],imagePos[1],imagePos[2]+0.003,0.305,0.305)
                                 
                             
                             let _b=new Bee(slotPos,out.hive[y][x].type,out.hive[y][x].level,out.hive[y][x].gifted,x,y,out.hive[y][x].mutation)
@@ -28121,9 +28132,9 @@ function BeeSwarmSimulator(DATA){
                 }
             }
 
-            // Fixed hexagon border around every slot, centered on the edge of
-            // the flat sheet and extending back to the bright yellow hive
-            // wall. It never depends on the slot's contents.
+            // Raised hexagon border around occupied slots, centered on the
+            // front edge of the honeycomb cell and extending back to the hive
+            // wall. Empty slots (including newly purchased ones) have no border.
             let addHiveSlotBorder=function(x,y,z,w,h){
 
                 let [r,g,b]=COLORS.hiveBorderArr
@@ -28176,6 +28187,9 @@ function BeeSwarmSimulator(DATA){
             for(let y=0;y<out.hive.length;y++){
 
                 for(let x=0;x<out.hive[y].length;x++){
+
+                    if(!out.hive[y][x]||!out.hive[y][x].type)
+                        continue
 
                     let slotPos=out.hiveSlotPos(x,y)
 
@@ -29569,7 +29583,7 @@ function BeeSwarmSimulator(DATA){
                                 c=getMutationColor(m.stat)
                             }
                             
-                            let slotPos=player.hiveSlotPos(x,y)
+                            let slotPos=player.hiveSlotImagePos(x,y)
 
                             textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]-0.25,slotPos[1]-0.25,slotPos[2]+0.1],c,-1.5)
                             
@@ -29577,7 +29591,7 @@ function BeeSwarmSimulator(DATA){
                         
                         if(player.hive[y][x].beequip){
 
-                            let slotPos=player.hiveSlotPos(x,y)
+                            let slotPos=player.hiveSlotImagePos(x,y)
                             
                             textRenderer.addDecal([slotPos[0],slotPos[1]-0.25,slotPos[2]+0.2],player.hive[y][x].beequip.type,[-1,-1])
                             
@@ -29585,7 +29599,7 @@ function BeeSwarmSimulator(DATA){
 
                         if(player.hive[y][x].radioactive>0){
 
-                            let slotPos=player.hiveSlotPos(x,y)
+                            let slotPos=player.hiveSlotImagePos(x,y)
 
                             player.hive[y][x].radioactive-=dt
 
@@ -39414,18 +39428,18 @@ function BeeSwarmSimulator(DATA){
                     
                     if(player.itemDragging&&items[player.itemDragging].canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]])||player.beequipDragging&&beequips[player.beequipDragging.type].canUseOnSlot(player.hive[player.hiveIndex[1]][player.hiveIndex[0]])){
 
-                        let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
+                        let slotPos=player.hiveSlotImagePos(player.hiveIndex[0],player.hiveIndex[1])
 
                         // Same size/shape/position as the gifted glow, one
                         // step in front, so it reads as a color change.
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.35,0.35,0,100,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.305,0.305,0,100,0)
 
                     } else {
 
-                        let slotPos=player.hiveSlotPos(player.hiveIndex[0],player.hiveIndex[1])
+                        let slotPos=player.hiveSlotImagePos(player.hiveIndex[0],player.hiveIndex[1])
 
                         player.canUseItem=false
-                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.35,0.35,100,0,0)
+                        addGiftedRing(slotPos[0],slotPos[1],slotPos[2]+0.004,0.305,0.305,100,0,0)
                     }
                 })
                 
