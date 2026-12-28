@@ -35,6 +35,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Night music isn't playing?
 - [x] Weird bug in counters for View Hive UI.
 - [x] Empty hive slots in the world should not have borders.
+- [x] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
+- [x] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated?
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
@@ -44,8 +46,6 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Update bee "compendium" to be have backgrounds the color of the bee.
   - [ ] See which gifted types have been discovered.
 - [ ] Fix quest container borders (give images).
-- [x] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
-- [ ] Stinger Shop and extra Vicious Bee gifted bonus?
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
 

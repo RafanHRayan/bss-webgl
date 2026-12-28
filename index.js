@@ -4237,7 +4237,7 @@ function BeeSwarmSimulator(DATA){
 
         vicious:{
             
-            u:128*9/2048,v:256*2/2048,meshPartId:15,gatherSpeed:4,gatherAmount:10,speed:17.5,convertSpeed:4,convertAmount:80,attack:8,energy:50,tokens:['blueBomb_'],attackTokens:['impale'],rarity:'event',color:'blue',description:"This cold-blooded bee takes great pleasure in inflicting pain.",giftedHiveBonus:{oper:'*',stat:'monsterRespawnRate',num:1.15}
+            u:128*9/2048,v:256*2/2048,meshPartId:15,gatherSpeed:4,gatherAmount:10,speed:17.5,convertSpeed:4,convertAmount:80,attack:8,energy:50,tokens:['blueBomb_'],attackTokens:['impale'],rarity:'event',color:'blue',description:"This cold-blooded bee takes great pleasure in inflicting pain.",giftedHiveBonus:[{oper:'*',stat:'monsterRespawnRate',num:1.15},{oper:'-',stat:'stingerTicketCost',num:2,label:'Tickets Stinger Cost'}]
         },
 
         bear:{
@@ -26775,31 +26775,40 @@ function BeeSwarmSimulator(DATA){
 
             for(let i in out.giftedTypes){
                 
-                let b=beeInfo[out.giftedTypes[i]].giftedHiveBonus
+                let bonuses=beeInfo[out.giftedTypes[i]].giftedHiveBonus
 
-                if(b.oper==='+'){
-                    
-                    let s=b.stat.split(',')
-                    
-                    for(let j in s){
+                if(!Array.isArray(bonuses)) bonuses=[bonuses]
+
+                for(let k in bonuses){
+
+                    let b=bonuses[k]
+
+                    if(b.oper==='-') continue
+
+                    if(b.oper==='+'){
                         
-                        if(s[j].indexOf('Conversion')>-1){
+                        let s=b.stat.split(',')
+                        
+                        for(let j in s){
+                            
+                            if(s[j].indexOf('Conversion')>-1){
 
-                            out.defaultStats[s[j]]=MATH.applyPercentage(out.defaultStats[s[j]],b.num)
+                                out.defaultStats[s[j]]=MATH.applyPercentage(out.defaultStats[s[j]],b.num)
 
-                        } else {
+                            } else {
 
-                            out.defaultStats[s[j]]+=b.num
+                                out.defaultStats[s[j]]+=b.num
+                            }
                         }
-                    }
-                    
-                } else {
-                    
-                    let s=b.stat.split(',')
-                    
-                    for(let j in s){
                         
-                        out.defaultStats[s[j]]*=b.num
+                    } else {
+                        
+                        let s=b.stat.split(',')
+                        
+                        for(let j in s){
+                            
+                            out.defaultStats[s[j]]*=b.num
+                        }
                     }
                 }
             }
@@ -27440,11 +27449,26 @@ function BeeSwarmSimulator(DATA){
 
         function getGiftedHiveBonusHTML(bee){
 
-            let gb=beeInfo[bee].giftedHiveBonus,giftedBonusStr='',_gb=gb.stat.split(',')
+            let bonuses=beeInfo[bee].giftedHiveBonus,giftedBonusStr=''
 
-            for(let i in _gb){
+            if(!Array.isArray(bonuses)) bonuses=[bonuses]
 
-                giftedBonusStr+='<br>'+gb.oper.replace('*','x')+(gb.oper=='*'?gb.num:(gb.num*100)+'%')+' '+MATH.doGrammar(_gb[i])
+            for(let k in bonuses){
+
+                let gb=bonuses[k]
+
+                if(gb.label){
+
+                    giftedBonusStr+='<br>'+(gb.oper==='-'?'-':gb.oper.replace('*','x'))+gb.num+' '+gb.label
+                    continue
+                }
+
+                let _gb=gb.stat.split(',')
+
+                for(let i in _gb){
+
+                    giftedBonusStr+='<br>'+gb.oper.replace('*','x')+(gb.oper=='*'?gb.num:(gb.num*100)+'%')+' '+MATH.doGrammar(_gb[i])
+                }
             }
 
             return giftedBonusStr
@@ -30576,6 +30600,26 @@ function BeeSwarmSimulator(DATA){
             beesmasQuestInfo[i]={questStep:questStep,rewardStep:rewardStep,def:def}
     }
 
+    function getGiftedStingerCostDiscount(){
+
+        let discount=0
+
+        for(let i in player.giftedTypes||[]){
+
+            let bonuses=beeInfo[player.giftedTypes[i]].giftedHiveBonus
+
+            if(!Array.isArray(bonuses)) bonuses=[bonuses]
+
+            for(let k in bonuses){
+
+                if(bonuses[k].oper==='-'&&bonuses[k].stat==='stingerTicketCost')
+                    discount+=bonuses[k].num
+            }
+        }
+
+        return discount
+    }
+
     let shops={
 
         robo:{
@@ -31312,7 +31356,7 @@ function BeeSwarmSimulator(DATA){
                 name:'stinger',
                 slot:'item',
                 viewMatrix:[-25.4+1.8,8.5,-36-4,Math.PI+0.33,0.02],
-                cost:[(n,i=1)=>(5*i)+' ticket'],
+                cost:[(n,i=1)=>Math.max(1,(5-getGiftedStingerCostDiscount())*i)+' ticket'],
                 desc:'Can be used to temporarily increase bee attack by x1.5 for 45s!'
             }],
             currentIndex:0,message:'Explore Stinger Shop',currentIncrement:0,increments:[1,10,10e1]
