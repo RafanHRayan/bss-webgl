@@ -8799,6 +8799,29 @@ function BeeSwarmSimulator(DATA){
         return (targetType===undefined||targetType==='off'||targetType===type)&&['rare','epic','legendary','mythic'].indexOf(beeInfo[type].rarity)>=Math.max(0,['rare','epic','legendary','mythic'].indexOf(player.autoRJSettings.until))&&(!player.autoRJSettings.gifted||gifted)
     }
 
+    // Event bees are unique: a player can only have 1 of each type in their hive.
+    function hiveHasEventBee(type,excludeSlot){
+
+        if(!beeInfo[type]||beeInfo[type].rarity!=='event'||!player.hive)
+            return false
+
+        for(let y=0;y<player.hive.length;y++){
+
+            let row=player.hive[y]
+
+            if(!row)
+                continue
+
+            for(let x=0;x<row.length;x++){
+
+                if(row[x]!==excludeSlot&&row[x]&&row[x].type===type)
+                    return true
+            }
+        }
+
+        return false
+    }
+
     let items={
 
         translator:{
@@ -10806,7 +10829,8 @@ function BeeSwarmSimulator(DATA){
             amount:0,u:128*1/2048,v:128*9/2048,value:350,
             use:function(){
                 
-                let types=[],alreadyGot=[]
+                let slot=player.hive[player.hiveIndex[1]][player.hiveIndex[0]],
+                    types=[],alreadyGot=[]
                 
                 for(let i in objects.bees){
                     
@@ -10818,22 +10842,32 @@ function BeeSwarmSimulator(DATA){
                 
                 for(let i in beeInfo){
                     
-                    if(alreadyGot.indexOf(i)<0){
-                        
-                        types.push(i)
-                    }
+                    if(alreadyGot.indexOf(i)>=0)
+                        continue
+
+                    // Never hatch a gifted event bee if that event bee is already in the hive.
+                    if(hiveHasEventBee(i,slot))
+                        continue
+                    
+                    types.push(i)
+                }
+
+                if(!types.length){
+
+                    player.addMessage('You have already discovered every gifted bee type!',COLORS.redArr)
+                    return
                 }
                 
-                type=types[(Math.random()*types.length)|0]
+                let type=types[(Math.random()*types.length)|0]
                 
                 items.starEgg.amount--
-                player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type=type
-                player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted=true
+                slot.type=type
+                slot.gifted=true
                 
-                for(let i in player.currentGear.beequips) if(player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip&&player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
-                player.hive[player.hiveIndex[1]][player.hiveIndex[0]].beequip=undefined
+                for(let i in player.currentGear.beequips) if(slot.beequip&&slot.beequip.id===player.currentGear.beequips[i].id) player.currentGear.beequips[i].bee=undefined
+                slot.beequip=undefined
 
-                player.beePopup={type:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].type,message:'You hatched a...',time:TIME,gifted:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].gifted,mutation:player.hive[player.hiveIndex[1]][player.hiveIndex[0]].mutation,item:player.lastItemUsed}
+                player.beePopup={type:slot.type,message:'You hatched a...',time:TIME,gifted:slot.gifted,mutation:slot.mutation,item:player.lastItemUsed}
                 
                 player.updateHive()
             }
@@ -11222,16 +11256,10 @@ function BeeSwarmSimulator(DATA){
             amount:0,u:128*4/2048,v:128*5/2048,value:Infinity,
             use:function(){
 
-                if(isEvent){
+                if(isEvent&&hiveHasEventBee(i)){
 
-                    for(let j in objects.bees){
-
-                        if(objects.bees[j].type===i){
-
-                            player.addMessage('You can only have 1 '+beeName+' Bee!',COLORS.redArr)
-                            return
-                        }
-                    }
+                    player.addMessage('You can only have 1 '+beeName+' Bee!',COLORS.redArr)
+                    return
                 }
 
                 let slot=player.hive[player.hiveIndex[1]][player.hiveIndex[0]]
@@ -26500,6 +26528,23 @@ function BeeSwarmSimulator(DATA){
         
         out.addSlot=function(bee,gifted=true,bond=0,mutation,radioactive,beequip){
 
+            if(bee&&beeInfo[bee]&&beeInfo[bee].rarity==='event'){
+
+                for(let y=0;y<out.hive.length;y++){
+
+                    let row=out.hive[y]
+
+                    if(!row)
+                        continue
+
+                    for(let x=0;x<row.length;x++){
+
+                        if(row[x]&&row[x].type===bee)
+                            return false
+                    }
+                }
+            }
+
             let slot=out.hiveSlotCount()
 
             if(slot>=HIVE_MAX_SLOTS) return false
@@ -33849,6 +33894,7 @@ function BeeSwarmSimulator(DATA){
             rarityAmounts={common:0,rare:0,epic:0,legendary:0,mythic:0,event:0},eventTypes=0
 
         for(let i in beeInfo)
+            if(beeInfo[i].rarity==='event') eventTypes++
 
         for(let y=0;y<player.hive.length;y++){
 
@@ -38711,7 +38757,9 @@ function BeeSwarmSimulator(DATA){
             backgroundMusic.loop=!isNight
             backgroundMusic.src=ambientSource
             backgroundMusic.currentTime=0
-            backgroundMusicGain.gain.setValueAtTime(1,backgroundMusicContext.currentTime)
+            let now=backgroundMusicContext.currentTime
+            backgroundMusicGain.gain.cancelScheduledValues(now)
+            backgroundMusicGain.gain.setValueAtTime(1,now)
 
             if(isNight){
 
