@@ -34,7 +34,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
 - [ ] Fix up what the error messages say for Beesmas machines.
 - [ ] Night music isn't playing?????
-- [ ] Weird bug in counters for View Hive UI
+- [ ] Weird bug in counters for View Hive UI.
+- [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated?
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
 - [ ] "Jelly until" confirmations and overhaul.
