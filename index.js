@@ -29585,7 +29585,7 @@ function BeeSwarmSimulator(DATA){
                             
                             let slotPos=player.hiveSlotImagePos(x,y)
 
-                            textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]-0.25,slotPos[1]-0.25,slotPos[2]+0.1],c,-1.5)
+                            textRenderer.addSingle(player.hive[y][x].level.toString(),[slotPos[0]-0.14,slotPos[1]-0.09,slotPos[2]+0.18],c,-1.5)
                             
                         }
                         
@@ -29603,7 +29603,7 @@ function BeeSwarmSimulator(DATA){
 
                             player.hive[y][x].radioactive-=dt
 
-                            textRenderer.addDecal([slotPos[0]+0.25,slotPos[1]-0.25,slotPos[2]+0.1],'radioactive',[1.3,1.3])
+                            textRenderer.addDecal([slotPos[0]+0.13,slotPos[1]-0.09,slotPos[2]+0.18],'radioactive',[0.75,0.75])
                         }
                             
 
