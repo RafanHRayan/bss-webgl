@@ -34414,8 +34414,9 @@ function BeeSwarmSimulator(DATA){
                 
             } else {
                 
-                this.u=items[this.type].u
-                this.v=items[this.type].v
+                let info=items[this.type]||effects[this.type]
+                this.u=info.u
+                this.v=info.v
             }
 
             if(this.glowColor&&['glitter','starTreat','starJelly'].indexOf(this.type)>-1){
@@ -34452,7 +34453,12 @@ function BeeSwarmSimulator(DATA){
                 for(let i in this.statsToAdd)
                     player.stats[this.statsToAdd[i]]++
                 
-                if(this.type==='honey'){
+                if(this.type==='honeydayBuff'){
+                    
+                    player.addEffect('honeydayBuff')
+                    player.addMessage('Activated "Honeyday Buff"',[0,180,0],this.sourceKey)
+                    
+                }else if(this.type==='honey'){
                     
                     this.amount=Math.round(player.honeyFromTokens*this.amount)
                     player.honey+=this.amount
@@ -38422,7 +38428,7 @@ function BeeSwarmSimulator(DATA){
             if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
 
                 player.addEffect('honeydayBuff')
-                player.addMessage('"Honeyday Buff" Activated',[0,180,0])
+                player.addMessage('Activated "Honeyday Buff"',[0,180,0])
                 player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
             }
         }else
@@ -38446,7 +38452,7 @@ function BeeSwarmSimulator(DATA){
             if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
 
                 player.addEffect('honeydayBuff')
-                player.addMessage('"Honeyday Buff" Activated',[0,180,0])
+                player.addMessage('Activated "Honeyday Buff"',[0,180,0])
                 player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
             }
         }
