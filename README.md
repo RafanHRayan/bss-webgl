@@ -23,21 +23,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [x] Collapsible and drag-to-reorder quest list.
-- [x] Fix up Festive Planters.
-- [x] Extend Beesmas to halfway through February.
-- [x] Change Beesmas quest receive and turn-in sounds (Festive Gifts and Beesmas Cheer).
-- [x] Fix up Quest Rewards Modal.
-  - [x] Make it expand with amount of rewards.
-  - [x] Use icons instead of text.
-- [x] Feed bitterberries until mutation.
-- [x] Fix up Festive Gifts, Festive Blessing, and Beesmas Cheer tokens.
-- [x] Night music isn't playing?
-- [x] Weird bug in counters for View Hive UI.
-- [x] Empty hive slots in the world should not have borders.
-- [x] Make collection of Honeyday Buff token say 'Activated "Honeyday Buff"' instead.
-- [x] Stinger Shop and extra Vicious Bee gifted bonus?
-- [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated?
+- [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated.
+  - [ ] Also add quest requirement for both.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
 - [ ] "Jelly until" confirmations and overhaul.
