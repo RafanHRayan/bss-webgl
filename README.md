@@ -49,6 +49,16 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix quest container borders (give images).
 - [ ] Do 20 Bee Gate machines have an extended interaction box?
 - [ ] Fix festive gifts spawning two tokens in one spot.
+- [ ] Texture revamping.
+  - [ ] Token Link and Moon Charm especially, but use images to improve all item and ability textures.
+  - [ ] Make icons bigger in tokens.
+- [ ] Message log logic.
+  - [x] Group message logs by source.
+  - [ ] How many can be visible at once.
+  - [ ] How long before they vanish.
+- [ ] Give a 10% chance that players load in and it's night.
+  - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent sutff like vic-hopping.
+- [ ] Fix night bell transition to night.
 
 ## Dialogue Revamp
 
