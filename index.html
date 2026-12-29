@@ -1443,6 +1443,323 @@
     .badgesPage .badgeTier.uiBevel:active {
         border-color:var(--ui-bevel-light) var(--ui-bevel-dark) var(--ui-bevel-dark) var(--ui-bevel-light);
     }
+
+    /* Static panels in the Bees tab still use the two-tone bevel border, but
+       should never react to being pressed like a button does. */
+    .uiBevel.beesNoFeedback,
+    .uiBevel.beesNoFeedback:active {
+        cursor:default;
+        border-color:var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+    }
+
+    /* Bees tab - detail view. The sharp-cornered title band, rounded bee face
+       and stat cards share one yellow header section, followed by beveled
+       panels for gather/convert/gifted info and each ability. */
+    .beesPage > .beesDetail {
+        outline:none;
+    }
+
+    .beesDetail {
+        display:flex;
+        flex-direction:column;
+        gap:3px;
+        box-sizing:border-box;
+        width:100%;
+        color:rgb(0,0,0);
+        font-family:Average Sans, sans-serif;
+    }
+
+    .beesDetailTop {
+        flex:none;
+        box-sizing:border-box;
+        width:calc(100% + 6px);
+        margin:-3px -3px 3px;
+        background-color:rgb(235,225,145);
+    }
+
+    .beesDetailHeader {
+        position:relative;
+        flex:none;
+        height:34px;
+        box-sizing:border-box;
+        border:0;
+        border-radius:0;
+        background-color:rgb(252,235,107);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:20px;
+        line-height:1;
+        white-space:nowrap;
+        overflow:hidden;
+        cursor:default;
+    }
+
+    .beesDetailHeader .uiXButton {
+        --ui-bevel-light:rgba(255,255,255,0.45);
+        --ui-bevel-dark:rgba(0,0,0,0.45);
+        position:absolute;
+        right:4px;
+        top:50%;
+        transform:translateY(-50%);
+        margin:0;
+    }
+
+    .beesDetailHero {
+        position:relative;
+        flex:none;
+        height:122px;
+        box-sizing:border-box;
+        padding:5px 8px 5px 4px;
+        display:flex;
+        align-items:center;
+        overflow:hidden;
+    }
+
+    .beesDetailFaceWrap {
+        flex:0 0 96px;
+        width:96px;
+        height:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:4px;
+    }
+
+    .beesDetailFaceBox {
+        flex:none;
+        width:86px;
+        height:86px;
+    }
+
+    .beesDetailFace {
+        display:block;
+        width:100%;
+        height:100%;
+        border-radius:6px;
+    }
+
+    .beesDetailBadges {
+        flex:none;
+        display:flex;
+        gap:3px;
+    }
+
+    .beesDetailCount,
+    .beesDetailGiftedBadge {
+        --ui-bevel-light:rgba(255,255,255,0.55);
+        --ui-bevel-dark:rgba(0,0,0,0.4);
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:4px;
+        background-color:rgb(245,245,232);
+        color:rgb(0,0,0);
+        padding:0 4px;
+        font-size:11px;
+        line-height:15px;
+        font-weight:bold;
+        text-align:center;
+    }
+
+    .beesDetailGiftedBadge {
+        -webkit-text-stroke:0.4px rgb(110,85,15);
+        paint-order:stroke fill;
+    }
+
+    .beesDetailStats {
+        flex:1;
+        min-width:0;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        gap:3px;
+    }
+
+    .beesDetailStatRow {
+        --ui-bevel-light:rgba(255,255,255,0.65);
+        --ui-bevel-dark:rgba(0,0,0,0.35);
+        flex:none;
+        height:20px;
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:3px;
+        font-size:11px;
+        line-height:16px;
+        text-align:center;
+        white-space:nowrap;
+        overflow:hidden;
+    }
+
+    .beesDetailPanel {
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+        min-height:0;
+    }
+
+    .beesDetailRates {
+        flex:none;
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:5px;
+        background-color:rgb(229,221,164);
+        padding:3px;
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+        overflow:hidden;
+    }
+
+    .beesDetailRateRow {
+        flex:none;
+        box-sizing:border-box;
+        border-radius:2px;
+        padding:1px 4px;
+        font-size:11px;
+        line-height:1.2;
+        text-align:center;
+        white-space:nowrap;
+        overflow:hidden;
+    }
+
+    .beesDetailGifted {
+        flex:none;
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:5px;
+        background-color:rgb(246,238,172);
+        padding:3px 5px 4px;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    .beesDetailGiftedHeading {
+        font-size:11.5px;
+        line-height:1.25;
+        font-weight:bold;
+    }
+
+    .beesDetailGiftedStats {
+        margin-top:2px;
+        font-size:10px;
+        line-height:1.2;
+    }
+
+    .beesDetailAbilities {
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+        min-height:0;
+    }
+
+    .beesDetailAbility {
+        --ui-bevel-light:rgba(255,255,255,0.55);
+        --ui-bevel-dark:rgba(0,0,0,0.3);
+        flex:none;
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:4px;
+        background-color:rgb(246,238,172);
+        padding:3px 5px 4px;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    .beesDetailAbilityTitle {
+        font-size:11.5px;
+        line-height:1.25;
+        font-weight:bold;
+    }
+
+    .beesDetailAbilityDesc {
+        margin-top:2px;
+        font-size:10px;
+        line-height:1.2;
+        text-align:center;
+        user-select:text;
+        overflow-wrap:anywhere;
+    }
+
+    /* Main bee list: beveled rows with the bee face filling the whole left
+       column, clipped cleanly to the rounded bevel container. */
+    .beesListInfoBox {
+        box-sizing:border-box;
+        border:2px solid var(--ui-bevel-light);
+        border-right-color:var(--ui-bevel-dark);
+        border-bottom-color:var(--ui-bevel-dark);
+        border-radius:6px;
+        background-color:rgb(240,240,240);
+        margin-top:3px;
+        padding:3px 5px;
+        text-align:center;
+        font-size:14px;
+        line-height:1.2;
+    }
+
+    .beesListItem {
+        position:relative;
+        box-sizing:border-box;
+        width:100%;
+        height:74px;
+        margin-top:3px;
+        border-radius:6px;
+        background-color:rgb(240,240,240);
+        display:flex;
+        align-items:stretch;
+        overflow:hidden;
+        cursor:pointer;
+    }
+
+    .beesListItem:hover {
+        filter:brightness(94%);
+    }
+
+    .beesListItemFace {
+        flex:0 0 70px;
+        width:70px;
+        height:100%;
+        display:block;
+    }
+
+    .beesListItemText {
+        flex:1;
+        min-width:0;
+        box-sizing:border-box;
+        border-left:2px solid var(--ui-bevel-dark);
+        padding:3px 4px;
+        display:flex;
+        flex-direction:column;
+        gap:2px;
+    }
+
+    .beesListItemName {
+        font-size:14px;
+        line-height:1.15;
+        text-align:center;
+        white-space:nowrap;
+        overflow:hidden;
+    }
+
+    .beesListItemDesc {
+        font-size:8.5px;
+        line-height:8.5px;
+        text-align:left;
+        overflow-wrap:anywhere;
+        word-break:break-word;
+    }
     
 </style>
 

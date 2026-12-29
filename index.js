@@ -27468,6 +27468,21 @@ function BeeSwarmSimulator(DATA){
             return {common:'rgb(255,255,255)',rare:'rgb(200,200,200)',epic:'rgb(255,220,0)',legendary:'rgb(0,200,255)',mythic:'rgb(255,0,255)',event:'rgb(100,230,0)'}[rarity]||'rgb(255,255,255)'
         }
 
+        function getBeeRarityPastelColor(rarity){
+
+            return {common:'rgb(235,235,235)',rare:'rgb(212,224,240)',epic:'rgb(255,238,145)',legendary:'rgb(155,230,255)',mythic:'rgb(255,175,245)',event:'rgb(180,240,155)'}[rarity]||'rgb(235,235,235)'
+        }
+
+        function getBeeColorPastelColor(color){
+
+            return {red:'rgb(255,190,190)',blue:'rgb(190,220,255)',white:'rgb(245,245,232)'}[color]||'rgb(245,245,232)'
+        }
+
+        function unabbreviateBeeText(str){
+
+            return str.replace(/\blvls\b/gi,'levels').replace(/\blvl\b/gi,'level')
+        }
+
         out.updateBeesPage=function(){
 
             pages[2].scrollTop=0
@@ -27476,60 +27491,71 @@ function BeeSwarmSimulator(DATA){
 
             if(out.beesPageBee){
 
-                pages[2].style.backgroundColor='rgb(160,150,0,0.9)'
+                pages[2].style.backgroundColor='rgb(185,170,45,0.95)'
 
-                let img=document.createElement('canvas')
-
-                img.width=76
-                img.height=76
-                img.style.borderRadius='5px'
-                img.style.margin='5px'
-                img.style.marginLeft='5px'
-                img.style.marginTop='35px'
-
-                let img_ctx=img.getContext('2d')
-
-                img_ctx.drawImage(beeCanvas,beeInfo[out.beesPageBee].u*2048,beeInfo[out.beesPageBee].v*2048,128,128,0,0,76,76)
-
-                let count=0,gifted,giftedBonusStr=getGiftedHiveBonusHTML(out.beesPageBee),col=getBeeStatColors(out.beesPageBee)
+                let bee=out.beesPageBee,info=beeInfo[bee],col=getBeeStatColors(bee),count=0,gifted=false
 
                 for(let y in out.hive){
 
                     for(let x in out.hive[y]){
 
-                        if(out.hive[y][x].type===out.beesPageBee){
+                        if(out.hive[y][x].type===bee){
 
                             count++
-                            
-                            if(out.hive[y][x].gifted){
 
-                                gifted=true
-                            }
+                            if(out.hive[y][x].gifted) gifted=true
                         }
                     }
                 }
 
-                pages[2].innerHTML+="<div style='position:relative;margin-left:3px;margin-top:-118px;width:188px;height:26px;background-color:rgb(245,235,90);border-radius:2px;padding-left:3px;padding-top:2px;font-family:Average Sans;font-size:19px;text-align:center'><div class='uiXButton uiBevel' style='position:absolute;left:2px;top:2px;z-index:1' onclick='window.exitBeesPageBee()'>X</div>&nbsp;&nbsp;"+MATH.doGrammar(out.beesPageBee)+" Bee</div><div style='margin-left:90px;margin-top:5px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].rarity)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>"+MATH.doGrammar(beeInfo[out.beesPageBee].color)+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[0]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Energy: "+beeInfo[out.beesPageBee].energy+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[1]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Speed: "+beeInfo[out.beesPageBee].speed+"</div><div style='margin-left:90px;margin-top:3px;width:103px;height:16px;background-color:"+col[2]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'>Attack: "+beeInfo[out.beesPageBee].attack+"</div><div style='margin-left:0px;margin-top:-15px;width:90px;height:16px;background-color:rgb(0,0,0,0);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center'><b>x"+count+"</b></div><div style='margin-left:5px;margin-top:5px;width:188px;height:16px;background-color:"+col[3]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Collects "+beeInfo[out.beesPageBee].gatherAmount+" pollen in "+beeInfo[out.beesPageBee].gatherSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;height:16px;background-color:"+col[4]+";border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'>Makes "+beeInfo[out.beesPageBee].convertAmount+" honey in "+beeInfo[out.beesPageBee].convertSpeed+"s</div><div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:1px;padding-bottom:1px;'><b>⭐ Gifted Hive Bonus ⭐</b><div style='margin-top:-8px'>"+giftedBonusStr+"</div></div>"
-
-                let tokens=getBeeTokens(out.beesPageBee)
+                let giftedBonusLines=getGiftedHiveBonusHTML(bee).split('<br>').filter(Boolean),
+                    giftedBonusHTML=giftedBonusLines.map(l=>'<div>'+l+'</div>').join(''),
+                    tokens=getBeeTokens(bee),
+                    passive=getBeePassive(bee),
+                    abilityHTML=''
 
                 for(let i in tokens){
 
-                    pages[2].innerHTML+="<div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:2px;padding-bottom:2px;'><b>["+(tokens[i].indexOf('*')>-1?'⭐':'')+MATH.doGrammar(tokens[i].replace('*','')).replace(' _','+')+"</b>"+(tokens[i].indexOf('*')>-1?'⭐':'')+"]<br><br><div style='font-size:11px;user-select:text;padding-left:4px;padding-right:4px;'>"+(effects[tokens[i].replace('*','')]?effects[tokens[i].replace('*','')].desc:'ERROR DESCRIPTION UNDEFINED')+"</div></div>"
-                }
+                    let token=tokens[i],isGifted=token.indexOf('*')>-1,
+                        name=MATH.doGrammar(token.replace('*','').replace(/_$/,'')).replace(' _','+'),
+                        desc=effects[token.replace('*','')]?unabbreviateBeeText(effects[token.replace('*','')].desc):'ERROR DESCRIPTION UNDEFINED'
 
-                let passive=getBeePassive(out.beesPageBee)
+                    abilityHTML+="<div class='beesDetailAbility uiBevel beesNoFeedback'><div class='beesDetailAbilityTitle'>["+(isGifted?'⭐ ':'')+name+(isGifted?' ⭐':'')+"]</div><div class='beesDetailAbilityDesc'>"+desc+"</div></div>"
+                }
 
                 if(passive){
 
-                    pages[2].innerHTML+="<div style='margin-left:5px;margin-top:3px;width:188px;background-color:rgb(230,220,150);border-radius:2px;padding-left:3px;font-family:Average Sans;font-size:13px;text-align:center;padding-top:2px;padding-bottom:2px;'><b>[Passive: "+passive[0]+"]</b><br><br><div style='font-size:11px;user-select:text;padding-left:4px;padding-right:4px;'>"+passive[1]+"</div></div>"
+                    abilityHTML+="<div class='beesDetailAbility uiBevel beesNoFeedback'><div class='beesDetailAbilityTitle'>[Passive: "+passive[0]+"]</div><div class='beesDetailAbilityDesc'>"+unabbreviateBeeText(passive[1])+"</div></div>"
                 }
 
-                pages[2].prepend(img)
+                let detail=document.createElement('div')
+                detail.className='beesDetail'
+
+                detail.innerHTML="<div class='beesDetailTop'><div class='beesDetailHeader'><button type='button' class='uiXButton uiBevel' onclick='window.exitBeesPageBee()'>X</button>"+MATH.doGrammar(bee)+" Bee</div>"
+                +"<div class='beesDetailHero'><div class='beesDetailFaceWrap'><div class='beesDetailFaceBox'><canvas class='beesDetailFace'></canvas></div><div class='beesDetailBadges'><div class='beesDetailCount uiBevel beesNoFeedback'>x"+count+"</div>"+(count>0&&gifted?"<div class='beesDetailGiftedBadge uiBevel beesNoFeedback'>⭐</div>":"")+"</div></div><div class='beesDetailStats'>"
+                +"<div class='beesDetailStatRow uiBevel beesNoFeedback' style='background-color:"+getBeeRarityPastelColor(info.rarity)+"'>"+MATH.doGrammar(info.rarity)+"</div>"
+                +"<div class='beesDetailStatRow uiBevel beesNoFeedback' style='background-color:"+getBeeColorPastelColor(info.color)+"'>"+MATH.doGrammar(info.color)+"</div>"
+                +"<div class='beesDetailStatRow uiBevel beesNoFeedback' style='background-color:"+col[0]+"'>Energy: "+info.energy+"</div>"
+                +"<div class='beesDetailStatRow uiBevel beesNoFeedback' style='background-color:"+col[1]+"'>Speed: "+info.speed+"</div>"
+                +"<div class='beesDetailStatRow uiBevel beesNoFeedback' style='background-color:"+col[2]+"'>Attack: "+info.attack+"</div>"
+                +"</div></div></div>"
+                +"<div class='beesDetailPanel'>"
+                +"<div class='beesDetailRates uiBevel beesNoFeedback'>"
+                +"<div class='beesDetailRateRow' style='background-color:"+col[3]+"'>Collects "+info.gatherAmount+" Pollen in "+info.gatherSpeed+"s</div>"
+                +"<div class='beesDetailRateRow' style='background-color:"+col[4]+"'>Makes "+info.convertAmount+" Honey in "+info.convertSpeed+"s</div>"
+                +"</div><div class='beesDetailGifted uiBevel beesNoFeedback'><div class='beesDetailGiftedHeading'>⭐ <b>Gifted Hive Bonus</b> ⭐</div><div class='beesDetailGiftedStats'>"+giftedBonusHTML+"</div></div>"
+                +"<div class='beesDetailAbilities'>"+abilityHTML+"</div></div>"
+
+                let face=detail.querySelector('.beesDetailFace')
+                face.width=86
+                face.height=86
+                face.getContext('2d').drawImage(beeCanvas,info.u*2048,info.v*2048,128,128,0,0,86,86)
+
+                pages[2].appendChild(detail)
 
             } else {
 
-                pages[2].innerHTML='<div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">You have '+objects.bees.length+' bees</div><div style="margin-top:3px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredBees.length+' bee types</div><div style="margin-top:2px;margin-bottom:5px;background-color:rgb(240,240,240);text-align:center;font-size:15px;border-radius:8px;font-family:Average Sans;padding:3px">Discovered '+out.discoveredGifteds.length+' gifted types</div>'
+                pages[2].innerHTML="<div class='beesListInfoBox uiBevel beesNoFeedback'>You have "+objects.bees.length+" bees</div><div class='beesListInfoBox uiBevel beesNoFeedback'>Discovered "+out.discoveredBees.length+" bee types</div><div class='beesListInfoBox uiBevel beesNoFeedback'>Discovered "+out.discoveredGifteds.length+" gifted types</div>"
 
                 let sortedBeeInfo={},unsorted=[]
 
@@ -27545,24 +27571,19 @@ function BeeSwarmSimulator(DATA){
 
                     let div=document.createElement('div'),img=document.createElement('canvas'),text=document.createElement('div')
 
-                    div.style.cursor='pointer'
-                    div.style.width='195px'
-                    div.style.height='70px'
-                    div.style.marginTop='3px'
-                    div.style.borderRadius='5px'
-                    div.style.position='relative'
-                    div.style.backgroundColor=beeInfo[i].color==='red'?'rgb(255,0,0,0.5)':beeInfo[i].color==='blue'?'rgb(0,0,255,0.5)':'rgb(255,255,255,0.5)'
+                    div.className='beesListItem uiBevel'
+                    div.style.backgroundColor=beeInfo[i].color==='red'?'rgba(255,150,150,0.65)':beeInfo[i].color==='blue'?'rgba(150,200,255,0.65)':'rgba(255,255,255,0.7)'
 
+                    img.className='beesListItemFace'
                     img.width=70
                     img.height=70
-                    img.style.borderTopLeftRadius='5px'
-                    img.style.borderBottomLeftRadius='5px'
 
                     let img_ctx=img.getContext('2d')
 
                     img_ctx.drawImage(beeCanvas,beeInfo[i].u*2048,beeInfo[i].v*2048,128,128,0,0,70,70)
 
-                    text.innerHTML="<p style='position:absolute;left:70px;top:4px;width:125px;margin:0;font-family:Average Sans;font-size:15px;text-align:center'>"+MATH.doGrammar(i)+" Bee</p>"+"<p style='position:absolute;left:72px;top:24px;width:119px;margin:0;font-family:Average Sans;font-size:8.5px;line-height:8.5px;text-align:left'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</p>"
+                    text.className='beesListItemText'
+                    text.innerHTML="<div class='beesListItemName'>"+MATH.doGrammar(i)+" Bee</div><div class='beesListItemDesc'>"+(out.discoveredBees.indexOf(i)>-1?beeInfo[i].description:'(Undiscovered)')+"</div>"
 
                     div.appendChild(img)
                     div.appendChild(text)
@@ -27575,7 +27596,7 @@ function BeeSwarmSimulator(DATA){
 
                     pages[2].appendChild(div)
 
-                    fitHTMLDescription(text.lastElementChild,119,43,8.5,6)
+                    fitHTMLDescription(text.lastElementChild,115,42,8.5,6)
                 }
             }
         }
