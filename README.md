@@ -46,6 +46,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Give a 10% chance that players load in and it's night.
   - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent sutff like vic-hopping.
 - [ ] Fix night bell transition to night.
+- [ ] Show ticket reward in badges menu.
 
 ## Dialogue Revamp
 
