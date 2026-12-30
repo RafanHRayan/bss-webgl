@@ -970,6 +970,37 @@ function BeeSwarmSimulator(DATA){
 
     }
 
+    // Keep the inventory Moon Charm identical to its dropped token atlas tile.
+    // This runs before itemSVGCode is built from the inventory markup.
+    (function(){
+        
+        let g=document.querySelector("#moonCharm g[data-centered='1']")
+        if(g&&window.moonCharmIconArt)
+            g.innerHTML=`<g transform='scale(1.67)'>${window.moonCharmIconArt()}</g>`
+    })()
+    
+    // Fit every inventory item's artwork to the same centered size so icons look
+    // consistent in the inventory, hotbar, quest rewards, crafting and elsewhere.
+    let iconMeasureSVG=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    iconMeasureSVG.setAttribute('width','70')
+    iconMeasureSVG.setAttribute('height','70')
+    iconMeasureSVG.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none'
+    let iconMeasureGroup=document.createElementNS('http://www.w3.org/2000/svg','g')
+    iconMeasureSVG.appendChild(iconMeasureGroup)
+    document.body.appendChild(iconMeasureSVG)
+    
+    function normalizeIconArt(iconCode){
+        
+        iconMeasureGroup.innerHTML=iconCode
+        let box=null
+        try{ box=iconMeasureGroup.getBBox() }catch(e){}
+        if(!box||!box.width||!box.height) return iconCode
+        
+        let size=52,scale=Math.min(size/box.width,size/box.height),
+            tx=35-(box.x+box.width/2)*scale,ty=35-(box.y+box.height/2)*scale
+        return `<g transform='translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})'>${iconCode}</g>`
+    }
+    
     let _code=pages[0].innerHTML
 
     let _svgs=_code.split('<svg id="'),itemSVGCode={},beequipSVGCode={}
@@ -1005,7 +1036,7 @@ function BeeSwarmSimulator(DATA){
             .replace(/<rect width=["']200["'] height=["']70["'][^>]*><\/rect>/,'')
             .replace(/<rect width=["']70["'] height=["']70["'][^>]*><\/rect>/,'')
 
-        itemSVGCode[name]='<svg style="pointer-events:none;display:block;width:70px;height:70px;transform:SCALE">'+iconCode+'<title>'+MATH.doGrammar(name)+'</title></svg>'
+        itemSVGCode[name]='<svg style="pointer-events:none;display:block;width:70px;height:70px;transform:SCALE">'+normalizeIconArt(iconCode)+'<title>'+MATH.doGrammar(name)+'</title></svg>'
     }
 
     let _textMeasureContext=null,_lastBeequipPageHTML=null
@@ -11176,6 +11207,22 @@ function BeeSwarmSimulator(DATA){
         return "<image data-bee-icon='"+type+"' x='"+BEE_EGG_ICON_X+"' y='"+BEE_EGG_ICON_Y+"' width='"+BEE_EGG_ICON_SIZE+"' height='"+BEE_EGG_ICON_SIZE+"'></image>"
     }
 
+    // Specific bee eggs show a bee face over the egg, so strip the template's
+    // center decorations (stars, M, bands, sparkles) and keep only the shell
+    // and its shading.
+    function cleanBeeEggIconCode(code){
+
+        let m=code.match(/^(<g[^>]*>)([\s\S]*)(<\/g>\s*)$/)
+        if(!m) return code
+        let parts=m[2].match(/<path\b[^>]*><\/path>/g)||[],
+            kept=parts.filter(p=>
+                /d=['"]M35 15C 20 17 10 55 35 55M35 15C 50 17 60 55 35 55['"]/.test(p)||
+                /fill=['"]rgb\(0,0,0,0\.(?:3|2|25)\)?['"]/.test(p)||
+                (/stroke=['"]rgb\(255,255,255\)['"]/.test(p)&&/stroke-width=['"]3['"]/.test(p))
+            )
+        return m[1]+kept.join('')+m[3]
+    }
+
     function getBeeEggFace(type,cornerRadius){
 
         let r=cornerRadius===undefined?18:cornerRadius,
@@ -11240,7 +11287,7 @@ function BeeSwarmSimulator(DATA){
             eggDesc1=isEvent?'A permanent egg that':'An egg that always',
             eggDesc2=isEvent?'always hatches into':'hatches into',
             template=itemSVGCode[beeEggTemplates[beeInfo[i].rarity]||'basicEgg'],
-            eggIconCode=template.substring(template.indexOf('>')+1,template.lastIndexOf('<title>')),
+            eggIconCode=cleanBeeEggIconCode(template.substring(template.indexOf('>')+1,template.lastIndexOf('<title>'))),
             beeIconMarkup=getBeeEggIconMarkup(i)
 
         beeEggIconTypes[id]=i
@@ -34632,8 +34679,13 @@ function BeeSwarmSimulator(DATA){
                 if(maxX>=0){
 
                     let w=maxX-minX+1,h=maxY-minY+1
-                    let fit=Math.min(104/w,104/h)
+                    let fit=Math.min(140/w,140/h)
+                    canvasContext.save()
+                    canvasContext.beginPath()
+                    canvasContext.arc(64,64,62.5,0,7)
+                    canvasContext.clip()
                     canvasContext.drawImage(iconCanvas,minX,minY,w,h,(128-w*fit)/2,(128-h*fit)/2,w*fit,h*fit)
+                    canvasContext.restore()
                 }
                 gl.bindTexture(gl.TEXTURE_2D,this.texture)
                 gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas)
@@ -34752,27 +34804,33 @@ function BeeSwarmSimulator(DATA){
     meshes.token.indexBuffer=gl.createBuffer()
     let verts=[],index=[]
 
-    let s=25,r=0.5
+    let s=25,r=0.5,tokenTexSize=128/2048,
+        rimU=0.02*tokenTexSize*2,rimV=0.02*tokenTexSize
     for(let i=0,inc=MATH.TWO_PI/s;i<MATH.TWO_PI;i+=inc){
         
-        let s=Math.sin(i),c=Math.cos(i),texSize=128/2048
+        let sn=Math.sin(i),c=Math.cos(i),
+            faceU=(sn*0.495+0.5)*tokenTexSize*2,faceV=(-c*0.495+0.5)*tokenTexSize
         
-        verts.push(s*r,c*r,0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize,
-                    s*r,c*r,-0.075,(s*0.495+0.5)*texSize*2,(-c*0.495+0.5)*texSize)
+        // Separate face and rim vertices: faces sample the token icon, while
+        // the rim samples a solid background corner of the tile so no part of
+        // the decal ever appears on the token's edge.
+        verts.push(sn*r,c*r,0.075,faceU,faceV,
+                    sn*r,c*r,-0.075,faceU,faceV,
+                    sn*r,c*r,0.075,rimU,rimV,
+                    sn*r,c*r,-0.075,rimU,rimV)
         
     }
 
-    let vl=verts.length/5
-
-    for(let i=0;i<s*2;i+=2){
+    for(let i=0;i<s;i++){
         
-        index.push((i+2)%vl,(i+1)%vl,i%vl,(i+1)%vl,(i+2)%vl,(i+3)%vl)
+        let j=(i+1)%s
+        index.push(j*4+2,i*4+3,i*4+2,i*4+3,j*4+2,j*4+3)
     }
 
     for(let i=1;i<s-1;i++){
         
-        index.push((i+1)*2,i*2,0)
-        index.push(1,i*2+1,(i+1)*2+1)
+        index.push((i+1)*4,i*4,0)
+        index.push(1,i*4+1,(i+1)*4+1)
     }
 
 

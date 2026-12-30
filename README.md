@@ -37,7 +37,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix festive gifts spawning two tokens in one spot.
 - [ ] Texture revamping.
   - [ ] Token Link and Moon Charm especially, but use images to improve all item and ability textures.
-  - [ ] Make icons bigger in tokens.
+  - [x] Make icons bigger in tokens.
 - [ ] Message log logic.
   - [x] Group message logs by source.
   - [ ] How many can be visible at once.

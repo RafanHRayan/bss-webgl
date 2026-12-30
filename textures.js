@@ -58,6 +58,13 @@
         tex_ctx.setTransform(1,0,0,1,0,0)
     }
     
+    // Shared Moon Charm art for the dropped token atlas and the inventory icon.
+    // Flat fill and black outline match the rest of the game's simple item icons.
+    window.moonCharmIconArt=function(){return `
+    <path fill='rgb(237,255,102)' stroke='rgb(0,0,0)' stroke-width='1' stroke-linejoin='round'
+        d='M 15.8 2.1 C 15.4 0.7 12.3 0.7 9.8 1.0 C 5.7 2.4 1.5 7.0 0.8 12.8 C 0.1 18.8 3.2 26.8 10.8 28.9 C 16.8 30.5 25.5 27.2 28.9 20.4 C 30.4 17.0 29.8 13.8 27.8 12.9 C 25.8 12.9 24.2 17.1 20.9 17.4 C 18.4 17.3 13.5 13.6 13.6 9.4 C 13.7 6.0 14.7 3.4 15.8 2.1 Z'/>
+    <path fill='rgb(255,255,250)' d='M6.5 6.2 Q6.8 8.9 8.2 9.6 Q6.8 10.2 6.5 12.8 Q6.2 10.2 4.8 9.6 Q6.2 8.9 6.5 6.2 Z'/>`}
+    
     function setEffectIcon(id,bg,art){
         
         let el=document.getElementById(id)
@@ -200,20 +207,22 @@
         tex_ctx.stroke()
         tex_ctx.translate(5,0)
         
+        // Link mark token: the reference's six rounded strokes at 0, ±40, ±140
+        // and 180 degrees, using the game's original black-on-off-white styling.
         tex_ctx.fillStyle='rgb(245,245,245)'
-        tex_ctx.fillRect(256+128,0,128,128)
+        tex_ctx.fillRect(128*3,0,128,128)
         tex_ctx.strokeStyle='rgb(0,0,0)'
         tex_ctx.lineWidth=7
+        tex_ctx.lineCap='round'
         tex_ctx.beginPath()
         
-        for(let i=0,inc=Math.PI*2;i<inc;i+=inc/6){
+        for(let angle of [0,40,140,180,220,320]){
             
-            tex_ctx.moveTo(256+128*1.5+Math.sin(i)*25,128*0.5+Math.cos(i)*25*0.8)
-            tex_ctx.lineTo(256+128*1.5+Math.sin(i)*55,128*0.5+Math.cos(i)*55*0.8)
-            
+            let a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+            tex_ctx.moveTo(128*3+64+c*28.3,64+s*28.3)
+            tex_ctx.lineTo(128*3+64+c*55.5,64+s*55.5)
         }
         
-        tex_ctx.closePath()
         tex_ctx.stroke()
         
         tex_ctx.fillStyle='rgb(0,0,0)'
@@ -3900,19 +3909,8 @@
         e(0,0,4,4)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
-        tex_ctx.fillStyle='rgb(90, 255, 255)'
-        tex_ctx.fillRect(128*7,256+256*5,128,128)
-        tex_ctx.translate(128*7+128*0.5,256+128*10.5)
-        tex_ctx.translate(-33,-26)
-        tex_ctx.rotate(-0.4)
-        tex_ctx.scale(2.25,2.25)
-        tex_ctx.strokeStyle='rgb(0,0,0)'
-        tex_ctx.lineWidth=2.5
-        tex_ctx.fillStyle='rgb(255, 255, 160)'
-        a=new Path2D('M 22 26C -7 39 -4 -3 19 8C 13 5 5 25 22 26')
-        tex_ctx.stroke(a)
-        tex_ctx.fill(a)
-        tex_ctx.setTransform(1,0,0,1,0,0)
+        // Moon Charm token icon (items.moonCharm.u/v point to col 7, row 12 after the u*=2 conversion)
+        drawIconTile(tex_ctx,128*7,256+256*5,'rgb(90,255,255)',`<g transform='translate(4,4) scale(0.72)'>${moonCharmIconArt()}</g>`)
         
         tex_ctx.fillStyle='rgb(100,200,255)'
         tex_ctx.fillRect(128*0,256+256*5.5,128,128)
@@ -4284,8 +4282,67 @@
         tex_ctx.fillRect(44,30,6,6)
         tex_ctx.fillRect(-36,38,5,5)
         tex_ctx.restore()
-        tex_ctx.setTransform(1,0,0,1,0,0)
-
+        tex_ctx.setTransform(1,0,0,1,0,0);
+        
+        // Item/beequip loot tokens should fill (and often clip against) their
+        // token face like the real game. Enlarge the artwork in every item tile
+        // while clipping it to the tile's inscribed circle, so tile corners stay
+        // solid background color for the token rims to sample.
+        (function(){
+            
+            let tileRows={
+                3:[0,1,2,3,4,5,6,7], 4:[0,1,2,3], 5:[2,3,4,5,6,7], 6:[0],
+                7:[0,1,2,3,6,7], 8:[3,4,5,6,7], 9:[0,1,2,3,4,5],
+                10:[3,4,5,6,7], 11:[0,1,2,3], 12:[4,5,6],
+                13:[0,1,2], 14:[0,1,2,3,4,5,6], 15:[4]
+            },target=132
+            
+            let tmp=document.createElement('canvas')
+            tmp.width=tmp.height=128
+            let tmpCtx=tmp.getContext('2d',{willReadFrequently:true})
+            
+            for(let row in tileRows)for(let col of tileRows[row]){
+                
+                let x=col*128,y=row*128,data=tex_ctx.getImageData(x,y,128,128),p=data.data,
+                    bgR=p[0],bgG=p[1],bgB=p[2],
+                    minX=128,minY=128,maxX=-1,maxY=-1
+                
+                for(let py=2;py<126;py++)for(let px=2;px<126;px++){
+                    
+                    let i=(py*128+px)*4
+                    if(Math.abs(p[i]-bgR)+Math.abs(p[i+1]-bgG)+Math.abs(p[i+2]-bgB)>18){
+                        
+                        if(px<minX)minX=px
+                        if(px>maxX)maxX=px
+                        if(py<minY)minY=py
+                        if(py>maxY)maxY=py
+                    }
+                }
+                
+                if(maxX<0) continue
+                
+                // The wide pass cards already reach the tile edges, so keep them
+                // a little smaller to avoid clipping on the right rim.
+                let tileTarget=(row==10&&col==4)||(row==12&&col==6)?88:target,
+                    w=maxX-minX+1,h=maxY-minY+1,scale=Math.min(tileTarget/w,tileTarget/h)
+                if(scale<=1.03) continue
+                
+                tmpCtx.clearRect(0,0,128,128)
+                tmpCtx.putImageData(data,0,0)
+                
+                tex_ctx.save()
+                tex_ctx.beginPath()
+                tex_ctx.rect(x,y,128,128)
+                tex_ctx.clip()
+                tex_ctx.fillStyle=`rgb(${bgR},${bgG},${bgB})`
+                tex_ctx.fillRect(x,y,128,128)
+                tex_ctx.beginPath()
+                tex_ctx.arc(x+64,y+64,62.5,0,7)
+                tex_ctx.clip()
+                tex_ctx.drawImage(tmp,x+64-(minX+w/2)*scale,y+64-(minY+h/2)*scale,128*scale,128*scale)
+                tex_ctx.restore()
+            }
+        })()
     }
     
     window.textures_bees=function(tex_ctx){
