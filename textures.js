@@ -1124,33 +1124,26 @@
         tex_ctx.stroke()
         tex_ctx.setTransform(1,0,0,1,0,0)
         
+        // Treat token uses the same shape as Star Treat and Atomic Treat, with
+        // the original brown color and smile inside.
         tex_ctx.fillStyle='rgb(100,200,255)'
         tex_ctx.fillRect(128*0,256+256,128,128)
+        tex_ctx.translate(128*0+128*0.5,256+128*2.5+9)
+        tex_ctx.translate(-59,-52)
+        tex_ctx.scale(1.4,1.4)
+        tex_ctx.lineWidth=4
         tex_ctx.strokeStyle='rgb(0,0,0)'
         tex_ctx.fillStyle='rgb(138, 88, 18)'
-        tex_ctx.translate(128*0+128*0.5,256+128*2.5+9)
-        tex_ctx.scale(0.9*1.5,1.5)
-        tex_ctx.lineWidth=3
-        tex_ctx.beginPath()
-        tex_ctx.moveTo(-30,2)
-        tex_ctx.bezierCurveTo(-46,-23,-33,-30,-20,-15)
-        tex_ctx.bezierCurveTo(-7,-38,-11,-38,9,-15)
-        tex_ctx.bezierCurveTo(37,-36,32,-6,20,4)
-        tex_ctx.bezierCurveTo(23,19,15,31,-7,12)
-        tex_ctx.bezierCurveTo(-35,31,-29,12,-30,-5)
-        tex_ctx.stroke()
-        tex_ctx.fill()
+        let treatShape=new Path2D('M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40')
+        tex_ctx.stroke(treatShape)
+        tex_ctx.fill(treatShape)
         tex_ctx.strokeStyle='rgb(255,255,255)'
-        tex_ctx.lineWidth=3
-        tex_ctx.beginPath()
-        tex_ctx.moveTo(-12,-12)
-        tex_ctx.lineTo(-10,-5)
-        tex_ctx.moveTo(-2,-12)
-        tex_ctx.lineTo(0,-5)
-        tex_ctx.moveTo(-9,2)
-        tex_ctx.lineTo(-2,5)
-        tex_ctx.lineTo(4,1)
-        tex_ctx.stroke()
+        tex_ctx.lineWidth=2.5
+        tex_ctx.lineCap='round'
+        tex_ctx.lineJoin='round'
+        let treatSmile=new Path2D('M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37')
+        tex_ctx.translate(7.2,2.6)
+        tex_ctx.stroke(treatSmile)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.fillStyle='rgb(100,200,255)'
@@ -4295,7 +4288,7 @@
                 7:[0,1,2,3,6,7], 8:[3,4,5,6,7], 9:[0,1,2,3,4,5],
                 10:[3,4,5,6,7], 11:[0,1,2,3], 12:[4,5,6],
                 13:[0,1,2], 14:[0,1,2,3,4,5,6], 15:[4]
-            },target=132
+            },target=90
             
             let tmp=document.createElement('canvas')
             tmp.width=tmp.height=128
@@ -4321,11 +4314,7 @@
                 
                 if(maxX<0) continue
                 
-                // The wide pass cards already reach the tile edges, and the honey
-                // drop should sit comfortably inside the face like the real game.
-                let tileTarget=(row==10&&col==4)||(row==12&&col==6)?88:
-                    (row==4&&col==3)?90:target,
-                    w=maxX-minX+1,h=maxY-minY+1,scale=Math.min(tileTarget/w,tileTarget/h)
+                let w=maxX-minX+1,h=maxY-minY+1,scale=Math.min(target/w,target/h)
                 if(scale<=1.03) continue
                 
                 tmpCtx.clearRect(0,0,128,128)
@@ -9324,7 +9313,7 @@
         
         tex_ctx.translate(128*6+14,128*3+9)
         tex_ctx.scale(1.6,1.6)
-        canvg(tex_ctx.canvas,"<svg><path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-5,0)'></path><path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2'></path></svg>")
+        canvg(tex_ctx.canvas,"<svg><path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-2,0)'></path><path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2' transform='translate(7.2,2.6)'></path></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*7+14,128*3+9)

@@ -34925,7 +34925,7 @@ function BeeSwarmSimulator(DATA){
                 if(maxX>=0){
 
                     let w=maxX-minX+1,h=maxY-minY+1
-                    let fit=Math.min(140/w,140/h)
+                    let fit=Math.min(90/w,90/h)
                     canvasContext.save()
                     canvasContext.beginPath()
                     canvasContext.arc(64,64,62.5,0,7)

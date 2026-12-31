@@ -38,6 +38,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
 - [ ] Puffshroom Blessing for popping any puffshroom rare or higher.
 - [ ] Make it possible to see bee energy in View Hive UI.
+- [ ] Make it so container full error message log only shows up if player collects with mouse button while actually in a field.
+- [ ] Raising bees to a level has a missing space in every quest requirement (ex: "Raise 2 Bees to Level2").
 
 ### Overhauls and Revamping
 
