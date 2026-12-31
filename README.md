@@ -23,35 +23,43 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
+### Content Additions
+
 - [ ] Add the Hydroponic and Heat-Treated Planters to both HQs.
   - [ ] Also add quest requirement for both.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
+- [ ] Give a 10% chance that players load in and it's night.
+  - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent stuff like vic-hopping.
+- [ ] Make it possible to search through items.
+- [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
+- [ ] Secret one-time tokens scattered around the map.
+  - [ ] Commands for "uncollecting" them.
+  - [ ] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
+
+### Overhauls and Revamping
+
 - [ ] "Jelly until" confirmations and overhaul.
 - [x] Overhaul Bees menu.
   - [x] See amount of each bee type in hive.
   - [x] See which gifted types have been discovered.
 - [ ] Overhaul shop menus.
-- [ ] Fix quest container borders (give images).
-- [ ] Do 20 Bee Gate machines have an extended interaction box?
-- [ ] Fix festive gifts spawning two tokens in one spot.
 - [ ] Texture revamping.
   - [ ] Token Link and Moon Charm especially, but use images to improve all item and ability textures.
   - [x] Make icons bigger in tokens.
+
+### Fixes
+
+- [ ] Fix quest container borders (give images).
+- [ ] Do 20 Bee Gate machines have an extended interaction box?
+- [ ] Fix festive gifts spawning two tokens in one spot.
 - [ ] Message log logic.
   - [x] Group message logs by source.
   - [ ] How many can be visible at once.
   - [ ] How long before they vanish.
-- [ ] Give a 10% chance that players load in and it's night.
-  - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent sutff like vic-hopping.
 - [ ] Fix night bell transition to night.
 - [ ] Show ticket reward in badges menu.
-- [ ] Make it possible to search through items.
-- [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
 - [ ] Make the tab bar y-position dependent on the three rows (for effects, gear, and passives) only when there are four rows.
-- [ ] Secret one-time tokens scattered around the map.
-  - [ ] Commands for "uncollecting" them.
-  - [ ] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
 
 ## Dialogue Revamp
 
