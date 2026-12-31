@@ -249,6 +249,11 @@ window.MATH = (function (MATH) {
 
     MATH.doPlural = function (s) {
 
+        if(s[s.length-1]==='x'||/(?:ss|sh|ch|z)$/.test(s)){
+
+            return s + 'es'
+        }
+
         if (s[s.length - 1] === 's') {
 
             return s
@@ -257,11 +262,6 @@ window.MATH = (function (MATH) {
         if (s[s.length - 1] === 'y') {
 
             return s.substr(0, s.length - 1) + 'ies'
-        }
-
-        if(s[s.length-1]==='x'){
-
-            return s + 'es'
         }
 
         return s+'s'

@@ -23,7 +23,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-### Content Additions
+### Additions
 
 - [ ] Add the Hydroponic and Heat-Treated Planters to both HQs.
   - [ ] Also add quest requirement for both.
@@ -35,7 +35,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
 - [ ] Secret one-time tokens scattered around the map.
   - [ ] Commands for "uncollecting" them.
-  - [ ] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
+  - [x] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
+- [ ] Puffshroom Blessing for popping any puffshroom rare or higher.
 
 ### Overhauls and Revamping
 

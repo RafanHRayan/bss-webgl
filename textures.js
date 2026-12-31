@@ -4321,9 +4321,10 @@
                 
                 if(maxX<0) continue
                 
-                // The wide pass cards already reach the tile edges, so keep them
-                // a little smaller to avoid clipping on the right rim.
-                let tileTarget=(row==10&&col==4)||(row==12&&col==6)?88:target,
+                // The wide pass cards already reach the tile edges, and the honey
+                // drop should sit comfortably inside the face like the real game.
+                let tileTarget=(row==10&&col==4)||(row==12&&col==6)?88:
+                    (row==4&&col==3)?90:target,
                     w=maxX-minX+1,h=maxY-minY+1,scale=Math.min(tileTarget/w,tileTarget/h)
                 if(scale<=1.03) continue
                 

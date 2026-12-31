@@ -1660,6 +1660,9 @@ function BeeSwarmSimulator(DATA){
                 setToggleRow('togglePollenAbv','Abbreviate Pollen',player.extraInfo.enablePollenAbv,'On','Off')
                 setToggleRow('toggleLowGraph','Ugly Graphics',player.extraInfo.enableLowGraph,'On','Off')
 
+                toggleSecretTokens.value=player.extraInfo.secretTokenDisplay||'Faded'
+                toggleSecretTokens.style.color='rgb(0,0,0)'
+
                 toggleAudio.value=player.extraInfo.audioSetting
                 toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
 
@@ -1697,6 +1700,14 @@ function BeeSwarmSimulator(DATA){
                     windowResize()
                     setTimeout(UPDATE_MAP_MESH,50)
                 },50)
+            }
+
+            toggleSecretTokens.onkeydown=preventSelectTypeAhead
+
+            toggleSecretTokens.onchange=function(){
+
+                player.extraInfo.secretTokenDisplay=toggleSecretTokens.value
+                re()
             }
 
             toggleAudio.onkeydown=preventSelectTypeAhead
@@ -24027,7 +24038,7 @@ function BeeSwarmSimulator(DATA){
 
         out.restrictionInfo={}
         
-        out.extraInfo={beequipIds:0,beequipSlots:6,enablePollenText:true,audioSetting:'On',drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
+        out.extraInfo={beequipIds:0,beequipSlots:6,enablePollenText:true,audioSetting:'On',secretTokenDisplay:'Faded',secretTokensCollected:[],drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
         
         out.startStickbugChallenge=()=>new Stickbug()
 
@@ -34694,7 +34705,7 @@ function BeeSwarmSimulator(DATA){
 
     class LootToken {
         
-        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd,sourceKey){
+        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd,sourceKey,playSpawnSound=true){
             
             this.statsToAdd=statsToAdd||[]
             this.life=life
@@ -34725,7 +34736,8 @@ function BeeSwarmSimulator(DATA){
                 this.v=items.moonCharm.v
             }
 
-            playEffectSound('TokenSpawn',this.pos)
+            if(playSpawnSound)
+                playEffectSound('TokenSpawn',this.pos)
         }
         
         die(index){
@@ -34802,6 +34814,59 @@ function BeeSwarmSimulator(DATA){
             }
             
             return this.life<=0
+        }
+    }
+
+    // One-time secret tokens hidden around the map. Positions are the centers
+    // of the tokens, placed just above their respective ledges.
+    const SECRET_TOKENS=[
+        {pos:[75,30.3,-21],item:'coconut',amount:10},           // Atop the Wind Shrine
+        {pos:[59,17.8,50.5],item:'starJelly',amount:1},         // Atop the Blender
+        {pos:[77.5,20.1,59],item:'starJelly',amount:1},         // Behind the Ace Shop
+        {pos:[57,30.5,50.5],item:'hardWax',amount:5},           // Atop the Sprinkler Model on the Badge Bearer's Guild
+        {pos:[-33,8.7,-65.5],item:'antPass',amount:3},          // Behind the Ant Challenge on the left side
+        {pos:[-56.1,15.05,-26],item:'redExtract',amount:8},     // Ledge in the parkour for the Demon Mask Shop
+        {pos:[-40,34.5,91],item:'silverEgg',amount:1},          // In the 30 Bee Zone area
+        {pos:[-102.5,30.3,113],item:'causticWax',amount:5},     // Atop Dapper Bear's Shop
+    ]
+
+    class SecretToken extends LootToken {
+
+        constructor(index,info){
+
+            super(Infinity,info.pos.slice(),info.item,info.amount,false,'Secret Token',undefined,'Secret Token',false)
+            this.secretIndex=index
+        }
+
+        collect(){
+
+            if(this.collected) return
+
+            super.collect()
+
+            if(player.extraInfo.secretTokensCollected.indexOf(this.secretIndex)<0){
+                player.extraInfo.secretTokensCollected.push(this.secretIndex)
+                SAVE_GAME()
+            }
+        }
+
+        update(){
+
+            if(this.collected){
+
+                if(player.extraInfo.secretTokenDisplay!=='Hidden')
+                    meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,0.3,1)
+
+                return false
+            }
+
+            this.rotation+=dt*2.6
+            meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,1,1)
+
+            if(Math.abs(this.pos[0]-player.body.position.x)+Math.abs(this.pos[1]-player.body.position.y)+Math.abs(this.pos[2]-player.body.position.z)<1.75)
+                this.collect()
+
+            return false
         }
     }
 
@@ -38589,6 +38654,10 @@ function BeeSwarmSimulator(DATA){
         player.extraInfo=save.extraInfo||player.extraInfo
         if(['On','Music Only','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
             player.extraInfo.audioSetting='On'
+        if(['Faded','Hidden'].indexOf(player.extraInfo.secretTokenDisplay)<0)
+            player.extraInfo.secretTokenDisplay='Faded'
+        if(!Array.isArray(player.extraInfo.secretTokensCollected))
+            player.extraInfo.secretTokensCollected=[]
         if(!player.extraInfo.beequipSlots||player.extraInfo.beequipSlots<6)
             player.extraInfo.beequipSlots=6
         player.honeyTrackingPaused=true
@@ -38777,6 +38846,16 @@ function BeeSwarmSimulator(DATA){
         player.updateInventory()
 
         window.setTimeout(function(){player.addMessage('Welcome to Bee Swarm Simulator!',[35,75,255])},1000)
+    }
+
+    for(let i in SECRET_TOKENS){
+
+        let token=new SecretToken(+i,SECRET_TOKENS[i])
+
+        if(player.extraInfo.secretTokensCollected.indexOf(+i)>-1)
+            token.collected=true
+
+        objects.tokens.push(token)
     }
 
     function SAVE_GAME(){
