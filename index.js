@@ -8444,7 +8444,7 @@ function BeeSwarmSimulator(DATA){
             svg:document.getElementById('honeydayBuff'),
             cooldown:document.getElementById('honeydayBuff_cooldown'),
             amount:document.getElementById('honeydayBuff_amount'),
-            maxCooldown:2*60*60,
+            maxCooldown:2*24*60*60,
             maxAmount:1,
             tokenLife:12,
 
