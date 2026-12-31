@@ -12279,7 +12279,9 @@ function BeeSwarmSimulator(DATA){
                 this.attackOffset=[Math.cos(_a)*2,Math.sin(_a)*2]
             }
 
-            if(this.state!=='convertHoney')
+            if(this.state==='convertHoney'||player.honeyMarkConvertTimer>0)
+                this.updateHoneyTrail()
+            else
                 this.hideHoneyTrail()
             
             switch(this.state){
@@ -13911,6 +13913,9 @@ function BeeSwarmSimulator(DATA){
                         let a=Math.min(Math.round(player.convertTotal*3/(objects.bees.length||1)),player.pollen)
                         player.pollen-=a
                         player.honey+=Math.ceil(a*player.honeyPerPollen)
+                        // Show the bee-to-player conversion lines briefly for
+                        // honey converted by a Honey Mark, just like hive conversion.
+                        player.honeyMarkConvertTimer=0.4
                         
                         if(player.extraInfo.enablePollenText)
                             textRenderer.add(a,[player.body.position.x,player.body.position.y+2,player.body.position.z],COLORS.honey,0,'+')
@@ -29851,6 +29856,9 @@ function BeeSwarmSimulator(DATA){
             
             out.converting=out.convertingBalloon=triggers.hive.colliding&&!out.stopConverting
             
+            if(out.honeyMarkConvertTimer>0)
+                out.honeyMarkConvertTimer-=dt
+            
             if(triggers.hiveEffects.colliding){
                 
                 for(let y=0;y<player.hive.length;y++){
@@ -33622,7 +33630,7 @@ function BeeSwarmSimulator(DATA){
                     // Billboard trails are bee conversion lines; if a bee was
                     // rebuilt mid-conversion its line can outlive the bee, so
                     // purge any that remain once the player stops converting.
-                    if(trail.billboard&&!player.converting)
+                    if(trail.billboard&&!player.converting&&!(player.honeyMarkConvertTimer>0))
                         trail.splice=true
                     
                     if(trail.splice){
