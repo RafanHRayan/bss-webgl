@@ -23,7 +23,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 
 ## General
 
-- [ ] Replace the Blue and Red Clay Planters for Hydroponic and Heat-Treated.
+- [ ] Add the Hydroponic and Heat-Treated Planters to both HQs.
   - [ ] Also add quest requirement for both.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
@@ -47,6 +47,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Fix night bell transition to night.
 - [ ] Show ticket reward in badges menu.
 - [ ] Make it possible to search through items.
+- [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
+- [ ] Make the tab bar y-position dependent on the three rows (for effects, gear, and passives) only when there are four rows.
+- [ ] Secret one-time tokens scattered around the map.
+  - [ ] Commands for "uncollecting" them.
+  - [ ] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
 
 ## Dialogue Revamp
 
