@@ -137,7 +137,7 @@ window.dialogue_blackBear=function(player,items){
         "Bamboo may appear elegant, but it's surprisingly resilient and grows fast!",
         "Good thing Panda Bear eats that stuff! Otherwise it would probably take over all the other fields.",
         "Anyways, here's a reward to hold you over.",
-        "3 more quests and the <b>>Gold Egg</b> is yours!",
+        "3 more quests and the <b>Gold Egg</b> is yours!",
         "Come talk to me again when you're ready for another quest.",
         function(){addReward([['honey',1250],['royalJelly',1],['treat',1]])},
 
@@ -150,7 +150,7 @@ window.dialogue_blackBear=function(player,items){
         "What was fighting the spider like? Did you get bit?",
         "Actually... I don't think I want to know...",
         "Anyways, here's a reward to hold you over.",
-        "2 more quests and the <b>>Gold Egg</b> is yours!",
+        "2 more quests and the <b>Gold Egg</b> is yours!",
         "Come talk to me again when you're ready for another quest.",
         function(){addReward([['honey',2000],['sunflowerSeed',3],['pineapple',3]])},
 
@@ -160,7 +160,7 @@ window.dialogue_blackBear=function(player,items){
         "Rascal Bee is a little mischevious... It produces bombs that collect red pollen, and it's a good fighter too!",
         "And Rage Bee is always upset and angry! But it's great for firing up your other bees in battle.",
         "Well, here's a reward to hold you over.",
-        "1 more quest and the <b>>Gold Egg</b> is yours!",
+        "1 more quest and the <b>Gold Egg</b> is yours!",
         "Come talk to me again when you're ready for the final quest.",
         function(){addReward([['honey',2500],['strawberry',1]])},
 
@@ -168,7 +168,7 @@ window.dialogue_blackBear=function(player,items){
         "Good luck!",
         function(){player.addQuest('Red + Blue = Gold',[['redPollen',6000],['bluePollen',6000]],'blackBear');},
         "Nice job!",
-        "You've earned this <b>>Gold Egg</b> for sure!",
+        "You've earned this <b>Gold Egg</b> for sure!",
         "But I've got even better stuff to give you, if you put in just a bit more work!",
         "Hatch the egg and report back. The fun's just begun!",
         function(){addReward([['honey',4000],['goldEgg',1],['royalJelly',1]])},

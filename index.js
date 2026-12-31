@@ -12198,7 +12198,7 @@ function BeeSwarmSimulator(DATA){
 
                 this.honeyTrail=new TrailRenderer.Trail({
                     length:24,
-                    size:0.18,
+                    size:0.155,
                     billboard:true,
                     color:this.type==='diamond'?[0.1,0.7,0.9,0.95]:[1,0.85,0.08,0.95],
                 })
@@ -12233,11 +12233,15 @@ function BeeSwarmSimulator(DATA){
         }
 
         hideHoneyTrail(){
-
+            
             if(this.honeyTrail&&this.honeyTrail.color[3]!==0){
-
+                
                 this.honeyTrail.color[3]=0
                 this.honeyTrail.recomputeMeshThisFrame=true
+                // Remove the trail entirely instead of leaving a hidden copy
+                // in TrailRenderer.trails until the next reload.
+                this.honeyTrail.splice=true
+                this.honeyTrail=null
             }
         }
         
@@ -33605,35 +33609,39 @@ function BeeSwarmSimulator(DATA){
             // the first bee's conversion line survives where the lines overlap.
             gl.depthMask(false)
             
-            for(let i in out.trails){
+            try{
                 
-                out.trails[i].render()
-                
-                if(out.trails[i].splice){
+                for(let i in out.trails){
                     
-                    out.trails.splice(i,1)
-                }
-            }
-            
-            for(let i in out.constantTrails){
-                
-                out.constantTrails[i].render()
-                
-                if(out.constantTrails[i].splice){
+                    out.trails[i].render()
                     
-                    out.constantTrails.splice(i,1)
-                    out.regenerateConstantTrails()
+                    if(out.trails[i].splice){
+                        
+                        out.trails.splice(i,1)
+                    }
                 }
+                
+                for(let i in out.constantTrails){
+                    
+                    out.constantTrails[i].render()
+                    
+                    if(out.constantTrails[i].splice){
+                        
+                        out.constantTrails.splice(i,1)
+                        out.regenerateConstantTrails()
+                    }
+                }
+                
+                gl.bindBuffer(gl.ARRAY_BUFFER,out.constantTrailVertBuffer)
+                gl.bufferData(gl.ARRAY_BUFFER,out.constantTrailVerts,gl.DYNAMIC_DRAW)
+                gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,out.constantTrailIndexBuffer)
+                gl.vertexAttribPointer(glCache.trail_vertPos,3,gl.FLOAT,gl.FALSE,28,0)
+                gl.vertexAttribPointer(glCache.trail_vertColor,4,gl.FLOAT,gl.FALSE,28,12)
+                gl.drawElements(gl.TRIANGLES,out.constantTrailIndex.length,gl.UNSIGNED_SHORT,0)
+            } finally {
+                
+                gl.depthMask(true)
             }
-            
-            gl.bindBuffer(gl.ARRAY_BUFFER,out.constantTrailVertBuffer)
-            gl.bufferData(gl.ARRAY_BUFFER,out.constantTrailVerts,gl.DYNAMIC_DRAW)
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,out.constantTrailIndexBuffer)
-            gl.vertexAttribPointer(glCache.trail_vertPos,3,gl.FLOAT,gl.FALSE,28,0)
-            gl.vertexAttribPointer(glCache.trail_vertColor,4,gl.FLOAT,gl.FALSE,28,12)
-            gl.drawElements(gl.TRIANGLES,out.constantTrailIndex.length,gl.UNSIGNED_SHORT,0)
-            
-            gl.depthMask(true)
             
         }
         
