@@ -1510,6 +1510,7 @@ function BeeSwarmSimulator(DATA){
     inventoryButton.onclick=function(e){
 
         unfocusGame()
+        resetInventorySearch()
 
         if(currentPage!==0){
             
@@ -11388,6 +11389,197 @@ function BeeSwarmSimulator(DATA){
             })
         }
     }
+
+    // Inventory search: builds a dropdown of matching visible items under the
+    // sticky search bar and scrolls to / highlights the selected one in yellow
+    // without removing anything from the inventory.
+    let inventorySearchInput=document.getElementById('inventorySearchInput'),
+        inventorySearchResults=document.getElementById('inventorySearchResults'),
+        inventorySearchHeader=document.getElementById('inventorySearch'),
+        inventorySearchMatches=[],
+        inventorySearchIndex=-1,
+        inventorySearchHighlight=null,
+        inventorySearchHighlightTimer=null,
+        inventorySearchGeneration=0
+
+    function clearInventorySearchHighlight(){
+
+        if(inventorySearchHighlight){
+            inventorySearchHighlight.classList.remove('inventorySearchMatch')
+            inventorySearchHighlight=null
+        }
+        if(inventorySearchHighlightTimer){
+            clearTimeout(inventorySearchHighlightTimer)
+            inventorySearchHighlightTimer=null
+        }
+        inventorySearchGeneration++
+    }
+
+    function getInventorySearchMatches(query){
+
+        let q=query.trim().toLowerCase(),matches=[]
+
+        if(!q) return matches
+
+        for(let i in items){
+
+            let item=items[i]
+            if(!item||!item.svg||item.svg.style.display==='none') continue
+
+            if(MATH.doGrammar(i).toLowerCase().includes(q)||i.toLowerCase().includes(q))
+                matches.push(i)
+        }
+
+        return matches
+    }
+
+    function focusInventorySearchResult(index,scroll=true){
+
+        if(index<0||index>=inventorySearchMatches.length) return
+
+        inventorySearchIndex=index
+
+        let id=inventorySearchMatches[index],svg=items[id]&&items[id].svg
+        if(!svg) return
+
+        if(inventorySearchHighlight&&inventorySearchHighlight!==svg)
+            inventorySearchHighlight.classList.remove('inventorySearchMatch')
+        if(inventorySearchHighlightTimer){
+            clearTimeout(inventorySearchHighlightTimer)
+            inventorySearchHighlightTimer=null
+        }
+
+        inventorySearchHighlight=svg
+        svg.classList.add('inventorySearchMatch')
+
+        let rows=inventorySearchResults.children
+        for(let i=0;i<rows.length;i++)
+            rows[i].classList.toggle('selected',i===index)
+
+        if(scroll){
+
+            // The sticky header grows with the results list, so aligning the
+            // item right below it keeps its yellow border fully visible.
+            let headerRect=inventorySearchHeader.getBoundingClientRect(),
+                itemRect=svg.getBoundingClientRect()
+
+            pages[0].scrollTop+=itemRect.top-(headerRect.bottom+5)
+        }
+
+        let row=rows[index]
+        if(row){
+
+            let resultsRect=inventorySearchResults.getBoundingClientRect(),rowRect=row.getBoundingClientRect()
+            if(rowRect.top<resultsRect.top+2)
+                inventorySearchResults.scrollTop-=resultsRect.top+2-rowRect.top
+            else if(rowRect.bottom>resultsRect.bottom-2)
+                inventorySearchResults.scrollTop+=rowRect.bottom-(resultsRect.bottom-2)
+        }
+    }
+
+    function renderInventorySearch(){
+
+        let query=inventorySearchInput.value.trim()
+
+        inventorySearchResults.innerHTML=''
+        inventorySearchMatches=getInventorySearchMatches(query)
+        inventorySearchIndex=-1
+
+        if(!query||!inventorySearchMatches.length){
+            inventorySearchResults.style.display='none'
+            clearInventorySearchHighlight()
+            return
+        }
+
+        for(let i=0;i<inventorySearchMatches.length;i++){
+
+            let id=inventorySearchMatches[i],row=document.createElement('div'),
+                iconWrap=document.createElement('div'),name=document.createElement('span')
+
+            row.className='inventorySearchResult'
+            iconWrap.className='inventorySearchResultIcon'
+            if(itemSVGCode[id])
+                iconWrap.innerHTML=itemSVGCode[id].replace('SCALE','scale(0.4,0.4);margin-left:-19px;margin-top:-19px')
+            name.className='inventorySearchResultName'
+            name.textContent=MATH.doGrammar(id)
+
+            row.appendChild(iconWrap)
+            row.appendChild(name)
+            row.addEventListener('mousedown',function(e){
+                e.preventDefault()
+                focusInventorySearchResult(i)
+                inventorySearchInput.focus()
+            })
+            inventorySearchResults.appendChild(row)
+        }
+
+        inventorySearchResults.style.display='block'
+        focusInventorySearchResult(0)
+    }
+
+    function refreshInventorySearch(){
+
+        if(inventorySearchInput.value.trim()&&pages[0].style.display==='block'){
+            let previous=inventorySearchMatches[inventorySearchIndex],index=previous?inventorySearchMatches.indexOf(previous):-1
+            renderInventorySearch()
+            if(index>=0&&index<inventorySearchMatches.length)
+                focusInventorySearchResult(index,false)
+        }
+    }
+
+    function resetInventorySearch(){
+
+        inventorySearchInput.value=''
+        inventorySearchInput.blur()
+        renderInventorySearch()
+    }
+
+    inventorySearchInput.addEventListener('input',renderInventorySearch)
+
+    inventorySearchInput.addEventListener('keydown',function(e){
+
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+
+            e.preventDefault()
+            if(!inventorySearchMatches.length) return
+
+            let next=inventorySearchIndex+(e.key==='ArrowDown'?1:-1)
+            focusInventorySearchResult(Math.max(0,Math.min(inventorySearchMatches.length-1,next)))
+
+        } else if(e.key==='Enter'){
+
+            e.preventDefault()
+            if(inventorySearchIndex<0||!inventorySearchMatches.length) return
+
+            focusInventorySearchResult(inventorySearchIndex)
+
+            let confirmed=inventorySearchHighlight,generation=inventorySearchGeneration
+
+            inventorySearchInput.value=''
+            inventorySearchInput.blur()
+            inventorySearchResults.style.display='none'
+            inventorySearchResults.innerHTML=''
+            inventorySearchMatches=[]
+            inventorySearchIndex=-1
+
+            if(inventorySearchHighlightTimer) clearTimeout(inventorySearchHighlightTimer)
+            let timer=setTimeout(function(){
+
+                if(confirmed&&generation===inventorySearchGeneration){
+                    confirmed.classList.remove('inventorySearchMatch')
+                    if(inventorySearchHighlight===confirmed) inventorySearchHighlight=null
+                }
+                if(inventorySearchHighlightTimer===timer)
+                    inventorySearchHighlightTimer=null
+            },2000)
+            inventorySearchHighlightTimer=timer
+
+        } else if(e.key==='Escape'){
+
+            e.preventDefault()
+            resetInventorySearch()
+        }
+    })
 
     let beequips={
         
@@ -25106,6 +25298,7 @@ function BeeSwarmSimulator(DATA){
         out.sunSwitchTimer=5*60
         out.nightTrackDurationReady=false
         out.nightTransitionPending=false
+        out.loadNightNoVicSprout=false
         out.skyColor=GLOBAL_SKY_COLOR.slice()
         out.isNight=0.99999
         
@@ -26439,6 +26632,7 @@ function BeeSwarmSimulator(DATA){
 
             if(currentPage===5)
                 player.updateCatalogPage()
+            refreshInventorySearch()
         }
         
         out.addItem=function(item,amount){
@@ -28795,6 +28989,7 @@ function BeeSwarmSimulator(DATA){
                 
                 if(out.isNight<0.9){
 
+                    out.loadNightNoVicSprout=false
                     out.nightTrackDurationReady=false
                     out.targetLight=1
                     out.sunSwitchTimer=5*60
@@ -28829,7 +29024,7 @@ function BeeSwarmSimulator(DATA){
                                 }
                             }
 
-                            if(vicAm<3){
+                            if(vicAm<3&&!out.loadNightNoVicSprout){
 
                                 let f=['CloverField','SpiderField','CactusField','RoseField','MountainTopField','PepperPatch'][(Math.random()*6)|0]
 
@@ -28848,21 +29043,7 @@ function BeeSwarmSimulator(DATA){
                 out.isNight=MATH.constrain(out.isNight+(dt*0.0666667)*Math.sign(out.targetLight-out.isNight),NIGHT_DARKNESS,1)
                 
                 vec3.scale(out.skyColor,GLOBAL_SKY_COLOR,isBeesmas?out.isNight:MATH.map(out.isNight,NIGHT_DARKNESS,1,0,1))
-
-                gl.useProgram(staticGeometryProgram)
-                gl.uniform1f(glCache.static_isNight,out.isNight)
-                gl.useProgram(dynamicGeometryProgram)
-                gl.uniform1f(glCache.dynamic_isNight,out.isNight)
-                gl.useProgram(tokenGeometryProgram)
-                gl.uniform1f(glCache.token_isNight,out.isNight)
-                gl.useProgram(flowerGeometryProgram)
-                gl.uniform1f(glCache.flower_isNight,out.isNight)
-                gl.useProgram(beeGeometryProgram)
-                gl.uniform1f(glCache.bee_isNight,out.isNight)
-                gl.useProgram(mobRendererProgram)
-                gl.uniform1f(glCache.mob_isNight,out.isNight)
-                gl.useProgram(trailRendererProgram)
-                gl.uniform1f(glCache.trail_isNight,out.isNight)
+                setIsNightUniforms()
             }
 
             if(player.isCrafting&&document.getElementById('blenderMenu').style.display==='block'){
@@ -38566,6 +38747,11 @@ function BeeSwarmSimulator(DATA){
 
         if(player.extraInfo.enableLowGraph)
             setTimeout(windowResize,50)
+
+        // 10% chance to load directly into a night with no natural Vicious Bee
+        // or Moon Sprout spawns, to prevent vic-hopping by reloading saves.
+        if(Math.random()<0.1)
+            player.loadNightNoVicSprout=true
     }
 
     if(DATA.saveCode){
@@ -38735,7 +38921,7 @@ function BeeSwarmSimulator(DATA){
                     let isNight=player.isNight>=0.9
                     let type
 
-                    if(isNight){
+                    if(isNight&&!player.loadNightNoVicSprout){
 
                         type=isBeesmas?chooseSproutType([['moon',95],['festive',5]]):'moon'
                     } else if(isBeesmas){
@@ -38854,7 +39040,7 @@ function BeeSwarmSimulator(DATA){
 
             nightTrackDuration=nightTrackMetadata.duration
 
-            if(player.targetLight<NIGHT_DARKNESS&&player.sunSwitchTimer<=0&&!player.nightTrackDurationReady){
+            if(player.targetLight<=NIGHT_DARKNESS&&player.sunSwitchTimer<=0&&!player.nightTrackDurationReady){
 
                 player.sunSwitchTimer=nightTrackDuration
                 player.nightTrackDurationReady=true
@@ -39123,6 +39309,50 @@ function BeeSwarmSimulator(DATA){
 
             backgroundMusic.pause()
         }
+    }
+
+    function setIsNightUniforms(){
+
+        gl.useProgram(staticGeometryProgram)
+        gl.uniform1f(glCache.static_isNight,player.isNight)
+        gl.useProgram(dynamicGeometryProgram)
+        gl.uniform1f(glCache.dynamic_isNight,player.isNight)
+        gl.useProgram(tokenGeometryProgram)
+        gl.uniform1f(glCache.token_isNight,player.isNight)
+        gl.useProgram(flowerGeometryProgram)
+        gl.uniform1f(glCache.flower_isNight,player.isNight)
+        gl.useProgram(beeGeometryProgram)
+        gl.uniform1f(glCache.bee_isNight,player.isNight)
+        gl.useProgram(mobRendererProgram)
+        gl.uniform1f(glCache.mob_isNight,player.isNight)
+        gl.useProgram(trailRendererProgram)
+        gl.uniform1f(glCache.trail_isNight,player.isNight)
+    }
+
+    // Start the 10% load-in night with the same visuals/audio as a natural
+    // night, but with loadNightNoVicSprout suppressing natural Vicious Bee and
+    // Moon Sprout spawns until daytime returns.
+    if(player.loadNightNoVicSprout){
+
+        player.isNight=NIGHT_DARKNESS
+        player.targetLight=NIGHT_DARKNESS
+        player.sunSwitchTimer=nightTrackDuration||0
+        player.nightTrackDurationReady=nightTrackDuration>0
+        player.nightTransitionPending=false
+
+        vec3.scale(player.skyColor,GLOBAL_SKY_COLOR,isBeesmas?player.isNight:MATH.map(player.isNight,NIGHT_DARKNESS,1,0,1))
+        setIsNightUniforms()
+        player.computeMapDetails()
+        UPDATE_MAP_MESH()
+
+        setBackgroundMusicNight(true,function(){
+
+            player.nightTransitionPending=false
+            player.sunSwitchTimer=nightTrackDuration||0
+            player.nightTrackDurationReady=nightTrackDuration>0
+        },true)
+
+        objects.mobs.push(new FireflyPatch())
     }
 
     function unlockBackgroundMusic(){

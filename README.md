@@ -29,9 +29,9 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Also add quest requirement for both.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
-- [ ] Give a 10% chance that players load in and it's night.
-  - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent stuff like vic-hopping.
-- [ ] Make it possible to search through items.
+- [x] Give a 10% chance that players load in and it's night.
+  - [x] If so, Vicious Bee and Moon Sprout chances are 0% to prevent stuff like vic-hopping.
+- [x] Make it possible to search through items.
 - [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
 - [ ] Secret one-time tokens scattered around the map.
   - [ ] Commands for "uncollecting" them.
