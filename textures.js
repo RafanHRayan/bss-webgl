@@ -65,6 +65,13 @@
         d='M 15.8 2.1 C 15.4 0.7 12.3 0.7 9.8 1.0 C 5.7 2.4 1.5 7.0 0.8 12.8 C 0.1 18.8 3.2 26.8 10.8 28.9 C 16.8 30.5 25.5 27.2 28.9 20.4 C 30.4 17.0 29.8 13.8 27.8 12.9 C 25.8 12.9 24.2 17.1 20.9 17.4 C 18.4 17.3 13.5 13.6 13.6 9.4 C 13.7 6.0 14.7 3.4 15.8 2.1 Z'/>
     <path fill='rgb(255,255,250)' d='M6.5 6.2 Q6.8 8.9 8.2 9.6 Q6.8 10.2 6.5 12.8 Q6.2 10.2 4.8 9.6 Q6.2 8.9 6.5 6.2 Z'/>`}
     
+    // Shared Treat artwork for the token atlas and the inventory/drag icon.
+    // Same star-cookie shape as Star Treat and Atomic Treat, with the brown
+    // fill and white smile of the original Treat.
+    window.treatIconArt=function(){return `
+    <path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-2,0)'></path>
+    <path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2'></path>`}
+    
     function setEffectIcon(id,bg,art){
         
         let el=document.getElementById(id)
@@ -1124,26 +1131,8 @@
         tex_ctx.stroke()
         tex_ctx.setTransform(1,0,0,1,0,0)
         
-        // Treat token uses the same shape as Star Treat and Atomic Treat, with
-        // the original brown color and smile inside.
-        tex_ctx.fillStyle='rgb(100,200,255)'
-        tex_ctx.fillRect(128*0,256+256,128,128)
-        tex_ctx.translate(128*0+128*0.5,256+128*2.5+9)
-        tex_ctx.translate(-59,-52)
-        tex_ctx.scale(1.4,1.4)
-        tex_ctx.lineWidth=4
-        tex_ctx.strokeStyle='rgb(0,0,0)'
-        tex_ctx.fillStyle='rgb(138, 88, 18)'
-        let treatShape=new Path2D('M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40')
-        tex_ctx.stroke(treatShape)
-        tex_ctx.fill(treatShape)
-        tex_ctx.strokeStyle='rgb(255,255,255)'
-        tex_ctx.lineWidth=2.5
-        tex_ctx.lineCap='round'
-        tex_ctx.lineJoin='round'
-        let treatSmile=new Path2D('M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37')
-        tex_ctx.stroke(treatSmile)
-        tex_ctx.setTransform(1,0,0,1,0,0)
+        // Treat token: same shared art as the inventory and drag icon.
+        drawIconTile(tex_ctx,128*0,256+256,'rgb(100,200,255)',`<g transform='scale(${30/70})'>${treatIconArt()}</g>`)
         
         tex_ctx.fillStyle='rgb(100,200,255)'
         tex_ctx.fillRect(128*1,256+256,128,128)
