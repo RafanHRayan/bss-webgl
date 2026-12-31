@@ -37,6 +37,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Commands for "uncollecting" them.
   - [x] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
 - [ ] Puffshroom Blessing for popping any puffshroom rare or higher.
+- [ ] Make it possible to see bee energy in View Hive UI.
 
 ### Overhauls and Revamping
 
