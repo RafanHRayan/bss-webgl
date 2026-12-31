@@ -1142,7 +1142,6 @@
         tex_ctx.lineCap='round'
         tex_ctx.lineJoin='round'
         let treatSmile=new Path2D('M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37')
-        tex_ctx.translate(7.2,2.6)
         tex_ctx.stroke(treatSmile)
         tex_ctx.setTransform(1,0,0,1,0,0)
         
@@ -9313,7 +9312,7 @@
         
         tex_ctx.translate(128*6+14,128*3+9)
         tex_ctx.scale(1.6,1.6)
-        canvg(tex_ctx.canvas,"<svg><path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-2,0)'></path><path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2' transform='translate(7.2,2.6)'></path></svg>")
+        canvg(tex_ctx.canvas,"<svg><path d='M 26 40C 14 39 4 12 30 28C 35 1 45 12 50 26C 68 10 73 31 60 41C 67 58 51 74 41 52C 37 58 2 74 26 40' stroke='rgb(0,0,0)' fill='rgb(138, 88, 18)' stroke-width='2' transform='scale(0.9,0.9) translate(-2,0)'></path><path d='M 27 27L 29 34M 37 27L 39 34M 30 39 L 35 42L40 37' stroke='rgb(255,255,255)' fill='rgb(0,0,0,0)' stroke-width='2'></path></svg>")
         tex_ctx.setTransform(1,0,0,1,0,0)
         
         tex_ctx.translate(128*7+14,128*3+9)

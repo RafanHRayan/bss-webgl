@@ -40,6 +40,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Make it possible to see bee energy in View Hive UI.
 - [ ] Make it so container full error message log only shows up if player collects with mouse button while actually in a field.
 - [ ] Raising bees to a level has a missing space in every quest requirement (ex: "Raise 2 Bees to Level2").
+- [ ] Make Basic Bee's gifted Hive Bonus just x1.2 Pollen instead of all three types being listed to be more concise. Same with other bees too.
 
 ### Overhauls and Revamping
 
