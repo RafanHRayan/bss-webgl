@@ -27747,11 +27747,11 @@ function BeeSwarmSimulator(DATA){
 
             pages[2].scrollTop=0
             pages[2].innerHTML=''
-            pages[2].style.backgroundColor='rgba(195,195,195,0.9)'
+            pages[2].style.backgroundColor='rgba(155,153,126,0.9)'
 
             if(out.beesPageBee){
 
-                pages[2].style.backgroundColor='rgb(185,170,45,0.95)'
+                pages[2].style.backgroundColor='rgba(155,153,126,0.9)'
 
                 let bee=out.beesPageBee,info=beeInfo[bee],col=getBeeStatColors(bee),count=0,gifted=false
 
