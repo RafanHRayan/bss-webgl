@@ -28315,6 +28315,8 @@ function BeeSwarmSimulator(DATA){
                         
                         objects.bees[i].trails[j].splice=true
                     }
+                    
+                    objects.bees[i].hideHoneyTrail()
                 }
                 
                 objects.bees=[]
@@ -33611,17 +33613,28 @@ function BeeSwarmSimulator(DATA){
             
             try{
                 
-                for(let i in out.trails){
+                // Iterate backwards so removing multiple trails in one frame
+                // can't skip entries and leave stale conversion lines behind.
+                for(let i=out.trails.length;i--;){
                     
-                    out.trails[i].render()
+                    let trail=out.trails[i]
                     
-                    if(out.trails[i].splice){
+                    // Billboard trails are bee conversion lines; if a bee was
+                    // rebuilt mid-conversion its line can outlive the bee, so
+                    // purge any that remain once the player stops converting.
+                    if(trail.billboard&&!player.converting)
+                        trail.splice=true
+                    
+                    if(trail.splice){
                         
                         out.trails.splice(i,1)
+                        continue
                     }
+                    
+                    trail.render()
                 }
                 
-                for(let i in out.constantTrails){
+                for(let i=out.constantTrails.length;i--;){
                     
                     out.constantTrails[i].render()
                     
