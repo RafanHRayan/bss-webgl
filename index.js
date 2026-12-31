@@ -976,7 +976,7 @@ function BeeSwarmSimulator(DATA){
         
         let g=document.querySelector("#moonCharm g[data-centered='1']")
         if(g&&window.moonCharmIconArt)
-            g.innerHTML=`<g transform='scale(1.75)'>${window.moonCharmIconArt()}</g>`
+            g.innerHTML=`<g transform='scale(1.1)'>${window.moonCharmIconArt()}</g>`
     })()
     
     // Fit every inventory item's artwork to the same centered size so icons look
