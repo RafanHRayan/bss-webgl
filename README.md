@@ -46,6 +46,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] If so, Vicious Bee and Moon Sprout chances are 0% to prevent sutff like vic-hopping.
 - [ ] Fix night bell transition to night.
 - [ ] Show ticket reward in badges menu.
+- [ ] Make it possible to search through items.
 
 ## Dialogue Revamp
 
