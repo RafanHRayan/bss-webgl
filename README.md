@@ -73,6 +73,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [ ] Pollen remaining occluded by actual sprout model.
   - [ ] Sprout doesn't grow incrementally.
 - [ ] Make mobs actually pounce instead of how they right now.
+- [ ] Lower Playtime badge requirements.
+- [ ] Change effect of bees attacking to bee a red line from bee to mob.
 
 ## Dialogue Revamp
 
