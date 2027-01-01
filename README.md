@@ -68,6 +68,11 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Show ticket reward in badges menu.
 - [ ] Make the tab bar y-position dependent on the three rows (for effects, gear, and passives) only when there are four rows.
 - [ ] Fix a bug where dragging items onto bee hive slots doesn't always hover over the correct bee.
+- [ ] Specific order of gear and add tools to the list too.
+- [ ] Fix sprout growth.
+  - [ ] Pollen remaining occluded by actual sprout model.
+  - [ ] Sprout doesn't grow incrementally.
+- [ ] Make mobs actually pounce instead of how they right now.
 
 ## Dialogue Revamp
 
