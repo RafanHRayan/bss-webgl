@@ -2564,7 +2564,7 @@ window.dialogue_stickbug=function(player,items,NPCs){
             "Get ready!",
             [['Start the challenge (Free entry)',
 
-            function(){if(Date.now()-player.extraInfo.freeStickbugPass<8*60*60*1000){NPCs.stickbug.dialogue.push('','You can have a free entry to the Stickbug Challenge in '+(function(s){return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'})((8*60*60-(Date.now()-player.extraInfo.freeStickbugPass)*0.001)+'')+'!');}else{NPCs.stickbug.dialogue.push('','Ok! You\'re on!',function(){player.startStickbugChallenge();player.extraInfo.freeStickbugPass=Math.ceil(Date.now())});}NPCs.stickbug.dialogueIndex++}
+            function(){if(Date.now()-player.extraInfo.freeStickbugPass<8*60*60*1000){NPCs.stickbug.dialogue.push('','You can have a free entry to the Stickbug Challenge in '+MATH.doTime((8*60*60-(Date.now()-player.extraInfo.freeStickbugPass)*0.001)+'')+'!');}else{NPCs.stickbug.dialogue.push('','Ok! You\'re on!',function(){player.startStickbugChallenge();player.extraInfo.freeStickbugPass=Math.ceil(Date.now())});}NPCs.stickbug.dialogueIndex++}
 
         ],['Start Robo Challenge(35 tickets)',
 

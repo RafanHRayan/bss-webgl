@@ -238,21 +238,19 @@ window.MATH = (function (MATH) {
         return _s[0].toUpperCase() + _s.substr(1, _s.length)
     }
 
+    // Formats seconds into d/h/m/s, carrying over from 24h into days so long
+    // cooldowns and buff durations read as e.g. "2d 0h 0m 0s".
     MATH.doTime = function (s) {
 
-        return (s>=3600?((0.00027777777*s)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'
+        s=Math.max(0,+s||0)|0
+        let d=(s/86400)|0,r=s%86400,
+            h=(r/3600)|0,r2=r%3600,
+            m=(r2/60)|0,sec=r2%60
+        return (d?d+'d ':'')+(d||h?h+'h ':'')+(d||h||m?m+'m ':'')+sec+'s'
     }
-    MATH.doTime_withDays = function (s) {
-
-        return (s>=86400?((0.00001157407*s)|0)+'d ':'')+(s>=3600?(((0.00027777777*s)%24)|0)+'h ':'')+(s>=60?(((0.0166666667*s)%60)|0)+'m ':'')+(s|0)%60+'s'
-    }
+    MATH.doTime_withDays = MATH.doTime
 
     MATH.doPlural = function (s) {
-
-        if(s[s.length-1]==='x'||/(?:ss|sh|ch|z)$/.test(s)){
-
-            return s + 'es'
-        }
 
         if (s[s.length - 1] === 's') {
 
@@ -262,6 +260,11 @@ window.MATH = (function (MATH) {
         if (s[s.length - 1] === 'y') {
 
             return s.substr(0, s.length - 1) + 'ies'
+        }
+
+        if(s[s.length-1]==='x'){
+
+            return s + 'es'
         }
 
         return s+'s'

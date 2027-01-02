@@ -26,23 +26,22 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 ### Additions
 
 - [ ] Add the Hydroponic and Heat-Treated Planters to both HQs.
-  - [ ] Also add quest requirement for both.
+  - [ ] Also add a quest requirement for both.
 - [ ] Add more stuff to Bee Bear's Catalog.
 - [ ] Add beequips.
 - [x] Give a 10% chance that players load in and it's night.
   - [x] If so, Vicious Bee and Moon Sprout chances are 0% to prevent stuff like vic-hopping.
 - [x] Make it possible to search through items.
 - [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
-- [ ] Secret one-time tokens scattered around the map.
-  - [ ] Commands for "uncollecting" them.
-  - [x] Setting for how to represent them once they're collected (hidden or faded (real BSS)).
 - [ ] Puffshroom Blessing for popping any puffshroom rare or higher.
 - [ ] Make it possible to see bee energy in View Hive UI.
-- [ ] Make it so container full error message log only shows up if player collects with mouse button while actually in a field.
+- [ ] Make it so the container full error message log only shows up if the player collects with the mouse button while actually in a field.
 - [ ] Raising bees to a level has a missing space in every quest requirement (ex: "Raise 2 Bees to Level2").
 - [ ] Make Basic Bee's gifted Hive Bonus just x1.2 Pollen instead of all three types being listed to be more concise. Same with other bees too.
 - [ ] Make everything time-based (effect durations, playtime badge, chances for events (puffshrooms, sprouts, etc.), etc.) not ever happen and completely freeze when the game is tabbed out except for cooldowns (item cooldowns, machine cooldowns, mob respawn times, etc.)
 - [ ] Add headings to every menu.
+- [ ] Add the Wealth Clock.
+  - [ ] Gold Stopwatch item?
 
 ### Overhauls and Revamping
 

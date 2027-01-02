@@ -1466,7 +1466,9 @@ function BeeSwarmSimulator(DATA){
 
         if(m<60) return s%60?m+'m '+(s%60)+'s':m+'m'
 
-        let h=(m/60)|0
+        let h=(m/60)|0,d=(h/24)|0
+
+        if(d) return d+'d '+(h%24)+'h '+(m%60)+'m'
 
         return m%60?h+'h '+(m%60)+'m':h+'h'
     }
@@ -1664,9 +1666,6 @@ function BeeSwarmSimulator(DATA){
                 setToggleRow('togglePollenAbv','Abbreviate Pollen',player.extraInfo.enablePollenAbv,'On','Off')
                 setToggleRow('toggleLowGraph','Ugly Graphics',player.extraInfo.enableLowGraph,'On','Off')
 
-                toggleSecretTokens.value=player.extraInfo.secretTokenDisplay||'Faded'
-                toggleSecretTokens.style.color='rgb(0,0,0)'
-
                 toggleAudio.value=player.extraInfo.audioSetting
                 toggleAudio.style.color=player.extraInfo.audioSetting==='On'?'rgb(0,150,0)':player.extraInfo.audioSetting==='Off'?'rgb(180,0,0)':'rgb(180,100,0)'
 
@@ -1704,14 +1703,6 @@ function BeeSwarmSimulator(DATA){
                     windowResize()
                     setTimeout(UPDATE_MAP_MESH,50)
                 },50)
-            }
-
-            toggleSecretTokens.onkeydown=preventSelectTypeAhead
-
-            toggleSecretTokens.onchange=function(){
-
-                player.extraInfo.secretTokenDisplay=toggleSecretTokens.value
-                re()
             }
 
             toggleAudio.onkeydown=preventSelectTypeAhead
@@ -3075,7 +3066,7 @@ function BeeSwarmSimulator(DATA){
             {pos:[51,20.5,66],rot:-0.5,name:'Tropical',stuff:[['loadedDice',5],['causticWax',2],['roboPass',1],['pineapple',500],['gingerbreadBear',10],['coconut',75],['refreshingVial',1],['whiteBalloon',5],['tropicalDrink',20]]},
             {pos:[-39,25.5,80],rot:-0.5,name:'Mythic',stuff:[['redExtract',5],['mythicEgg',1],['blueExtract',5],['snowflake',50],['purplePotion',4],['motivatingVial',2]]},
             {pos:[-27,37.375,136],rot:0,name:'Festive',stuff:[['redBalloon',4],['gingerbreadBear',6],['festiveBean',2],['redDrive',5],['ticket',250],['roboPass',1],['snowflake',50]]},
-            {pos:[-10,47.5,71],rot:0,name:'Mondo',stuff:[['starTreat',1],['mythicEgg',5],['blackBalloon',3],['glitchedDrive',10],['superSmoothie',10],['giftedMythicEgg',1],['gingerbreadBear',10],['festiveBean',5],['turpentine',1],['pinkBalloon',5],['honeydayBuff',1]]},
+            {pos:[-10,47.5,71],rot:0,name:'Mondo',stuff:[['starTreat',1],['mythicEgg',5],['blackBalloon',3],['glitchedDrive',10],['superSmoothie',10],['giftedMythicEgg',1],['gingerbreadBear',10],['festiveBean',5],['turpentine',1],['pinkBalloon',5],['honeydayBlessing',1]]},
         ]
         
         for(let i=3;i<gifts.length;i++){
@@ -8438,12 +8429,12 @@ function BeeSwarmSimulator(DATA){
             }
         },
 
-        honeydayBuff:{
+        honeydayBlessing:{
 
             u:0,v:0,
-            svg:document.getElementById('honeydayBuff'),
-            cooldown:document.getElementById('honeydayBuff_cooldown'),
-            amount:document.getElementById('honeydayBuff_amount'),
+            svg:document.getElementById('honeydayBlessing'),
+            cooldown:document.getElementById('honeydayBlessing_cooldown'),
+            amount:document.getElementById('honeydayBlessing_amount'),
             maxCooldown:2*24*60*60,
             maxAmount:1,
             tokenLife:12,
@@ -8457,7 +8448,7 @@ function BeeSwarmSimulator(DATA){
 
             getMessage:(amount)=>{
 
-                return 'Honeyday Buff\nx2 pollen\nx2 convert rate'
+                return 'Honeyday Blessing\nx2 pollen\nx2 convert rate'
             }
         },
 
@@ -24051,7 +24042,7 @@ function BeeSwarmSimulator(DATA){
 
         out.restrictionInfo={}
         
-        out.extraInfo={beequipIds:0,beequipSlots:6,enablePollenText:true,audioSetting:'On',secretTokenDisplay:'Faded',secretTokensCollected:[],drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
+        out.extraInfo={beequipIds:0,beequipSlots:6,enablePollenText:true,audioSetting:'On',drives:{red:0,blue:0,white:0,glitched:0},freeRoboPass:0,freeStickbugPass:0}
         
         out.startStickbugChallenge=()=>new Stickbug()
 
@@ -26924,6 +26915,7 @@ function BeeSwarmSimulator(DATA){
             
             for(let i=out.effects.length;i--;){
                 
+                if(!effects[out.effects[i].type]) continue
                 if(effects[out.effects[i].type].isPassive){
                     
                     effects[out.effects[i].type].svg.style.display='none'
@@ -27069,6 +27061,7 @@ function BeeSwarmSimulator(DATA){
             
             for(let i in out.effects){
                 
+                if(!effects[out.effects[i].type]) continue
                 if(effects[out.effects[i].type].isPassive){
                     
                     effects[out.effects[i].type].svg.style.display='none'
@@ -34578,7 +34571,7 @@ function BeeSwarmSimulator(DATA){
         if(type==='festiveGifts')
             return [1,0,0]
 
-        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='beesmasCheer'||type==='honeydayBuff')
+        if(type==='festiveBlessing'||type==='festiveNymphBlessing'||type==='beesmasCheer'||type==='honeydayBlessing')
             return [0,1,0]
 
         let isMoonlitSource=['fireflies','sparkles','moon sprout'].indexOf(String(source||'').toLowerCase())>-1
@@ -34738,7 +34731,7 @@ function BeeSwarmSimulator(DATA){
 
     class LootToken {
         
-        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd,sourceKey,playSpawnSound=true){
+        constructor(life,pos,type,amount,canBeLinked=false,source,statsToAdd,sourceKey){
             
             this.statsToAdd=statsToAdd||[]
             this.life=life
@@ -34769,8 +34762,7 @@ function BeeSwarmSimulator(DATA){
                 this.v=items.moonCharm.v
             }
 
-            if(playSpawnSound)
-                playEffectSound('TokenSpawn',this.pos)
+            playEffectSound('TokenSpawn',this.pos)
         }
         
         die(index){
@@ -34798,10 +34790,10 @@ function BeeSwarmSimulator(DATA){
                 for(let i in this.statsToAdd)
                     player.stats[this.statsToAdd[i]]++
                 
-                if(this.type==='honeydayBuff'){
+                if(this.type==='honeydayBlessing'){
                     
-                    player.addEffect('honeydayBuff')
-                    player.addMessage('Activated "Honeyday Buff"',[0,180,0],this.sourceKey)
+                    player.addEffect('honeydayBlessing')
+                    player.addMessage('Activated "Honeyday Blessing"',[0,180,0],this.sourceKey)
                     
                 }else if(this.type==='honey'){
                     
@@ -34847,59 +34839,6 @@ function BeeSwarmSimulator(DATA){
             }
             
             return this.life<=0
-        }
-    }
-
-    // One-time secret tokens hidden around the map. Positions are the centers
-    // of the tokens, placed just above their respective ledges.
-    const SECRET_TOKENS=[
-        {pos:[75,30.3,-21],item:'coconut',amount:10},           // Atop the Wind Shrine
-        {pos:[59,17.8,50.5],item:'starJelly',amount:1},         // Atop the Blender
-        {pos:[77.5,20.1,59],item:'starJelly',amount:1},         // Behind the Ace Shop
-        {pos:[57,30.5,50.5],item:'hardWax',amount:5},           // Atop the Sprinkler Model on the Badge Bearer's Guild
-        {pos:[-33,8.7,-65.5],item:'antPass',amount:3},          // Behind the Ant Challenge on the left side
-        {pos:[-56.1,15.05,-26],item:'redExtract',amount:8},     // Ledge in the parkour for the Demon Mask Shop
-        {pos:[-40,34.5,91],item:'silverEgg',amount:1},          // In the 30 Bee Zone area
-        {pos:[-102.5,30.3,113],item:'causticWax',amount:5},     // Atop Dapper Bear's Shop
-    ]
-
-    class SecretToken extends LootToken {
-
-        constructor(index,info){
-
-            super(Infinity,info.pos.slice(),info.item,info.amount,false,'Secret Token',undefined,'Secret Token',false)
-            this.secretIndex=index
-        }
-
-        collect(){
-
-            if(this.collected) return
-
-            super.collect()
-
-            if(player.extraInfo.secretTokensCollected.indexOf(this.secretIndex)<0){
-                player.extraInfo.secretTokensCollected.push(this.secretIndex)
-                SAVE_GAME()
-            }
-        }
-
-        update(){
-
-            if(this.collected){
-
-                if(player.extraInfo.secretTokenDisplay!=='Hidden')
-                    meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,0.3,1)
-
-                return false
-            }
-
-            this.rotation+=dt*2.6
-            meshes.tokens.instanceData.push(this.pos[0],this.pos[1],this.pos[2],this.rotation,this.u,this.v,1,1)
-
-            if(Math.abs(this.pos[0]-player.body.position.x)+Math.abs(this.pos[1]-player.body.position.y)+Math.abs(this.pos[2]-player.body.position.z)<1.75)
-                this.collect()
-
-            return false
         }
     }
 
@@ -38684,13 +38623,23 @@ function BeeSwarmSimulator(DATA){
             return
         }
         
+        // Older saves used "Honeyday Buff" before it was renamed to
+        // "Honeyday Blessing"; migrate them so effect lookups don't break.
+        if(save.extraInfo&&'honeydayBuffReceivedYear' in save.extraInfo){
+
+            if(save.extraInfo.honeydayBlessingReceivedYear===undefined)
+                save.extraInfo.honeydayBlessingReceivedYear=save.extraInfo.honeydayBuffReceivedYear
+            delete save.extraInfo.honeydayBuffReceivedYear
+        }
+        if(Array.isArray(save.effects)){
+
+            for(let i of save.effects)
+                if(i&&i.type==='honeydayBuff') i.type='honeydayBlessing'
+        }
+        
         player.extraInfo=save.extraInfo||player.extraInfo
         if(['On','Music Only','SFX Only','Off'].indexOf(player.extraInfo.audioSetting)<0)
             player.extraInfo.audioSetting='On'
-        if(['Faded','Hidden'].indexOf(player.extraInfo.secretTokenDisplay)<0)
-            player.extraInfo.secretTokenDisplay='Faded'
-        if(!Array.isArray(player.extraInfo.secretTokensCollected))
-            player.extraInfo.secretTokensCollected=[]
         if(!player.extraInfo.beequipSlots||player.extraInfo.beequipSlots<6)
             player.extraInfo.beequipSlots=6
         player.honeyTrackingPaused=true
@@ -38838,11 +38787,11 @@ function BeeSwarmSimulator(DATA){
             }
             updateBeesmasTree()
 
-            if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
+            if(player.extraInfo.honeydayBlessingReceivedYear!==beesmasStartYear){
 
-                player.addEffect('honeydayBuff')
-                player.addMessage('Activated "Honeyday Buff"',[0,180,0])
-                player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
+                player.addEffect('honeydayBlessing')
+                player.addMessage('Activated "Honeyday Blessing"',[0,180,0])
+                player.extraInfo.honeydayBlessingReceivedYear=beesmasStartYear
             }
         }else
             clearBeesmasSaveData()
@@ -38867,11 +38816,11 @@ function BeeSwarmSimulator(DATA){
             initBeesmasSaveData()
             updateBeesmasTree()
 
-            if(player.extraInfo.honeydayBuffReceivedYear!==beesmasStartYear){
+            if(player.extraInfo.honeydayBlessingReceivedYear!==beesmasStartYear){
 
-                player.addEffect('honeydayBuff')
-                player.addMessage('Activated "Honeyday Buff"',[0,180,0])
-                player.extraInfo.honeydayBuffReceivedYear=beesmasStartYear
+                player.addEffect('honeydayBlessing')
+                player.addMessage('Activated "Honeyday Blessing"',[0,180,0])
+                player.extraInfo.honeydayBlessingReceivedYear=beesmasStartYear
             }
         }
 
@@ -38879,16 +38828,6 @@ function BeeSwarmSimulator(DATA){
         player.updateInventory()
 
         window.setTimeout(function(){player.addMessage('Welcome to Bee Swarm Simulator!',[35,75,255])},1000)
-    }
-
-    for(let i in SECRET_TOKENS){
-
-        let token=new SecretToken(+i,SECRET_TOKENS[i])
-
-        if(player.extraInfo.secretTokensCollected.indexOf(+i)>-1)
-            token.collected=true
-
-        objects.tokens.push(token)
     }
 
     function SAVE_GAME(){
@@ -39557,6 +39496,7 @@ function BeeSwarmSimulator(DATA){
             
             for(let i=player.effects.length;i--;){
                 
+                if(!effects[player.effects[i].type]) continue
                 if(effects[player.effects[i].type].isPassive){
                     
                     let e=effects[player.effects[i].type]
