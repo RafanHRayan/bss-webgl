@@ -8398,6 +8398,35 @@ function BeeSwarmSimulator(DATA){
                 return 'Festive Nymph Blessing\nx'+(amount*0.001+1)+' capacity\n+'+(amount*0.04)+'% instant conversion\nx'+(amount*0.0002+1)+' honey per pollen\nx'+(amount*0.0004+1)+' bee attack'
             }
         },
+        puffshroomBlessing:{
+            
+            u:0,v:0,
+            svg:document.getElementById('puffshroomBlessing'),
+            cooldown:document.getElementById('puffshroomBlessing_cooldown'),
+            amount:document.getElementById('puffshroomBlessing_amount'),
+            maxCooldown:3*60*60,
+            maxAmount:100,
+            tokenLife:4,
+            
+            update:(amount,player)=>{
+                
+                let m=amount*0.01+1,ic=amount*0.01
+                
+                player.instantRedConversion=MATH.applyPercentage(player.instantRedConversion,ic)
+                player.instantBlueConversion=MATH.applyPercentage(player.instantBlueConversion,ic)
+                player.instantWhiteConversion=MATH.applyPercentage(player.instantWhiteConversion,ic)
+                player.redPollen*=m
+                player.bluePollen*=m
+                player.whitePollen*=m
+                player.capacity*=m
+                player.honeyFromTokens*=m
+            },
+            
+            getMessage:(amount)=>{
+                
+                return 'Puffshroom Blessing\n+'+amount+'% instant conversion\nx'+(amount*0.01+1).toFixed(2)+' pollen\nx'+(amount*0.01+1).toFixed(2)+' capacity\nx'+(amount*0.01+1).toFixed(2)+' honey from tokens'
+            }
+        },
         beesmasRepentance:{
             
             u:0,v:0,
@@ -21493,7 +21522,19 @@ function BeeSwarmSimulator(DATA){
 
             player.stats.puffshrooms++
 
-            if(this.type!=='puffshroom') player.stats[this.type+'s']++
+            if(this.type!=='puffshroom'){
+
+                player.stats[this.type+'s']++
+
+                // Stacks scale with the Puffshroom's level and rarity, and double
+                // when popped on a field no ancestor has visited yet.
+                let rarityMult={rarePuffshroom:0.5,epicPuffshroom:1,legendaryPuffshroom:1.5,mythicPuffshroom:2}[this.type],
+                    stacks=Math.max(1,Math.round(this.level*rarityMult))
+
+                if(this.prevFields.slice(0,-1).indexOf(this.field)<0) stacks*=2
+
+                player.addEffect('puffshroomBlessing',false,false,undefined,Math.min(100,stacks))
+            }
 
             if(this.life>0){
 

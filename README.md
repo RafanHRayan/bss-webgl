@@ -33,7 +33,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
   - [x] If so, Vicious Bee and Moon Sprout chances are 0% to prevent stuff like vic-hopping.
 - [x] Make it possible to search through items.
 - [ ] Add Honey Hammer (inaccessible without commands) and Coconut Belt (Coconut Cave Shop).
-- [ ] Puffshroom Blessing for popping any puffshroom rare or higher.
+- [x] Puffshroom Blessing for popping any puffshroom rare or higher.
 - [ ] Make it possible to see bee energy in View Hive UI.
 - [ ] Make it so the container full error message log only shows up if the player collects with the mouse button while actually in a field.
 - [ ] Raising bees to a level has a missing space in every quest requirement (ex: "Raise 2 Bees to Level2").
