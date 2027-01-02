@@ -76,6 +76,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Make mobs actually pounce instead of how they right now.
 - [ ] Lower Playtime badge requirements.
 - [ ] Change effect of bees attacking to bee a red line from bee to mob.
+- [ ] Some sounds can be heard from anywhere on the map (ex: sprouts spawning).
 
 ## Dialogue Revamp
 
