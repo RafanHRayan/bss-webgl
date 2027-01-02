@@ -34042,7 +34042,7 @@ function BeeSwarmSimulator(DATA){
         HIVE_OVERVIEW_HEX_CLIP='polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)',
         HIVE_BOND_THRESHOLDS=[0,10,50,250,750,1500,3000,6000,12500,25000,50000,100000,200000,400000,800000,1600000,3200000,6400000,12800000,25600000]
 
-    let hiveOverviewFaceCache={},hiveOverviewSelectedCell=null
+    let hiveOverviewFaceCache={},hiveOverviewSelectedCell=null,hiveOverviewSelectedSlot=null
 
     // The color a mutation stat uses everywhere in the game: the tinted level
     // number at the hive, the glow around mutated bees, and the UI icons.
@@ -34137,6 +34137,69 @@ function BeeSwarmSimulator(DATA){
         return {prev:prev,next:next,progress:next===null?1:Math.min(1,Math.max(0,(bond-prev)/(next-prev)))}
     }
 
+    function getHiveOverviewEnergy(slot,level){
+
+        let info=beeInfo[slot.type],
+            bee=slot.bee,
+            max=bee&&bee.maxEnergy!==undefined?bee.maxEnergy:info?info.energy:0,
+            energy=bee&&bee.energy!==undefined?bee.energy:max*player.beeEnergy
+
+        if(!bee&&info){
+
+            // Same scaling Bee#computeLevel applies, for slots without a bee instance yet
+            if(slot.mutation&&slot.mutation.stat==='maxEnergy')
+                max=slot.mutation.oper==='*'?max*slot.mutation.num:max+slot.mutation.num
+
+            if(slot.beequip&&slot.beequip.stats&&slot.beequip.stats.bee){
+
+                for(let entry of slot.beequip.stats.bee.split(',')){
+
+                    let paren=entry.indexOf('('),
+                        stat=entry.substring(entry.indexOf(' ')+1,paren<0?entry.length:paren)
+
+                    if(stat!=='maxEnergy')
+                        continue
+
+                    let num=Number(entry.substr(1,entry.indexOf(' ')-1))+(paren<0?0:Number(entry.substr(paren+2).replace(')','')))
+
+                    max=entry[0]==='*'?max*num:max+num
+                }
+            }
+
+            max*=level*0.1+1
+            energy=max*player.beeEnergy
+        }
+
+        let infinite=!isFinite(max),
+            maxEnergy=infinite?Infinity:max*player.beeEnergy
+
+        return {
+            energy:infinite?Infinity:Math.max(0,energy),
+            max:maxEnergy,
+            progress:infinite?1:maxEnergy>0?Math.min(1,Math.max(0,energy/maxEnergy)):0,
+            infinite:infinite
+        }
+    }
+
+    function updateHiveOverviewEnergy(){
+
+        let value=document.getElementById('hiveOverviewEnergyValue'),
+            fill=document.getElementById('hiveOverviewEnergyFill')
+
+        if(!value||!fill||!hiveOverviewSelectedSlot)
+            return
+
+        let slot=player.hive[hiveOverviewSelectedSlot.y]?player.hive[hiveOverviewSelectedSlot.y][hiveOverviewSelectedSlot.x]:undefined
+
+        if(!slot||!slot.type)
+            return
+
+        let energy=getHiveOverviewEnergy(slot,getHiveOverviewLevel(slot))
+
+        value.textContent=energy.infinite?'Infinite':MATH.addCommas(Math.round(energy.energy)+'')+' / '+MATH.addCommas(Math.round(energy.max)+'')
+        fill.style.width=Math.round(energy.progress*100)+'%'
+    }
+
     function formatHiveOverviewStatList(str){
 
         if(!str)
@@ -34178,7 +34241,8 @@ function BeeSwarmSimulator(DATA){
         if(!info)
             return
 
-        info.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Your Hive</div><div style='margin-top:10px;font-size:14px'>Hover over a bee for a quick highlight, or click one to inspect its level, bond, gifted status, mutations, beequips, and more.</div></div>"
+        hiveOverviewSelectedSlot=null
+        info.innerHTML="<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgb(175,195,255)'><div style='font-size:24px;font-weight:bold;color:white'>Your Hive</div><div style='margin-top:10px;font-size:14px'>Hover over a bee for a quick highlight, or click one to inspect its level, bond, energy, gifted status, mutations, beequips, and more.</div></div>"
     }
 
     function showHiveOverviewSlot(x,y){
@@ -34187,6 +34251,8 @@ function BeeSwarmSimulator(DATA){
 
         if(!container)
             return
+
+        hiveOverviewSelectedSlot={x:x,y:y}
 
         let slot=player.hive[y]?player.hive[y][x]:undefined
 
@@ -34215,6 +34281,9 @@ function BeeSwarmSimulator(DATA){
         html+=hiveOverviewRow('Level',level)
         html+=hiveOverviewRow('Bond',MATH.addCommas((slot.bond||0)+'')+(progress.next===null?'':' / '+MATH.addCommas(progress.next+'')))
         html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div style='height:100%;width:"+Math.round(progress.progress*100)+"%;background-color:rgb(255,210,60)'></div></div>"
+
+        html+=hiveOverviewRow('Energy',"<span id='hiveOverviewEnergyValue'></span>")
+        html+="<div style='margin-top:4px;height:9px;background-color:rgb(10,25,90);border-radius:5px;overflow:hidden'><div id='hiveOverviewEnergyFill' style='height:100%;width:0%;background-color:rgb(100,170,255)'></div></div>"
 
         html+=hiveOverviewSection('Status')
         html+=hiveOverviewRow(beeStatusIcon('gifted',16,true)+' Gifted',slot.gifted?"<span style='color:rgb(255,215,90)'>Gifted</span>":"Not gifted")
@@ -34283,6 +34352,7 @@ function BeeSwarmSimulator(DATA){
 
         container.innerHTML=html
         container.scrollTop=0
+        updateHiveOverviewEnergy()
     }
 
     function updateHiveOverviewSubtitle(){
@@ -34340,6 +34410,7 @@ function BeeSwarmSimulator(DATA){
 
         grid.innerHTML=''
         hiveOverviewSelectedCell=null
+        hiveOverviewSelectedSlot=null
 
         let hiveRows=player.hive.length
 
@@ -40251,6 +40322,7 @@ function BeeSwarmSimulator(DATA){
         player.updateUI()
         updateHotbarCooldowns()
         updateNectarCondenserMenu()
+        updateHiveOverviewEnergy()
         
         user.update()
 
