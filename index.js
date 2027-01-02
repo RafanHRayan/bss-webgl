@@ -27735,6 +27735,22 @@ function BeeSwarmSimulator(DATA){
             return col
         }
 
+        function combineGiftedBonusStats(stats){
+
+            if(stats.length<2||new Set(stats).size!==stats.length) return stats.join(',')
+
+            let parts=stats.map(s=>s.match(/^(.*?)(red|blue|white)(.*)$/i))
+
+            if(parts[0]){
+
+                let prefix=parts[0][1],suffix=parts[0][3]
+
+                if(parts.every(p=>p&&p[1]===prefix&&p[3]===suffix)) return prefix+suffix
+            }
+
+            return stats.join(',')
+        }
+
         function getGiftedHiveBonusHTML(bee){
 
             let bonuses=beeInfo[bee].giftedHiveBonus,giftedBonusStr=''
@@ -27751,7 +27767,7 @@ function BeeSwarmSimulator(DATA){
                     continue
                 }
 
-                let _gb=gb.stat.split(',')
+                let _gb=combineGiftedBonusStats(gb.stat.split(',')).split(',')
 
                 for(let i in _gb){
 

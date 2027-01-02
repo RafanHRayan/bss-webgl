@@ -221,7 +221,7 @@ window.MATH = (function (MATH) {
 
     MATH.doGrammar = function (s) {
 
-        let str = s.slice(), _s = ''
+        let str = s.slice().replace(/([A-Za-z])(\d)/g, '$1 $2'), _s = ''
 
         for (let i in str) {
 
