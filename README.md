@@ -41,6 +41,8 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Add headings to every menu.
 - [ ] Add the Wealth Clock.
   - [ ] Gold Stopwatch item?
+- [ ] Add toggle in settings for switching between percentage addition or decimal multiplication for modifiers (ex: +12% or x1.2).
+- [ ] Hive View UI can show individual attack.
 
 ### Overhauls and Revamping
 
@@ -52,6 +54,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [ ] Texture revamping.
   - [ ] Token Link and Moon Charm especially, but use images to improve all item and ability textures.
   - [x] Make icons bigger in tokens.
+- [ ] Replace all of Wall Art with The Lid.
 
 ### Fixes
 
