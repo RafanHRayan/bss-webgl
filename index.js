@@ -27744,8 +27744,11 @@ function BeeSwarmSimulator(DATA){
             if(parts[0]){
 
                 let prefix=parts[0][1],suffix=parts[0][3]
+                let colors=parts.map(p=>p&&p[2].toLowerCase())
 
-                if(parts.every(p=>p&&p[1]===prefix&&p[3]===suffix)) return prefix+suffix
+                if(parts.every(p=>p&&p[1]===prefix&&p[3]===suffix)&&
+                    new Set(colors).size===3&&colors.every(c=>['red','blue','white'].includes(c)))
+                    return prefix+suffix
             }
 
             return stats.join(',')

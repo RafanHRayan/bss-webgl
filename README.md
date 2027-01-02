@@ -36,7 +36,7 @@ This is a version of [dddatt's](https://github.com/Dddatt) Bee Swarm Simulator W
 - [x] Puffshroom Blessing for popping any puffshroom rare or higher.
 - [x] Make it possible to see bee energy in View Hive UI.
 - [x] Raising bees to a level has a missing space in every quest requirement (ex: "Raise 2 Bees to Level2").
-- [ ] Make Basic Bee's gifted Hive Bonus just x1.2 Pollen instead of all three types being listed to be more concise. Same with other bees too.
+- [x] Make Basic Bee's gifted Hive Bonus just x1.2 Pollen instead of all three types being listed to be more concise. Same with other bees too.
 - [ ] Make everything time-based (effect durations, playtime badge, chances for events (puffshrooms, sprouts, etc.), etc.) not ever happen and completely freeze when the game is tabbed out except for cooldowns (item cooldowns, machine cooldowns, mob respawn times, etc.)
 - [ ] Add headings to every menu.
 - [ ] Add the Wealth Clock.
